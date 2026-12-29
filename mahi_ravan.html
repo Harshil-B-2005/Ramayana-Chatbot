@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Mahi Ravan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Mahi Ravan</h2>
+      <p>
+        Mahi Ravan, the brother of Ravan, was a powerful sorcerer and ruler of Patala (the netherworld) in later versions of the Ramayana. He attempted to sacrifice Ram and Lakshman to the goddess Mahamaya, but was ultimately slain by Hanuman. His tale highlights the triumph of devotion and courage over dark forces.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Mahi Ravan, and what was his relation to Ravan?", //Q.1
+            answers: {
+              english: "Mahi Ravan was a powerful sorcerer-king of the underworld (Patala) and the brother of Ravan, though he does not appear in the original Valmiki Ramayana. In later texts, he is portrayed as a devotee of the goddess Kali and was invited by Ravan to help defeat Ram. His magical abilities and his dominion over the underworld made him a formidable foe.",
+              hindi: "मही रावण पाताल लोक का शक्तिशाली तांत्रिक राजा था और रावण का भाई था, हालाँकि वह मूल वाल्मीकि रामायण में वर्णित नहीं है। बाद के ग्रंथों में वह देवी काली का भक्त बताया गया है। रावण ने राम को हराने के लिए उससे सहायता मांगी थी। उसकी मायावी शक्तियाँ और पाताल पर उसका नियंत्रण उसे एक भयानक शत्रु बनाते थे।",
+              gujarati: "મહિરાવણ પાતાળલોકનો શક્તિશાળી તાંત્રિક રાજા હતો અને રાવણનો ભાઈ હતો, જોકે મૂળ વાલ્મીકી રામાયણમાં તેનું ઉલ્લેખ નથી. પાછળના ગ્રંથોમાં તેને દેવી કાળીના ભક્ત તરીકે દર્શાવવામાં આવ્યો છે. રાવણએ રામને હરાવવા માટે તેની મદદ લીધી હતી. તેની તાંત્રિક શક્તિઓ અને પાતાળ પરનો અધિકાર તેને ભયંકર દુશ્મન બનાવે છે.",
+              sanskrit: "महिरावणः पातालस्य शक्तिमान् तान्त्रिकराजा आसीत्, रावणस्य भ्राता च आसीत्। सः मूलवाल्मीकि रामायणे न दृश्यते, किन्तु अनंतरामायणेषु वर्णितः अस्ति। सः कालीदेव्याः भक्तः आसीत्। रावणेन रामं जितुं तस्य साहाय्यम् आहूतम्। तस्य मायिकशक्तयः च पातालाधिकारः तं भयानकं शत्रुं कृतवन्।"
+            }
+          },
+          {
+            question: "How did Mahi Ravan plan to defeat Ram and Lakshman?", //Q.2
+            answers: {
+              english: "Mahi Ravan, using his magical powers, abducted Ram and Lakshman while they were asleep in their camp during the war. He took them to his underground kingdom with the intention to sacrifice them to goddess Kali. His plan was not through combat, but through a secretive ritual sacrifice, highlighting his reliance on black magic.",
+              hindi: "मही रावण ने अपनी मायावी शक्तियों का उपयोग करके युद्ध के दौरान राम और लक्ष्मण को उनके शिविर से चुपचाप अपहरण कर लिया। वह उन्हें पाताल लोक ले गया और देवी काली को बलि चढ़ाने की योजना बनाई। वह युद्ध में नहीं बल्कि तांत्रिक यज्ञ के माध्यम से राम और लक्ष्मण का अंत करना चाहता था।",
+              gujarati: "મહિરાવણે પોતાની તાંત્રિક શક્તિઓથી યુદ્ધ દરમિયાન રામ અને લક્ષ્મણને શિબિરમાંથી ચોરીથી અપહરણ કર્યું. તેણે તેમને પાતાળમાં લઈ જઈને દેવી કાળી માટે બલી ચઢાવવાની યોજના બનાવી. તે યદ્ધમાં નહીં પણ તાંત્રિક યજ્ઞ દ્વારા તેમનો અંત લાવવાનો ઇરાદો રાખતો હતો.",
+              sanskrit: "महिरावणः स्वमायाशक्तिं प्रयुज्य युद्धे रामलक्ष्मणयोः अपहरणं रात्रौ अकुर्वत्। सः तौ पातालं नीत्वा कालीदेव्यै बलिदानाय योजनाम् अकरोत्। सः युद्धेन न, किन्तु गुप्ततन्त्रविधिना तयोः विनाशं चिन्तयामास।"
+            }
+          },
+          {
+            question: "Where did Mahi Ravan take Ram and Lakshman after capturing them?", //Q.3
+            answers: {
+              english: "After capturing Ram and Lakshman, Mahi Ravan took them to his dark and mystic kingdom in the underworld called Patala. This subterranean realm was filled with traps, illusions, and dark magic. It was here that he prepared to sacrifice them before the idol of goddess Kali to gain invincibility.",
+              hindi: "राम और लक्ष्मण का अपहरण करने के बाद, मही रावण उन्हें पाताल लोक की अपनी रहस्यमय और अंधेरी नगरी में ले गया। यह स्थान छल, माया और काले जादू से भरा हुआ था। वहीं उसने उन्हें देवी काली की मूर्ति के समक्ष बलि देने की तैयारी की।",
+              gujarati: "રામ અને લક્ષ્મણને અપહરણ કર્યા પછી, મહિરાવણે તેમને પાતાળલોકની પોતાની અંધકારમય અને રહસ્યમય નગરીમાં લઈ ગયો. એ જગ્યા છલ, માયા અને કાળા જાદૂથી ભરેલી હતી. ત્યાં તેણે દેવી કાળી સામે તેમનો બલિ આપવા તૈયારી કરી.",
+              sanskrit: "रामलक्ष्मणयोः अपहरणं कृत्वा, महिरावणः तौ पातालस्य तमोमयं रहस्यपूर्णं नगरं निनाय। तत्र छलैः, मायया च, तमसा च युक्तं क्षेत्रं आसीत्। सः तत्र कालीदेव्याः मूर्तेः समक्षं तयोः बलिदानं कर्तुं सज्जः आसीत्।"
+            }
+          },
+          {
+            question: "How did Hanuman discover that Ram and Lakshman were taken by Mahi Ravan?", //Q.4
+            answers: {
+              english: "When Hanuman returned to the camp and found Ram and Lakshman missing, he was alarmed. Through meditation and the power of his devotion, he discovered that Mahi Ravan had taken them to Patala. Hanuman then resolved to descend into the underworld to rescue them, showcasing his divine perception and loyalty.",
+              hindi: "जब हनुमान शिविर में लौटे और उन्होंने राम और लक्ष्मण को गायब पाया, तो वे चिंतित हो उठे। ध्यान और अपनी भक्ति-शक्ति के माध्यम से उन्होंने जाना कि मही रावण उन्हें पाताल ले गया है। तब उन्होंने उन्हें बचाने के लिए पाताल जाने का संकल्प लिया।",
+              gujarati: "જ્યારે હનુમાન શિબિરમાં પાછા ફર્યા અને રામ અને લક્ષ્મણને ગાયબ જોયા, ત્યારે તેઓ ચિંતિત થયા. ધ્યાન અને ભક્તિશક્તિના જોરે તેમણે જાણી લીધું કે મહિરાવણે તેમને પાતાળમાં લઈ ગયો છે. ત્યારબાદ હનુમાને તેમને બચાવવા પાતાળ જવાનો સંકલ્પ લીધો.",
+              sanskrit: "यदा हनुमान् शिविरं प्रत्यागत्य रामलक्ष्मणौ न दृष्टवान्, तदा सः चकितः अभवत्। सः ध्यानयोगेन भक्तिशक्त्या च ज्ञातवान् यत् महिरावणः तौ पातालं नीतवान्। तदा सः तयोः उद्धाराय पातालगमनं निश्चितवान्।"
+            }
+          },
+          {
+            question: "What challenges did Hanuman face in Patala while trying to rescue Ram and Lakshman?", //Q.5
+            answers: {
+              english: "In Patala, Hanuman faced several magical barriers, illusions, and traps set by Mahi Ravan. He encountered fierce guards and mystical creatures that guarded the temple of Kali. His strength, wit, and unwavering devotion helped him overcome these obstacles and reach Ram and Lakshman in time.",
+              hindi: "पाताल में हनुमान को मही रावण द्वारा रची गई अनेक मायावी बाधाओं, भ्रमों और जालों का सामना करना पड़ा। देवी काली के मंदिर की रक्षा करने वाले भीषण राक्षसों और प्राणियों से भी उन्हें युद्ध करना पड़ा। परंतु अपनी शक्ति, बुद्धि और भक्ति से उन्होंने सब पर विजय पाई।",
+              gujarati: "પાતાળમાં હનુમાનને મહિરાવણ દ્વારા ઉભી કરવામાં આવેલી અનેક માયિક અવરોધો, ભ્રમો અને ફાંદીઓનો સામનો કરવો પડ્યો. કાળી દેવીના મંદિરની રક્ષા કરતાં રાક્ષસો અને વિચિત્ર જીવ સાથે પણ તેમને યુદ્ધ કરવું પડ્યું. તેમ છતાં તેમણે પોતાની શક્તિ, બુદ્ધિ અને ભક્તિ દ્વારા બધું પાર કર્યુ.",
+              sanskrit: "पाताले हनुमानं महिरावणेन निर्मिताः अनेका मायिकबाधाः, भ्रमास्तथा जालानि च प्रतीक्षाम् अकुर्वन्। सः कालीमन्दिरस्य रक्षणाय नियुक्तान् राक्षसान् विचित्रप्राणीन् च अपि विजितवान्। तस्य बलं, बुद्धिः, भक्तिश्च समस्तविघ्नान् अपाकर्तुम् समर्थाः अभवन्।"
+            }
+          },
+          {
+            question: "What was Mahi Ravan's motive behind sacrificing Ram and Lakshman to goddess Kali?", //Q.6
+            answers: {
+              english: "Mahi Ravan believed that by sacrificing Ram and Lakshman to goddess Kali, he would gain invincible power and divine favor. His motive was twofold: to destroy the greatest threat to his brother Ravan and to become the most powerful ruler in all realms. This sacrifice was meant to fulfill his ambition and assist Ravan in defeating Ram's army.",
+              hindi: "मही रावण का मानना था कि यदि वह राम और लक्ष्मण को देवी काली को बलि चढ़ाएगा, तो उसे अमोघ शक्ति और देवी की कृपा प्राप्त होगी। उसका उद्देश्य केवल रावण की सहायता करना नहीं था, बल्कि स्वयं सबसे शक्तिशाली बनने की लालसा भी थी। यह बलिदान उसकी महत्त्वाकांक्षा को पूरा करने और रावण की विजय सुनिश्चित करने का उपाय था।",
+              gujarati: "મહિરાવણ માનતો હતો કે જો તે રામ અને લક્ષ્મણને દેવી કાળી માટે બલિ આપશે, તો તેને અમોચ શક્તિ અને દેવીની કૃપા મળશે. તેની પ્રવૃત્તિ માત્ર રાવણની મદદ કરવાની નહોતી, પણ પોતાને સર્વશક્તિમાન બનવાનું સપનું પણ હતું. આ બલિ રાવણને જીતાડવા અને પોતાની ઈચ્છાઓ પુરી કરવા માટેની રીત હતી.",
+              sanskrit: "महिरावणः मन्यते स्म यत् यदि सः रामलक्ष्मणौ कालीदेव्यै बलिदत्तः, तर्हि अमोघशक्तिं देवीकृपां च प्राप्स्यति। तस्य उद्देश्यः केवलं रावणस्य सहायः न, किन्तु आत्मनः अपि सर्वश्रेष्ठत्वलाभः आसीत्। एष बलिदानं तस्य महत्त्वाकाङ्क्षायाः पूर्तये रावणस्य जयाय च आसीत्।"
+            }
+          },
+          {
+            question: "How did Hanuman defeat Mahi Ravan in Patala?", //Q.7
+            answers: {
+              english: "Hanuman defeated Mahi Ravan by disguising himself as one of the priests and infiltrating the sacrificial ritual. At the right moment, he revealed his true form and attacked. A fierce battle ensued, and ultimately Hanuman decapitated Mahi Ravan with his divine strength. This act saved Ram and Lakshman from being sacrificed.",
+              hindi: "हनुमान ने मही रावण को हराने के लिए एक पुजारी का रूप धारण किया और बलि के यज्ञ में घुस गए। सही समय पर उन्होंने अपना असली रूप प्रकट किया और मही रावण पर आक्रमण किया। भीषण युद्ध के बाद हनुमान ने अपनी दिव्य शक्ति से मही रावण का वध कर दिया, और राम-लक्ष्मण की बलि रुक गई।",
+              gujarati: "હનુમાને મહિરાવણને હરાવવા માટે પુજારીનો વેશ ધારણ કર્યો અને યજ્ઞમાં પ્રવેશ કર્યો. યોગ્ય સમયે તેણે પોતાનું ખરુ સ્વરૂપ બતાવ્યું અને મહિરાવણ પર આક્રમણ કર્યું. ભયંકર યુદ્ધ બાદ હનુમાને પોતાની દિવ્ય શક્તિથી મહિરાવણનો સંહાર કર્યો અને રામ-લક્ષ્મણની બલિ અટકાવી.",
+              sanskrit: "हनुमान् महिरावणं जितुम् एकस्य पुजकस्य रूपं धृत्वा यज्ञे प्रविष्टवान्। सम्यक् समये स्वस्वरूपं प्रकट्य तं आक्रान्तवान्। घोरयुद्धं जातम्, पश्चात् हनुमता दिव्यबलात् महिरावणस्य शिरः छिन्नम्। एवं रामलक्ष्मणयोः बलिदानं रक्षितम्।"
+            }
+          },
+          {
+            question: "What role did goddess Kali play in the encounter between Mahi Ravan and Hanuman?", //Q.8
+            answers: {
+              english: "In some versions, goddess Kali remains silent during the ritual as Mahi Ravan prepares to sacrifice Ram and Lakshman. However, when Hanuman arrives and pleads for mercy, Kali is moved by his devotion and allows him to act. She does not interfere with Mahi Ravan’s defeat, implying divine support for Hanuman’s cause.",
+              hindi: "कुछ कथाओं में देवी काली यज्ञ के दौरान मौन रहती हैं जबकि मही रावण बलि की तैयारी करता है। पर जब हनुमान उनके समक्ष भक्ति से प्रार्थना करते हैं, तो वह उनकी भक्ति से प्रसन्न होती हैं और उन्हें कार्य करने देती हैं। वह मही रावण के वध में हस्तक्षेप नहीं करतीं, जिससे हनुमान के उद्देश्य को दिव्य समर्थन मिलता है।",
+              gujarati: "કેટલાંક વર્ણનોમાં યજ્ઞ દરમિયાન દેવી કાળી શાંત રહે છે જ્યારે મહિરાવણ બલિ માટે તૈયારી કરે છે. પણ જ્યારે હનુમાન ભક્તિપૂર્વક તેમની પાસે વિનંતી કરે છે, ત્યારે દેવી તેની ભક્તિથી પ્રસન્ન થાય છે અને તેને કાર્ય કરવાની મંજૂરી આપે છે. તે મહિરાવણના સંહારમાં હસ્તક્ષેપ કરતી નથી, જે હનુમાનના કાર્યને દેવમતી સમર્થન આપે છે.",
+              sanskrit: "कथान्तराणि कथयन्ति यत् यज्ञे देवी काली निःशब्दा तिष्ठति, यदा महिरावणः बलिं सज्जयति। किन्तु यदा हनुमान् भक्तिपूर्वं तां प्रार्थयति, तदा सैव तस्य भक्त्या संतुष्टाः सन्ति तं कार्ये अनुमतिं ददाति। सा महिरावणवधे न विघ्नं करोति, येन तस्य कार्यं दिव्यमनुग्रहम् लभते।"
+            }
+          },
+          {
+            question: "What significance does the defeat of Mahi Ravan hold in Hanuman's character arc?", //Q.9
+            answers: {
+              english: "The defeat of Mahi Ravan showcases Hanuman’s resourcefulness, courage, and unwavering devotion to Ram. It emphasizes that Hanuman is not only physically powerful but also wise and spiritually enlightened. Rescuing Ram and Lakshman from the underworld symbolizes his role as their eternal protector and the remover of darkness.",
+              hindi: "मही रावण का वध हनुमान की बुद्धिमत्ता, साहस और राम के प्रति अटूट भक्ति को दर्शाता है। यह बताता है कि वह केवल बलशाली नहीं बल्कि ज्ञानी और आध्यात्मिक रूप से भी जागरूक हैं। पाताल से राम-लक्ष्मण को बचाना उनके रक्षक रूप और अंधकार विनाशक स्वरूप का प्रतीक है।",
+              gujarati: "મહિરાવણનો પરાજય હનુમાનની બુદ્ધિ, સહસ અને રામ માટેની અખૂટ ભક્તિને દર્શાવે છે. તે માત્ર બળવાન જ નહીં પણ જ્ઞાની અને આધ્યાત્મિક રીતે ઉજાગર છે એ સ્પષ્ટ થાય છે. પાતાળમાંથી રામ-લક્ષ્મણને બચાવવું એ તેમના રક્ષક સ્વરૂપ અને અંધકારહરતા રૂપનું પ્રતીક છે.",
+              sanskrit: "महिरावणवधः हनूमतः युक्तिबलम्, धैर्यं, रामे भक्तिं च प्रदर्शयति। सः केवलं बलवान् न, अपि तु ज्ञानी, आत्मज्ञानसम्पन्नश्च इति सूच्यते। पातालतः रामलक्ष्मणयोः उद्धरणं तस्य रक्षकस्वरूपस्य च तमोनाशकस्य प्रतीकम् अस्ति।"
+            }
+          },
+          {
+            question: "Did Mahi Ravan possess any special powers or boons that made him difficult to defeat?", //Q.10
+            answers: {
+              english: "Yes, Mahi Ravan was a master of illusion and black magic. He had obtained boons that made him nearly immortal and protected from ordinary weapons. His life force was hidden in a secret location, similar to the concept of “life outside the body” in many mythologies. This made him a nearly invincible opponent until Hanuman uncovered his secret and destroyed him.",
+              hindi: "हाँ, मही रावण माया और तंत्र विद्या का महा ज्ञाता था। उसे ऐसे वरदान प्राप्त थे जिससे वह सामान्य अस्त्र-शस्त्रों से मारा नहीं जा सकता था। उसकी प्राणशक्ति शरीर से बाहर किसी गुप्त स्थान में छिपी हुई थी, जो उसे लगभग अमर बनाती थी। हनुमान ने उस रहस्य को जानकर उसका अंत किया।",
+              gujarati: "હા, મહિરાવણ ભ્રમ અને કાળા જાદૂનો ماهિર હતો. તેને આવા આશીર્વાદ મળ્યા હતા કે તેને સામાન્ય હથિયારોથી મારવો શક્ય ન હતો. તેનું જીવતું રહસ્ય શરીરના બહાર કોઈ ગુપ્ત સ્થાનમાં હતું, જેને કારણે તે લગભગ અમર હતો. હનુમાને તે રહસ્ય શોધીને તેનું વિંથન કર્યું.",
+              sanskrit: "आम्, महिरावणः माया-तन्त्रविद्यायाः पारङ्गतः आसीत्। तेन लब्धः वरः तम् सामान्यास्त्रशस्त्रैः अभेध्यं कृतवान्। तस्य प्राणशक्तिः शरीरे न स्थितं, अपि तु गुह्यस्थले संस्थिता आसीत्। एतेन सः अमरप्रायः अभवत्, यावत् हनुमान् तद्रहस्यं ज्ञात्वा तं नाशितवान्।"
+            }
+          },
+          {
+            question: "How did Mahi Ravan manage to abduct Ram and Lakshman without anyone noticing?", //Q.11
+            answers: {
+              english: "Mahi Ravan used powerful illusion spells and shape-shifting abilities to infiltrate the camp of Ram unnoticed. Disguised as Vibhishan, he gained access to Ram and Lakshman’s tent while the army slept. With swift magical actions, he captured them and transported them to Patala before anyone could react, leaving no trace behind.",
+              hindi: "मही रावण ने अपनी मायावी शक्तियों और रूप बदलने की क्षमता का उपयोग कर राम की सेना में बिना पहचाने घुसपैठ की। उसने विभीषण का रूप धारण कर राम और लक्ष्मण के शिविर में प्रवेश किया। जब सभी सो रहे थे, तब उसने जादू से उन्हें बांधा और पाताल लोक ले गया, जिससे किसी को भनक भी नहीं लगी।",
+              gujarati: "મહિરાવણે પોતાની માયાજાળ અને રૂપાંતર કરવાની શક્તિથી રામની સેના કેમ્પમાં ગુપ્ત રીતે પ્રવેશ કર્યો. તેણે વિભીષણનું રૂપ ધારણ કરી રામ અને લક્ષ્મણના તંબૂમાં પ્રવેશ કર્યો. બધા સૂઈ રહેલા સમયે, જાદૂના ઉપાયથી તેણે તેમને બંધક બનાવી પાતાળ લઈ ગયો અને કોઈને જાણ પણ ન થઈ.",
+              sanskrit: "महिरावणः स्वमायाशक्तिं रूपपरिवर्तनं च उपयुज्य रामस्य सैन्ये अप्रत्यक्षरूपेण प्रविष्टवान्। विभीषणस्य रूपं धृत्वा सः रामलक्ष्मणयोः शिबिरं प्रविष्टवान्। सर्वे सुप्ताः सन्ति स्म, तदा जादुशक्त्या तौ बन्धित्वा पातालं नीतवान्, न च कश्चित् विज्ञातवान्।"
+            }
+          },
+          {
+            question: "Why did Mahi Ravan disguise himself as Vibhishan during the abduction?", //Q.12
+            answers: {
+              english: "Mahi Ravan chose Vibhishan’s form because Vibhishan was trusted completely by Ram and his allies. Disguising as him allowed Mahi Ravan to enter their inner circle without raising suspicion. It was a calculated decision to exploit their trust and access Ram and Lakshman easily, showcasing his cunning nature.",
+              hindi: "मही रावण ने विभीषण का रूप इसलिए धारण किया क्योंकि वह राम और उनकी सेना के विश्वासपात्र थे। इस रूप में उसने राम के शिविर में बिना संदेह के प्रवेश कर लिया। यह एक सोची-समझी योजना थी ताकि वह विश्वास का लाभ उठाकर राम और लक्ष्मण तक आसानी से पहुंच सके।",
+              gujarati: "મહિરાવણે વિભીષણનો વેશ પસંદ કર્યો કારણ કે વિભીષણ રામ અને તેમની સેના માટે વિશ્વસનીય હતા. તેમના રૂપમાં તે શંકા વિના તંબૂમાં પ્રવેશી શક્યો. આ તેની ચલાક અને યુક્તિયુક્ત યોજના હતી જેથી તે રામ અને લક્ષ્મણ સુધી સહેલાઈથી પહોંચી શકે.",
+              sanskrit: "महिरावणः विभीषणरूपं तेन धृतवान् यः रामस्य सैन्येन सह परमविश्वस्तः आसीत्। तस्य रूपेण सः संदेहं विना रामस्य शिबिरं प्रविष्टवान्। एषा एकः युक्तियुक्ता योजना आसीत् यया सः विश्वासं उपयुज्य रामलक्ष्मणयोः समीपं प्राप्तवान्।"
+            }
+          },
+          {
+            question: "What kind of kingdom did Mahi Ravan rule in Patala?", //Q.13
+            answers: {
+              english: "Mahi Ravan ruled a vast and mysterious kingdom in Patala, the underworld, filled with magical beings, dark rituals, and fortified palaces. His kingdom was known for its fierce warriors, sorcery, and terrifying guardians. It was hidden from the surface world and surrounded by illusions and traps to prevent any intrusion.",
+              hindi: "मही रावण पाताल लोक में एक विशाल और रहस्यमय राज्य पर शासन करता था। यह राज्य तंत्रविद्या, अंधकारमय अनुष्ठानों और गुप्त दुर्गों से भरा हुआ था। उसके सैनिक अत्यंत शक्तिशाली और रक्षक अत्यंत भयानक थे। यह राज्य पृथ्वी से छिपा हुआ था और भ्रम तथा जालों से सुरक्षित था।",
+              gujarati: "મહિરાવણ પાતાળ લોકમાં એક વિશાળ અને રહસ્યમય રાજ્યનું શાસન કરતો હતો. આ રાજ્ય કાળી શક્તિઓ, તંત્રવિદ્યાઓ અને ભયાનક કિલ્લાઓથી ભરેલું હતું. તેના સૈનિકો અત્યંત શક્તિશાળી અને રક્ષકો ભયાનક હતા. રાજ્ય ભૂમિથી છુપાયેલું હતું અને ઘણી મૃગમરીચિકા અને ફાંસથી સુરક્ષિત હતું.",
+              sanskrit: "महिरावणः पाताललोके एकं विशालं रहस्यपूर्णं च राज्यं अधितिष्ठत्। तत् राज्यं तन्त्रविद्यया, अन्धकारपूर्णैरनुष्ठानैः च, तथा दुर्गैः युक्तम् आसीत्। तस्य सैनिकाः बलवन्तः, रक्षकाः च भीमाः आसन्। एतत् राज्यं भूमेः गोपितं, मायया जालैः च सुरक्षितम् आसीत्।"
+            }
+          },
+          {
+            question: "Was Mahi Ravan loyal to Ravan, or did he have his own ambitions?", //Q.14
+            answers: {
+              english: "Though Mahi Ravan supported Ravan in the war, his actions reflected personal ambition. He sought to gain power and immortality through the sacrifice of Ram and Lakshman, which also served Ravan’s cause. However, his willingness to act independently and secretly suggests that he was as much driven by personal desire as by loyalty.",
+              hindi: "हालाँकि मही रावण ने रावण की सहायता की, परंतु उसकी योजनाएं उसकी व्यक्तिगत महत्वाकांक्षा को दर्शाती हैं। वह राम और लक्ष्मण की बलि देकर शक्ति और अमरता प्राप्त करना चाहता था। यह रावण के लिए सहायक था, परंतु उसकी गुप्त योजना यह दर्शाती है कि वह अपनी इच्छाओं से भी प्रेरित था।",
+              gujarati: "જેમ કે મહિરાવણે રાવણને સહાય કરી, તેમ છતાં તેની પોતાની મહત્વાકાંક્ષા સ્પષ્ટ દેખાય છે. તે રામ અને લક્ષ્મણની બલિથી અમરતા અને શક્તિ મેળવવા માંગતો હતો. એ રાવણ માટે તો લાભદાયક હતું, પણ તેનો ગુપ્ત પ્રયાસ બતાવે છે કે તે પોતાની ઈચ્છાઓથી પણ પ્રેરિત હતો.",
+              sanskrit: "यद्यपि महिरावणः रावणस्य सहायं कृतवान्, तथापि तस्य कृत्यं स्वमहत्त्वाकाङ्क्षायाः प्रतिफलम् आसीत्। सः रामलक्ष्मणयोः बलिदानेन अमरत्वं शक्तिं च प्राप्तुं इच्छति स्म। एषः रावणाय उपयुक्तः आसीत्, किन्तु तस्य गोपनीयं कर्म तं स्वार्थे प्रेरितं अपि सूचयति।"
+            }
+          },
+          {
+            question: "What was the symbolic significance of Hanuman rescuing Ram and Lakshman from the underworld?", //Q.15
+            answers: {
+              english: "Hanuman’s rescue of Ram and Lakshman from the underworld symbolizes the triumph of devotion and righteousness over darkness and deception. It represents spiritual rebirth, where Ram and Lakshman are metaphorically brought back from the realm of death. It also elevates Hanuman as the ultimate protector and servant of divine dharma.",
+              hindi: "हनुमान द्वारा राम और लक्ष्मण को पाताल से मुक्त कराना अंधकार और छल पर भक्ति व धर्म की विजय का प्रतीक है। यह एक आध्यात्मिक पुनर्जन्म का संकेत है, जहाँ राम-लक्ष्मण मृत्यु के लोक से वापस लाए जाते हैं। यह हनुमान को धर्म के सर्वोच्च रक्षक और सेवक के रूप में प्रतिष्ठित करता है।",
+              gujarati: "હનુમાને રામ અને લક્ષ્મણને પાતાળમાંથી બચાવવું એ ભક્તિ અને ધર્મની અંધકાર અને Maya પર વિજયનું પ્રતિક છે. તે આધ્યાત્મિક પુનર્જન્મ દર્શાવે છે, જ્યાં રામ અને લક્ષ્મણ મૃત્યુલોકમાંથી પાછા લાવવામાં આવે છે. હનુમાનને ધર્મના શ્રેષ્ઠ રક્ષક અને સેવા રૂપે સ્થાપિત કરે છે.",
+              sanskrit: "हनुमता रामलक्ष्मणयोः पातालात् उद्धरणं भक्ति-धर्मयोः अन्धकार-छलयोः च विजयः प्रतीकं अस्ति। एषः आत्मिकपुनर्जन्मस्य चिन्हम्, यत्र रामलक्ष्मणौ मृत्युलोकात् पुनरानीतौ। सः हनुमान् धर्मस्य परमरक्षकः सेवकः च इति प्रतिष्ठां लभते।"
+            }
+          },
+          {
+            question: "What magical rituals did Mahi Ravan intend to perform with Ram and Lakshman’s sacrifice?", //Q.16
+            answers: {
+              english: "Mahi Ravan intended to perform a powerful Tantric Yajna to offer Ram and Lakshman as human sacrifices to goddess Mahamaya. He believed this sacrifice would grant him invincibility and ultimate power over the three worlds. The ritual required precise timing and specific incantations, showing his deep mastery of dark occult arts.",
+              hindi: "मही रावण राम और लक्ष्मण की मानव बलि देकर एक शक्तिशाली तांत्रिक यज्ञ करना चाहता था। उसका विश्वास था कि यह यज्ञ उसे तीनों लोकों पर विजय और अमरता प्रदान करेगा। यह अनुष्ठान अत्यंत जटिल था और उसमें विशेष मंत्रों और समय का पालन आवश्यक था, जो उसकी तांत्रिक विद्या की गहराई को दर्शाता है।",
+              gujarati: "મહિરાવણ રામ અને લક્ષ્મણની માનવ બલિથી મહામાયાદેવીને પ્રસન્ન કરીને શક્તિશાળી તાંત્રિક યજ્ઞ કરવા ઈચ્છતો હતો. તેને માન્યતા હતી કે આ યજ્ઞથી તેને અમરતા અને ત્રણે લોક પર રાજ મળશે. આ યજ્ઞ માટે ચોક્કસ સમય અને વિશેષ મંત્રોની જરૂર હતી, જે તેની તાંત્રિક વિદ્યા પર પકડ દર્શાવે છે.",
+              sanskrit: "महिरावणः रामलक्ष्मणयोः मानवीयं बलिं दत्त्वा महामायायै तन्त्रयज्ञं कर्तुं इच्छति स्म। तेन चिन्तितं यत् एष यज्ञः तस्मै त्रैलोक्यविजयं च अमरत्वं च दास्यति। यज्ञः अतीव जटिलः आसीत्, विशेषमन्त्रैः निश्चितकालः च अपेक्षितः, येन तस्य तन्त्रविद्यायाः पारंगतता प्रदर्श्यते।"
+            }
+          },
+          {
+            question: "What was the name of the temple or altar where the sacrifice was to occur?", //Q.17
+            answers: {
+              english: "The sacrificial ritual was to be performed at the secret subterranean temple of Mahamaya, located deep within the city of Patala. This sacred chamber, known as the “Yagyashala of Maya,” was surrounded by enchanted guards, serpentine pathways, and traps. It was a place feared even by demons due to its immense spiritual power.",
+              hindi: "यह बलि पाताल नगरी के गहरे भाग में स्थित महमाया देवी के गुप्त मंदिर में होनी थी। इस यज्ञशाला को “माया की यज्ञशाला” कहा जाता था, जो मायावी रक्षकों, नागपथों और जालों से घिरी हुई थी। यह स्थान इतना शक्तिशाली था कि राक्षस भी उससे भयभीत रहते थे।",
+              gujarati: "આ બલિ પાતાળના અગાધ ભાગમાં આવેલી મહમાયા દેવીના ગુપ્ત મંદિર ખાતે આપવાની હતી. આ યજ્ઞશાળાને “માયાની યજ્ઞશાળા” તરીકે ઓળખવામાં આવતી હતી, જે જાદુઈ રક્ષકો, સાપીલા રસ્તાઓ અને ફાંસથી ઘેરાયેલી હતી. એ એટલી શક્તિશાળી જગ્યાએ હતી કે દાનવો પણ ત્યાંથી ડરે છે.",
+              sanskrit: "एष बलिः पातालपुरीस्य अतिगम्भीरे भागे स्थितस्य महामायायाः गुह्ये मन्दिरे सम्पद्यते स्म। सा यज्ञशाला “मायायाः यज्ञशाला” इति ख्याता आसीत्, या मायामयैः रक्षकैः, नागमार्गैः, जालैः च परितः आसीत्। एष स्थलं अतिशक्तियुक्तं आसीत् यतः राक्षसाः अपि तस्मात् बिभ्यति स्म।"
+            }
+          },
+          {
+            question: "What role did Chandrasena, Mahi Ravan’s daughter, play in the story?", //Q.18
+            answers: {
+              english: "Chandrasena, Mahi Ravan’s daughter, was a secret devotee of Ram. Despite being raised in the dark world of Patala, she opposed her father’s evil plans. She warned Hanuman about the impending sacrifice and guided him to the temple. Her courage and devotion were instrumental in the rescue mission’s success.",
+              hindi: "चन्द्रसेना, मही रावण की पुत्री, राम की गुप्त भक्त थीं। यद्यपि वह पाताल के अंधकारमय वातावरण में पली-बढ़ी थी, उसने अपने पिता की कुटिल योजनाओं का विरोध किया। उसने हनुमान को बलि की योजना की सूचना दी और उन्हें यज्ञशाला तक पहुँचाया। उसका साहस और भक्ति इस मिशन में अत्यंत महत्वपूर्ण था।",
+              gujarati: "ચંદ્રસેના, મહિરાવણની પુત્રી, રામની ગુપ્ત ભક્ત હતી. પાતાળના અંધકારમય વાતાવરણમાં ઉછળી હોવા છતાં, તેણે પોતાના પિતાની દુષ્ટ યોજના વિરોધ કર્યો. તેણે હનુમાને બલિની યોજના વિશે ચેતવણી આપી અને યજ્ઞશાળામાં પહોંચાડ્યું. તેની ભક્તિ અને સાહસ મુખ્ય ભૂમિકા ભજવ્યું.",
+              sanskrit: "चन्द्रसेना या महिरावणस्य पुत्री, रामस्य गुप्ता भक्तिः आसीत्। सा पातालस्य अन्धकारे अपि पितुः दुष्टयोजनां विरोधं कृतवती। सा हनूमन्तं बलिदानस्य योजनायाः विषये सूचयित्वा यज्ञशालां प्रति मार्गदर्शिनी आसीत्। तस्याः भक्तिर्ह च धैर्यं च सम्पूर्णकार्ये अत्यन्तं सहायकं अभवत्।"
+            }
+          },
+          {
+            question: "How did Hanuman overcome the magical defenses of Patala to reach Mahi Ravan?", //Q.19
+            answers: {
+              english: "Hanuman used his immense strength, speed, and divine intelligence to break through the magical barriers of Patala. He fought off enchanted beasts, dissolved illusions, and overcame puzzles guarding the gates. With the help of Chandrasena’s guidance and his devotion to Ram, he navigated the complex underground city successfully.",
+              hindi: "हनुमान ने अपनी अपार शक्ति, गति और दिव्य बुद्धि से पाताल की मायावी रक्षाओं को भेद दिया। उसने जादुई प्राणियों से युद्ध किया, भ्रम को नष्ट किया और द्वारों की पहेलियाँ सुलझाईं। चन्द्रसेना के मार्गदर्शन और रामभक्ति के बल से वह इस जटिल भूमिगत नगरी तक पहुँच गया।",
+              gujarati: "હનુમાને પોતાની અસીમ શક્તિ, ઝડપ અને દિવ્ય બુદ્ધિથી પાતાળના જાદૂઈ રક્ષણ તોડ્યા. તેણે જાદૂઈ પિશાચોનો પરાજય કર્યો, મૃગમરીચિકા તોડી અને દરવાજા પર રહેલી જટિલ પઝલ્સ હલ કરી. ચંદ્રસેનાની મદદ અને રામભક્તિના આશરે તેણે પાતાળને પાર કર્યું.",
+              sanskrit: "हनुमान् स्वेन अतिबलेन, वेगेन, दिव्यबुद्ध्या च पातालस्य मायाशक्तीन् अतिक्रम्य गतवान्। सः मायामयान् पशून् निर्जित्य, माया-विघ्नान् विनाश्य, द्वारस्य पन्थानः च बोधितवान्। चन्द्रसेनाया मार्गदर्शनेन च रामभक्तेः प्रभावेण च सः सम्पूर्णं पातालं गत्वा सफलः अभवत्।"
+            }
+          },
+          {
+            question: "What happened to Mahi Ravan after Hanuman defeated him?", //Q.20
+            answers: {
+              english: "After a fierce battle inside the temple, Hanuman decapitated Mahi Ravan using his immense power and divine weapons. His death marked the end of the threat from Patala and ensured Ram and Lakshman’s safety. Mahi Ravan’s dark empire crumbled, and peace was restored with the triumph of dharma over adharma.",
+              hindi: "मंदिर के भीतर भयंकर युद्ध के पश्चात हनुमान ने अपनी दिव्य शक्ति और शस्त्रों से मही रावण का वध किया। उसकी मृत्यु के साथ पाताल का संकट समाप्त हुआ और राम-लक्ष्मण की रक्षा सुनिश्चित हुई। मही रावण का अंधकारमय साम्राज्य ढह गया और धर्म की विजय से शांति पुनः स्थापित हुई।",
+              gujarati: "મંદિરના અંદર કરાયેલા ભયાનક યુદ્ધમાં હનુમાને પોતાના દિવ્ય શસ્ત્રો અને શક્તિથી મહિરાવણનો વધ કર્યો. તેની મૃત્યુ પછી પાતાળનો ભય સમાપ્ત થયો અને રામ-લક્ષ્મણ સલામત થયા. મહિરાવણનું અંધકારમય સામ્રાજ્ય ધરાશાયી થયું અને ધર્મની જીતથી શાંતિ પાછી આવી.",
+              sanskrit: "मन्दिरे जातस्य भीषणयुद्धस्य अन्ते हनुमता स्वशक्त्या दिव्यायुधैः च महिरावणः निहतः। तस्य निधनात् पातालसंकटं समाप्तं जातम्, रामलक्ष्मणयोः रक्षणं सुनिश्चितं अभवत्। महिरावणस्य तमसि राज्यं पतितम्, धर्मविजयेन पुनः शान्तिः स्थापितं जातम्।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Jatayu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Jatayu</h2>
+      <p>
+        Jatayu was a noble and courageous vulture in the Ramayana, known for his unwavering devotion to Lord Ram. He valiantly fought Ravan to protect Sita during her abduction and sacrificed his life in the defense of dharma. His heroic act symbolizes loyalty, bravery, and righteousness.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Jatayu and what was his lineage?", //Q.1
+            answers: {
+              english: "Jatayu was a powerful and noble vulture, the son of Aruṇa, who was the charioteer of the sun god Surya. He belonged to the Garuda family and was the younger brother of Sampati. Jatayu was known for his immense strength and unwavering dharma. He was a close friend of King Dasharatha and regarded Ram as his own son. His noble lineage and virtuous character made him an integral figure in Ramayana.",
+              hindi: "जटायु एक शक्तिशाली और महान गिद्ध थे, जो सूर्य देव के सारथी अरुण के पुत्र थे। वे गरुड़ वंश से थे और संपाति के छोटे भाई थे। जटायु अपनी अपार शक्ति और धर्म के प्रति अडिग निष्ठा के लिए प्रसिद्ध थे। वे राजा दशरथ के घनिष्ठ मित्र थे और राम को पुत्रवत मानते थे। उनका उच्च कुल और सद्गुणी स्वभाव उन्हें रामायण का महत्वपूर्ण पात्र बनाते हैं।",
+              gujarati: "જટાયુ એક શક્તિશાળી અને મહાન ગૃધ્ર પક્ષી હતા, જે સુર્યદેવના સારથિ અરુણના પુત્ર હતા. તેઓ ગરુડ વંશના હતા અને સપાતિના નાના ભાઈ હતા. જટાયુ પોતાની અત્યંત શક્તિ અને ધર્મ પ્રત્યેની અડગ લાગણી માટે જાણીતા હતા. તેઓ રાજા દશરથના નિકટ મિત્ર હતા અને રામને પુત્ર સમાન માનતા હતા. તેમનું ઉન્નત વંશ અને સદ્ગુણો તેમને રામાયણનું મહત્વપૂર્ણ પાત્ર બનાવે છે.",
+              sanskrit: "जटायुः शक्तिमान् महागृध्रः आसीत्, सः सूर्यस्य सारथेः अरुणस्य पुत्रः। सः गरुडवंशे जातः, च सम्पातेः अनुजः आसीत्। सः अपारबलयुक्तः धर्मनिष्ठः च आसीत्। सः दशरथस्य सखा आसीत्, रामं पुत्रवत् पश्यति स्म। तस्य महान् कुलः च सद्गुणः तं रामायणस्य महत्वपूर्णं पात्रं करोति।"
+            }
+          },
+    {
+            question: "How did Jatayu encounter Ravan during Sita's abduction?", //Q.2
+            answers: {
+              english: "Jatayu encountered Ravan when the demon king was forcibly abducting Sita through the skies in his flying chariot. Seeing Sita cry for help, Jatayu, who was resting nearby, immediately recognized her and decided to intervene. He rose into the air and confronted Ravan with courage, declaring his duty to protect the righteous and his old bond with Ram. This marked the beginning of a fierce battle between them in midair.",
+              hindi: "जब रावण सीता का हरण कर रहा था और आकाश में अपने रथ से जा रहा था, तब जटायु ने उसे देखा। उन्होंने सीता को रोते हुए देखा और तुरंत उन्हें पहचान लिया। राम के प्रति अपने स्नेह और धर्म का पालन करते हुए उन्होंने रावण का सामना करने का निश्चय किया। वे आकाश में उड़कर रावण के सामने खड़े हो गए और धर्म की रक्षा का संकल्प लिया। यह एक भीषण युद्ध की शुरुआत थी।",
+              gujarati: "જ્યારે રાવણ સીતાનું અપહરણ કરીને આકાશમાં પોતાના રથથી જઈ રહ્યો હતો, ત્યારે જટાયુએ તેને જોયો। તેણે સીતાને રડતી જોઈ અને તરત જ ઓળખી લીધી. રામ માટેના પ્રેમ અને ધર્મની રક્ષા માટે તેણે રાવણ સામે લડવાનું નક્કી કર્યું. તેણે આકાશમાં ઊડીને રાવણને સામનો કર્યો. આ યદ્ધની શરૂઆત હતી.",
+              sanskrit: "यदा रावणः सीतायाः अपहरणं कृत्वा आकाशे स्वेन रथेन गच्छति स्म, तदा जटायुः तम् अपश्यत्। सः सीतां रुदन्तीं दृष्ट्वा तां ज्ञातवान्। सः रामे भक्तिं च धर्मरक्षणं च चिन्तयन् रावणं प्रतिजग्म। आकाशे उड्डीय रावणस्य सम्मुखं गतवान्। एवं युद्धस्य आरम्भः अभवत्।"
+            }
+          },
+          {
+            question: "What did Jatayu say to Ravan before fighting him?", //Q.3
+            answers: {
+              english: "Before engaging in battle, Jatayu tried to persuade Ravan to release Sita. He reminded Ravan of the consequences of adharma and told him that abducting a married woman was a grave sin. Jatayu emphasized Ram’s strength and warned Ravan that he was inviting his own destruction. When Ravan ignored him, Jatayu declared he would fulfill his dharma by protecting Sita, even at the cost of his life.",
+              hindi: "युद्ध से पहले जटायु ने रावण को समझाने का प्रयास किया। उन्होंने उसे धर्म की याद दिलाई और कहा कि किसी विवाहित स्त्री का अपहरण महापाप है। जटायु ने राम की शक्ति का वर्णन करते हुए रावण को चेतावनी दी कि वह अपने विनाश को बुला रहा है। जब रावण नहीं माना, तब जटायु ने कहा कि वे सीता की रक्षा के लिए प्राणों की आहुति भी देंगे।",
+              gujarati: "યુદ્ધ પહેલા જટાયુએ રાવણને સમજાવવાનો પ્રયત્ન કર્યો. તેણે ધર્મની યાદ અપાવી અને કહ્યું કે પરિણીત સ્ત્રીનું અપહરણ કરવું મહાપાપ છે. તેણે રાવણને ચેતવણી આપી કે રામની શક્તિથી તે પોતાના વિનાશને આમંત્રણ આપી રહ્યો છે. રાવણ નહીં સાંભળે તો પણ જટાયુએ કહ્યું કે તે સીતાની રક્ષા માટે પોતાનો જીવ આપશે.",
+              sanskrit: "युद्धात् पूर्वं जटायुः रावणं सम्मन्य वारयामास। सः तम् अधर्मस्य दुष्परिणामान् स्मारयन्, विवाहिताया अपहरणं महापातकं इति उक्तवान्। सः रामस्य बलं वर्ण्य रावणं सावधनं कृतवान्। रावणेन अनादृतः सन्, जटायुः स्वधर्मं पालयिष्यति इति उवाच, यद्यपि प्राणत्यागः अपि कर्तव्यः।"
+            }
+          },
+          {
+            question: "How did the battle between Jatayu and Ravan unfold?", //Q.4
+            answers: {
+              english: "The battle was fierce and took place in midair. Jatayu used his powerful wings and claws to attack Ravan and damage his flying chariot. He managed to destroy parts of the chariot and even wounded Ravan. Despite his age, Jatayu fought valiantly, using his full strength to stop the demon. However, Ravan eventually drew his sword and cut off Jatayu’s wings, mortally wounding him.",
+              hindi: "युद्ध अत्यंत भयानक था और आकाश में हुआ। जटायु ने अपने शक्तिशाली पंखों और पंजों से रावण पर आक्रमण किया और उसके रथ को क्षति पहुँचाई। उन्होंने रथ के कई हिस्से नष्ट कर दिए और रावण को भी घायल किया। वृद्ध होने के बावजूद जटायु ने साहसपूर्वक युद्ध किया। अंततः रावण ने तलवार से उनके पंख काट दिए और उन्हें गंभीर रूप से घायल कर दिया।",
+              gujarati: "આ યુદ્ધ ખુબ જ ભયંકર હતું અને આકાશમાં થયું. જટાયુએ પોતાના શક્તિશાળી પાંખો અને નખોથી રાવણ પર હુમલો કર્યો અને તેનો રથ નુકશાન પહોંચાડ્યું. તેણે રથના અનેક ભાગો તોડી નાંખ્યા અને રાવણને પણ ઘાયલ કર્યો. વયસ્ક હોવા છતાં, જટાયુએ ભીષણ શૌર્ય દાખવ્યું. અંતે રાવણે તેની તલવારથી તેના પાંખો કાપી નાખ્યા અને તેને ગંભીર રીતે ઘાયલ કર્યો.",
+              sanskrit: "युद्धं तीव्रं आकाशे जातम्। जटायुः स्वेन बलिनि पक्षद्वयेन च नखैः रावणं आक्रामत्, तस्य रथं क्षतं कृतवान्। सः रथस्य अंशांश्च नष्टवान्, रावणं च आहतवान्। वृद्धः अपि सः वीर्येण युतः आसीत्। अन्ते रावणः खड्गेन तस्य पक्षौ छित्वा तं गम्भीरं घातितवान्।"
+            }
+          },
+          {
+            question: "What did Sita do during Jatayu’s battle with Ravan?", //Q.5
+            answers: {
+              english: "During the fierce battle between Jatayu and Ravan, Sita watched in anguish and hope. She prayed for Jatayu’s success and begged Ravan to stop the fight. Seeing the elderly bird’s courage, Sita was moved to tears. Even when Jatayu was wounded, she hoped Ram would learn of his bravery. Sita’s sorrow deepened when Jatayu fell, and she knew that darkness was truly upon her.",
+              hindi: "जब जटायु और रावण के बीच भीषण युद्ध हो रहा था, तब सीता व्याकुल और आशावान थीं। उन्होंने जटायु की विजय के लिए प्रार्थना की और रावण से युद्ध रोकने की विनती की। वृद्ध पक्षी का साहस देखकर सीता भावविभोर हो गईं। जटायु घायल होने के बाद भी उन्होंने आशा नहीं छोड़ी। जब जटायु गिर पड़े, तब सीता की पीड़ा और भी बढ़ गई।",
+              gujarati: "જટાયુ અને રાવણ વચ્ચેનું યદ્ધ ભયંકર હતું ત્યારે સિતા ઘબડાઈ ગઈ હતી પરંતુ તેમને આશા હતી. તેણે જટાયુના વિજય માટે પ્રાર્થના કરી અને રાવણને લડાઈ બંધ કરવાની વિનંતી કરી. વૃદ્ધ પક્ષીના શૌર્યને જોઈ સીતાના નયનો પાણીથી ભળી ગયા. જ્યારે જટાયુ ઘાયલ થયો, ત્યારે પણ તેને આશા હતી કે રામને આનો પતો પડશે. પરંતુ જ્યારે જટાયુ પડી ગયા, ત્યારે તેનો દુઃખ ખૂબ વધી ગયું.",
+              sanskrit: "यदा जटायुः रावणं प्रति युद्धं कृतवान्, तदा सीता दुःखिता आसीत् परं आशया युक्ता च। सा जटायोः विजयाय प्रार्थना अकरोत्, रावणं युद्धं त्यक्तुं याचितवती। वृद्धगृध्रस्य धैर्यं दृष्ट्वा सा अश्रुभिः स्निग्धा जाता। जटायुः पतन् अपि, सा आशां न त्यक्तवती। तस्य पतनेन सा गम्भीरं शोकं अनुभूतवती।"
+            }
+          },
+          {
+            question: "How did Ram and Lakshman find Jatayu after the battle?", //Q.6
+            answers: {
+              english: "After searching for Sita in the forest, Ram and Lakshman came upon a large injured bird lying on the ground. At first, they mistook Jatayu for a demon who had harmed Sita. But Jatayu, with his dying breath, identified himself and told them about the battle with Ravan. He described Sita’s abduction and the direction in which Ravan flew. Ram was filled with grief and gratitude upon learning of Jatayu’s sacrifice.",
+              hindi: "राम और लक्ष्मण जब सीता की खोज में वन में घूम रहे थे, तब उन्हें एक विशाल घायल पक्षी भूमि पर पड़ा मिला। पहले उन्होंने सोचा कि यह कोई राक्षस है जिसने सीता को हानि पहुँचाई है। परंतु जटायु ने अंतिम श्वासों में अपना परिचय दिया और रावण से हुए युद्ध की कथा सुनाई। उन्होंने सीता के अपहरण और रावण की दिशा का वर्णन किया। राम इस बलिदान को जानकर अत्यंत शोक और कृतज्ञता से भर गए।",
+              gujarati: "જ્યારે રામ અને લક્ષ્મણ સીતાની શોધમાં જંગલમાં ફરી રહ્યા હતા, ત્યારે તેમને એક મોટો ઘાયલ પક્ષી જમીન પર પડેલો મળ્યો. શરૂઆતમાં તેમને લાગ્યું કે એ કોઈ રાક્ષસ છે. પણ જટાયુએ અંતિમ શ્વાસોમાં પોતાનું પરિચય આપ્યું અને રાવણ સાથેની લડતનું વર્ણન કર્યું. તેણે રાવણે સીતાનું અપહરણ કર્યું અને કઈ દિશામાં ગયો તે પણ કહ્યું. રામ તેનું બલિદાન જાણીને દુઃખ અને ઋણાનુબંધથી ભરાઈ ગયા.",
+              sanskrit: "रामः लक्ष्मणः च यदा सीतां अन्वेष्टुं वनं विचरन्तः आसन्, तदा ते भूमौ पतितं महागृध्रं दृष्टवन्तौ। प्रथमं तम् राक्षसम् इति मेनिरतुः। किन्तु जटायुः मृत्युपूर्वं स्वं परिचयं दत्त्वा युद्धकथां च उक्तवान्। सः रावणेन सीतायाः अपहरणं च गमनदिशां च निगदितवान्। रामः तं बलिदानं ज्ञात्वा शोकेन च कृतज्ञतया च युक्तः अभवत्।"
+            }
+          },
+          {
+            question: "What were Jatayu’s last words to Ram and Lakshman?", //Q.7
+            answers: {
+              english: "Jatayu, with fading strength, told Ram about Ravan’s abduction of Sita and the direction in which he flew southward. He expressed his regret for not being strong enough to save her, despite giving his all. He asked for forgiveness and said he fulfilled his dharma. His final words were a blessing for Ram’s victory and the reunion with Sita. He then peacefully surrendered his life in Ram’s presence.",
+              hindi: "जटायु ने अंतिम समय में राम को बताया कि रावण ने सीता का हरण किया और दक्षिण दिशा की ओर गया। उन्होंने कहा कि वे उसे रोक नहीं पाए, इसका उन्हें दुःख है। फिर भी उन्होंने अपना पूरा प्रयास किया और अपने धर्म का पालन किया। उन्होंने राम को विजय और सीता से पुनर्मिलन का आशीर्वाद दिया। अंत में उन्होंने राम की गोद में प्राण त्याग दिए।",
+              gujarati: "જટાયુએ અંતિમ ક્ષણે રામને જણાવ્યું કે રાવણે સીતાનું અપહરણ કર્યું અને દક્ષિણ દિશામાં ગયો. તેણે દુઃખ વ્યક્ત કર્યું કે તે સીતાને બચાવી શક્યો નહીં. તેમ છતાં તેણે પોતાનું સર્વસ્વ આપી દીધું અને ધર્મનું પાલન કર્યું. તેણે રામને વિજય અને સીતાના પુનર્મિલન માટે આશીર્વાદ આપ્યા. ત્યાર બાદ તેણે રામની હાજરીમાં શાંતિથી પ્રાણ ત્યાગ્યા.",
+              sanskrit: "जटायुः अन्ते रामं प्रति उक्तवान्—रावणः सीतां हृत्वा दक्षिणदिशं गतवान्। अहं तां रक्षयितुं अशक्तः अभवम्, इति दुःखेन उक्तवान्। सः स्वधर्मं पालनं कृतवान्, इति च अभिमानम् अनुभवन्। रामाय जयम्, सीतया सह मेलने च आशीर्वादम् दत्तवान्। अन्ततः रामस्य सन्निधौ प्राणान् त्यक्तवान्।"
+            }
+          },
+          {
+            question: "How did Ram react to Jatayu’s death?", //Q.8
+            answers: {
+              english: "Ram was overwhelmed with grief upon witnessing Jatayu’s sacrifice. He wept and embraced the dying bird, calling him a father-like figure. Ram declared that Jatayu’s death was more honorable than any warrior’s, as he died protecting dharma. He performed the last rites himself, like a son, and ensured Jatayu attained liberation. This moment is one of the most emotional in the Ramayana.",
+              hindi: "जटायु की मृत्यु देखकर राम शोक से भर उठे। उन्होंने जटायु को पिता समान मानते हुए उन्हें गले लगाया और उनके लिए रोए। राम ने कहा कि यह मृत्यु धर्म की रक्षा में हुई है और यह किसी भी वीर की मृत्यु से श्रेष्ठ है। उन्होंने पुत्रवत अंतिम संस्कार किया और जटायु को मोक्ष की प्राप्ति का आश्वासन दिया। यह रामायण का अत्यंत भावुक क्षण है।",
+              gujarati: "જટાયુનું મૃત્યુ જોઈને રામ શોકમાં ડૂબી ગયા. તેમણે જટાયુને પિતા સમાન માનતાં તેને ચંપી લીધા અને રડ્યા. રામે કહ્યું કે જટાયુનો મરણ કોઈપણ યોદ્ધાની મરણે પણ વધુ મહાન છે કારણ કે તે ધર્મ રક્ષા માટે થયું છે. રામે પુત્ર તરીકે તેનુ અંતિમ સંસ્કાર કર્યું અને તેને મોક્ષની પ્રાપ્તિ નક્કી કરી. આ રામાયણનું એક અતિ ભાવુક ક્ષણ છે.",
+              sanskrit: "जटायोः मृत्यं दृष्ट्वा रामः गाढं शोचन् अभवत्। सः जटायुम् पितृवत् आलिङ्ग्य अश्रूणि स्रावयन्। रामः उक्तवान्—“धर्मरक्षणाय मृत्युः एषः वीरमरणात् श्रेष्ठः।” सः स्वहस्ते अन्त्यकर्म अकरोत्, पुत्रवत्। तं मोक्षप्राप्तये योग्यं च कृतवान्। एषः रामायणे अतीव करुणार्द्रः क्षणः अस्ति।"
+            }
+          },
+          {
+            question: "Why is Jatayu considered a symbol of sacrifice and dharma?", //Q.9
+            answers: {
+              english: "Jatayu is revered as a symbol of sacrifice because, despite being old and frail, he gave everything to protect Sita and uphold righteousness. His fearless confrontation with Ravan and his willingness to die for dharma exemplify true heroism. He expected no reward and acted solely out of duty and devotion to Ram. His story is a shining example of selfless courage and moral integrity.",
+              hindi: "जटायु को बलिदान और धर्म का प्रतीक माना जाता है क्योंकि वृद्धावस्था और दुर्बलता के बावजूद उन्होंने धर्म की रक्षा के लिए प्राण तक दे दिए। रावण से निडर होकर युद्ध करना और बिना किसी स्वार्थ के यह कार्य करना उन्हें वीरता का प्रतीक बनाता है। उन्होंने केवल कर्तव्य और राम के प्रति भक्ति के लिए यह किया। उनका जीवन नि:स्वार्थ साहस और नैतिकता का आदर्श है।",
+              gujarati: "જટાયુને બલિદાન અને ધર્મનો પ્રતિક માનવામાં આવે છે કારણ કે વૃદ્ધ અને નબળા હોવા છતાં તેમણે સીતાની રક્ષા માટે પોતાનો જીવ પણ આપી દીધો. રાવણ સામે નિર્ભય લડત અને નિ swાર્થ ધર્મ પાલન તેમને યથાર્થ નાયક બનાવે છે. તેણે કોઈ પુરસ્કારની અપેક્ષા વગર માત્ર રામ માટે આ કર્યું. તેમનું જીવન નિ swાર્થ પૌરૂષ અને નૈતિકતાનું ઉત્તમ ઉદાહરણ છે.",
+              sanskrit: "जटायुः बलिदानस्य धर्मस्य च प्रतीकः मन्यते। वृद्धः सन् अपि सः धर्मरक्षणाय प्राणान् अर्पितवान्। रावणं प्रति निर्भययुद्धं च कर्तव्यमात्रतः अकरोत्। न तेन फलं इच्छितम्, केवलं रामे भक्तिः धर्मे च निष्ठा आसीत्। तस्य जीवनम् निःस्वार्थसाहसस्य नीत्यात्मनः च आदर्शः अस्ति।"
+            }
+          },
+          {
+            question: "What was unique about Jatayu’s funeral performed by Ram?", //Q.10
+            answers: {
+              english: "Ram personally performed the funeral rites of Jatayu, an honor rarely given by divine incarnations to a bird. He treated Jatayu not as an animal, but as a brave warrior and elder. Ram offered water, fire, and prayers for Jatayu’s soul, ensuring his liberation. This act signified that dharma and devotion transcend species and status. It highlighted Ram’s humility and respect for sacrifice.",
+              hindi: "राम ने स्वयं जटायु का अंतिम संस्कार किया, जो एक पक्षी को देवता द्वारा दिया गया एक अद्वितीय सम्मान था। उन्होंने जटायु को पशु नहीं, बल्कि एक वीर योद्धा और वृद्ध के रूप में देखा। राम ने जल, अग्नि और प्रार्थनाएँ अर्पित कीं, जिससे जटायु को मोक्ष प्राप्त हुआ। यह दर्शाता है कि धर्म और भक्ति जाति या प्राणी पर निर्भर नहीं है। यह राम के विनम्रता और त्याग के प्रति सम्मान को दर्शाता है।",
+              gujarati: "રામે પોતે જટાયુનું અંતિમ સંસ્કાર કર્યું, જે એક પક્ષીને મળેલ દુર્લભ સન્માન હતું. તેણે જટાયુને પક્ષી નહીં પરંતુ વરિષ્ઠ યોધ્ધા તરીકે માન આપ્યું. રામે પાણી, અગ્નિ અને પ્રાર્થનાઓ અર્પણ કરી કે જેથી જટાયુને મોક્ષ મળે. આ દર્શાવે છે કે ધર્મ અને ભક્તિ પ્રાણી કે જાતિ પર આધાર રાખતા નથી. રામનો આ કાર્ય તેમનો વિનમ્રતાનો અને બલિદાનનો માન દર્શાવે છે.",
+              sanskrit: "रामः स्वयम् जटायोः अन्त्यकर्म अकरोत्, यः पक्षिणं प्रति दुर्लभः सम्मानः आसीत्। सः तम् पक्षिणम् न, किन्तु वीरं वृद्धं च दृष्टवान्। सः जलम् अग्निः प्रार्थनाश्च अर्पितवान्, तस्य मोक्षाय। एतत् दर्शयति—धर्मः भक्तिश्च जातिप्राण्यादिभिः न बध्यते। रामस्य विनयः त्यागे सम्मानश्च अत्र प्रकटितः।"
+            }
+          },
+          {
+            question: "What relationship did Jatayu have with Dashrath, Ram's father?", //Q.11
+            answers: {
+              english: "Jatayu was a close friend of King Dashrath, Ram’s father. Their friendship was based on mutual respect and dharma. Due to this bond, Jatayu felt a strong sense of responsibility to protect Ram and his family. This personal connection made him even more determined to save Sita during her abduction. His loyalty was not just to Ram as a prince, but to Dashrath’s entire lineage.",
+              hindi: "जटायु अयोध्या के राजा दशरथ के निकट मित्र थे। उनका संबंध धर्म और आपसी सम्मान पर आधारित था। इसी कारण जटायु ने राम और उनके परिवार की रक्षा को अपना कर्तव्य समझा। जब रावण ने सीता का अपहरण किया, तब यह व्यक्तिगत संबंध ही था जिसने जटायु को साहस से लड़ने को प्रेरित किया। उनका समर्पण दशरथ के पूरे वंश के प्रति था।",
+              gujarati: "જટાયુ અયોધ્યાના રાજા દશરથના નિકટ મિત્ર હતા. તેમનું સબંધ પરસ્પર સન્માન અને ધર્મ પર આધારિત હતો. આ સબંધને લીધે જટાયુએ રામ અને તેના પરિવારની રક્ષા કરવી પોતાનું કર્તવ્ય માન્યું. જ્યારે રાવણે સીતાનું અપહરણ કર્યું, ત્યારે આ વ્યક્તિગત સબંધ જટાયુને લડવા માટે પ્રેરણા આપતો હતો. તેમનું નિભાવ દશરથના આખા વંશ પ્રત્યે હતું.",
+              sanskrit: "जटायुः अयोध्याधिपतेः दशरथस्य सखा आसीत्। तयोः मैत्री धर्मपरायणता च अधिष्ठितम् आसीत्। अतः सः रामस्य परिवारस्य च रक्षणं स्वं कर्तव्यम् अज्ञानत। सीतायाः अपहरणसमये, एषः स्नेहबन्धः तं रावणेन युद्धाय प्रेरयत्। तस्य निष्ठा केवलं रामे न, अपि तु दशरथस्य वंशे आसीत्।"
+            }
+          },
+          {
+            question: "How did Jatayu recognize Sita during the abduction?", //Q.12
+            answers: {
+              english: "Jatayu recognized Sita from her time in the forest with Ram and Lakshman. He had seen the trio earlier during their exile and knew of Sita’s virtues and devotion. When he saw her struggling in Ravan’s aerial chariot and calling out for help, he immediately realized she was being taken against her will. His prior acquaintance and Sita’s cries for Ram confirmed her identity.",
+              hindi: "जटायु ने सीता को पहले वनवास के दौरान राम और लक्ष्मण के साथ देखा था। उन्होंने सीता की पवित्रता और समर्पण को पहचाना था। जब उन्होंने उसे रावण के पुष्पक विमान में सहायता के लिए पुकारते हुए देखा, तो तुरंत समझ गए कि यह वही सीता है और वह जबरन ले जाई जा रही है। पूर्व परिचय और सीता की पुकार ने उसकी पहचान सुनिश्चित कर दी।",
+              gujarati: "જટાયુએ વનમાં રહેઠાણ દરમિયાન રામ અને લક્ષ્મણ સાથે સીતાને જોઈ હતી. તેણે સીતાની પવિત્રતા અને ભક્તિને ઓળખી હતી. જ્યારે તેણે રાવણના વિમાનમાં સીતાને સહાય માટે પોકારતા જોયા, ત્યારે તેણે તરત ઓળખી લીધું કે આ જ સીતા છે અને તેને જબરદસ્તી લઈ જવામાં આવી રહી છે. અગાઉનો પરિચય અને સીતાની પોકારથી ઓળખ પक्कી થઈ ગઈ.",
+              sanskrit: "जटायुः वनवासकाले रामलक्ष्मणयोः सह सीतां दृष्टवान्। सः तस्याः पवित्रतां भक्तिं च ज्ञातवान्। रावणेन पुष्पके सीतां कृन्दन्तीं दृष्ट्वा, सः तुरंगं तां सीतां इति निश्चितवान्। पूर्वसंसर्गः तथा रामं प्रति तस्याः आक्रन्दः तां स्पष्टं परिचिताम् अकरोत्।"
+            }
+          },
+          {
+            question: "Why did Jatayu choose to fight instead of seeking help?", //Q.13
+            answers: {
+              english: "Jatayu, despite knowing his age and limitations, chose to confront Ravan alone because he believed in fulfilling his dharma immediately. He did not want to waste time seeking help while Sita was in danger. His action reflected his warrior spirit and unwavering commitment to righteousness. Waiting for aid might have allowed Ravan to escape farther with Sita, so he acted without hesitation.",
+              hindi: "जटायु ने अपनी वृद्धावस्था और दुर्बलता के बावजूद रावण से अकेले लड़ने का निर्णय लिया क्योंकि उन्होंने तत्काल धर्म का पालन करना उचित समझा। वे सहायता की प्रतीक्षा में समय नहीं गँवाना चाहते थे जबकि सीता संकट में थीं। उनका यह कदम उनके योद्धा स्वभाव और धर्म के प्रति निष्ठा को दर्शाता है। यदि वे प्रतीक्षा करते, तो रावण दूर निकल सकता था।",
+              gujarati: "જટાયુએ પોતાનું વૃદ્ધપણું અને નબળાઇ જાણતી હોવા છતાં રાવણ સામે તત્કાળ લડવાનો નિર્ણય લીધો કારણ કે તેણે તરત ધર્મનું પાલન કરવાનું જરૂરી માન્યું. તે મદદ માટે રાહ જોવી નહીં ઈચ્છતા જ્યારે સિતા સંકટમાં હતી. આ નિર્ણય તેમના યોધ્ધા સ્વભાવ અને ધર્મ પ્રત્યેની અડગ ભક્તિને દર્શાવે છે. રાહ જોતી હોય તો રાવણ સીતાને વધુ દૂર લઇ જત.",
+              sanskrit: "जटायुः स्वं वृद्धत्वं निर्बलत्वं च जानन् अपि रावणं प्रति युद्धाय स्वयम् एव अगात्। सः धर्मस्य तत्क्षण पालनं उचितम् इति मन्यते स्म। सहाय्यं प्राप्तुं कालं न नष्टुम् इच्छत्, यतः सीता संकटे आसीत्। एषः तस्य वीरभावस्य धर्मनिष्ठायाः च प्रतीकः। विलम्बः रावणं दूरं नेतुम् सम्भाव्यम्।"
+            }
+          },
+          {
+            question: "How does Jatayu’s story inspire modern readers?", //Q.14
+            answers: {
+              english: "Jatayu’s story inspires modern readers by showing how one can uphold truth and righteousness even in adversity. He teaches that age or strength is not a barrier to courage. His fearless stand against evil, driven by duty rather than reward, reminds us of the importance of moral action. Jatayu’s life is a symbol of standing up for justice even when the odds are against us.",
+              hindi: "जटायु की कहानी आज के पाठकों को यह सिखाती है कि कठिन परिस्थितियों में भी सत्य और धर्म की रक्षा की जा सकती है। वे दिखाते हैं कि साहस के लिए आयु या शक्ति बाधा नहीं है। उनका रावण के विरुद्ध निर्भीक संघर्ष कर्तव्य-भावना से प्रेरित था, न कि पुरस्कार की अपेक्षा से। जटायु का जीवन अन्याय के विरुद्ध खड़े होने का प्रतीक है।",
+              gujarati: "જટાયુની કહાની આજના વાચકો માટે પ્રેરણારૂપ છે કે કેવી રીતે મુશ્કેલીમાં પણ ધર્મ અને સત્યની રક્ષા કરી શકાય. તે બતાવે છે કે વય કે શક્તિ સહાસ માટે અડચણ નથી. તેનો રાવણ સામેનો નિર્ભય મુકાબલો ફરજના ભાવથી પ્રેરિત હતો, પુરસ્કારની આશાથી નહીં. જટાયુનું જીવન અન્યાય સામે ઊભા રહેવાની પ્રેરણા આપે છે.",
+              sanskrit: "जटायोः कथा अधुनातनपाठकान् प्रेरयति यः दुःखसन्निकर्षे अपि धर्मस्य रक्षणं शक्यम्। सः दर्शयति यत् साहसाय न वृद्धत्वं न बलाभावः अपि प्रतिबन्धकः। तस्य रावणविरुद्धं युद्धं कर्तव्यबुद्ध्या प्रेरितम्, न फलेच्छया। सः न्यायाय यत्नं करणस्य प्रतीकः अस्ति।"
+            }
+          },
+          {
+            question: "What boon did Jatayu receive after death from Ram?", //Q.15
+            answers: {
+              english: "After Jatayu’s heroic death, Ram granted him moksha (liberation), a rare blessing even for sages. Ram declared that Jatayu’s sacrifice surpassed that of many warriors and ascetics. By personally performing his funeral rites, Ram ensured Jatayu’s soul reached the divine realm. This boon highlighted the spiritual significance of his selfless act and enshrined his name in the annals of dharma.",
+              hindi: "जटायु की वीरगति के बाद राम ने उन्हें मोक्ष प्रदान किया, जो कि ऋषियों को भी दुर्लभ होता है। राम ने कहा कि जटायु का बलिदान कई योद्धाओं और तपस्वियों से श्रेष्ठ है। उन्होंने स्वयं अंतिम संस्कार कर जटायु की आत्मा को दिव्य लोक में पहुँचाया। यह वरदान जटायु के नि:स्वार्थ कर्म की आध्यात्मिक महिमा को दर्शाता है।",
+              gujarati: "જટાયુની શહીદી પછી રામે તેને મોક્ષ આપ્યો, જે ઋષિઓ માટે પણ દુર્લભ હોય છે. રામે કહ્યું કે જટાયુનું બલિદાન અનેક યોધ્ધા અને તપસ્વીઓથી ઉત્તમ છે. રામે પોતે તેનું અંતિમ સંસ્કાર કરીને તેની આત્માને દિવ્ય લોકમાં મોકલી. આ વર્દાન જટાયુના નિ swાર્થ કર્મની આધ્યાત્મિક મહત્તા દર્શાવે છે.",
+              sanskrit: "जटायोः वीरमरणानन्तरं रामः तं मोक्षं दत्तवान्, यः मुनिभ्यः अपि दुर्लभः। रामः उक्तवान्—“जटायोः बलिदानं अनेकानां योद्धॄणां तपस्विनां च उपरि।” सः स्वयम् अन्त्यकर्म कृत्वा तं दिव्यं लोकं नीतवान्। एषः वरः तस्य निःस्वार्थकर्मणः आध्यात्मिकमहत्त्वं दर्शयति।"
+            }
+          },
+          {
+            question: "How does Jatayu's fight with Ravan symbolize the eternal battle between good and evil?", //Q.16
+            answers: {
+              english: "Jatayu’s confrontation with Ravan is a powerful metaphor for the timeless struggle between righteousness (dharma) and wickedness (adharma). Though old and physically weaker, Jatayu’s moral strength drove him to challenge evil without fear. His selfless act echoes the idea that dharma must be upheld even against insurmountable odds. This battle, though tragic, became a turning point in Ram’s quest to restore justice.",
+              hindi: "जटायु का रावण से युद्ध धर्म और अधर्म के शाश्वत संघर्ष का प्रतीक है। वृद्ध और दुर्बल होने के बावजूद जटायु ने अधर्म के विरुद्ध साहस दिखाया। उनका आत्म-बलिदान यह सिखाता है कि धर्म की रक्षा कठिन परिस्थितियों में भी आवश्यक है। यह युद्ध, यद्यपि दुखद था, राम के न्याय-स्थापन के मार्ग में महत्वपूर्ण बन गया।",
+              gujarati: "જટાયુ અને રાવણ વચ્ચેની લડાઈ સદ્‌ગुण અને દુર્ગુણ વચ્ચેના શાશ્વત યુદ્ધનું પ્રતીક છે. વૃદ્ધ હોવા છતાં, જટાયુએ અધર્મ સામે અડગ રહેવાનો સાહસ કર્યો. તેમનું બલિદાન બતાવે છે કે ધર્મ માટે જીવન પણ અર્પણ કરવું પડે તો પણ તે યોગ્ય છે. આ યુદ્ધ રામના ધર્મયાત્રામાં એક મહત્વપૂર્ણ વળાંક સાબિત થયું.",
+              sanskrit: "जटायोः रावणेन सह युद्धं धर्माधर्मयोः नित्यसंघर्षस्य प्रतीकम् अस्ति। वृद्धत्वं निर्बलत्वं च जानन् अपि, सः अधर्मं विरुद्ध्य वीर्यम् अदर्शयत्। तस्य आत्मन्यर्पणं दर्शयति यः धर्मः सर्वदा रक्षितव्यः। एषः युद्धं दुःखजनकं सन् अपि रामस्य धर्मस्थापनाय किञ्चन बिन्दुं जातम्।"
+            }
+          },
+          {
+            question: "What emotions did Ram experience upon seeing Jatayu’s condition?", //Q.17
+            answers: {
+              english: "When Ram found the wounded Jatayu, he was overcome with sorrow and compassion. He wept at seeing the noble bird suffering due to his loyalty. Ram embraced Jatayu like a father would his dying child, acknowledging his sacrifice with deep reverence. This moment revealed Ram’s human emotions—his grief, gratitude, and love—emphasizing the sanctity of Jatayu’s devotion.",
+              hindi: "जब राम ने घायल जटायु को देखा, तो वे शोक और करुणा से भर गए। उन्होंने अपने प्रति जटायु की निष्ठा देख भावुक हो उठे। राम ने उन्हें अपने पिता समान गले लगाया और उनके बलिदान को श्रद्धा से स्वीकार किया। यह क्षण राम के मानवीय भावों को उजागर करता है—शोक, कृतज्ञता और प्रेम।",
+              gujarati: "જ્યારે રામે ઘાયલ જટાયુને જોયા, ત્યારે તે દુઃખ અને કરુણાથી ભરાઈ ગયા. જટાયુની નિષ્ઠા જોઈને રામ ભાવુક બની ગયા. તેમણે જટાયુને પિતાને ગળે લગાવ્યા હોય તેમ હ્રદયપૂર્વક વીંટાળી લીધા. આ ક્ષણે રામના માનવીય ભાવનાઓ—શોક, આભાર અને પ્રેમ સ્પષ્ટ રીતે દર્શાય છે.",
+              sanskrit: "रामः जटायुम् आहतं दृष्ट्वा शोककरुणाभ्यां विव्यथत। तस्य निष्ठां दृष्ट्वा सः भावविह्वलः अभवत्। रामः तं पितृवत् आलिङ्ग्य तस्य बलिदानं श्रद्धया अङ्गीकारं चकृत। एषः क्षणः रामस्य मानुषभावान्—शोकं, कृतज्ञतां च प्रेम च—प्रकटयति।"
+            }
+          },
+          {
+            question: "Why is Jatayu considered a martyr in the Ramayana?", //Q.18
+            answers: {
+              english: "Jatayu is revered as a martyr because he gave his life in the defense of Sita and dharma. He fought valiantly, knowing he was no match for Ravan, but chose duty over fear. His sacrifice was selfless and made without hope of reward. Ram’s reverence for Jatayu, including performing his last rites, confirms his status as a divine hero who died for righteousness.",
+              hindi: "जटायु को रामायण में शहीद माना जाता है क्योंकि उन्होंने सीता और धर्म की रक्षा में अपने प्राण दे दिए। वे जानते थे कि वे रावण का सामना नहीं कर सकते, फिर भी उन्होंने धर्म को प्राथमिकता दी। उनका बलिदान नि:स्वार्थ और निस्वार्थ भाव से किया गया था। राम द्वारा उनके अंतिम संस्कार ने उन्हें एक धर्मवीर के रूप में स्थापित किया।",
+              gujarati: "જટાયુને રામાયણમાં શહીદ માનવામાં આવે છે કારણ કે તેણે સીતાની અને ધર્મની રક્ષા કરતા જીવ ગુમાવ્યો. તેણે જાણતાં કે રાવણ સામે કમજોર છે, તેમ છતાં ધર્મ માટે પોતાનું સર્વસ્વ સમર્પિત કર્યું. તેમનું બલિદાન નિ swાર્થ અને સાહસિક હતું. રામે તેમના અંતિમ સંસ્કાર કરીને તેમને ધર્મના યોદ્ધા તરીકે માન આપ્યો.",
+              sanskrit: "जटायुः रामायणे शहीदः मन्यते यतः सः सीतायाः धर्मस्य च रक्षणाय प्राणान् अर्पितवान्। रावणं निर्जेतुं अशक्तः अपि, धर्मं प्रति समर्पितः आसीत्। तस्य बलिदानं निःस्वार्थं वीर्यपूर्णं च आसीत्। रामः स्वयं अन्त्यकर्म कृत्वा तं धर्मवीरं प्रमाणीकृतवान्।"
+            }
+          },
+          {
+            question: "What does the Ramayana teach through Jatayu’s death?", //Q.19
+            answers: {
+              english: "Jatayu’s death teaches the value of selfless action, courage, and standing up for what is right. It shows that even a single individual, guided by dharma, can make a difference. His sacrifice underscores the idea that no act done in the service of righteousness is ever in vain. The Ramayana honors him not just as a bird, but as a symbol of devotion and valor.",
+              hindi: "जटायु की मृत्यु से रामायण नि:स्वार्थ कर्म, साहस और सत्य के लिए खड़े होने का संदेश देती है। यह दर्शाता है कि एक अकेला व्यक्ति भी धर्म के मार्ग पर चलकर बड़ा परिवर्तन ला सकता है। उनका बलिदान यह सिखाता है कि धर्म के लिए किया गया कोई भी कार्य व्यर्थ नहीं होता। रामायण उन्हें एक पक्षी नहीं, बल्कि भक्ति और वीरता का प्रतीक मानती है।",
+              gujarati: "જટાયુની મૃત્યુ રામાયણમાં નિ swાર્થતા, સાહસ અને સત્ય માટે લડવાની મૂલ્યવાન શીખ આપે છે. તે દર્શાવે છે કે એકલા વ્યકિત પણ ધર્મના માર્ગે ચાલીને મોટો ફરક પાડી શકે છે. તેમનું બલિદાન શીખવે છે કે ધર્મ માટે કરેલું કોઈ પણ કાર્ય વ્યર્થ નથી જતું. રામાયણ તેમને માત્ર પક્ષી નહીં પરંતુ ભક્તિ અને શૌર્યના પ્રતિક તરીકે ઓળખે છે.",
+              sanskrit: "जटायोः मृत्युना रामायणं निःस्वार्थकर्म साहसं च धर्मे स्थितिं शिक्षयति। सः दर्शयति यः एकः अपि धर्ममार्गे स्थितः जनः परिवर्तनं करोतु शक्नोति। तस्य बलिदानं शिक्षयति यत् धर्माय कृतं कर्म कदापि व्यर्थं न भवति। रामायणं तं केवलं खगः न, अपि तु भक्तेः शौर्यस्य च प्रतीकं मन्यते।"
+            }
+          },
+          {
+            question: "How is Jatayu honored in Indian culture and geography today?", //Q.20
+            answers: {
+              english: "Jatayu is honored in Indian tradition through stories, temples, and monuments. The Jatayu Earth’s Center in Kerala is a massive sculpture commemorating his sacrifice. Folk tales and Ramayana recitations across India celebrate his bravery. His name symbolizes protection, loyalty, and valor. In many cultures, he is remembered as the noble soul who gave everything for righteousness.",
+              hindi: "भारतीय संस्कृति में जटायु को कथाओं, मंदिरों और स्मारकों के माध्यम से सम्मानित किया गया है। केरल में स्थित 'जटायु अर्थ सेंटर' उनकी वीरता का प्रतीक है। भारतभर में लोककथाओं और रामायण के पाठों में उनकी वीरता की प्रशंसा होती है। जटायु का नाम आज भी समर्पण, निष्ठा और साहस का प्रतीक बना हुआ है।",
+              gujarati: "ભારતીય સંસ્કૃતિમાં જટાયુને વાર્તાઓ, મંદિરો અને સ્મારકો દ્વારા માન અપાયું છે. કેરળમાં આવેલા ‘જટાયુ અર્થ સેન્ટર’ તેમના બલિદાનનું સ્મારક છે. ભારતમાં અનેક લોકકથાઓ અને રામાયણના પાટરમાં તેમનું શૌર્ય વણવામાં આવ્યું છે. જટાયુનું નામ આજે પણ નમ્રતા, નિષ્ઠા અને સાહસનું પ્રતિક છે.",
+              sanskrit: "भारतीयसंस्कृतौ जटायुः कथाभिः, देवालयैः, स्मारकैः च पूज्यते। केरलराज्ये ‘जटायुः पृथ्वीकेन्द्रं’ इति विशालं प्रतिमा तस्य बलिदानस्य स्मरणं करोति। भारतदेशे लोककथासु रामायणपाठेषु च तस्य वीरत्वं स्तूयते। जटायुः नाम अद्यापि समर्पणस्य निष्ठायाः शौर्यस्य च प्रतीकं भवति।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Mandodari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Mandodari</h2>
+      <p>
+        Mandodari, the chief queen of Ravana in the Ramayana, is portrayed as a wise, noble, and virtuous woman. Despite being born in the asura clan, she upheld dharma and repeatedly advised Ravana against his wrongdoings. Her character symbolizes inner strength, moral clarity, and the voice of reason amidst chaos.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Mandodari and what was her lineage?", //Q.1
+            answers: {
+              english: "Mandodari was the queen of Lanka and the chief consort of Ravana. She was born to Mayasura, the demon architect, and his apsara wife Hema. Mandodari was known for her beauty, wisdom, and righteousness. Despite being a rakshasi by birth, she possessed a noble character and often advised Ravana to follow dharma. Her lineage from celestial and demonic roots gave her both divine grace and firm moral grounding.",
+              hindi: "मंदोदरी लंका की रानी और रावण की मुख्य पत्नी थीं। वह मायासुर और अप्सरा हेमा की पुत्री थीं। मंदोदरी अपने सौंदर्य, बुद्धिमत्ता और धर्मप्रिय स्वभाव के लिए प्रसिद्ध थीं। यद्यपि वह राक्षसी कुल में जन्मी थीं, फिर भी उनके विचार उच्च और सदाचारी थे। वे रावण को धर्म के मार्ग पर चलने की सलाह देती रहती थीं।",
+              gujarati: "મંદોદરી લંકાની રાણી અને રાવણની મુખ્ય પત્ની હતી. તે માયાસુર અને અપ્સરા હેમાની પુત્રી હતી. મંદોદરી તેના સૌંદર્ય, જ્ઞાન અને ધર્મનિષ્ઠ માટે જાણીતી હતી. ભલે જ તે રાક્ષસી કુળમાં જન્મી હતી, પરંતુ તેનું ચરિત્ર ઉચ્ચ હતું. તે રાવણને સદાય ધર્મના માર્ગે ચાલવા માટે સમજાવતી હતી.",
+              sanskrit: "मन्दोदरी लङ्कायाः रानी च रावणस्य प्रमुखा पत्नी आसीत्। सा मायासुरस्य च अप्सरा हेमा नाम्नः कन्या आसीत्। मन्दोदरी रूपेण, बुद्ध्या च धर्मनिष्ठया प्रसिद्धा आसीत्। यद्यपि सा राक्षसी जात्या आसीत्, तथापि सा धर्मप्रवृत्ता आसीत्। सा रावणं सदा धर्ममार्गे स्थितुं प्रार्थयति स्म।"
+            }
+          },
+    {
+            question: "How did Mandodari react to Ravana’s decision to abduct Sita?", //Q.2
+            answers: {
+              english: "Mandodari strongly opposed Ravana’s decision to abduct Sita. She warned him of dire consequences and reminded him of the importance of dharma. Mandodari recognized Sita’s divine aura and urged Ravana to return her to Rama to avoid destruction. Her pleas reflected her deep insight and foresight. However, Ravana, blinded by arrogance and desire, ignored her wise counsel.",
+              hindi: "मंदोदरी ने रावण के सीता का अपहरण करने के निर्णय का विरोध किया। उसने उसे चेतावनी दी और धर्म के महत्व को बताया। मंदोदरी ने सीता की दिव्यता को पहचाना और रावण से आग्रह किया कि वह उन्हें राम को लौटा दे। उसके शब्दों में दूरदर्शिता और बुद्धिमत्ता थी। परंतु रावण ने उसकी सलाह को अनदेखा किया।",
+              gujarati: "મંદોદરીએ રાવણના સીતાનું અપહરણ કરવાની નિર્ણયોનો ભયંકર વિરોધ કર્યો. તેણે રાવણને ધર્મના મહત્વની યાદ અપાવી અને દંડની ચેતવણી આપી. તેણીએ સીતાના દિવ્ય સ્વરૂપને ઓળખ્યું અને રાવણને તેમને રામને પાછા આપવા વિનંતી કરી. પરંતુ રાવણ પોતાનાં અહંકારને કારણે તેનું કહ્યું ન માની શક્યો.",
+              sanskrit: "मन्दोदरी रावणस्य सीतायाः अपहरणस्य निर्णयं प्रबलतया विरोधं अकुरुत। सा तं धर्मस्य महत्वं स्मारयन्ती, परिणामानां विषये चेतयामास। सीतायाः दिव्यत्वं सा ज्ञातवती च रावणं तां रामाय प्रतिदातुं प्रार्थयति स्म। तस्याः वचने दूरदर्शिता च बुद्धिः स्पष्टम् आसीत्। परन्तु रावणः अहङ्कारवशात् तस्याः उपदेशं अनादृतवान्।"
+            }
+          },
+          {
+            question: "What qualities made Mandodari stand out among the rakshasis?", //Q.3
+            answers: {
+              english: "Mandodari stood out due to her wisdom, devotion to dharma, and compassionate nature. Unlike many rakshasis, she was not driven by vengeance or cruelty. Her calm demeanor, moral integrity, and ability to foresee consequences made her a voice of reason in Ravana's court. She embodied grace, patience, and foresight in the midst of a kingdom filled with aggression.",
+              hindi: "मंदोदरी की विशेषताएँ थीं – बुद्धिमत्ता, धर्म के प्रति निष्ठा और करुणामय स्वभाव। अन्य राक्षसियों के विपरीत, वह क्रूरता या प्रतिशोध से प्रेरित नहीं थीं। उनके शांत स्वभाव और नैतिकता ने उन्हें रावण की सभा में विवेक की प्रतीक बनाया। वह धैर्य, संयम और दूरदृष्टि की मूर्ति थीं।",
+              gujarati: "મંદોદરીને બીજા રાક્ષસીઓથી અલગ બનાવતી ખાસિયતો હતી – તેના જ્ઞાન, ધર્મમાં શ્રદ્ધા અને દયાળુ સ્વભાવ. ઘણી રાક્ષસીઓની જેમ ક્રૂરતા અથવા બદલો તેના ચરિત્રમાં નહોતો. તેણી રાવણના દરબારમાં શાંતિ અને સમજદારીનો અવાજ હતી. ધૈર્ય અને દીર્ઘદૃષ્ટિથી ભરેલી આવૃત્તિ હતી.",
+              sanskrit: "मन्दोदरी बुद्ध्या, धर्मनिष्ठया, करुणया च विशेषतया ख्यातिम् आप्नोत्। अन्याः राक्षस्यः क्रूरतया प्रेरिताः सन्पि, सा सदा धर्मपथे स्थितवती। सा रावणस्य सभायाम् विवेकस्य प्रतीक रूपेण दृष्टा आसीत्। धैर्यम्, संयमः च, तस्याः विशेषगुणाः आसन्।"
+            }
+          },
+          {
+            question: "What role did Mandodari play during the war between Rama and Ravana?", //Q.4
+            answers: {
+              english: "Mandodari remained in Lanka during the war and constantly prayed for the safety of her family. She repeatedly urged Ravana to seek peace with Rama and return Sita. Though not on the battlefield, her emotional and spiritual strength influenced the inner dynamics of Lanka. She symbolizes the pain of a wife caught between love and righteousness.",
+              hindi: "मंदोदरी युद्ध के समय लंका में ही रहीं और अपने परिवार की सुरक्षा के लिए प्रार्थना करती रहीं। उन्होंने कई बार रावण को सीता लौटाने और राम से संधि करने की सलाह दी। युद्धभूमि में न होते हुए भी उनका प्रभाव लंका की आंतरिक स्थिति पर पड़ा। वह एक ऐसी पत्नी की प्रतीक थीं, जो प्रेम और धर्म के बीच फंसी थी।",
+              gujarati: "મંદોદરી યુદ્ધ દરમિયાન લંકામાં રહી અને પોતાના પરિવારની સુરક્ષા માટે પ્રાર્થના કરતી રહી. તેણીએ વારંવાર રાવણને શાંતિ સ્થાપવા અને સીતાને પરત કરવા વિનંતી કરી. જો કે તે યુદ્ધક્ષેત્રમાં નહોતી, છતાં તેણીનું આધ્યાત્મિક બળ લંકાની અંદરونی સ્થિતિને અસર કરતી હતી.",
+              sanskrit: "मन्दोदरी युद्धकाले लङ्कायां स्थित्वा स्वकुटुम्बस्य रक्षार्थं प्रार्थनां अकुरुत। सा पुनः पुनः रावणं रामेण शमं कर्तुं सीतां च प्रतिदातुं प्रार्थयति स्म। यद्यपि सा रणाङ्गणे न आसीत्, तथापि तस्या आध्यात्मिकबलं लङ्कायाः आन्तरिकस्थितिं प्रभावितवती।"
+            }
+          },
+          {
+            question: "How did Mandodari feel after Ravana’s death?", //Q.5
+            answers: {
+              english: "After Ravana's death, Mandodari was overwhelmed with grief. She lamented his fall, acknowledging his flaws but also expressing her love for him. Her sorrow was not just for her husband but for the collapse of dharma in Lanka. Her mourning reflected the tragedy of a kingdom led astray by unchecked ego and desire.",
+              hindi: "रावण की मृत्यु के बाद मंदोदरी अत्यंत शोकाकुल हो गईं। उन्होंने रावण की कमियों को स्वीकार करते हुए भी उससे अपने प्रेम को व्यक्त किया। उनका शोक केवल पति के लिए नहीं, बल्कि लंका में धर्म के पतन के लिए भी था। उनके विलाप में लंका के पतन की पीड़ा झलकती थी।",
+              gujarati: "રાવણના મૃત્યુ પછી મંદોદરી ઘોર શોકમાં ગળી ગઈ. તેણે રાવણના અવગુણો સ્વીકારી, છતાં તેના માટેના પ્રેમને વ્યક્ત કર્યો. તેનો શોક માત્ર પતિ માટે નહોતો, પણ લંકામાં ધર્મના પતન માટે પણ હતો. તેની વિલાપમાં રાજ્યના પતનનું દુઃખ છલકાતું હતું.",
+              sanskrit: "रावणस्य निधनानन्तरं मन्दोदरी गहनं शोकं अनुभूतवती। सा रावणस्य दोषान् स्वीकर्तुं सन्नद्धा अपि, तं प्रति प्रेम दर्शयति स्म। तस्याः दुःखं केवलं पतिसम्बन्धि न आसीत्, अपितु लङ्कायाः धर्मपतनस्य विषये अपि। तस्याः क्रन्दने राज्यविनाशस्य वेदना आसीत्।"
+            }
+          },
+          {
+            question: "How did Mandodari uphold dharma after the war ended?", //Q.6
+            answers: {
+              english: "After Ravana’s death, Mandodari accepted Vibhishana as the new king of Lanka. She recognized the need for stability and dharma in governance. Her wisdom helped ease the transition of power and prevent further bloodshed. Mandodari’s acceptance showed her ability to rise above personal grief for the greater good of the kingdom.",
+              hindi: "रावण की मृत्यु के बाद मंदोदरी ने विभीषण को लंका का राजा स्वीकार किया। उन्होंने शासन में स्थिरता और धर्म की आवश्यकता को समझा। उनकी बुद्धिमत्ता ने सत्ता परिवर्तन को शांतिपूर्ण बनाया। यह उनके त्याग और विशाल दृष्टिकोण को दर्शाता है।",
+              gujarati: "રાવણના મૃત્યુ પછી મંદોદરીએ વિભીષણને લંકાનો રાજા તરીકે સ્વીકાર્યો. તેણીએ શાસન માટે સ્થિરતા અને ધર્મના મહત્વને સમજૂ. તેની સમજદારીથી શાસન પરિવર્તન શાંતિપૂર્ણ રીતે થયું. આ તેણીના ત્યાગ અને વિશાળ દૃષ્ટિકોણનું પ્રતિબિંબ છે.",
+              sanskrit: "रावणस्य निधनानन्तरं मन्दोदरी विभीषणं लङ्कायाः नूतनं राजानं रूपेण स्वीकृतवती। सा शासनस्थैर्यं धर्मं च आवश्यकं मन्यते स्म। तस्याः बुद्धिना शान्तिपूर्वकं शासनपरिवर्तनं सम्भूतम्। एषा तस्याः त्यागशीलता च व्यापकदृष्टिः च दर्शिता।"
+            }
+          },
+          {
+            question: "What was Mandodari’s relationship with Vibhishana?", //Q.7
+            answers: {
+              english: "Mandodari shared a respectful and cordial relationship with Vibhishana, Ravana's younger brother. She appreciated his devotion to dharma and understood his reasons for siding with Rama. After Ravana’s death, Mandodari accepted Vibhishana’s rule and supported his efforts to restore righteousness in Lanka. Their mutual respect helped bring peace to the war-torn kingdom.",
+              hindi: "मंदोदरी और विभीषण के बीच आदरपूर्ण और सौहार्दपूर्ण संबंध थे। वह विभीषण के धर्म के प्रति समर्पण को समझती थीं और राम का साथ देने के उनके निर्णय को भी स्वीकार करती थीं। रावण की मृत्यु के बाद, उन्होंने विभीषण के शासन को स्वीकार कर लिया और लंका में धर्म की पुनर्स्थापना में सहायता की।",
+              gujarati: "મંદોદરી અને વિભીષણ વચ્ચે સન્માનપૂર્ણ અને સૌહાર્દપૂર્ણ સંબંધ હતો. તેણી વિભીષણની ધર્મનિષ્ઠાને સમજી શકતી હતી અને રામનો તરફ લેવો એનો નિર્ણય પણ સ્વીકારતી હતી. રાવણના મૃત્યુ પછી, તેણીએ વિભીષણના રાજ્યને સ્વીકાર્યું અને લંકામાં ધર્મ પુનઃ સ્થાપિત કરવા માટે સહાય કરી.",
+              sanskrit: "मन्दोदरी च विभीषणः च पारस्परिकं मान्यं सौहार्दं च अङ्गीकृतवन्तौ। सा तस्य धर्मनिष्ठां अवगत्वा रामस्य पक्षग्रहणं अपि सम्यग् मन्यते स्म। रावणस्य निधनानन्तरं सा विभीषणस्य शासनं स्वीकृतवती च धर्मस्थापनाय सहायं च दत्तवती।"
+            }
+          },
+          {
+            question: "What values did Mandodari try to instill in Ravana?", //Q.8
+            answers: {
+              english: "Mandodari consistently urged Ravana to uphold dharma, practice humility, and abandon arrogance. She encouraged him to respect divine forces and warned him against antagonizing powerful beings like Rama. Despite her efforts, Ravana remained stubborn. Her counsel reflected her integrity and her commitment to truth, even when it meant confronting her husband.",
+              hindi: "मंदोदरी ने रावण को सदा धर्म का पालन करने, विनम्र रहने और अहंकार त्यागने की सलाह दी। उन्होंने उसे ईश्वरीय शक्तियों का सम्मान करने और राम जैसे शक्तिशाली व्यक्तियों से शत्रुता न करने की चेतावनी दी। यद्यपि रावण ने उसकी बातें नहीं मानीं, फिर भी मंदोदरी का साहस और सत्यनिष्ठा सराहनीय थी।",
+              gujarati: "મંદોદરીએ હમેશા રાવણને ધર્મનું પાલન કરવા, નમ્ર રહેવા અને અહંકાર છોડવાની સલાહ આપી. તેણીએ તેને દેવશક્તિઓનો સન્માન કરવા અને રામ જેવા શક્તિશાળી માણસો સાથે વિરુદ્ધતા ન રાખવા ચેતવણી આપી. ભલે રાવણએ તેનુ કહ્યું ન માન્યું હોય, પણ મંદોદરીનું સમર્થન સત્ય અને નૈતિકતામાં હતું.",
+              sanskrit: "मन्दोदरी सदा रावणं धर्मपालनं, विनयं च अहङ्कारत्यागं च उपदिशति स्म। सा तं देवशक्तीनां सम्मानं कर्तुं रामवत् बलिनः न विरोधं कर्तव्यम् इति च चेतयति स्म। यद्यपि रावणः तस्याः उपदेशं न अङ्गीकृतवान्, तथापि तस्याः सत्यनिष्ठा प्रशंसनीया आसीत्।"
+            }
+          },
+          {
+            question: "How did Mandodari’s wisdom influence decisions in Lanka?", //Q.9
+            answers: {
+              english: "Mandodari’s wisdom, though often overlooked by Ravana, was valued by others in the royal household. Her advice was grounded in dharma and foresight, and it often tempered the more aggressive decisions of the court. Even after Ravana’s fall, her support to Vibhishana helped stabilize Lanka and rebuild it upon righteous principles.",
+              hindi: "मंदोदरी की बुद्धिमत्ता को भले ही रावण ने कई बार अनदेखा किया, परंतु राजपरिवार के अन्य सदस्य उसे महत्व देते थे। उसके सुझाव धर्म और दूरदर्शिता पर आधारित होते थे और दरबार के आक्रामक निर्णयों को संतुलन प्रदान करते थे। रावण के पतन के बाद, उसने विभीषण के शासन को समर्थन देकर लंका में स्थिरता लाई।",
+              gujarati: "મંદોદરીની બુદ્ધિમત્તા ને રાવણ બહુવાર અવગણતો હતો, પરંતુ અન્ય રાજસભ્ય તેના મંતવ્યોને મહત્વ આપતા હતા. તેણીના વિચારો ધર્મ અને દીર્ઘદૃષ્ટિ પર આધારિત હોય છે. તેણે દરબારની આક્રમક નીતિઓને નરમ બનાવવામાં મદદ કરી. રાવણના પતન પછી, તેણી વિભીષણના શાસનને સહારો આપીને લંકામાં સ્થિરતા લાવી.",
+              sanskrit: "मन्दोदरीया बुद्धिः रावणेन बहुधा अनादृता अपि, अन्यैः राजसदस्यानाम् प्रशंसिता आसीत्। तस्या उपदेशः धर्मे च दूरदर्शने च आधारितः आसीत्। सा राजसभा निर्णयेषु सौम्यता अनयत्। रावणस्य विनाशोपरान्तं, विभीषणस्य शासनं सत्त्वेन सा स्थिरं चकार।"
+            }
+          },
+          {
+            question: "Was Mandodari aware of the divine nature of Rama and Sita?", //Q.10
+            answers: {
+              english: "Yes, Mandodari sensed the divinity in Rama and Sita. Her spiritual insight allowed her to perceive Sita’s purity and Rama’s godlike aura. She warned Ravana not to provoke such divine beings. Her recognition of their divinity was based on intuition, wisdom, and understanding of cosmic laws, which many in Lanka failed to grasp.",
+              hindi: "हाँ, मंदोदरी ने राम और सीता की दिव्यता को अनुभव किया था। उसकी आध्यात्मिक दृष्टि ने उसे सीता की पवित्रता और राम की दिव्य आभा का बोध कराया। उसने रावण को चेतावनी दी कि वह इन ईश्वरीय व्यक्तियों को क्रोधित न करे। उसका यह बोध गहरी समझ और धर्म के ज्ञान से उत्पन्न हुआ था।",
+              gujarati: "હા, મંદોદરીએ રામ અને સીતાની દિવ્યતાને અનુભવી હતી. તેની આધ્યાત્મિક સમજશક્તિએ તેને સીતાની પાવિત્રતા અને રામની દેવસદૃશ હાજરીનો અનુભવ કરાવ્યો હતો. તેણે રાવણને ચેતવણી આપી કે તે આવા દિવ્ય માણસોને ન રોષાવે. એ અનુભવ તેના જ્ઞાન અને સાધનાથી જન્મ્યો હતો.",
+              sanskrit: "आम्, मन्दोदरी रामस्य च सीतायाश्च दिव्यतां अनुभवति स्म। तस्या आध्यात्मिकदृष्ट्या सीतायाः पावनता च रामस्य दिव्यतेजः च अनुभूतम्। सा रावणं चेतयति स्म यत् एते दिव्यपात्रे न क्रोधयेत्। एषा तस्याः बुद्धेः, श्रद्धायाः च, धर्मज्ञानस्य च परिणामः आसीत्।"
+            }
+          },
+          {
+            question: "How did Mandodari’s character reflect the ideal of a dharmic queen?", //Q.11
+            answers: {
+              english: "Mandodari embodied the qualities of a dharmic queen through her wisdom, restraint, compassion, and loyalty. She never encouraged Ravana’s wrongdoings and constantly tried to guide him toward righteousness. Even in grief, she maintained dignity and upheld justice. Her life demonstrated how strength and virtue can coexist in a woman of royal stature.",
+              hindi: "मंदोदरी ने एक धर्मपरायण रानी के गुणों को अपने आचरण से दर्शाया। वह रावण के गलत कार्यों में कभी सहभागी नहीं बनीं और हमेशा उसे धर्म के मार्ग पर चलने की सलाह देती रहीं। शोक में भी उन्होंने अपना संयम और गरिमा बनाए रखी। वह शक्ति और सद्गुणों का आदर्श उदाहरण थीं।",
+              gujarati: "મંદોદરીએ એક ધર્મનિષ્ઠ રાણી તરીકે પોતાની બુદ્ધિ, ધૈર્ય, દયા અને વફાદારીથી આદર્શ પૂરું પાડ્યો. તેણી રાવણના અધર્મમાં કદી સહભાગી ન બની અને હંમેશાં તેને સત્યમાર્ગે ચલાવવાનો પ્રયાસ કર્યો. શોક સમયે પણ તેણી dignified રહી. તે સત્તા અને નૈતિકતાનું એક મજબૂત પ્રતિનિધિત્વ હતું.",
+              sanskrit: "मन्दोदरी बुद्ध्या, संयमेण, करुणया, च निष्ठया धर्मपत्नी रूपेण स्थितवती। सा रावणस्य अधार्मिककर्मणां समर्थनं न अकुर्वत्, सदा धर्मपथे मार्गदर्शनं अकरोत्। शोककाले अपि तस्या गरिमा न ह्रासम् अगच्छत्। सा स्त्रीशक्तेः च सद्गुणानां च आदर्शं आसीत्।"
+            }
+          },
+          {
+            question: "Did Mandodari ever question Ravana’s authority or rule?", //Q.12
+            answers: {
+              english: "Mandodari never openly defied Ravana, but she was courageous in questioning his immoral decisions. Through gentle yet firm counsel, she tried to dissuade him from the path of destruction. Her way of questioning was grounded in love and wisdom, not rebellion. She sought to protect him and the kingdom through reasoned advice.",
+              hindi: "मंदोदरी ने कभी रावण की सत्ता को खुलकर चुनौती नहीं दी, लेकिन जब वह अधर्म के मार्ग पर चला, तब उन्होंने उसे समझाने का साहस दिखाया। उनके प्रश्न विद्रोह से नहीं, बल्कि प्रेम और विवेक से प्रेरित होते थे। वह अपने पति और राज्य की भलाई के लिए ऐसा करती थीं।",
+              gujarati: "મંદોદરીએ કદી રાવણની સત્તાને ખુલ્લેઆમ પડકાર્યો ન હતો, પણ જ્યારે તે અધર્મના માર્ગે ગયો, ત્યારે તેણે તેને સમજાવવાનો પ્રયાસ કર્યો. તેણીનો વિરોધ પ્રેમ અને સમજદારીથી ભરેલો હતો. તેણી રાજા અને રાજ્યના કલ્યાણ માટે જ બોલતી હતી.",
+              sanskrit: "मन्दोदरी कदापि रावणस्य अधिपत्यं प्रत्यक्षं न विरोधम् अकरोत्, किन्तु तस्य अधार्मिककर्मणां विषये सा निर्भयतया प्रश्नान् अकुरुत। तस्याः वचांसि विद्रोहाभूतानि न, किन्तु प्रेमविवेकयोः आधारभूतानि। सा पतिं च राज्यं च रक्षितुं प्राज्ञतया प्रयत्नं अकरोत्।"
+            }
+          },
+          {
+            question: "How did Mandodari react to the abduction of Sita?", //Q.13
+            answers: {
+              english: "Mandodari was deeply disturbed by Ravana’s abduction of Sita. She viewed it as an act of grave adharma and warned him of its consequences. Mandodari knew that such an act would invite divine wrath and lead to Lanka’s ruin. Despite her protests, Ravana remained blinded by desire, and she mourned the path he had chosen.",
+              hindi: "सीता के अपहरण से मंदोदरी अत्यंत दुखी थीं। उन्होंने इसे घोर अधर्म माना और रावण को इसके दुष्परिणामों के प्रति चेताया। उन्हें ज्ञात था कि यह कार्य देवताओं के क्रोध को आमंत्रित करेगा और लंका के विनाश का कारण बनेगा। रावण की जिद के कारण वह अत्यंत पीड़ित रहीं।",
+              gujarati: "સીતાના અપહરણથી મંદોદરી ખૂબ જ દુઃખી થઈ હતી. તેણીએ તેને ઘોર અધર્મ ગણાવ્યો અને રાવણને તેના પરિણામોની ચેતવણી આપી. તેણી જાણતી હતી કે આવા કાર્યથી દેવોના ક્રોધને આમંત્રણ મળશે અને લંકાનો નાશ થશે. રાવણની હઠના કારણે તેણી દુઃખમાં રહી.",
+              sanskrit: "सीतायाः अपहरणेन मन्दोदरी अत्यन्तं दुःखिता जाता। सा तं कर्म घोरं अधर्मं मन्यते स्म च रावणं फलदुष्टत्वेन चेतयति स्म। सा जानाति स्म यत् एतत् कर्म देवक्रोधं आमंत्रयति च लङ्कानाशं करिष्यति। रावणस्य हठं दृष्ट्वा सा खिन्ना बभूव।"
+            }
+          },
+          {
+            question: "What role did Mandodari play after Ravana’s death?", //Q.14
+            answers: {
+              english: "After Ravana’s death, Mandodari played a vital role in transitioning power to Vibhishana. She gracefully accepted the change in rule and supported the new leadership for the welfare of Lanka. Her poise and wisdom ensured that the transition was smooth, and her endorsement of Vibhishana added legitimacy to his rule.",
+              hindi: "रावण की मृत्यु के पश्चात, मंदोदरी ने विभीषण को सत्ता सौंपने में महत्वपूर्ण भूमिका निभाई। उन्होंने इस परिवर्तन को गरिमा के साथ स्वीकार किया और लंका की भलाई हेतु नए शासन का समर्थन किया। उनकी समझदारी और संतुलन ने सत्ता परिवर्तन को सुचारु रूप से संपन्न किया।",
+              gujarati: "રાવણના મૃત્યુ પછી, મંદોદરીએ વિભીષણને સત્તા સોંપવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી. તેણીએ આ પરિવર્તનને શાંતિપૂર્ણ રીતે સ્વીકાર્યું અને લંકાની ભલાઈ માટે નવા શાસનને ટેકો આપ્યો. તેણીનું વિવેક અને સંતુલન સત્તા પરિવર્તનને સરળ બનાવવામાં મદદરૂપ થયું.",
+              sanskrit: "रावणस्य निधनानन्तरं मन्दोदरी विभीषणं प्रति शासनं समर्पयन् प्रमुखं पात्रं जाता। सा शासनपरिवर्तनं शान्तया स्वीकृतवती च लङ्कायाः हिताय नवशासनस्य समर्थनं अकुरुत। तस्या धैर्यं बुद्धिः च शासनपरिवर्तनं सुलभं अकरोत्।"
+            }
+          },
+          {
+            question: "How did Mandodari express her grief in Ravana’s funeral rites?", //Q.15
+            answers: {
+              english: "During Ravana’s funeral, Mandodari expressed her sorrow through heartfelt lamentation. She mourned not only the loss of her husband but also the downfall of a great intellect misled by pride. Her words were filled with pain and reflection, acknowledging both love and disillusionment. Her mourning was a mix of personal loss and tragic wisdom.",
+              hindi: "रावण के अंतिम संस्कार में मंदोदरी ने हृदयविदारक विलाप किया। वह केवल अपने पति की मृत्यु पर नहीं, अपितु एक महान विद्वान के पतन पर भी शोक मना रही थीं। उनके शब्दों में प्रेम, पीड़ा और बोध झलकता था। उनका शोक एक व्यक्तिगत क्षति और एक त्रासदीपूर्ण ज्ञान का प्रतीक था।",
+              gujarati: "રાવણના અંતિમ સંસ્કારમાં મંદોદરીએ હૃદયસ્પર્શી વિલાપ કર્યો. તેણી માત્ર પતિના મૃત્યુ પર નહિ, પણ એક મહાન વિદ્વાનના અહંકારથી થયેલા પતન માટે પણ શોક વ્યક્ત કરી રહી હતી. તેણીના શબ્દોમાં પ્રેમ અને પીડા સાથે ચિંતન પણ હતું. તે શોક વ્યક્તિગત ખોટ અને બોધનું પ્રતિબિંબ હતું.",
+              sanskrit: "रावणस्य अन्त्यकर्मणि मन्दोदरी हृदयस्पर्शिनं विलापं अकरोत्। सा केवलं पतिवियोगं न शोकयति, किन्तु महान् बुद्धिमतः अहङ्कारविनाशं अपि। तस्या वाक्येषु प्रेम दुःखं च बौद्धिकं च चिन्तनं दृश्यते। तस्याः शोकः स्वकीयवियोगः च दुःखबुद्धेः च मिश्रः आसीत्।"
+            }
+          },
+          {
+            question: "Did Mandodari’s origin as an asura woman affect her wisdom or piety?", //Q.16
+            answers: {
+              english: "Despite being born in the asura lineage, Mandodari exhibited immense wisdom, virtue, and piety. Her character broke stereotypes, showing that righteousness is not limited by birth. She followed the path of dharma and was respected by sages and gods alike. Her noble traits elevated her above the moral failings of her clan.",
+              hindi: "यद्यपि मंदोदरी असुर वंश में उत्पन्न हुई थीं, फिर भी उन्होंने अपार ज्ञान, सद्गुण और भक्ति का प्रदर्शन किया। उनका आचरण यह सिद्ध करता है कि धर्म जन्म से नहीं, कर्म से होता है। उन्हें ऋषियों और देवताओं द्वारा भी सम्मान प्राप्त था। उनके गुण उन्हें कुल की सीमाओं से ऊपर उठाते थे।",
+              gujarati: "જ્યાં કે મંદોદરી અસુર વંશમાં જન્મી હતી, છતાં તેણીએ અદભૂત જ્ઞાન, નૈતિકતા અને ભક્તિ દર્શાવી. તેણીનું જીવન બતાવે છે કે ધર્મ જન્મથી નહીં, પણ કર્મથી નિર્ધારિત થાય છે. તેણીને ઋષિ-મુનિઓ અને દેવો તરફથી પણ સન્માન મળ્યો. તેણીનું ઊંચું ચારિત્ર્ય તેણીને વંશની મર્યાદાથી ઊંચું રાખે છે.",
+              sanskrit: "यद्यपि मन्दोदरी असुरकुले जाता आसीत्, तथापि सा महान् बुद्ध्या, धर्मेण च भक्त्या च विश्रुता। तस्या आचरणं दर्शयति यत् धर्मः न जात्या, किन्तु कर्मणा भवति। ऋषिभिः देवैः च अपि सा पूजिता। तस्या गुणाः कुलसीमाः अतिक्रम्य स्थिताः।"
+            }
+          },
+          {
+            question: "How did Mandodari view Ravana’s downfall?", //Q.17
+            answers: {
+              english: "Mandodari saw Ravana’s downfall as the result of unchecked pride and deviation from dharma. Though she loved him deeply, she recognized that his actions invited divine punishment. Her reflections showed deep insight into the nature of justice and karma. She mourned his fate but did not justify his misdeeds.",
+              hindi: "मंदोदरी ने रावण के पतन को उसके अहंकार और धर्मच्युत आचरण का परिणाम माना। यद्यपि वह उनसे प्रेम करती थीं, पर उन्होंने यह भी स्वीकार किया कि उनके कर्मों के कारण यह दंड आया। उनके विचार न्याय और कर्म के गूढ़ ज्ञान को प्रकट करते हैं। उन्होंने शोक किया, पर रावण के पापों को नहीं उचित ठहराया।",
+              gujarati: "મંદોદરીએ રાવણના પતનને તેના અહંકાર અને અધર્મના પરિણામ તરીકે જોયું. ભલે તેણે રાવણને પ્રેમ કર્યો, પણ તેણે માની લીધું કે તેના પાપો માટે આ દંડ છે. તેણીના વિચારો કર્મ અને ન્યાયના ઊંડા જ્ઞાનને દર્શાવે છે. તેણીએ શોક તો કર્યો, પણ રાવણના પાપોને ન્યાયસંગત ન ગણ્યા.",
+              sanskrit: "मन्दोदरी रावणस्य पतनं तस्य अहङ्कारस्य धर्मत्यागस्य च परिणामं मन्यते स्म। सा तम् अत्यन्तं स्नेहयति स्म, तथापि तस्य दुष्कर्मणां फलम् इति अपि स्वीकरोति। तस्या चिन्तनं कर्मफलस्य न्यायस्य च सूक्ष्मज्ञानं दर्शयति। सा शोकं कृतवती, न तु तस्य पापं समन्यत।"
+            }
+          },
+          {
+            question: "What was Mandodari’s influence on Lanka’s royal policies before the war?", //Q.18
+            answers: {
+              english: "Before the war, Mandodari had limited political authority but her counsel held moral weight. She advocated for peace and wise alliances, cautioning against provoking enemies like Rama. Though not in direct power, her insights influenced some court members and attempted to guide Ravana toward rational diplomacy.",
+              hindi: "युद्ध से पूर्व मंदोदरी की राजनीतिक शक्ति सीमित थी, परंतु उनके विचारों का नैतिक प्रभाव था। उन्होंने शांति और समझदारी से मित्रता की नीति का समर्थन किया। राम जैसे शक्तिशाली शत्रुओं को उकसाने के विरुद्ध उन्होंने चेताया। उनका विवेक कुछ दरबारी सदस्यों को प्रभावित करता था।",
+              gujarati: "યુદ્ધ પહેલા મંદોદરી પાસે સત્તા નહોતી, પરંતુ તેનું નૈતિક સૂચન અસરકારક હતું. તેણીએ શાંતિ અને સમજદારીથી યારીએ કરવી જોઈએ એ કહ્યું. રામ જેવા દુશ્મનોને રોષાવવાનો વિરોધ કર્યો. તેની સમજદારી અમુક દરબારના સભ્યો પર અસર કરતી હતી.",
+              sanskrit: "युद्धात्पूर्वं मन्दोदरी राजकीयशक्त्या न्यूनं आसन्, किन्तु तस्या नैतिकप्रभावः अतीव आसीत्। सा शान्तिं बुद्धियुक्तं च सन्धिं समनुशशास। रामं यथा न रुषयेत् इति चेतयामास। तस्या विवेकः केषुचिद् सभासदः प्रेरितवान्।"
+            }
+          },
+          {
+            question: "How did Mandodari’s role contrast with other women in Lanka’s court?", //Q.19
+            answers: {
+              english: "Unlike other queens or attendants who supported Ravana blindly or remained silent, Mandodari stood out for her moral courage and wisdom. She did not flatter him but challenged his wrongful acts. Her ethical stance made her a voice of conscience in a court driven by pride and fear.",
+              hindi: "लंका की अन्य स्त्रियों की तुलना में मंदोदरी अधिक साहसी और धर्मनिष्ठ थीं। जहाँ अन्य रानियाँ रावण की चापलूसी करती थीं, वहीं मंदोदरी ने सच्चाई का साथ दिया। उन्होंने अधर्म का विरोध किया और एक नैतिक दृष्टि प्रदान की, जो राजदरबार में दुर्लभ थी।",
+              gujarati: "લંકાની અન્ય સ્ત્રીઓની તુલનાએ મંદોદરી વધુ નૈતિક અને વિવેકપૂર્ણ હતી. બીજી સ્ત્રીઓ રાવણને પ્રસન્ન કરતી રહી, જ્યારે મંદોદરીએ સાચી દિશા બતાવવાનો પ્રયાસ કર્યો. તેણીનો નૈતિક અવાજ ગર્વ અને ભયથી ભરેલા દરબારમાં એક અનોખું સ્થાન ધરાવતો હતો.",
+              sanskrit: "लङ्कायाः अन्याः स्त्रियः यथा रावणं तुष्टिं यायुः, तथैव मन्दोदरी धर्मनिष्ठया प्रमुखा आसीत्। सा तं न तुष्टाव, अपि तु अधर्मं प्रत्याख्याय मार्गदर्शनं अकरोत्। तस्या नैतिकवाणी गर्वभीतदर्पिते सभायाम् अपि श्रेयसी आसीत्।"
+            }
+          },
+          {
+            question: "What does Mandodari’s legacy symbolize in the Ramayana?", //Q.20
+            answers: {
+              english: "Mandodari’s legacy in the Ramayana symbolizes moral clarity, devotion to dharma, and inner strength. Though surrounded by asuras and caught in a web of sin, she upheld righteousness. Her voice of reason and grief echoes as a reminder that virtue survives even in darkness. She remains one of the noblest female figures in the epic.",
+              hindi: "रामायण में मंदोदरी की विरासत नैतिक स्पष्टता, धर्म के प्रति निष्ठा और आंतरिक शक्ति का प्रतीक है। असुरों से घिरे होने पर भी उन्होंने सच्चाई का दामन नहीं छोड़ा। उनका विवेकपूर्ण स्वर अंधकार में भी धर्म की गूंज बना रहा। वह इस महाकाव्य की एक श्रेष्ठ स्त्री पात्र के रूप में याद की जाती हैं।",
+              gujarati: "રામાયણમાં મંદોદરીનું વારસું નૈતિક સ્પષ્ટતા, ધર્મપ્રેમ અને આંતરિક શક્તિનું પ્રતિક છે. આસુરોના વચ્ચે રહીને પણ તેણી ધર્મના માર્ગે અડગ રહી. તેણીનો અવાજ ભલે દુઃખભર્યો હતો, પણ તે ધર્મની સ્મૃતિ હતો. રામાયણમાં તે શ્રેષ્ઠ સ્ત્રીઓમાંથી એક છે.",
+              sanskrit: "रामायणे मन्दोदरी सम्पदा नैतिकस्पष्टता, धर्मनिष्ठा च आन्तरिकशक्तेः प्रतीकम्। असुरसंकटे अपि सा धर्मे स्थितवती। तस्या विवेकस्वरः दुःखं मिश्रः अपि धर्मं स्मारयति। सा महाकाव्यस्य एकं श्रेष्ठं स्त्रीपात्रम् अस्ति।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

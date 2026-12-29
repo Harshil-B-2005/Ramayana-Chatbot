@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Neel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Neel</h2>
+      <p>
+        Neel is a brave and skilled Vanara commander in the Valmiki Ramayana, known for his strength, loyalty, and expertise in warfare. He played a crucial role in building the bridge to Lanka and fought valiantly in the battle against Ravana’s forces. </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "What was Neel’s role in the Vanara Sena during Ram’s war against Ravan?", //Q.1
+            answers: {
+              english: "Neel was a prominent commander in the Vanara Sena and played a crucial role in organizing and leading the monkey army during the war against Ravan. Along with Angad and Hanuman, Neel was responsible for coordinating attacks, relaying strategies, and motivating the soldiers. His leadership helped the Vanaras maintain discipline and fight courageously in Lanka.",
+              hindi: "नील वानर सेना में एक प्रमुख सेनापति थे और रावण के विरुद्ध युद्ध में उन्होंने सेना के संगठन और नेतृत्व में महत्वपूर्ण भूमिका निभाई। अंगद और हनुमान के साथ मिलकर उन्होंने आक्रमणों का समन्वय किया, रणनीतियाँ बताईं और सैनिकों का उत्साहवर्धन किया। उनके नेतृत्व से वानर सेना अनुशासित रही और वीरतापूर्वक लड़ी।",
+              gujarati: "નીલ વાનર સેના માટે એક અગત્યના સેના પ્રમુખ હતા અને રાવણ સામેના યુદ્ધમાં તેમણે વાનર સેના માટે આયોજન અને નેતૃત્વની મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. હનુમાન અને અંગદ સાથે તેમણે હુમલાઓનું સંકલન કર્યું, રણનીતિ અમલમાં મૂકી અને સૈનિકોને પ્રેરણા આપી. તેમના નેતૃત્વથી વાનરો શિસ્તબદ્ધ અને શૂરવીર રહ્યા.",
+              sanskrit: "नीलः वानरसेनायाः एकः प्रमुखः सेनापतिः आसीत्। सः रावणवधाय युद्धे वानरसेनायाः आयोजनं नेतृत्वं च कुर्वन् महान् योगदानं अकरोत्। हनूमता सह च अंगदेन च सह कार्यं कुर्वन् आक्रमणस्य योजना, रणनीतिः, सैनिकानां प्रेरणा च दत्तवान्। तेन वानराः अनुशासिताः वीराश्च अभवन्।"
+            }
+          },
+          {
+            question: "What special skills or strengths did Neel possess?", //Q.2
+            answers: {
+              english: "Neel was renowned for his unmatched strength and strategic mind. He was especially skilled in hurling massive boulders and trees, which became invaluable during battles. His combat prowess, sharp planning, and commanding voice made him a respected warrior in the Vanara army.",
+              hindi: "नील अपनी अद्वितीय शक्ति और रणनीतिक बुद्धि के लिए प्रसिद्ध थे। वे विशाल पत्थरों और वृक्षों को फेंकने में विशेष रूप से निपुण थे, जो युद्ध के समय बहुत उपयोगी सिद्ध हुए। उनके युद्ध कौशल, तीव्र योजना क्षमता और प्रभावशाली आवाज़ ने उन्हें एक सम्मानित योद्धा बना दिया।",
+              gujarati: "નીલ પોતાની અસાધારણ શક્તિ અને વ્યૂહાત્મક બુદ્ધિ માટે જાણીતા હતા. તેઓ વિશાળ પથ્થરો અને વૃક્ષોને ફેંકવામાં અત્યંત નિપુણ હતા, જે યુદ્ધમાં ખૂબ ઉપયોગી રહ્યા. તેમના યુદ્ધકૌશલ્ય, ચતુર યોજના અને આદેશ આપતી અવાજે તેમને વાનર સેના માં શ્રદ્ધાસ્પદ બનાવ્યા.",
+              sanskrit: "नीलः अतुल्या शक्त्या च युक्तः आसीत्। सः महाशिलान् वृक्षांश्च प्रक्षिप्तुं निपुणः आसीत्, यः युद्धे महान् लाभदायकः जातः। तस्य युद्धकौशलं, तीक्ष्णा योजना च, प्रभावशाली स्वरः च तं वानरसेनायाम् अतीव सम्मानितं योधारं कृतवान्।"
+            }
+          },
+          {
+            question: "How did Neel contribute to the construction of the Ram Setu?", //Q.3
+            answers: {
+              english: "Neel, along with Nal, played a pivotal role in building the Ram Setu. According to the Ramayana, he had been granted a boon that any stone he touched would float on water. Using this power, Neel helped place the floating stones, enabling the Vanaras to construct the bridge across the ocean to Lanka.",
+              hindi: "नील ने नल के साथ मिलकर रामसेतु के निर्माण में महत्वपूर्ण भूमिका निभाई। रामायण के अनुसार, उन्हें यह वरदान प्राप्त था कि वे जिस पत्थर को छुएँगे वह पानी पर तैरेगा। इस शक्ति का उपयोग कर उन्होंने तैरते पत्थरों को समुद्र में रखा और वानरों को लंका तक पुल बनाने में सहायता की।",
+              gujarati: "નીલે નલ સાથે મળીને રામ સેતુના નિર્માણમાં મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. રામાયણ અનુસાર તેમને એવો વર મળેલો કે તેઓ જે પથ્થરને સ્પર્શ કરે તે પાણી પર તરશે. આ શક્તિનો ઉપયોગ કરીને તેમણે પથ્થરોને પાણી પર રાખ્યા અને વાનરોને લંકા સુધીનો પુલ બનાવવામાં મદદ કરી.",
+              sanskrit: "नीलः नलसहितः रामसेतुनिर्माणे मुख्यं योगदानं अकरोत्। रामायणे अनुसारं तस्मै एषः वरः दत्तः यत् यं पाषाणं स्पृशति सः जले तरति। तेन शक्त्या सह नीलः जलनिधौ तैरकपाषाणान् स्थापयित्वा सेतुं निर्मितवन्तः।"
+            }
+          },
+          {
+            question: "What relationship did Neel have with Sugriv and how did it influence his role?", //Q.4
+            answers: {
+              english: "Neel was a loyal commander under Sugriv's rule and held great respect for him. His allegiance to Sugriv made him a trusted ally of Lord Ram as well. Sugriv relied on Neel for critical missions due to his bravery and efficiency, which increased Neel’s responsibilities and importance during the war.",
+              hindi: "नील सुग्रीव के अधीन एक निष्ठावान सेनापति थे और उन्हें अत्यधिक सम्मान देते थे। सुग्रीव के प्रति उनकी निष्ठा ने उन्हें भगवान राम का भी विश्वसनीय सहयोगी बना दिया। उनकी वीरता और कार्यकुशलता के कारण सुग्रीव उन्हें कई महत्वपूर्ण कार्यों में भेजते थे, जिससे युद्ध में उनकी भूमिका और बढ़ गई।",
+              gujarati: "નીલ સુગ્રીવના રાજમાં એક નિષ્ઠાવાન સેનાપતિ હતા અને તેઓ તેમને ઘણો માન આપતા. સુગ્રીવ પ્રત્યેની તેમની નિષ્ઠાએ તેમને ભગવાન રામનો પણ વિશ્વાસૂ સહયોગી બનાવ્યો. તેમની શૂરવીરતા અને કાર્યક્ષમતા જોઈને સુગ્રીવે તેમને અનેક મહત્વના કાર્ય માટે મોકલ્યા, જેના કારણે યુદ્ધમાં તેમની ભૂમિકા વધુ મહત્વની બની.",
+              sanskrit: "नीलः सुग्रीवस्य अधीनः एकः निष्ठावान् सेनापतिः आसीत्। सः सुग्रीवस्य अतीव सम्मानं अकरोत्। तस्य निष्ठा तं रामस्य अपि विश्वसनीयः सहयोगी कृतवती। सुग्रीवः तं साहसं कार्यदक्षतां च दृष्ट्वा अनेकेषु प्रमुखकार्येषु नियुक्तवान्, तेन युद्धे तस्य भूमिका वृद्धा अभवत्।"
+            }
+          },
+          {
+            question: "What were some notable battles Neel fought in Lanka?", //Q.5
+            answers: {
+              english: "Neel fought valiantly against several Rakshasa warriors in Lanka. He was particularly known for defeating Prahastha, a powerful commander of Ravan's army. His fierce duel with other demon warriors like Nikumbha and Mahaparshva showcased his strength and earned him admiration from both Vanaras and Ram himself.",
+              hindi: "नील ने लंका में कई राक्षस योद्धाओं के विरुद्ध वीरतापूर्वक युद्ध किया। वे विशेष रूप से रावण की सेना के प्रमुख सेनापति प्रहस्त को पराजित करने के लिए प्रसिद्ध हैं। निकुंभ और महापार्श्व जैसे राक्षसों से उनका घमासान युद्ध उनकी शक्ति का परिचायक था, जिससे उन्हें वानरों और भगवान राम दोनों की सराहना मिली।",
+              gujarati: "નીલે લંકામાં ઘણા રાક્ષસ યુદ્ધાઓ સામે શૂરવીરતાથી યુદ્ધ કર્યું. તેઓ ખાસ કરીને રાવણની સેના ના પ્રમુખ પ્રહસ્તને હરાવવાના માટે પ્રસિદ્ધ હતા. નિકુંભ અને મહાપાર્શ્વ જેવા રાક્ષસો સામેનું તેમનું યુદ્ધ તેમની શક્તિને દર્શાવતું હતું અને તેમને વાનરો તથા ભગવાન રામ તરફથી પ્રશંસા મળી.",
+              sanskrit: "नीलः लङ्कायां बहुषु राक्षसयोधिषु साहसं युद्धं अकरोत्। सः विशेषतः रावणसेनायाः प्रमुखसेनापतिः प्रहस्तं जितवान्। निकुम्भेन महापार्श्वेन च सह तस्य संग्रामः तस्य वीर्यं प्रदर्शितवान्। तेन सः वानरैः च रामेण च प्रशंसां प्राप्तवान्।"
+            }
+          },
+          {
+            question: "What was Neel’s background and lineage according to Valmiki Ramayana?", //Q.6
+            answers: {
+              english: "According to the Valmiki Ramayana, Neel was the son of Agni, the fire god. His divine origin endowed him with extraordinary power and resilience. Being born from such a powerful deity, Neel was considered invincible in many battles and was revered among the Vanaras as a being of divine strength.",
+              hindi: "वाल्मीकि रामायण के अनुसार, नील अग्निदेव के पुत्र थे। उनके इस दिव्य जन्म ने उन्हें असाधारण शक्ति और सहनशक्ति प्रदान की। एक शक्तिशाली देवता से उत्पन्न होने के कारण नील को कई युद्धों में अजेय माना जाता था और वानरों में उन्हें दिव्य शक्ति का प्रतीक माना जाता था।",
+              gujarati: "વલ્મીકી રામાયણ અનુસાર, નील અગ્નિદેવના પુત્ર હતા. તેમના આ દિવ્ય જન્મે તેમને અસાધારણ શક્તિ અને સહનશક્તિ આપી હતી. એક શક્તિશાળી દેવતાના પુત્ર તરીકે નીલને અનેક યુદ્ધોમાં અજેય માનવામાં આવતાં અને વાનરોએ તેમને દિવ્ય શક્તિના ધનિક તરીકે માન આપ્યો હતો.",
+              sanskrit: "वाल्मीकि रामायणे अनुसारं नीलः अग्निदेवस्य पुत्रः आसीत्। तस्य दिव्यजन्मेन सः अतिशक्तिमान् सहिष्णुश्च अभवत्। शक्तिमतः देवतायाः पुत्रत्वात् नीलः अनेकेषु संग्रामेषु अजेयः मन्यते स्म, वानरैः च सः दिव्यशक्तिसंपन्नः पूज्यते स्म।"
+            }
+          },
+          {
+            question: "How did Neel demonstrate his leadership during the Lanka campaign?", //Q.7
+            answers: {
+              english: "Neel displayed excellent leadership by coordinating troop movements and maintaining discipline among the Vanaras. He supervised the construction of fortifications, delegated tasks efficiently, and motivated the army during moments of despair. His clear judgment and calm demeanor ensured strategic victories.",
+              hindi: "लंका अभियान के दौरान नील ने उत्कृष्ट नेतृत्व दिखाया। उन्होंने वानर सेना की गतिविधियों का समन्वय किया और अनुशासन बनाए रखा। उन्होंने किलेबंदी के निर्माण की निगरानी की, कार्यों का उचित वितरण किया और निराशा के क्षणों में सेना का मनोबल बढ़ाया। उनकी सूझबूझ और शांत स्वभाव ने रणनीतिक जीत सुनिश्चित की।",
+              gujarati: "લંકા અભિયાન દરમિયાન નીલે ઉત્કૃષ્ટ નેતૃત્વ બતાવ્યું. તેમણે વાનર સેનાની ચળવળને સંકલિત કરી અને શિસ્ત જાળવી. તેમણે કિલ્લાબંધીના નિર્માણની દેખરેખ રાખી, કામોનું વિતરણ યોગ્ય રીતે કર્યું અને નિરાશાના ક્ષણે સૈનિકોને ઉત્સાહિત કર્યા. તેમની સમજદારી અને શાંત સ્વભાવે યુક્તિભર્યું વિજય સુનિશ્ચિત કર્યો.",
+              sanskrit: "लंकायाः अभियाने नीलः उत्तमं नेतृत्वं प्रदर्शितवान्। सः वानरसेनायाः क्रियायाः सम्यक् समन्वयं कृतवान् अनुशासनं च स्थापितवान्। दुर्गनिर्माणस्य निरीक्षणं कृत्वा, कार्यविभाजनं यथायोग्यं चकार, विषण्णसमये सैनिकान् प्रेरितवान्। तस्य धैर्यं च धीरभावः च युक्तिविजयं साधितवान्।"
+            }
+          },
+          {
+            question: "Why was Neel considered essential during the mission to rescue Sita?", //Q.8
+            answers: {
+              english: "Neel was considered essential due to his engineering skills, immense strength, and combat abilities. During the mission to rescue Sita, his contribution to building the bridge and leading troops into battle ensured that Ram’s army reached Lanka efficiently. His presence boosted the morale of the Vanaras.",
+              hindi: "सीता की मुक्ति के अभियान में नील की आवश्यकता उनकी निर्माण क्षमता, अपार शक्ति और युद्ध कौशल के कारण थी। रामसेतु के निर्माण और युद्ध में सेना का नेतृत्व करने में उन्होंने महत्वपूर्ण योगदान दिया, जिससे राम की सेना समय पर लंका पहुँच सकी। उनकी उपस्थिति से वानरों का मनोबल भी बढ़ा।",
+              gujarati: "સીતાની મુક્તિના મિશનમાં નીલની હાજરી જરૂરી હતી કારણ કે તેમને નિર્માણકૌશલ્ય, અદભૂત શક્તિ અને યુદ્ધકુશળતા પ્રાપ્ત હતી. રામ સેતુના નિર્માણ અને યુદ્ધમાં સેનાનું નેતૃત્વ કરવાથી તેમણે રામની સેનાને સમયસર લંકા પહોંચાડવામાં મદદ કરી. તેમની હાજરીથી વાનરોમાં ઉત્સાહ વધ્યો.",
+              sanskrit: "सीतायाः मोक्षाय प्रेषिते अभियाने नीलः आवश्यकः आसीत्, यतः तस्य निर्माणकौशलं, बलं च युद्धनैपुण्यं च आसीत्। रामसेतु निर्माणे, युद्धे च सैन्यनेतृत्वे सः प्रमुखः योगदानं अकरोत्। तेन रामसेना समये लङ्कां प्राप्तवती। तस्य सन्निधिः वानराणां उत्साहं वर्धितवती।"
+            }
+          },
+          {
+            question: "Did Neel ever show signs of rivalry or ego among other Vanara warriors?", //Q.9
+            answers: {
+              english: "Neel was known for his humility and team spirit. Despite being a powerful warrior and leader, he never displayed arrogance or rivalry. He respected Hanuman, Angad, and others, working harmoniously with them. His collaborative nature made him a beloved figure among the Vanaras.",
+              hindi: "नील अपनी विनम्रता और सहयोग भावना के लिए प्रसिद्ध थे। शक्तिशाली योद्धा और नेता होने के बावजूद उन्होंने कभी अहंकार या प्रतिस्पर्धा नहीं दिखाई। वे हनुमान, अंगद आदि का सम्मान करते थे और उनके साथ मिलकर कार्य करते थे। उनके सहयोगी स्वभाव ने उन्हें वानरों में प्रिय बना दिया।",
+              gujarati: "નીલ તેમની વિનમ્રતા અને ટીમ આત્માના માટે જાણીતા હતા. શક્તિશાળી યોધ્ધા અને નેતા હોવા છતાં, તેમણે ક્યારેય અહંકાર કે સ્પર્ધાની ભાવના દર્શાવી ન હતી. તેઓ હનુમાન, અંગદ વગેરેનો માન કરતા અને સાથે મળીને કાર્ય કરતા. તેમનો સહયોગી સ્વભાવ તેમને વાનરોમાં લોકપ્રિય બનાવતો.",
+              sanskrit: "नीलः नम्रता सह कार्यभावनायाः च प्रतीकः आसीत्। शक्तिमान् सेनापतिः सन् अपि, सः कदापि अहंकारं वा स्पर्धां न दर्शितवान्। सः हनूमत् अंगदं च आदरं कृत्वा सह कार्यं कुर्वन् दृष्टः। तस्य सहयोगभावः तं सर्वेषां वानराणां प्रियं कृतवान्।"
+            }
+          },
+          {
+            question: "What was Neel’s reaction after the victory over Ravan?", //Q.10
+            answers: {
+              english: "After Ravan’s defeat, Neel remained humble and credited the victory to Ram’s divine leadership and the unity of the Vanaras. He did not seek personal glory but expressed gratitude for being part of a righteous cause. His loyalty and humility were acknowledged by Ram himself.",
+              hindi: "रावण की पराजय के बाद, नील विनम्र बने रहे और इस विजय का श्रेय भगवान राम के दिव्य नेतृत्व और वानरों की एकता को दिया। उन्होंने कभी व्यक्तिगत यश की इच्छा नहीं की, बल्कि इस धर्म युद्ध का हिस्सा बनने के लिए आभार प्रकट किया। भगवान राम ने भी उनकी निष्ठा और विनम्रता की सराहना की।",
+              gujarati: "રાવણના પરાજય પછી, નીલ વિનમ્ર રહ્યા અને વિજયનો શ્રેય ભગવાન રામના દિવ્ય નેતૃત્વ અને વાનરોની એકતાને આપ્યો. તેમણે ક્યારેય વ્યક્તિગત મહિમાની ઈચ્છા કરી નહીં, પરંતુ ધર્મયુદ્ધનો ભાગ બનવા બદલ કૃતજ્ઞતા વ્યક્ત કરી. ભગવાન રામે પણ તેમના નિષ્ઠા અને વિનમ્રતાની પ્રશંસા કરી.",
+              sanskrit: "रावणस्य पराजये जाते नीलः विनीतः एव स्थितः। सः विजयस्य श्रेयः रामस्य दिव्यनेतृत्वं वानराणां ऐक्यम् च अर्पितवान्। सः स्वकीयं यशः न इच्छति स्म, केवलं धर्मकार्ये सम्मिलनाय कृतज्ञः आसीत्। रामः अपि तस्य भक्ति विनयं च प्रशंसितवान्।"
+            }
+          },
+          {
+            question: "What role did Neel play during the initial organization of the Vanara army?", //Q.11
+            answers: {
+              english: "Neel played a key role in organizing the Vanara army under Sugriv’s command. Due to his military acumen and strategic thinking, he was entrusted with training new recruits, setting up camps, and assigning units to different fronts. His planning laid a strong foundation for the success of the campaign.",
+              hindi: "नील ने सुग्रीव के नेतृत्व में वानर सेना के प्रारंभिक संगठन में महत्वपूर्ण भूमिका निभाई। उनके युद्ध कौशल और रणनीतिक सोच के कारण उन्हें नए सैनिकों को प्रशिक्षण देने, शिविर स्थापित करने और विभिन्न मोर्चों पर सेनाओं को विभाजित करने का कार्य सौंपा गया। उनकी योजना ने अभियान की सफलता की नींव रखी।",
+              gujarati: "સુગ્રીવના નેતૃત્વમાં વાનર સેનાની શરૂઆતની રચનામાં નીલએ મહત્ત્વપૂર્ણ ભૂમિકા ભજવી. તેમના યુદ્ધકૌશલ્ય અને વ્યૂહરચનાત્મક વિચારના કારણે તેમને નવા સૈનિકોને તાલીમ આપવાની, છાવણીઓ સ્થાપવાની અને જુદી જુદી મોરચાઓ પર દળોને વહેંચવાની જવાબદારી આપવામાં આવી. તેમના આયોજને અભિયાનની સફળતાનું આધારભૂત કામ કર્યું.",
+              sanskrit: "सुग्रीवस्य नेतृत्वे वानरसैनायाः प्रारम्भिकविन्यासे नीलः महत्वपूर्णं योगदानं अकरोत्। तस्य युद्धनैपुण्यं च रणनीतिज्ञानं च दृष्ट्वा, तं नवसैनिकानां शिक्षणाय, शिविरनिर्माणाय, सेनाविभागनियोजनाय च नियुक्तं कृतवन्तः। तेन योजनया अभियानस्य सफलता सुनिश्चितम् अभवत्।"
+            }
+          },
+          {
+            question: "How did Neel contribute during the search mission for Sita?", //Q.12
+            answers: {
+              english: "During the mission to find Sita, Neel was assigned as a leader of one of the search parties. He led groups through forests, mountains, and dangerous terrains, ensuring the safety and focus of the search teams. His unwavering dedication helped narrow down possible locations where Sita could be.",
+              hindi: "सीता की खोज के मिशन में नील को एक खोज दल का नेतृत्व सौंपा गया। उन्होंने वनों, पर्वतों और खतरनाक क्षेत्रों से सेना का संचालन करते हुए उनकी सुरक्षा सुनिश्चित की। उनकी अटूट निष्ठा ने उन संभावित स्थानों की पहचान में सहायता की जहाँ सीता हो सकती थीं।",
+              gujarati: "સીતાની શોધ માટેના મિશનમાં નીલને શોધ ટોળકીના નેતા તરીકે નિયુક્ત કરવામાં આવ્યા. તેમણે જંગલો, પર્વતો અને ખતરનાક પ્રદેશોમાંથી ગમ્તું ટોળું નેતૃત્વમાં લીધું અને તેમના સથવારો અને સુરક્ષાનું ધ્યાન રાખ્યું. તેમની અટૂટ નિષ્ઠાએ સીતાના સંભવિત સ્થળોને ઓળખવામાં મદદ કરી.",
+              sanskrit: "सीतायाः अन्वेषणाय नियोजिते अभियाने नीलः एका अन्वेषणदलस्य नेता नियुक्तः। सः वनानि, पर्वताः, खतरकरस्थलानि च परिभ्रम्य दलस्य रक्षणं, लक्ष्यसाधनं च सुनिश्चितवान्। तस्य निष्ठया सीतायाः संभाव्यस्थानानि निर्दिष्टानि।"
+            }
+          },
+          {
+            question: "What was Neel’s relationship with Sugriv like?", //Q.13
+            answers: {
+              english: "Neel shared a relationship of mutual respect and loyalty with Sugriv. As one of Sugriv’s trusted generals, he obeyed orders diligently and offered wise counsel when needed. Sugriv valued Neel’s discipline and calm leadership, often consulting him during important military decisions.",
+              hindi: "नील और सुग्रीव के बीच परस्पर सम्मान और निष्ठा का संबंध था। नील सुग्रीव के विश्वासपात्र सेनापतियों में से एक थे, जो आदेशों का पालन पूर्ण समर्पण के साथ करते थे और समय-समय पर बुद्धिमत्तापूर्ण सुझाव भी देते थे। सुग्रीव उनकी अनुशासनप्रियता और शांत नेतृत्व शैली की सराहना करते थे।",
+              gujarati: "નીલ અને સુગ્રીવ વચ્ચે પરસ્પર સન્માન અને નિષ્ઠાનો સંબંધ હતો. સુગ્રીવના વિશ્વસનીય સેનાપતિઓમાંથી એક તરીકે, નીલ આજ્ઞાનું સંપૂર્ણ પાલન કરતા અને સમય આવતાં સમજદારીભર્યા સલાહ આપતા. સુગ્રીવ તેમને તેમના અનુશાસન અને શાંત નેતૃત્વ માટે અત્યંત માન આપતા.",
+              sanskrit: "नीलस्य सुग्रीवेण सह सम्बन्धः परस्परसम्माननिष्ठाश्रितः आसीत्। सः सुग्रीवस्य विश्वसनीयसेनापतिषु एकः आसीत्, यः सम्यगाज्ञापालनं कृत्वा, यथाकालं बुद्धिमत्युपदेशं अपि प्रदत्तवान्। सुग्रीवः तस्य अनुशासनशीलतां स्थिरनेतृत्वं च प्रशंसितवान्।"
+            }
+          },
+          {
+            question: "Was Neel ever wounded or injured during the war in Lanka?", //Q.14
+            answers: {
+              english: "Yes, Neel sustained injuries during the intense battles in Lanka, especially during the confrontation with powerful Rakshasas like Nikumbh and Prahasta. Despite being wounded, he continued fighting bravely and refused to retreat, showcasing his resilience and valor till the end.",
+              hindi: "हाँ, लंका युद्ध के दौरान नील घायल हुए थे, विशेष रूप से निकुंभ और प्रहस्त जैसे शक्तिशाली राक्षसों से लड़ते समय। घायल होने के बावजूद, उन्होंने साहसपूर्वक युद्ध जारी रखा और कभी पीछे नहीं हटे। उन्होंने अंत तक अपनी दृढ़ता और वीरता का प्रदर्शन किया।",
+              gujarati: "હા, લંકાના યુદ્ધ દરમિયાન નીલને ઈજાઓ થઈ હતી, ખાસ કરીને નિકુંભ અને પ્રહસ્ત જેવા શક્તિશાળી રાક્ષસો સાથેના યુદ્ધમાં. ઘાયલ હોવા છતાં, તેમણે શૂરવીરતાથી યુદ્ધ ચાલુ રાખ્યું અને ક્યારેય પાછળ હટ્યા નહીં. તેમણે અંત સુધીમાં પોતાનું પરાક્રમ અને ધૈર્ય દર્શાવ્યું.",
+              sanskrit: "आम्, लङ्कायां युद्धे नीलः आहतः अभवत्, विशेषतः निकुम्भप्रहस्तयोः इव बलवान् राक्षसानां सह संग्रामे। आहतः अपि, सः वीरत्वेन युद्धं अकरोत्, कदापि न पलायितवान्। सः अन्त्यपर्यन्तं स्वं साहसम् धैर्यं च प्रकटितवान्।"
+            }
+          },
+          {
+            question: "How did Lord Ram reward Neel after the war?", //Q.15
+            answers: {
+              english: "After the victory over Lanka, Lord Ram acknowledged Neel’s loyalty, courage, and contributions. He blessed Neel and declared that his name and deeds would be remembered in the sacred Ramayana. Neel was also promised honor and recognition in the Vanara kingdom under Sugriv’s rule.",
+              hindi: "लंका पर विजय के बाद भगवान राम ने नील की निष्ठा, साहस और योगदान को स्वीकार किया। उन्होंने नील को आशीर्वाद दिया और कहा कि उनका नाम और कार्य पवित्र रामायण में सदा स्मरण किया जाएगा। साथ ही उन्हें वानर राज्य में सुग्रीव के शासन में सम्मान और प्रतिष्ठा का आश्वासन भी मिला।",
+              gujarati: "લંકા પર વિજય પછી ભગવાન રામે નીલની નિષ્ઠા, શૂરવીરતા અને યોગદાનને માન્યતા આપી. રામે તેમને આશીર્વાદ આપ્યો અને કહ્યું કે તેમનું નામ અને કાર્યો પવિત્ર રામાયણમાં હંમેશાં યાદ રહેશે. તેમને સુગ્રીવના શાસન હેઠળ વાનર રાજ્યમાં સન્માન અને માન્યતાનું વચન પણ મળ્યું.",
+              sanskrit: "लङ्कायाः विजयेन अनन्तरं श्रीरामः नीलस्य भक्ति, शौर्यं, योगदानं च स्वीकृतवान्। सः तं आशीर्वादेन सम्मानितवान् यच्च तस्य नाम कर्म च पावने रामायणे स्मरणीयं भविष्यति। सुग्रीवस्य अधिपतित्वे वानरराज्ये च तं प्रतिष्ठां सम्मानं च प्राप्तव्यं इति आश्वासितवान्।"
+            }
+          },
+          {
+            question: "What was Neel’s expertise in combat and how did it help in the war?", //Q.16
+            answers: {
+              english: "Neel was an expert in guerilla warfare, rock-throwing, and tree-based combat—skills that made him formidable in the forest terrain. His precise aim and strength helped demolish enemy formations and fortifications. This expertise proved crucial during the assaults on Ravana’s forces, where quick, agile strikes were needed.",
+              hindi: "नील को छापामार युद्ध, शिलाओं के प्रहार और वृक्षों का उपयोग कर युद्ध करने में विशेष दक्षता थी। उनकी सटीक निशानेबाजी और बल से वे शत्रु की कतारों और किलों को ध्वस्त कर सकते थे। यह युद्धकौशल रावण की सेना पर अचानक हमलों में अत्यंत उपयोगी सिद्ध हुआ।",
+              gujarati: "નીલને ગુરીલા યુદ્ધ, પથ્થરો ફેંકવાનું અને ઝાડોનો ઉપયોગ કરીને યુદ્ધ કરવાનું વિશેષ કૌશલ્ય હતું. તેમની નિશાળ દ્રષ્ટિ અને તાકાતથી તેઓ દુશ્મનના ગઢ અને સેનાને નષ્ટ કરી શકતા. રાવણની સેનાને તાબડતોબ હુમલાઓ દરમિયાન આ કુશળતા ખૂબ જ ઉપયોગી સાબિત થઈ.",
+              sanskrit: "नीलः छायायुद्धे, शिलाप्रक्षेपणे, वृक्षाधारितयुद्धे च पारङ्गतः आसीत्। तस्य दृढप्रहारशक्ति च सटीकनिष्णातता च शत्रुबलविनाशे साहाय्यकृता। एषः कौशलः रावणसेनायाः अकस्मात् आक्रमणे अतीव उपयोगी अभवत्।"
+            }
+          },
+          {
+            question: "What was Neel’s moral character like, according to the Ramayana?", //Q.17
+            answers: {
+              english: "Neel is depicted as righteous, disciplined, and loyal. He followed dharma even in the chaos of war, never attacking unarmed enemies or retreating in fear. His actions reflected selflessness and duty toward Ram and the cause of dharma. He was admired for his virtue among the Vanaras.",
+              hindi: "रामायण में नील को धर्मनिष्ठ, अनुशासित और वफादार बताया गया है। युद्ध की उथल-पुथल में भी उन्होंने धर्म का पालन किया—न तो निहत्थों पर वार किया और न ही भयवश पीछे हटे। उनके कार्यों में निष्काम सेवा और धर्म के प्रति समर्पण दिखाई देता है। वानरों में उन्हें सद्गुणों के लिए सम्मानित किया जाता था।",
+              gujarati: "રામાયણમાં નીલને ધર્મનિષ્ઠ, અનુશાસિત અને વફાદાર વ્યક્તિત્વ તરીકે દર્શાવવામાં આવ્યો છે. યુદ્ધના અવ્યવસ્થિત સમયે પણ તેઓએ ધર્મનું પાલન કર્યું—નહિ હથિયાર વગરના પર આક્રમણ કર્યું કે ડરથી પાછળ હટ્યા. તેમના કાર્યોમાં નિઃસ્વાર્થ સેવા અને ધર્મ માટે સમર્પણ દેખાય છે. વાનરોમાં તેઓના સદગुणોને વખાણવામાં આવતાં.",
+              sanskrit: "रामायणे नीलः धर्मनिष्ठः, अनुशासितः, निष्ठावान् च वर्णितः अस्ति। युद्धकलाहलमध्ये अपि सः धर्मपथं न वियुतः—न च निर्शस्त्रेषु आक्रमणं कृतवान्, न च भीतः पलायितवान्। तस्य कर्मणि निष्कामसेवा धर्मनिष्ठा च प्रतिबिम्बिते। वानरैः सः सद्गुणैः आदृतः।"
+            }
+          },
+          {
+            question: "How did Neel react to the death of Angad’s father, Vali?", //Q.18
+            answers: {
+              english: "Neel accepted Vali’s death as a part of fate and supported Sugriv’s rise to power with maturity. While he respected Vali, he remained loyal to Sugriv as the rightful king. His composed behavior helped maintain unity among the Vanaras during a potentially divisive transition.",
+              hindi: "नील ने वाली की मृत्यु को नियति का भाग मानकर धैर्यपूर्वक स्वीकार किया और सुग्रीव के राजा बनने में सहयोग दिया। उन्होंने वाली का सम्मान किया, परंतु सुग्रीव के प्रति अपनी निष्ठा बनाए रखी। उनके संतुलित व्यवहार ने वानरों में एकता बनाए रखने में सहायता की।",
+              gujarati: "નીલએ વાલીની મૃત્યુને વિધાનનો ભાગ માનીને શાંતિપૂર્વક સ્વીકારી અને સુગ્રીવના સિંહાસનારોહણમાં સહકાર આપ્યો. તેમણે વાલિનો માન રાખ્યો, પરંતુ સુગ્રીવના પ્રતિ વફાદારી જાળવી. તેમના સંતુલિત વર્તનથી વાનરોમાં એકતા જળવાઈ રહી.",
+              sanskrit: "नीलः वालिनः निधनं विधेः अंशत्वेन स्वीकरोति स्म, च सुग्रीवस्य अभिषेकं सहर्षं समीकृतवान्। यद्यपि सः वालिनं सम्मानितवान्, तथापि सुग्रीवे प्रति निष्ठावान् आसीत्। तस्य संयताचरणेन वानरैः एकता सुरक्षिताभवत्।"
+            }
+          },
+          {
+            question: "Did Neel have any personal enmity with any Rakshasa warrior?", //Q.19
+            answers: {
+              english: "Neel harbored no personal enmity but did face fierce opposition from warriors like Nikumbh and Mahodara during the war. His clashes with them were intense and valorous, motivated by duty rather than hatred. His focus remained on justice and Ram’s cause, not personal revenge.",
+              hindi: "नील की किसी राक्षस योद्धा से व्यक्तिगत शत्रुता नहीं थी, परंतु युद्ध में निकुंभ और महोदर जैसे योद्धाओं से उनका भीषण संघर्ष हुआ। ये टकराव व्यक्तिगत द्वेष नहीं, बल्कि कर्तव्यनिष्ठा के कारण थे। उनका ध्यान राम के धर्मयुद्ध पर था, न कि प्रतिशोध पर।",
+              gujarati: "નીલને કોઈ રાક્ષસ યોદ્ધા સાથે અંગત શત્રુતા નહોતી, પરંતુ યુદ્ધ દરમિયાન તેઓનો નિકુંભ અને મહોદર જેવા યોદ્ધાઓ સાથે ભારે સંઘર્ષ થયો. આ અથડામણો અંગત દ્વેષ નહિ પરંતુ કર્તવ્યબોધથી પ્રેરિત હતાં. તેમનું ધ્યાન રામના ધર્મયুদ্ধ પર હતું, બદલો લેવા પર નહિ.",
+              sanskrit: "नीलस्य कस्यचित् राक्षसयोधिनः सह व्यक्तिगतशत्रुता न आसीत्। तथापि सः निकुम्भमहोदरयोः सदृशैः भीषणयुद्धं कृतवान्। एते संग्रामाः द्वेषे न, अपि तु कर्तव्यबुद्ध्या प्रेरिताः आसन्। सः रामस्य धर्मयुद्धे संलग्नः आसीत्, न तु प्रतिशोधे।"
+            }
+          },
+          {
+            question: "What legacy did Neel leave behind in the Ramayana?", //Q.20
+            answers: {
+              english: "Neel’s legacy is one of unwavering courage, discipline, and loyalty. As an architect of the bridge to Lanka and a fierce warrior in battle, he remains a symbol of service and dharma. His story inspires future generations with the ideals of bravery, humility, and strategic wisdom.",
+              hindi: "रामायण में नील की विरासत साहस, अनुशासन और निष्ठा की है। वे लंका पुल के निर्माता और युद्ध में प्रखर योद्धा थे, जो सेवा और धर्म का प्रतीक बन गए। उनकी कथा भावी पीढ़ियों को वीरता, विनम्रता और रणनीतिक बुद्धिमत्ता के आदर्शों से प्रेरणा देती है।",
+              gujarati: "રામાયણમાં નીલની વારસો અડગ શૂરવીરતા, અનુશાસન અને વફાદારીનો છે. તેઓ લંકા માટેના પુલના નિર્માતા અને યુદ્ધના બહાદુર યોદ્ધા હતા, જે સેવા અને ધર્મના પ્રતિક બની ગયા. તેમની કથા ભવિષ્યની પેઢીઓને શૌર્ય, વિનમ્રતા અને વ્યૂહબદ્ધ બુદ્ધિ માટે પ્રેરણા આપે છે.",
+              sanskrit: "रामायणे नीलस्य विरासतिः अचलशौर्यं, अनुशासनं, निष्ठा च अस्ति। सः सेतुस्थापनकर्ता च युद्धे पराक्रमी च आसीत्, यः सेवायाः धर्मस्य च प्रतीकः जातः। तस्य कथा भाविन्याः सन्ततिम् शौर्ये, विनयेतरबुद्धौ, च रणनीतिज्ञाने च प्रेरयति।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

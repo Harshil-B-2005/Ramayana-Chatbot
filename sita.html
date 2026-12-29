@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Sita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Sita</h2>
+      <p>
+        Sita in the Ramayana is the embodiment of virtue, devotion, and inner strength. As the daughter of King Janaka and wife of Lord Rama, she endures trials with unwavering dignity and stands as a symbol of feminine resilience and righteousness.</p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Who was Sita, and how was she found by King Janaka?", //Q.1
+        answers: {
+          english: "Sita was the daughter of King Janaka of Mithila. She was not born in a conventional way but found by Janaka while ploughing a field during a yajna. As she emerged from the earth, she was considered the daughter of Bhumi Devi (Mother Earth) and raised as Janaka’s own. Her birth is considered divine, symbolizing purity and virtue. Sita grew up to be extraordinarily beautiful, wise, and devoted to dharma.",
+          hindi: "सीता मिथिला के राजा जनक की पुत्री थीं। वह सामान्य रूप से जन्मी नहीं थीं, बल्कि राजा जनक को एक यज्ञ के दौरान खेत जोतते समय भूमि से प्राप्त हुई थीं। उन्हें भूमि देवी की पुत्री माना गया और जनक ने उन्हें अपनी संतान के रूप में पाला। उनका जन्म दिव्य था और वह शुद्धता व सद्गुणों की प्रतीक मानी जाती हैं। वह अत्यंत सुंदर, ज्ञानी और धर्मपरायण थीं।",
+          gujarati: "સીતા મિથિલાના રાજા જનકની પુત્રી હતી. તે સામાન્ય રીતે જન્મી નહોતી, પરંતુ એક વખત રાજા જનક યજ્ઞ દરમિયાન ખેતરમાં હળ ચલાવતાં હતા ત્યારે તેમને જમીનમાંથી મળી આવી હતી. તેથી તેઓએ તેને ભૂમિદેવીની પુત્રી માનવી અને પોતાની દિકરી તરીકે ઉછેરી. તેનો જન્મ દિવ્ય માનવામાં આવે છે, અને તે પવિત્રતા તથા ગુણોથી ભરપૂર હતી. તે સુંદર, વિદુષી અને ધર્મનિષ્ઠ હતી.",
+          sanskrit: "सीता मिथिलाधिपतेः जनकस्य पुत्री आसीत्। सा सामान्यतः न जाताऽभवत्, किन्तु जनकः यज्ञकर्मणि क्षेत्रं कर्षन् भूमेः मध्ये ताम् अलभत। सा भूमेः अपत्यं इति मता आसीत्, च जनकेन आत्मतनया इव पालिता। तस्याः जन्मः दिव्यः अभवत्, सा शौचस्य सद्गुणानां च प्रतीका आसीत्। सा अतीव सुन्दरी, विदुषी, धर्मनिष्ठा च आसीत्।"
+        }
+      },
+      {
+        question: "What qualities made Sita an ideal wife and queen?", //Q.2
+        answers: {
+          english: "Sita exemplified the virtues of devotion, sacrifice, courage, and loyalty. She chose to accompany Rama to the forest during his exile, leaving behind the comforts of the palace. She never complained and supported Rama throughout the hardships. Her unwavering love and respect for her husband, along with her grace and patience, made her the epitome of an ideal wife and queen in the Ramayana.",
+          hindi: "सीता ने भक्ति, त्याग, साहस और निष्ठा जैसे गुणों का आदर्श प्रस्तुत किया। उन्होंने श्रीराम के वनवास में उनके साथ जाना चुना, राजमहल की सारी सुविधाओं को त्याग दिया। उन्होंने कभी शिकायत नहीं की और कठिनाइयों में राम का साथ दिया। अपने पति के प्रति उनका अटूट प्रेम, सम्मान, धैर्य और गरिमा ने उन्हें आदर्श पत्नी और रानी बना दिया।",
+          gujarati: "સીતાએ ભક્તિ, ત્યાગ, હિંમત અને વફાદારી જેવા ગુણોનું ઉત્તમ ઉદાહરણ આપ્યું. તેમણે રામના વનવાસમાં તેમની સાથે જવાની પસંદગી કરી અને મહેલના બધા સુખોનો ત્યાગ કર્યો. તેમણે કદી ફરિયાદ કરી નહિ અને કઠિન પરિસ્થિતિઓમાં રામનો સાથ આપ્યો. પોતાના પતિ માટેનો અનન્ય પ્રેમ અને આદર, તેમજ તેમનું ધૈર્ય અને શિસ્ત તેમને આદર્શ પત્ની અને રાણી બનાવે છે.",
+          sanskrit: "सीता भक्ति-त्याग-साहस-निष्ठायाः आदर्शं प्रतिपादयति। सा रामस्य वनवासे तं अनुगन्तुं चिन्तयामास, राजमहलस्य सुखं परित्यक्तवती। सा कदापि न रोषं प्रकटयामास, दुःखेषु च रामं अन्वगच्छत्। पत्यौ अनन्यः स्नेहः, सम्मानः, धैर्यम्, च सौजन्यम् च तां आदर्शपत्नीं राज्ञीं च कृतवन्।"
+        }
+      },
+      {
+        question: "How did Sita react during her abduction by Ravana?", //Q.3
+        answers: {
+          english: "When Ravana abducted Sita, she resisted fiercely. She tried to escape and called out to Rama and Lakshmana. Despite being taken forcibly, she remained fearless and dignified. During her captivity in Ashoka Vatika, she refused all of Ravana’s advances with steadfast resolve and remained faithful to Rama. Her courage and virtue during this period earned her immense reverence.",
+          hindi: "जब रावण ने सीता का अपहरण किया, तब उन्होंने कड़ा विरोध किया। उन्होंने भागने की कोशिश की और राम व लक्ष्मण को पुकारा। यद्यपि उन्हें बलपूर्वक ले जाया गया, फिर भी उन्होंने साहस और गरिमा नहीं छोड़ी। अशोक वाटिका में बंदी रहने के दौरान उन्होंने रावण के सारे प्रलोभनों को ठुकरा दिया और राम के प्रति निष्ठावान रहीं। इस काल में उनके साहस और चरित्र की बहुत प्रशंसा हुई।",
+          gujarati: "જ્યારે રાવણે સીતાનું અપહરણ કર્યું, ત્યારે તેણે ખૂબ વિરોધ કર્યો. તેણે ભાગવાનો પ્રયાસ કર્યો અને રામ-લક્ષ્મણને બોલાવ્યા. તેમ છતાં તેને જબરદસ્તી લઇ જવાઇ, પણ તે નિર્ભય અને સ્વાભિમાની રહી. અશોકવાટિકામાં કેદ દરમિયાન તેણે રાવણના બધાં લાલચો નકારી કાઢ્યા અને રામ પ્રત્યે અખંડ વિશ્વાસ રાખ્યો. આ સમય દરમિયાન તેની ધૈર્ય અને પવિત્રતાને બહુ માન મળ્યું.",
+          sanskrit: "रावणेन सीतायाः हरणे समुपसृतं, सा दृढतया प्रतिरोधं कृतवती। सा पलायनं चक्रे, रामं लक्ष्मणं च आह्वयत्। बलात् अपहृता अपि, न सा भयभीता नापि सम्मानं जहात्। अशोकवाटिकायां सा रावणस्य सर्वान् प्रलोभान् अस्वीकरोत्, रामे अनन्यं श्रद्धां धारयत्। तस्याः साहसम्, चारित्र्यं च लोके प्रशंस्यं जातम्।"
+        }
+      },
+      {
+        question: "What was Sita’s conduct during her captivity in Ashoka Vatika?", //Q.4
+        answers: {
+          english: "Sita spent her days in Ashoka Vatika meditating on Rama, staying under a tree without comfort or luxury. She rejected Ravana’s proposals and threats, choosing instead to wait for Rama. She maintained her chastity and honor, relying on inner strength and devotion. Despite being surrounded by rakshasis, she remained composed and focused on dharma. Her moral fortitude was unmatched.",
+          hindi: "सीता ने अशोक वाटिका में अपने दिन ध्यान में बिताए, एक वृक्ष के नीचे बिना किसी सुविधा के रहीं। उन्होंने रावण के प्रस्तावों और धमकियों को ठुकरा दिया और राम की प्रतीक्षा करना चुना। उन्होंने अपनी पवित्रता और सम्मान बनाए रखा, और अपने आंतरिक बल और भक्ति पर भरोसा किया। राक्षसियों से घिरी होने के बावजूद वह शांत और धर्मपरायण बनी रहीं। उनका नैतिक बल अद्वितीय था।",
+          gujarati: "સીતાએ અશોકવાટિકામાં પોતાના દિવસો ધ્યાનમાં વિતાવ્યા, એક વૃક્ષ નીચે કોઈ સુખસાધન વિના રહી. તેણે રાવણના અભિપ્રાય અને ધમકીઓને નકાર્યા અને રામની રાહ જોયી. તેણે પોતાનું પવિત્રતા અને સન્માન જાળવ્યું, અને આંતરિક શક્તિ અને ભક્તિ પર આધાર રાખ્યો. રાક્ષસીઓથી ઘેરાયેલ હોવા છતાં, તે શાંત અને ધર્મનિષ્ઠ રહી. તેનું નૈતિક ધૈર્ય અનન્ય હતું.",
+          sanskrit: "सीता अशोकवाटिकायां दिनानि ध्यानेन व्यतीयाय। एका वृक्षस्य अधः सुखविलम्बं विना आसीत्। रावणस्य प्रस्तावान् च भीषणान् च अस्वीकरोत्, रामस्य प्रतीक्षां अकरोत्। सा आत्मबलं भक्तिं च आश्रित्य पावनत्वं यशः च रक्षितवती। राक्षसीभिः परिवृता अपि, सा शान्ता धर्मनिष्ठा च आसीत्। तस्याः नीतिशक्तिः अप्रतिमा आसीत्।"
+        }
+      },
+      {
+        question: "What is the significance of the Agni Pariksha (trial by fire) in Sita's story?", //Q.5
+        answers: {
+          english: "After Ravana was defeated, Sita underwent Agni Pariksha to prove her purity. Although Rama never doubted her chastity, he wanted to demonstrate to the people that Sita was untouched and pure. She entered the fire fearlessly, and Agni, the fire god, returned her unharmed, confirming her virtue. This episode highlights her strength, purity, and the burden women often bear to prove their honor.",
+          hindi: "रावण के वध के बाद सीता ने अपनी पवित्रता सिद्ध करने के लिए अग्नि परीक्षा दी। यद्यपि राम ने उनके चरित्र पर कभी संदेह नहीं किया, फिर भी उन्होंने समाज को सत्य दिखाने के लिए यह परीक्षा आवश्यक समझी। सीता निर्भय होकर अग्नि में प्रविष्ट हुईं, और अग्निदेव ने उन्हें सकुशल लौटा दिया, जिससे उनकी पवित्रता सिद्ध हुई। यह प्रसंग उनके साहस, शुद्धता और नारी पर पड़ने वाले सामाजिक दबाव को दर्शाता है।",
+          gujarati: "રાવણના સંહાર પછી સીતાએ પોતાની પવિત્રતા સાબિત કરવા અગ્નિ પરીક્ષા આપી. યદ્યપિ રામે કદી તેના ચરિત્ર પર શંકા ન કરી, પણ સમાજને સાચું બતાવવા માટે તેમણે આ પરીક્ષા જરૂરી માની. સીતાએ નિર્ભયતાથી અગ્નિમાં પ્રવેશ કર્યો અને અગ્નિદેવે તેને અખંડ સ્વરૂપે પાછી આપી, જેના દ્વારા તેની પવિત્રતા પ્રમાણિત થઈ. આ ઘટના તેના ધૈર્ય, શુદ્ધિ અને નારીના મર્યાદાના બોજાને દર્શાવે છે.",
+          sanskrit: "रावणवधानन्तरं सीता पावनत्वं प्रमाणयितुं अग्निपरीक्षां अकरोत्। रामः तस्या चरित्रे कदापि संशयं न अकरोत्, किन्तु समाजस्य समक्षं सत्यं प्रकाशयितुम् एषा परीक्षा आवश्यकं मन्यते। सीता निर्भयतया अग्निं प्रविष्टवती, अग्निदेवः ताम् अखिलां पुनः प्रदत्तवान्, तस्या पावनत्वं साक्षीकृतं। एषः प्रसङ्गः तस्या धैर्यं, शुद्धता च, स्त्रीणां सामाजिकभारं च प्रकाशयति।"
+        }
+      },
+      {
+        question: "How did Sita support Rama during their exile in the forest?", //Q.6
+        answers: {
+          english: "Sita willingly chose to accompany Rama into exile, showing her dedication and love. She adapted to the hardships of forest life, living simply without complaint. She offered emotional support and shared in Rama’s joys and sorrows. Sita's presence brought warmth and companionship, turning the harsh exile into a journey of togetherness. Her resilience and devotion strengthened Rama in difficult times.",
+          hindi: "सीता ने स्वेच्छा से राम के साथ वनवास जाने का निर्णय लिया, जिससे उनका समर्पण और प्रेम स्पष्ट होता है। उन्होंने वन के कठिन जीवन को बिना शिकायत के स्वीकार किया। उन्होंने राम को भावनात्मक सहारा दिया और उनके सुख-दुख में सहभागी बनीं। उनकी उपस्थिति ने कठोर वनवास को सहचर्य की यात्रा में बदल दिया। उनका धैर्य और भक्ति राम के लिए संबल बना।",
+          gujarati: "સીતાએ પોતાની ઇચ્છાથી રામ સાથે વનમાં જવાનું પસંદ કર્યું, જે તેના પ્રેમ અને સમર્પણને દર્શાવે છે. તેણે જંગલના કઠિન જીવનને કોઈ ફરિયાદ વગર સ્વીકારી લીધું. તેણે રામને ભાવનાત્મક સહારો આપ્યો અને તેમના સુખ-દુઃખમાં ભાગ લીધો. તેની હાજરીએ દુર્ઘટનાગ્રસ્ત વનવાસને સાથસહકારની યાત્રા બનાવી. તેનું ધૈર્ય અને ભક્તિ રામ માટે બળ બન્યું.",
+          sanskrit: "सीता स्वेच्छया रामं वनवासे अन्वगच्छत्, यत् तस्या समर्पणं स्नेहं च सूचयति। सा वनजीवनस्य क्लेशं न किंचित् अपि अपाकरोत्। सा रामं भावनात्मकं समर्थनं अदत्त, तस्य सुखदुःखयोः भागिनी आसीत्। तस्या उपस्थिति वनवासं सहचारस्य यात्रां कृतवती। तस्या धैर्यं भक्तिश्च रामं संकटे बलेन पूरयत्।"
+        }
+      },
+      {
+        question: "What was Sita’s role in the golden deer episode?", //Q.7
+        answers: {
+          english: "When Sita saw the beautiful golden deer, she requested Rama to capture it for her. This deer was actually Maricha in disguise, sent by Ravana to lure Rama away. Her desire, though innocent, led to Rama and Lakshmana leaving the ashram, giving Ravana the chance to abduct her. This episode demonstrates how fate used even a small wish to turn the course of events dramatically.",
+          hindi: "जब सीता ने सुंदर स्वर्ण मृग देखा, तो उन्होंने राम से उसे पकड़ने का अनुरोध किया। यह मृग वास्तव में मारीच था, जो रावण द्वारा भेजा गया था ताकि राम को दूर ले जाया जा सके। सीता की यह मासूम इच्छा राम और लक्ष्मण को आश्रम से दूर ले गई, जिससे रावण को उनका अपहरण करने का अवसर मिला। यह प्रसंग दर्शाता है कि भाग्य कैसे छोटी सी इच्छा से भी बड़ी घटनाएं घटित कराता है।",
+          gujarati: "જ્યારે સીતાએ સુંદર સોનાનું હરણ જોયું, ત્યારે તેણે રામને તેને પકડવા વિનંતી કરી. આ હરણ હકીકતમાં રાવણ દ્વારા મોકલાયેલો માળીચ હતો, જે રામને દૂર લલચાવવાનો પ્રયાસ કરતો હતો. સીતાની નિર્દોષ ઇચ્છાએ રામ અને લક્ષ્મણને આશ્રમથી દૂર ખેંચી લીધા, જેના કારણે રાવણને અપહરણ માટે મોકો મળ્યો. આ ઘટના દર્શાવે છે કે ભાગ્ય કેવી રીતે નાની ઈચ્છાથી પણ મોટી ઘટના સર્જી શકે છે.",
+          sanskrit: "सीतया सुवर्णमृगं दृष्ट्वा, सा रामं तं आनयितुं प्रार्थयत्। सः मृगः वस्तुतः मारीचः आसीत्, यः रावणेन प्रेषितः आसीत् रामं दूरं नेतुं। तस्या निर्दोषं कामनया रामलक्ष्मणौ आश्रमात् निष्क्रान्तौ, रावणाय अपहरणाय अवसरः प्राप्तः। एषः प्रसङ्गः दर्शयति यः भाग्यं लघुकामनां अपि महतीं घटनां कर्तुं शक्नोति।"
+        }
+      },
+      {
+        question: "How did Sita maintain her moral strength while surrounded by rakshasis in Ashoka Vatika?", //Q.8
+        answers: {
+          english: "Even though Sita was surrounded by rakshasis who mocked and threatened her, she remained calm and steadfast. She recited Rama’s name and meditated upon his virtues. Her faith in Rama’s arrival and her unshakeable adherence to dharma gave her inner strength. She did not succumb to fear or despair and continued to uphold her dignity. Her patience and purity became legendary.",
+          hindi: "हालांकि सीता राक्षसियों से घिरी हुई थीं जो उनका उपहास करतीं और डराती थीं, फिर भी वह शांत और अडिग रहीं। उन्होंने राम का नाम लिया और उनके गुणों का ध्यान किया। राम के आगमन में उनका विश्वास और धर्म के प्रति अडिगता ने उन्हें आंतरिक बल प्रदान किया। उन्होंने भय या निराशा को अपने ऊपर हावी नहीं होने दिया और अपनी गरिमा बनाए रखी। उनका धैर्य और पवित्रता कालजयी बन गई।",
+          gujarati: "જ્યારે સીતાને રાક્ષસીઓ ઘેરી હતી, અને તે મજાક ઉડાવતી અને ડરાવતી હતી, ત્યારે પણ તેણે શાંતિ અને સ્થિરતા જાળવી. તેણે રામનું નામ સ્મરણ કર્યું અને તેમના ગુણોને મનમાં ધારો. રામના આગમન પરનો વિશ્વાસ અને ધર્મ પ્રત્યેની અડગ ભક્તિએ તેને આંતરિક બળ આપ્યું. તેણે ભય કે નિરાશાને પોતાના પર હાવી થવા દીધું નહીં. તેનું ધૈર્ય અને પવિત્રતા અમર બની ગઈ.",
+          sanskrit: "सीता राक्षसीभिः परिवृता आसीत्, याः तां तर्जयन्ति स्म उपहसन्ति च। सा तथापि शान्ता, अचला च आसीत्। सा रामनाम सस्मार, तस्य गुणान् च चिन्तयामास। रामागमनं विषये विश्वासः, धर्मनिष्ठा च, तस्याः अन्तरबलं अभवत्। सा न कदापि भयेन वा विषादेन वा बाधिता। तस्या धैर्यं पवित्रताऽपि अमरत्वं प्राप्तवन्तः।"
+        }
+      },
+      {
+        question: "Why did Rama ask Sita to undergo a second test of purity after their return to Ayodhya?", //Q.9
+        answers: {
+          english: "After Rama and Sita returned to Ayodhya and were crowned, doubts arose among the people about Sita’s chastity due to her stay in Lanka. Though Rama personally trusted her, he felt obligated as a king to uphold the reputation of the throne. To satisfy the subjects and preserve royal honor, he asked Sita to undergo another trial. This act deeply pained Sita, leading to her eventual departure.",
+          hindi: "राम और सीता के अयोध्या लौटने और राज्याभिषेक के बाद, लंका में सीता के निवास को लेकर जनता में शंका उत्पन्न हुई। यद्यपि राम व्यक्तिगत रूप से उन पर विश्वास करते थे, उन्होंने राजा के रूप में राजसिंहासन की प्रतिष्ठा बनाए रखने का दायित्व निभाया। प्रजा की संतुष्टि और राज्य की मर्यादा के लिए उन्होंने सीता से पुनः परीक्षा देने का अनुरोध किया। यह निर्णय सीता के लिए अत्यंत पीड़ादायक था और उनके अंततः त्याग का कारण बना।",
+          gujarati: "રામ અને સીતાના અયોધ્યામાં પાછા ફરીને રાજ્યાભિષેક પછી, લંકામાં સીતાના નિવાસ વિશે જનતામાં સંશય ઊભો થયો. રામ વ્યક્તિગત રીતે તેની પવિત્રતામાં વિશ્વાસ ધરાવતા હતા, પરંતુ રાજા તરીકે ગાદીની પ્રતિષ્ઠા જાળવવી તેમની ફરજ હતી. જનતા અને રાજધર્મની સંતોષ માટે, તેમણે સીતાને બીજી વખત પવિત્રતાની કસોટી માંગી. આ નિર્ણય સીતાને બહુ દુઃખદ હતો અને એ તેના વીરમણનું કારણ બન્યું.",
+          sanskrit: "रामः सीतया सह अयोध्यां प्रत्यागत्य राज्याभिषिक्तौ जातौ। जनाः लङ्कायां तस्याः वासं दृष्ट्वा तस्या पावनत्वे संशयं अकुर्वन्। रामः स्वयम् तस्या विषये विश्वासं आसीत्, किन्तु राजा इव राज्यगौरवं रक्षितुम् कर्तव्यं मेने। प्रजायाः सन्तोषाय, पुनः परीक्षणं सीतायाः अचिन्तयत्। एषः निर्णयः सीतायै दुःखदः आसीत्, यः तस्या परित्यागस्य कारणं जातम्।"
+        }
+      },
+      {
+        question: "How did Sita respond to her final exile and life in Valmiki’s ashram?", //Q.10
+        answers: {
+          english: "After being exiled by Rama, Sita took refuge in Sage Valmiki’s ashram, where she lived a life of simplicity and devotion. She gave birth to Lava and Kusha and raised them with love and values. Sita never complained or held bitterness. She remained composed and devoted to dharma. Her life in the ashram reflects her strength and independence as a woman who chose dignity over royal comfort.",
+          hindi: "राम द्वारा त्यागे जाने के बाद सीता ने महर्षि वाल्मीकि के आश्रम में शरण ली, जहाँ उन्होंने सादगी और भक्ति का जीवन जिया। उन्होंने लव और कुश को जन्म दिया और उन्हें प्रेम और संस्कारों के साथ पाला। सीता ने कभी शिकायत नहीं की और न ही कोई कटुता रखी। वह शांत और धर्मपरायण बनी रहीं। उनका आश्रम में जीवन उनके साहस और आत्मनिर्भरता का प्रतीक है, जहाँ उन्होंने राजवैभव के स्थान पर गरिमा को चुना।",
+          gujarati: "રામ દ્વારા ત્યજાય પછી સીતાએ ઋષિ વાલ્મીકિના આશ્રમમાં આશરો લીધો, જ્યાં તેણે સદાચારી અને ભક્તિભર્યું જીવન જીવ્યું. તેણે લવ અને કુશને જન્મ આપ્યો અને તેમને પ્રેમ અને સંસ્કારોથી ઉછેર્યા. સીતાએ કદી ફરિયાદ કરી નહિ કે કોઇ તિકરસ રાખી નહિ. તે શાંત અને ધર્મનિષ્ઠ રહી. આશ્રમમાં તેનો જીવન તેની હિંમત અને આત્મનિર્ભરતાનું પ્રતિબિંબ છે, જેમાં તેણે શાહી જીવન કરતાં આત્મગૌરવ પસંદ કર્યું.",
+          sanskrit: "रामेण परित्यक्तं सीता महर्षेः वाल्मिकेः आश्रमे आश्रयं प्राप। सा तत्र साद्गुण्येन भक्त्या च जीवनं यापयत्। सा लवकुशयोः जननी जात्वा तान् स्नेहेन संस्कारेण च पालयामास। सीता कदापि न रुष्टा, न चापि विषण्णा। सा शान्ता धर्मनिष्ठा च आसीत्। आश्रमे तस्या जीवनं तस्या साहसम् आत्मनिर्भरत्वं च प्रतिपादयति, या राजवैभवस्य अपेक्षया आत्मगौरवं अवृणोत्।"
+        }
+      },
+      {
+        question: "What does Sita's character teach about the ideals of womanhood in the Ramayana?", //Q.11
+        answers: {
+          english: "Sita embodies the highest ideals of womanhood—devotion, courage, purity, and dignity. She chose to accompany Rama in exile, endured hardships, and upheld her moral values even under pressure. Her unwavering faith, self-respect, and grace in suffering inspire women to balance love with strength. Sita is not just submissive but strong-willed, showing that true womanhood includes both gentleness and inner power.",
+          hindi: "सीता स्त्रीत्व के उच्चतम आदर्शों की प्रतीक हैं—समर्पण, साहस, पवित्रता और गरिमा। उन्होंने राम के साथ वनवास चुना, कष्ट सहे और कठिन परिस्थितियों में भी अपने नैतिक मूल्यों को बनाए रखा। उनका अडिग विश्वास, आत्म-सम्मान और पीड़ा में भी सौम्यता, स्त्रियों को प्रेम और शक्ति के संतुलन का संदेश देती है। सीता केवल विनम्र नहीं थीं, बल्कि दृढ़ इच्छाशक्ति की धनी थीं, जो दिखाता है कि सच्चा स्त्रीत्व कोमलता और आंतरिक शक्ति दोनों का मेल है।",
+          gujarati: "સિતા સ્ત્રિત્વના શ્રેષ્ઠ આદર્શોની પ્રતિમૂર્તિ છે—સમર્પણ, હિંમત, પવિત્રતા અને ગૌરવ. તેણે રામ સાથે વનમાં જવાનું પસંદ કર્યું, દુઃખ સહન કર્યું અને મુશ્કેલ પરિસ્થિતિઓમાં પણ પોતાની નૈતિકતા જાળવી રાખી. તેમનો અડગ વિશ્વાસ, આત્મસન્માન અને દુઃખમાં પણ શાંતિ, સ્ત્રીઓને પ્રેમ અને શક્તિ વચ્ચે સંતુલન રાખવાનો પાઠ આપે છે. સિતા માત્ર નમ્ર નહોતી, પણ દૃઢ સંકલ્પવાળી હતી, જે બતાવે છે કે સાચું સ્ત્રિત્વ નમ્રતા અને આંતરિક બળ બંનેનું સમન્વય છે.",
+          sanskrit: "सीता स्त्रीत्वस्य उत्तमं स्वरूपं बिभर्ति—समर्पणं, साहसम्, पावनत्वं, गौरवं च। सा रामं अन्वगच्छत् वनवासे, क्लेशं सहनं च अकरोत्, नैतिकमूल्यानि च अविचलितानि स्थापयामास। तस्या अचलश्रद्धा, आत्मगौरवः, दुःखे अपि सौम्यता च स्त्रीणां कृते प्रेमशक्त्योः समन्वयं दर्शयन्ति। सा केवलं नम्रता न, अपि तु दृढसंकल्पशालिनी अपि आसीत्, यत् दर्शयति यत् स्त्रीत्वं सौम्यत्वं च अन्तर्बलञ्च यथायोगं सम्मिलन्ति।"
+        }
+      },
+      {
+        question: "What does Sita’s agni pariksha symbolize in the Valmiki Ramayana?", //Q.12
+        answers: {
+          english: "Sita's agni pariksha, or trial by fire, symbolizes her absolute purity and truthfulness. After being rescued from Lanka, she proved her chastity by entering the fire, which did not harm her. This event was not a punishment but a divine affirmation of her virtue. Agni himself returned her to Rama, declaring her untouched. The episode also reflects the societal expectations from women and the burden of proof they bore.",
+          hindi: "सीता की अग्नि परीक्षा उनके पूर्ण पवित्रता और सत्यता की प्रतीक है। लंका से उद्धार के बाद, उन्होंने अग्नि में प्रवेश कर अपनी शुद्धता सिद्ध की, और अग्नि ने उन्हें अक्षत रूप में राम को लौटाया। यह परीक्षा दंड नहीं थी, बल्कि उनके चरित्र की दिव्य पुष्टि थी। अग्निदेव ने स्वयं उन्हें निर्दोष घोषित किया। यह प्रसंग समाज की महिलाओं से अपेक्षाओं और उनके ऊपर डाले गए प्रमाण के भार को भी दर्शाता है।",
+          gujarati: "સીતાની અગ્નિ પરીક્ષા એ તેમની સંપૂર્ણ પવિત્રતા અને સચ્ચાઈનું પ્રતીક છે. લંકાથી મુક્તિ પછી તેણે અગ્નિમાં પ્રવેશ કરીને પોતાની પવિત્રતા સાબિત કરી, અને અગ્નિદેવે તેમને અખંડ રૂપે રામને પરત આપ્યા. આ કસોટી દંડ નહોતી, પરંતુ તેમના શીલની દિવ્ય પુષ્ટિ હતી. અગ્નિદેવે પોતે તેમને નિર્દોષ જાહેર કર્યા. આ પ્રસંગ મહિલાઓ પર સમાજની અપેક્ષાઓ અને સાબિતી આપવાની ફરજને પણ દર્શાવે છે.",
+          sanskrit: "सीतायाः अग्निपरीक्षा तस्याः पूर्णपावनत्वं सत्यं च प्रतीकं अस्ति। लङ्कायाः उद्धारणं अनन्तरं, सा अग्नौ प्रविश्य तस्याः शुद्धिं सिध्दयामास। अग्निः तां रामाय स्वयम् अयच्छत्। एषा परीक्षा दण्डः न, किन्तु दिव्यं प्रमाणं आसीत् तस्याः गुणस्य। अग्निदेवः तां अकल्पितां पावनां च घोषितवान्। अयं प्रसङ्गः स्त्रीषु समाजस्य अपेक्षां ताः च प्रमाणीकर्तुं बाध्यता च दर्शयति।"
+        }
+      },
+      {
+        question: "How did Sita's devotion influence Hanuman when he met her in Ashoka Vatika?", //Q.13
+        answers: {
+          english: "When Hanuman met Sita in Ashoka Vatika, her unwavering devotion to Rama moved him deeply. Despite immense suffering, Sita remained composed and faithful. Her love and strength inspired Hanuman, giving him deeper resolve to serve Rama and rescue her. Her words of wisdom and patience reflected her spiritual strength, and Hanuman recognized her as the embodiment of dharma and divine feminine grace.",
+          hindi: "जब हनुमान ने अशोक वाटिका में सीता से भेंट की, तो उनकी अडिग भक्ति ने उन्हें गहराई से प्रभावित किया। अत्यधिक कष्टों के बावजूद सीता शांत और निष्ठावान रहीं। उनका प्रेम और साहस हनुमान के लिए प्रेरणा बना, जिसने उन्हें राम की सेवा और सीता की रक्षा में दृढ़ संकल्प दिया। उनके वचनों में संयम और ज्ञान था, जिससे हनुमान ने उन्हें धर्म और दिव्य स्त्रीत्व की मूर्ति माना।",
+          gujarati: "જ્યારે હનુમાને અશોક વાટિકા ખાતે સીતાની મુલાકાત લીધી, ત્યારે તેમની અડગ ભક્તિએ હનુમાનને ખૂબ સ્પર્શ્યા. ભારે દુઃખ હોવા છતાં, સીતાએ શાંતિ અને વિશ્વાસ જાળવ્યો. તેમનો પ્રેમ અને શક્તિ હનુમાન માટે પ્રેરણારૂપ બન્યા, જેને રામસેવા અને સીતાના રક્ષણ માટે વધુ સંકલ્પ આપ્યો. તેમના વચનોમાં ધૈર્ય અને જ્ઞાન હતું, જેનાથી હનુમાને તેમને ધર્મ અને દિવ્ય સ્ત્રિત્વનું પ્રતીક ગણાવ્યા.",
+          sanskrit: "हनूमता अशोकवाटिकायां सीतां दृष्ट्वा, तस्या अचलभक्तिः तं गाढं स्पृशति स्म। महतीं पीडां अपि सहित्वा, सा शान्ता धर्मनिष्ठा च आसीत्। तस्या प्रेम साहसं च हनूमतः प्रेरणां जातम्, येन सः रामसेवायां सीतारक्षणे च दृढः अभवत्। तस्या वचसि संयमः ज्ञानं च आसीत्, हनूमान् ताम् धर्मस्य स्त्रीशक्तेः मूर्तिमिव अवलोकयत्।"
+        }
+      },
+      {
+        question: "Why did Sita refuse to return to Rama after proving her purity a second time?", //Q.14
+        answers: {
+          english: "After her sons were reunited with Rama and she proved her purity again before all, Sita refused to return. She had endured much humiliation and emotional pain. Instead of rejoining the royal life, she chose to seek final refuge in Mother Earth. This act was not of anger but of dignity and liberation. It symbolized her choice to end the cycle of trials and reclaim peace beyond the material world.",
+          hindi: "अपने पुत्रों के राम से मिलने और अपनी पुनः शुद्धता सिद्ध करने के बाद भी, सीता ने राम के साथ लौटने से इनकार कर दिया। उन्होंने बहुत अपमान और मानसिक पीड़ा सहन की थी। राजसी जीवन में लौटने के बजाय, उन्होंने धरती माता की शरण ली। यह निर्णय क्रोध नहीं, बल्कि गरिमा और मुक्ति का प्रतीक था। उन्होंने परीक्षाओं के चक्र को समाप्त कर आत्मिक शांति को अपनाया।",
+          gujarati: "પુત્રો અને રામ વચ્ચે મિલન અને પોતાની પવિત્રતાની પુષ્ટિ થયા પછી પણ, સીતાએ રામ સાથે પાછા જવાનું અસ્વીકાર્યું. તેણે ઘણો અપમાન અને માનસિક દુઃખ સહન કર્યું હતું. તેણે રાજકીય જીવનમાં પાછા ફરવાને બદલે ધરતી માતાની શરણ લેવાનું પસંદ કર્યું. આ નિર્ણય રોષનો નહીં પરંતુ ગૌરવ અને મુક્તિનો સંકેત હતો. તે પરીક્ષાઓના ચક્રથી બહાર નીકળી આત્મિક શાંતિ તરફ વળી.",
+          sanskrit: "सीता, पुत्रयोः रामसमीपगमनं च स्वपावनत्वस्य पुनः साक्षात्कारं च कृत्वा अपि, रामं न अन्वगच्छत्। सा बहु अपमानं मानसिकं दुःखं च अनुभूयत्। राजकीयं जीवनं परित्यज्य, सा भूमिमातरं शरणं प्रार्थयत्। एषः निर्णयः क्रोधस्य न, किन्तु गौरवस्य मोक्षस्य च प्रतीकः आसीत्। सा परीक्षाणां चक्रं समाप्त्वा आत्मिकं शमं इच्छति स्म।"
+        }
+      },
+      {
+        question: "How does Sita’s return to the Earth represent her ultimate liberation?", //Q.15
+        answers: {
+          english: "Sita’s return to Mother Earth was a powerful act of liberation. She was born from the Earth and chose to return to it, free from all worldly bonds. This act transcends suffering, showing that divine souls are beyond societal judgment. By merging with Earth, Sita reclaimed her eternal purity and peace. It was a divine conclusion to her journey, one that symbolizes freedom, dignity, and spiritual fulfillment.",
+          hindi: "सीता का धरती में लौट जाना उनके अंतिम मोक्ष का प्रतीक है। वे धरती से उत्पन्न हुई थीं और वहीं लौट गईं, सभी सांसारिक बंधनों से मुक्त होकर। यह कार्य कष्टों से परे है और दर्शाता है कि दिव्य आत्माएं सामाजिक न्याय के परे होती हैं। धरती में विलीन होकर सीता ने अपनी शाश्वत पवित्रता और शांति को पुनः प्राप्त किया। यह उनकी यात्रा का दिव्य समापन था, जिसमें स्वतंत्रता, गरिमा और आत्मिक पूर्णता झलकती है।",
+          gujarati: "સીતાનું ધરતીમાં વિલીન થવું તેમનો અંતિમ મુક્તિનો સંકેત છે. તેઓ ધરતીમાંથી જન્મી હતી અને વિશ્વના બંધનોમાંથી મુક્ત થઈ ફરી તેમા પાછા ગઈ. આ પ્રવૃત્તિ દુઃખોથી પર છે અને દર્શાવે છે કે દિવ્ય આત્માઓ સમાજના ન્યાયથી ઉપર હોય છે. ધરતીમાં એકરૂપ થઈ સીતાએ પોતાની નિત્ય પવિત્રતા અને શાંતિ પુનઃ મેળવી. આ તેમની યાત્રાનું દિવ્ય પરિપૂર્ણતા દર્શાવતું સમાપન હતું.",
+          sanskrit: "सीताया भूमौ लीनता तस्या परमो मोक्षः इति गण्यते। सा भूमेः उत्पन्ना भूत्वा पुनः तत्र एव लौकिकबंधनात् मुक्त्वा प्रतिनिवृत्ता। एषः कर्म दुःखातीतः, दर्शयति च यत् दिव्यात्मनः सामाजिकन्यायात् परे भवन्ति। भूमौ लीयमाना सा नित्यं पावनत्वं शान्तिं च पुनः प्राप्तवती। एषः तस्याः यात्रायाः दिव्यं समापनं आसीत्, स्वातंत्र्यं गौरवं आत्मसम्पूर्णतां च सूचयन्।"
+        }
+      },
+      {
+        question: "What role did Sita play in raising Lava and Kusha in Valmiki’s ashram?", //Q.16
+        answers: {
+          english: "After being abandoned by Rama, Sita took refuge in Sage Valmiki’s ashram, where she raised Lava and Kusha with love, discipline, and moral guidance. Though she lived a secluded life, she ensured the twins received knowledge of the Ramayana, archery, and dharma. Sita played both mother and teacher, nurturing them into virtuous warriors. Her silent strength and devotion deeply shaped their character and destiny.",
+          hindi: "राम द्वारा त्याग दिए जाने के बाद, सीता ने वाल्मीकि ऋषि के आश्रम में शरण ली और वहीं लव-कुश का पालन-पोषण किया। उन्होंने बच्चों को प्रेम, अनुशासन और धर्म की शिक्षा दी। यद्यपि वह एकांत जीवन जी रही थीं, फिर भी उन्होंने सुनिश्चित किया कि दोनों को रामायण, धनुर्विद्या और धर्म का ज्ञान मिले। सीता ने माता और गुरु दोनों की भूमिका निभाई, जिससे लव-कुश वीर और धर्मनिष्ठ बने।",
+          gujarati: "રામ દ્વારા ત્યજાઈ ગયા પછી, સીતાએ વાલ્મીકી ઋષિના આશ્રમમાં શરણ લીધી અને ત્યાં લવ અને કુશનો ઉછેર કર્યો. તેણે પ્રેમ, શિસ્ત અને ધર્મની ભણતર આપી. એકાંત જીવન હોવા છતાં, તેણે ખાતરી કરી કે બંનેએ રામાયણ, ધનુરવિદ્યા અને ધર્મનું જ્ઞાન મેળવે. સીતાએ માતા અને ગુરુ બંનેની ભૂમિકા ભજવી અને તેમને નૈતિક યોદ્ધાઓ તરીકે ઘડ્યા.",
+          sanskrit: "रामेण परित्यक्तं प्राप्तवत्याः सीतायाः वाल्मीक्याश्रमे शरणं प्राप्तम्। तत्र सा लवकुशयोः पालनं स्नेहेन, अनुशासनेन, धर्मोपदेशेन च अकरोत्। एकाकिन्यां जीवने अपि, सा रामायणं, धनुर्विद्यां, धर्मज्ञानं च ताभ्यां अवापयत्। सीता माता गुरुः च अभवत्, तयोः चरित्रे धर्मनिष्ठा च दृढा बभूव।"
+        }
+      },
+      {
+        question: "How did Sita's exile shape her spiritual journey?", //Q.17
+        answers: {
+          english: "Sita's exile—first in the forest and later in Valmiki’s ashram—tested and deepened her spiritual strength. Through suffering, she detached from worldly identity and embraced a life of inner peace and reflection. Her trials led her to spiritual awakening, where she chose truth and dignity over acceptance. Her journey from a queen to a sage-like mother symbolizes transformation through endurance and divine purpose.",
+          hindi: "सीता का वनवास—पहले राम के साथ और फिर अकेले—उनकी आध्यात्मिक यात्रा को गहरा बनाता है। पीड़ा के माध्यम से उन्होंने सांसारिक पहचान से अलग होकर आत्मशांति और चिंतन का मार्ग अपनाया। उन्होंने समाज की स्वीकृति के बजाय सत्य और गरिमा को चुना। रानी से ऋषिकुल की माता बनने तक की उनकी यात्रा, सहनशीलता और दिव्य उद्देश्य से परिवर्तन की मिसाल है।",
+          gujarati: "સીતાનું વનવાસ—પ્રથમ રામ સાથે અને પછી એકલી—એ તેમની આધ્યાત્મિક યાત્રાને ઊંડું બનાવે છે. દુઃખ દ્વારા તેમણે જગતની ઓળખથી વિમુખ થઈને આંતરિક શાંતિ અને ધ્યાનનો માર્ગ અપનાવ્યો. તેમણે સામાજિક સ્વીકૃતિ કરતાં સત્ય અને ગૌરવ પસંદ કર્યા. રાણીથી ઋષિઆશ્રમની માતા બનવાનો તેમનો પ્રવાસ સહનશીલતા અને દિવ્ય હેતુથી થયેલા રૂપાંતરનું પ્રતિક છે.",
+          sanskrit: "सीताया वनवासः—प्रथमं रामेन सह, पश्चात् एकाकिन्या—तस्याः आध्यात्मिकजीवनं गम्भीरं कृतवान्। दुःखेन सा सांसारिकस्वरूपात् विरक्त्वा आत्मशान्तिं ध्यानं च अङ्गीकृतवती। समाजस्य स्वीकृतिं न स्वीचक्रे, किन्तु सत्यं गौरवं च अवरोधयत्। राज्ञ्याः ऋषिमातृरूपेण परिवर्तनं तस्या सहनशीलता दिव्यलक्ष्यं च सूचयति।"
+        }
+      },
+      {
+        question: "In what ways did Sita show resilience during her captivity in Lanka?", //Q.18
+        answers: {
+          english: "During her captivity in Lanka, Sita endured immense psychological pressure and temptation. Despite Ravan’s constant threats and offers, she never wavered in her loyalty to Rama. She sat under the Ashoka tree, fasting and praying, with unbreakable hope and strength. Her calm defiance and refusal to compromise symbolized spiritual resilience and dignity in the face of evil. She became a beacon of inner strength.",
+          hindi: "लंका में बंदी रहने के दौरान सीता ने मानसिक यातनाओं और प्रलोभनों का डटकर सामना किया। रावण के बार-बार के धमकियों और प्रस्तावों के बावजूद, वह राम के प्रति निष्ठावान रहीं। अशोकवाटिका में उन्होंने उपवास और प्रार्थना के साथ समय बिताया। उनकी शांत परंतु दृढ़ अस्वीकृति आध्यात्मिक दृढ़ता और आत्मगौरव का प्रतीक बन गई। वे आंतरिक शक्ति की प्रेरणा बनीं।",
+          gujarati: "લંકામાં બંધીની સ્થિતિમાં સીતાએ ભારેલી માનસિક યાતનાઓ અને લાલચનો સામનો કર્યો. રાવણના અનેક ધમકીઓ અને પ્રસ્તાવો છતાં, તેમણે રામ પ્રતિ નમ્રતા અને વિશ્વાસ જાળવી રાખ્યો. તેમણે અશોકવાટિકા હેઠળ ઉપવાસ અને પ્રાર્થના કરી. તેમનો શાંત પરંતુ દૃઢ ઇનકાર આધ્યાત્મિક દ્રઢતા અને આત્મગૌરવનું પ્રતીક બની ગયો. તેઓ આંતરિક શક્તિનું ચિહ્ન બની.",
+          sanskrit: "लंकायां बन्धनकाले सीतया मनोव्यथाः, प्रलोभनानि च सहेतुः दृढतया अङ्गीकृता। रावणस्य नाना प्रस्तावान् धमकनांश्च न सा कदाचित् स्वीकृतवती। अशोकवाटिकायां सा उपवासनं जपं च कृत्वा स्थितवती। तस्याः निश्चलनिषेधः आध्यात्मिकदृढतायाः गौरवस्य च चिह्नम् अभवत्। सा आन्तरिकबलस्य दीपः अभवत्।"
+        }
+      },
+      {
+        question: "How did Sita's relationship with Rama reflect both love and conflict?", //Q.19
+        answers: {
+          english: "Sita and Rama shared a deep bond of love rooted in dharma, but their relationship also faced intense conflict, especially regarding trust and societal expectations. Rama’s decision to abandon her due to public opinion hurt Sita deeply, yet she did not retaliate. Their bond remained sacred but was strained by duty. This duality shows that even divine love can face trials, and forgiveness is its highest expression.",
+          hindi: "सीता और राम का संबंध गहन प्रेम और धर्म पर आधारित था, लेकिन उसमें संघर्ष भी था—विशेषकर विश्वास और सामाजिक अपेक्षाओं को लेकर। राम द्वारा लोकापवाद के कारण सीता का त्याग, उनके लिए गहरा आघात था, फिर भी उन्होंने प्रतिशोध नहीं लिया। उनका प्रेम पवित्र बना रहा, भले ही कर्तव्य के कारण संबंध में खिंचाव आया। यह द्वंद्व दिखाता है कि दिव्य प्रेम भी परीक्षा से गुजरता है।",
+          gujarati: "સીતાનું અને રામનું સંબંધ ધર્મ અને પ્રેમ પર આધારિત હતો, પરંતુ તેમાં ટકરાવ પણ હતો—વિશેષ કરીને વિશ્વાસ અને સામાજિક અપેક્ષાઓ અંગે. રામે લોકની નિંદાને કારણે સીતાને ત્યજવી પડી, જે તેમને ખૂબ દુઃખદાયક લાગ્યું, છતાં તેમણે વિવાદ ન કર્યો. તેમનું પ્રેમ પવિત્ર રહ્યો, જો કે સંબંધમાં ફરજને કારણે તણાવ થયો. આ દ્વંદ્વ બતાવે છે કે દિવ્ય પ્રેમ પણ કસોટીમાંથી પસાર થાય છે.",
+          sanskrit: "सीतारामयोः सम्बन्धः धर्मे प्रेम्णि च आधारितः आसीत्, परं तत्र द्वन्द्वमपि आसीत्—विशेषतः विश्वासे समाजस्य अपेक्षासु च। रामः लोकापवादात् सीतां परित्यक्तवान्, यः तस्याः कृते गम्भीरं दुःखं जनितवान्। सापि प्रतिकारं न अकरोत्। तयोः प्रेम पावनं आसीत्, यद्यपि कर्तव्यतः सम्बन्धे तनावः अभवत्। एषः द्वन्द्वः दर्शयति यत् दिव्यः प्रेम अपि परीक्षां गच्छति।"
+        }
+      },
+      {
+        question: "What legacy does Sita leave behind for future generations?", //Q.20
+        answers: {
+          english: "Sita leaves behind a legacy of strength in silence, unwavering virtue, and grace under suffering. She teaches future generations to uphold dignity, choose righteousness over comfort, and remain true to one's values. Her story is not just of devotion, but of inner power, resilience, and self-respect. Sita becomes an eternal symbol of the divine feminine, inspiring strength blended with compassion.",
+          hindi: "सीता अपने पीछे मौन में शक्ति, अडिग सदाचार और दुःख में गरिमा की विरासत छोड़ती हैं। वे आने वाली पीढ़ियों को सिखाती हैं कि सम्मान कैसे बनाए रखें, धर्म को सुविधा पर कैसे प्राथमिकता दें, और अपने मूल्यों के प्रति सच्चे कैसे रहें। उनका जीवन केवल भक्ति का नहीं, बल्कि आंतरिक शक्ति, सहनशीलता और आत्म-सम्मान का प्रतीक है। वे दिव्य स्त्रीत्व की चिरस्थायी मूर्ति बन जाती हैं।",
+          gujarati: "સીતા પોતાના પાછળ મૌનમાં શક્તિ, અડગ નૈતિકતા અને દુઃખમાં ગૌરવની વારસાગાથા છોડે છે. તે ભાવિ પેઢીઓને શીખવે છે કે ઇજ્જત કઈ રીતે જાળવી રાખવી, સાચો માર્ગ કેવી રીતે પસંદ કરવો અને પોતાના મૂલ્યો માટે સાચા કેવી રીતે રહેવું. તેમનું જીવન માત્ર ભક્તિ નથી, પણ આંતરિક શક્તિ, સહનશીલતા અને આત્મસન્માનનું પ્રતીક છે. તેઓ દિવ્ય સ્ત્રિત્વનું શાશ્વત ચિહ્ન બની જાય છે.",
+          sanskrit: "सीता मौने शक्तेः, अचलसदाचारस्य, दुःखे गौरवस्य च धरोहरं अनुग्रहेति। सा भाविनः पीढीनां शिक्षां ददाति—गौरवं कथं रक्ष्यते, धर्मः कथं सुखात् पूर्वं स्वीक्रियते, स्वमूल्यानां प्रति कथं निष्ठा भवेत्। तस्या जीवनं केवलं भक्तेः न, किन्तु अन्तर्बलस्य, सहनशीलतायाः, आत्मगौरवस्य च प्रतिरूपं अस्ति। सा दिव्यस्त्रीत्वस्य नित्यं चिह्नं भूत्वा स्थिता।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

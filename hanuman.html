@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Hanuman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Hanuman</h2>
+      <p>
+        Hanuman is a symbol of devotion, strength, and wisdom. As Lord Rama's most faithful devotee, he plays a key role in searching for Sita, battling evil, and upholding dharma with unwavering loyalty and courage.   </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "What was Hanuman’s role in helping Sugriva regain his kingdom?", //Q.1
+        answers: {
+          english: "Hanuman played a pivotal role in helping Sugriva regain his kingdom from his brother Vali. Disguised as a Brahmin, Hanuman first approached Rama and Lakshmana and brought them to Sugriva. He then facilitated the friendship pact between them. After understanding Rama’s mission, Hanuman inspired Sugriva to trust Rama. Later, he witnessed Rama slaying Vali, which enabled Sugriva to reclaim Kishkindha. Hanuman’s wisdom and diplomacy were crucial throughout this alliance.",
+          hindi: "हनुमान ने सुग्रीव को उसका राज्य पुनः प्राप्त करने में महत्वपूर्ण भूमिका निभाई। ब्राह्मण के रूप में वेश बदलकर उन्होंने पहले राम और लक्ष्मण से संपर्क किया और उन्हें सुग्रीव के पास लाया। उन्होंने राम और सुग्रीव के बीच मैत्री संधि करवाई। राम के उद्देश्य को समझकर, हनुमान ने सुग्रीव को राम पर विश्वास दिलाया। बाद में, उन्होंने राम द्वारा वाली का वध होते देखा, जिससे सुग्रीव को किष्किंधा पुनः मिल गया। हनुमान की बुद्धिमत्ता और कूटनीति इस संधि में अत्यंत महत्वपूर्ण रही।",
+          gujarati: "હનુમાનએ સુગ્રીવને તેનું રાજ્ય પાછું મેળવવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. initially બ્રાહ્મણનો વેશ ધારણ કરીને તેણે પહેલા રામ અને લક્ષ્મણનો સંપર્ક કર્યો અને તેમને સુગ્રીવ સાથે મળાવ્યો. ત્યારબાદ તેણે રામ અને સુગ્રીવ વચ્ચે મિત્રતાનું બંધન કરાવ્યું. રામના ધ્યેયને સમજ્યા પછી, હનુમાનએ સુગ્રીવમાં રામ માટે વિશ્વાસ જગાવ્યો. અંતે, તેણે રામ દ્વારા વાલીના વધનો સાક્ષી બન્યો, જેના કારણે સુગ્રીવને કિશ્કિંધા મળ્યું. હનુમાનની ચતુરાઈ અને રાજનીતિમાં કુશળતા ખુબ ઉપયોગી રહી.",
+          sanskrit: "हनूमान् सुग्रीवस्य राज्यं पुनः प्राप्तुं मुख्यं कार्यं अकरोत्। सः ब्राह्मणरूपेण रामं लक्ष्मणं च दृष्ट्वा तान् सुग्रीवस्य समीपं निनाय। तयोः मध्ये मित्रभावं संस्थापयत्। रामस्य उद्देश्यं विज्ञाय, सः सुग्रीवम् अपि रामे विश्वासं कर्तुं प्रेरयत्। अनन्तरं, रामेण वालिनः वधं दृष्ट्वा, सुग्रीवः राज्यं पुनरप्राप्तवान्। हनूमतः बुद्धिः कूटनीतिश्च अतीव महत्वपूर्णे आस्ताम्।"
+        }
+      },
+      {
+        question: "How did Hanuman cross the ocean to reach Lanka?", //Q.2
+        answers: {
+          english: "To reach Lanka, Hanuman expanded his body to a colossal size and leaped across the ocean from Mahendra Hill. Along the journey, he encountered obstacles like Mainaka Mountain, Surasa the serpent, and the demoness Simhika. He cleverly overcame them all using strength, humility, and wit. His leap symbolized his devotion to Rama and his unwavering determination. This episode showcases his supernatural powers granted by birth and his yogic capabilities.",
+          hindi: "लंका पहुँचने के लिए हनुमान ने अपने शरीर को विशाल रूप में विस्तारित किया और महेन्द्र पर्वत से समुद्र पार की छलांग लगाई। इस यात्रा में उन्हें मैनाक पर्वत, सुरसा नामक नागिन और सिंहिका राक्षसी जैसी बाधाओं का सामना करना पड़ा। उन्होंने इन सभी को अपनी शक्ति, विनम्रता और चतुराई से पार किया। यह छलांग राम के प्रति उनकी भक्ति और अडिग निश्चय का प्रतीक थी। यह प्रसंग उनके जन्मजात शक्तियों और योगबल को दर्शाता है।",
+          gujarati: "લંકા પહોંચવા માટે હનુમાનએ પોતાનું શરીર વિશાળ બનાવ્યું અને મહેન્દ્ર પર્વત પરથી સમુદ્રની ઝંપલ મારી. માર્ગમાં તેણે મૈનિક પર્વત, સુરસા નાગિની અને સિંહિકા રાક્ષસી જેવી મુશ્કેલીઓનો સામનો કર્યો. તેણે બધી અવરોધોને શક્તિ, નમ્રતા અને ચતુરાઈથી પાર કરી. આ ઝંપલ હનુમાનની રામ માટેની ભક્તિ અને દ્રઢ નિશ્ચયનો પ્રતિક છે. આ ઘટના તેના જન્મજાત અને યોગ શક્તિઓનું પ્રતિનિધિત્વ કરે છે.",
+          sanskrit: "लंकां गन्तुं हनूमान् आत्मनः शरीरं महत् आकारेण विस्तारितवान्। महेन्द्रपर्वतात् सः सागरं प्लुतवान्। मार्गे सः मैनाकं पर्वतम्, सुरसां च नागिनीं, सिंहिकां च राक्षसीं अतीत्य गतवान्। सः शक्त्या, विनयेन, चातुर्येण च तान् विघ्नान् अपाकरोत्। एषः प्लवः तस्य रामे भक्तिं च दृढनिश्चयं च सूचयति। एषः प्रसङ्गः तस्य जन्मतः लब्धशक्तीनां योगशक्तेः च प्रकाशकः अस्ति।"
+        }
+      },
+      {
+        question: "What message did Hanuman deliver to Sita in Lanka?", //Q.3
+        answers: {
+          english: "When Hanuman found Sita in Ashoka Vatika, he respectfully introduced himself as Rama’s messenger. He narrated Rama’s grief, his alliance with Sugriva, and the ongoing search for her. He gave her Rama’s ring as proof of his authenticity. Hanuman reassured her that Rama would soon come to rescue her. His words revived her hope and determination. This meeting was emotional and deeply moving, reflecting Hanuman's devotion and sensitivity.",
+          hindi: "हनुमान जब अशोक वाटिका में सीता जी से मिले, तो उन्होंने स्वयं को राम का दूत बताते हुए आदरपूर्वक परिचय दिया। उन्होंने राम का दुःख, सुग्रीव से मैत्री और सीता की खोज की पूरी कथा सुनाई। उन्होंने सीता को राम की अंगूठी दी जिससे उनका सच्चा परिचय सिद्ध हुआ। हनुमान ने सीता को आश्वासन दिया कि राम शीघ्र ही उन्हें बचाने आएंगे। उनके वचनों से सीता को आशा और दृढ़ता प्राप्त हुई। यह मिलन अत्यंत भावनात्मक और मार्मिक था।",
+          gujarati: "હનુમાન જ્યારે અશોકવાટિકામાં સીતાજી સાથે મળ્યા ત્યારે તેમણે પોતાનું પરિચય રામના દૂત તરીકે વિનમ્રતાથી આપ્યો. તેમણે રામનો દુઃખ, સુગ્રીવ સાથેની મિત્રતા અને સીતાની શોધ વિશે જણાવ્યું. તેમણે સીતાને રામની વીંટી આપી, જેનાથી તેમનું સાચું પરિચય સાબિત થયું. હનુમાનએ તેમને આશ્વાસન આપ્યું કે રામ તેમને વહેલામાં વહેલી લઇ જશે. તેમના શબ્દોથી સીતામાં આશા અને ધૈર્ય ઊભું થયું. આ મુલાકાત અત્યંત ભાવુક અને સ્પર્શક હતી.",
+          sanskrit: "हनूमान् यदा अशोकवाटिकायां सीतां दृष्टवान्, तदा सः स्वं रामस्य दूतं इति ससम्मानं परिचयम् अकरोत्। तया रामस्य दुःखं, सुग्रीवेण सह मित्रत्वं, च सीतायाः अन्वेषणं च श्रुतम्। हनूमान् तस्या रामस्य मुद्रिकां प्रदत्तवान्, यया सः सत्यं स्वपरिचयं प्रदर्शितवान्। सः सीतां प्रति उक्तवान् यः रामः शीघ्रं आगमिष्यति। तेन तस्या आशा च धैर्यं च जागृतम्। एषा भेंट अत्यन्तं भावपूर्णा स्पर्शदायिनी च आसीत्।"
+        }
+      },
+      {
+        question: "Why did Hanuman burn Lanka, and what was the impact?", //Q.4
+        answers: {
+          english: "After Ravana ordered Hanuman's tail to be set on fire, Hanuman used it as a weapon. With his fiery tail, he leapt across the city and set buildings, homes, and towers ablaze. This act was a warning to Ravana and a sign of the might of Rama’s army. It caused chaos and fear in Lanka. Despite the destruction, Hanuman ensured Sita remained unharmed. His actions highlighted his strength, strategy, and loyalty to Rama.",
+          hindi: "रावण द्वारा हनुमान की पूँछ में आग लगाने के आदेश के बाद, हनुमान ने उसी को अस्त्र बना लिया। जलती पूँछ के साथ उन्होंने लंका नगर में छलांगें लगाकर भवनों, घरों और महलों को जला दिया। यह कार्य रावण के लिए एक चेतावनी और राम की सेना की शक्ति का प्रतीक था। इससे लंका में भय और हाहाकार फैल गया। उन्होंने यह ध्यान रखा कि सीता को कोई हानि न हो। यह घटना उनकी शक्ति, रणनीति और राम के प्रति निष्ठा को दर्शाती है।",
+          gujarati: "રાવણે હનુમાનની પૂંછમાં આગ લગાવવાનો આદેશ આપ્યા પછી, હનુમાનએ તેને શસ્ત્ર બનાવી દીધું. આગવાળી પૂંછ સાથે તેણે લંકાના ઘરો, મહેલો અને મકાનોને આગ લગાવી. આ પ્રવૃત્તિ રાવણ માટે ચેતવણી અને રામની સેના માટેનો સંકેત હતી. લંકામાં ભય અને અફરા-તફરી ફેલાઈ ગઈ. હનુમાનએ ખાતરી કરી કે સીતાને કોઈ નુકસાન ન થાય. આ ઘટના તેમની શક્તિ, યોજના અને રામ માટેની ભક્તિ દર્શાવે છે.",
+          sanskrit: "रावणेन हनूमतः पुच्छं दग्धुं आज्ञापितं, ततः हनूमान् तं अग्निप्रदीप्तं पुच्छं अस्त्ररूपेण उपयोजितवान्। सः नगरं प्लुत्वा गृहाणि, भवनानि, राजप्रासादांश्च अग्निना दग्धवान्। एषः कर्म रावणाय चेतावनीरामसेनायाश्च सामर्थ्यदर्शकं आसीत्। लङ्कायां भयम् अराजकता च व्याप्ते। सीतायाः रक्षणं सुनिश्चित्य हनूमान् कार्यं समाप्तवान्। एषा कथा तस्य पराक्रमं, योजनाशक्तिं, रामे भक्तिं च दर्शयति।"
+        }
+      },
+      {
+        question: "How did Hanuman show his humility after returning from Lanka?", //Q.5
+        answers: {
+          english: "Upon returning from Lanka, Hanuman humbly narrated his entire journey to Rama and others without arrogance. Though he had accomplished a great feat, he credited Rama’s grace and the blessings of elders for his success. He bowed to Jambavan, Sugriva, and Rama, showing deep reverence. Hanuman always considered himself a servant, never boasting of his powers. His humility made him even more revered among the Vanaras and Rama’s allies.",
+          hindi: "लंका से लौटकर हनुमान ने अपनी यात्रा का सम्पूर्ण वर्णन अत्यंत विनम्रता से किया। यद्यपि उन्होंने महान कार्य किया था, फिर भी उन्होंने इसका श्रेय राम की कृपा और बड़ों के आशीर्वाद को दिया। उन्होंने जांबवान, सुग्रीव और राम को नमन कर गहरी श्रद्धा दिखाई। हनुमान ने सदा स्वयं को सेवक माना और कभी अपनी शक्ति का घमंड नहीं किया। उनकी विनम्रता उन्हें वानरों और राम के अनुयायियों में अत्यधिक प्रिय बनाती है।",
+          gujarati: "લંકામાંથી પરત આવ્યા પછી હનુમાનએ પોતાની આખી યાત્રાનું વર્ણન ખુબ નમ્રતાથી કર્યું. ભલે તેમને મહાન કાર્ય કર્યું હતું, તેમ છતાં તેમણે સફળતાનું શ્રેય રામની કૃપા અને વડીલોના આશીર્વાદને આપ્યું. તેમણે જામ્બવાન, સુગ્રીવ અને રામને વંદન કરીને શ્રદ્ધા વ્યક્ત કરી. હનુમાનએ હંમેશા પોતાને એક દાસ રૂપે જોયા અને પોતાની શક્તિનું ગર્વ ક્યારેય ન કર્યું. તેમની નમ્રતા તેમને વાનરો અને રામના અનુયાયીઓમાં અત્યંત પ્યારા બનાવે છે.",
+          sanskrit: "लंकायाः प्रत्यागत्य हनूमान् समग्रं वृत्तान्तं विनयान्वितं कथितवान्। यद्यपि सः महत् कार्यं कृतवान्, तथापि तेन तस्य सिद्धेः श्रेयः रामस्य कृपायै ज्येष्ठानां च आशीर्वादाय दत्तम्। सः जाम्बवन्तं, सुग्रीवं, रामं च प्रणम्य श्रद्धां प्रदर्शितवान्। सः सदा आत्मनं सेवकं इति मन्यते, कदापि स्वबलस्य गर्वं न कुर्वन्। तस्य विनयः एव तं वानराणां रामभक्तानां च मध्ये अतीव प्रियं करोति।"
+        }
+      },
+      {
+        question: "Why did Hanuman allow himself to be captured in Lanka?", //Q.6
+        answers: {
+          english: "Hanuman allowed himself to be captured by Ravana’s soldiers after destroying Ashoka Vatika and confronting many Rakshasas. His intention was strategic—he wanted to meet Ravana face-to-face and assess his power and mindset. By doing so, he could deliver Rama’s message directly and evaluate Lanka’s internal defenses. Hanuman’s surrender was not a sign of weakness but a well-thought-out tactic to gain critical information for Rama’s upcoming war.",
+          hindi: "हनुमान ने अशोक वाटिका को नष्ट करने और कई राक्षसों से लड़ने के बाद जानबूझकर स्वयं को रावण की सेना द्वारा बंदी बनने दिया। इसका उद्देश्य रणनीतिक था—वे रावण से सीधे मिलना और उसकी शक्ति तथा सोच को परखना चाहते थे। उन्होंने यह भी चाहा कि राम का संदेश सीधे रावण तक पहुँचाया जाए। यह आत्मसमर्पण कमजोरी नहीं, बल्कि युद्ध के लिए महत्वपूर्ण जानकारी प्राप्त करने की एक युक्ति थी।",
+          gujarati: "હનુમાનએ અશોકવાટિકા નાશ કર્યા પછી અને અનેક રાક્ષસોનો સામનો કર્યા પછી પોતાને રાવણની સેના દ્વારા પકડાવાનું પસંદ કર્યું. આ તેમની રણનીતિક યોજના હતી—તે રાવણને સીધો મળવા અને તેની શક્તિ અને મનોભાવને સમજવા માંગતો હતો. હનુમાન ઈચ્છતો હતો કે રામનો સંદેશ રાવણ સુધી સીધો પહોંચે. તેનું પકડાવું ખામીને નહીં, પરંતુ આવનારા યુદ્ધ માટે જરૂરી માહિતી મેળવવાની યુક્તિ હતી.",
+          sanskrit: "हनूमान् अशोकवाटिकां विनाश्य अनेकान् राक्षसान् पराजित्य च स्वयमेव रावणस्य सैनिकैः गृहीतः। एषः कार्यं तेन युक्तिपूर्वकं कृतम्। सः रावणं साक्षात् दृष्टुं, तस्य शक्तिं च मनोभावं च परीक्षितुं इच्छति स्म। सः रामस्य संदेशं प्रत्यक्षं रावणं प्रति दातुम् अपि इच्छति स्म। आत्मनः बन्धनं दुर्बलतायाः चिन्हं न, अपितु युद्धपूर्व सूचना-संग्रहे उपायः आसीत्।"
+        }
+      },
+      {
+        question: "What was Hanuman’s reaction to Ravana’s arrogance?", //Q.7
+        answers: {
+          english: "When Hanuman delivered Rama’s message to Ravana, urging him to return Sita and avoid destruction, Ravana responded with scorn and pride. Hanuman remained composed, warning Ravana of the impending doom due to his ego. He declared Rama’s might and the inevitability of justice. Hanuman’s calm yet powerful words reflected his fearlessness and loyalty. Though surrounded by enemies, he stood firm, embodying dharma and truth.",
+          hindi: "हनुमान ने जब रावण को राम का संदेश दिया कि वह सीता को लौटाकर विनाश से बचे, तो रावण ने अहंकार से उसका उपहास किया। हनुमान शांत रहे, परंतु उन्होंने रावण को उसके घमंड से होने वाले विनाश की चेतावनी दी। उन्होंने राम की शक्ति और धर्म की विजय को स्पष्ट रूप से बताया। हनुमान के संयमित परंतु दृढ़ शब्दों में उनका साहस और निष्ठा झलकती थी। शत्रुओं से घिरे होने पर भी वे अडिग रहे।",
+          gujarati: "જ્યારે હનુમાનએ રાવણને રામનો સંદેશ આપ્યો કે સીતાને પાછી આપો અને વિનાશ ટાળો, ત્યારે રાવણે અહંકારથી તેનો અપમાન કર્યો. હનુમાન શાંત રહ્યા, પણ રાવણને તેના ઘમંડથી થનારા વિનાશ વિશે ચેતવણી આપી. તેણે રામની શક્તિ અને ધર્મના વિજયની ખાતરી આપી. હનુમાનના શાંત પણ મજબૂત શબ્દોથી તેમનો નિર્ભયપણો અને ભક્તિ જણાતી હતી. દુશ્મનો વચ્ચે હોવા છતાં તેઓ અડગ રહ્યા.",
+          sanskrit: "हनूमान् रावणं प्रति रामस्य संदेशं दत्तवान्—सीतायाः प्रत्यर्पणं कृत्वा विनाशं त्यज। किन्तु रावणः अहंकारेण तं अवमानितवान्। हनूमान् शान्तः आसीत्, परं सः रावणं तस्य अहंकारजनितं विनाशं प्रति चेतितवान्। रामस्य बलं धर्मस्य जयश्च तेन कथितौ। हनूमतः शान्तानि परंतु दृढानि वाक्यानि तस्य निर्भयत्वं भक्तिं च दर्शयन्ति। शत्रुभिः परिवृतोऽपि सः स्थिरः आसीत्।"
+        }
+      },
+      {
+        question: "How did Hanuman inspire the Vanara army before the war?", //Q.8
+        answers: {
+          english: "Before the war with Lanka, Hanuman played a motivational role among the Vanaras. He recounted his journey to Lanka and his interaction with Sita, boosting morale. His bravery in burning Lanka and standing up to Ravana ignited courage among his peers. He reassured them of Rama’s righteousness and victory. His words and presence strengthened the resolve of the army, making them ready for the great battle ahead.",
+          hindi: "लंका युद्ध से पूर्व हनुमान ने वानर सेना में उत्साह और विश्वास भरने का कार्य किया। उन्होंने लंका यात्रा और सीता से भेंट का वर्णन किया जिससे सैनिकों का मनोबल बढ़ा। लंका जलाने और रावण का सामना करने की उनकी वीरता से अन्य वानर भी प्रेरित हुए। उन्होंने राम की धर्मनिष्ठता और विजय का भरोसा दिलाया। उनके वचनों और उपस्थिति से पूरी सेना दृढ़ संकल्पित हुई।",
+          gujarati: "લંકા યુદ્ધ પહેલા હનુમાનએ વાનર સેના માટે ઉત્સાહ અને આત્મવિશ્વાસ જાગૃત કર્યો. તેણે લંકા યાત્રા અને સીતાજી સાથેની મુલાકાતનું વર્ણન કર્યું, જેનાથી વાનરોનું મનોબળ વધ્યું. લંકાને આગ લગાવવી અને રાવણનો સામનો કરવો—તેની બહાદુરીથી બીજા વાનરો પણ પ્રેરિત થયા. તેણે રામના ધર્મ અને વિજય પર વિશ્વાસ જગાવ્યો. તેના શબ્દો અને હાજરીએ આખી સેના તૈયાર કરી.",
+          sanskrit: "लंका युद्धात् पूर्वं हनूमान् वानरसेनायाम् उत्साहं श्रद्धां च जागरूकतवान्। सः लङ्कायात्रां, सीतया सह साक्षात्करणं च वर्णितवान्, येन सेनायाः आत्मविश्वासः वर्धितः। लङ्कादाहः रावणस्य प्रतिरोधः च तस्य वीर्यं सूचयन् अन्यवानरान् प्रेरितवान्। सः रामस्य धर्मनिष्ठां जयं च आश्वासितवान्। तस्य वचनैः, सन्निधिना च सेना युद्धाय सज्जा अभवत्।"
+        }
+      },
+      {
+        question: "What was Hanuman’s role in the war against Ravana?", //Q.9
+        answers: {
+          english: "During the war, Hanuman fought fiercely against the Rakshasa warriors. He killed many powerful demons like Akampana and Dhumraksha. When Lakshmana was grievously injured, Hanuman brought the Sanjeevani herb by lifting the entire mountain. He served as both warrior and healer. His speed, strength, and devotion made him an invaluable part of Rama’s forces. Hanuman was always at the front lines, embodying valor and divine energy.",
+          hindi: "युद्ध के समय हनुमान ने राक्षस योद्धाओं से वीरता से युद्ध किया। उन्होंने अकंपन और धूमराक्ष जैसे शक्तिशाली राक्षसों का वध किया। जब लक्ष्मण गंभीर रूप से घायल हो गए, तो हनुमान ने संजीवनी बूटी लाने हेतु पूरा पर्वत ही उठा लिया। वे योद्धा और चिकित्सक दोनों रूपों में कार्यरत थे। उनकी गति, बल और भक्ति ने उन्हें राम की सेना का अनमोल अंग बना दिया। वे सदैव अग्रिम पंक्ति में रहते थे।",
+          gujarati: "યુદ્ધ દરમિયાન હનુમાનએ રાક્ષસ યોદ્ધાઓ સામે બહાદુરીથી લડાઈ કરી. તેણે અકંપન અને ધૂમરક્ષ જેવા શક્તિશાળી રાક્ષસોને મારી નાંખ્યા. જ્યારે લક્ષ્મણ ઘાયલ થયા ત્યારે હનુમાનએ સંજીવની લાવવા આખું પર્વત ઉંચક્યું. તે યુદ્ધકર્તા અને ઉપચારક બંને રૂપે કાર્યરત હતા. તેની ઝડપ, બળ અને ભક્તિ તેને રામની સેના માટે અમૂલ્ય સાબિત કરી. હનુમાન હંમેશા યુદ્ધના મોખરે હતા.",
+          sanskrit: "युद्धकाले हनूमान् राक्षसयोधिभिः सह भीषणं युद्धं अकरोत्। सः अकंपनं धूमराक्षं च बलिष्ठराक्षसान् हत्वा वीर्यं दर्शितवान्। लक्ष्मणस्य घातप्राप्तौ, सः संजीवनीमूल्यं पर्वतं समग्रं आनीतवान्। सः युद्धाय च चिकित्सायै च समर्पितः आसीत्। तस्य वेगः बलं च भक्तिश्च तं रामसेनायाः अनिवर्चनीयं अङ्गं कृतवती। सः सदा अग्रिमपंक्तौ आसीत्।"
+        }
+      },
+      {
+        question: "How did Hanuman react after Rama’s coronation in Ayodhya?", //Q.10
+        answers: {
+          english: "After Rama’s coronation, Hanuman remained humble and did not seek any reward. When Sita offered him a precious necklace, he examined it and politely set it aside, stating that nothing was valuable unless it held Rama's name. This act showed his pure devotion and detachment from material gain. Rama was deeply moved and embraced Hanuman, declaring that he would live eternally in the hearts of devotees.",
+          hindi: "राम के राज्याभिषेक के बाद, हनुमान विनम्र बने रहे और कोई पुरस्कार नहीं मांगा। जब सीता ने उन्हें एक मूल्यवान हार दिया, तो उन्होंने उसे देख कर रख दिया और कहा कि कोई वस्तु तभी मूल्यवान होती है जब उसमें राम का नाम हो। यह उनकी निष्काम भक्ति और वैराग्य को दर्शाता है। राम इस भावना से भावुक हो उठे और उन्होंने हनुमान को गले लगाया, यह कहते हुए कि वे सदा भक्तों के हृदय में बसेंगे।",
+          gujarati: "રામના રાજ્યાભિષેક પછી હનુમાન નમ્ર જ રહ્યા અને તેમણે ક્યારેય કોઇ ઇનામ માંગ્યું નહીં. જ્યારે સીતાએ તેમને એક કિંમતી હાર આપ્યો, ત્યારે તેમણે તેને નિહાળી ને કહી દીધું કે, જ્યાં સુધી તેમાં રામનું નામ નથી, ત્ય્યાં સુધી એ અમૂલ્ય નથી. આ હનુમાનની નિષ્ઠાભક્તિ અને વિરાજક વૃત્તિ દર્શાવે છે. રામ આ ભાવનાથી અભિભૂત થયા અને હનુમાનને કહેવામાં આવ્યું કે તેઓ હંમેશાં ભક્તોના હૃદયમાં રહેશે.",
+          sanskrit: "रामस्य राज्याभिषेकानन्तरं, हनूमान् सदा विनयी स्थितवान्, किञ्चित् पुरस्कारं न अपेक्षितवान्। यदा सीता तं रत्नहारं दत्तवती, सः तं निरीक्ष्य उक्तवान् — यदि तस्मिन् रामनाम नास्ति, तर्हि सः निरर्थकः। एषः तस्य निष्कामभक्तेः वैराग्यस्य च सूचकः। रामः तेन भावेन स्पृष्टः, हनूमन्तं आलिङ्ग्य उक्तवान् — त्वं भक्तानां हृदये नित्यं वसिष्यसि।"
+        }
+      },
+      {
+        question: "What qualities made Hanuman an ideal messenger for Rama?", //Q.11
+        answers: {
+          english: "Hanuman was chosen as Rama’s messenger because of his wisdom, eloquence, and devotion. His sharp intellect allowed him to interpret complex situations, and his mastery of speech ensured that Rama’s message would be delivered respectfully and persuasively. Moreover, his deep devotion ensured unwavering loyalty. Sita herself later praised Hanuman’s virtues, noting that only someone so noble could carry Rama’s words with such sanctity and strength.",
+          hindi: "हनुमान को राम का दूत उनके ज्ञान, वाक्पटुता और भक्ति के कारण चुना गया। उनकी बुद्धि उन्हें जटिल परिस्थितियों को समझने में सक्षम बनाती थी और उनकी वाणी की क्षमता राम के संदेश को सम्मानपूर्वक और प्रभावी रूप से प्रस्तुत करती थी। उनकी भक्ति उन्हें पूर्णतः निष्ठावान बनाती थी। सीता ने भी बाद में हनुमान की प्रशंसा करते हुए कहा कि केवल ऐसा सद्गुणी व्यक्ति ही राम का संदेश इतनी पवित्रता और दृढ़ता से पहुँचा सकता है।",
+          gujarati: "હનુમાનને રામના દૂત તરીકે તેમના જ્ઞાન, વાણીપ્રભાવ અને ભક્તિના કારણે પસંદ કરવામાં આવ્યા. તેમની બુદ્ધિ તેમને જટિલ પરિસ્થિતિઓ સમજવા માટે સક્ષમ બનાવતી હતી અને તેમની વાકચાતુર્ય રામનો સંદેશ શ્રદ્ધાપૂર્વક અને અસરકારક રીતે પહોંચાડવા યોગ્ય હતી. તેમની ભક્તિ તેમને નિષ્ઠાવાન બનાવતી હતી. સીતાજીએ પણ હનુમાનના ગુણોની પ્રશંસા કરી કે એવો સુગુણીઓ ભરેલો માણસ જ રામનો સંદેશ આ રીતે લઈ જઈ શકે.",
+          sanskrit: "हनूमान् रामस्य दूतत्वं प्राप्तवान् तस्य बुद्धिमत्ता, वाक्चातुर्यं, भक्ति च कारणतः। तस्य तीक्ष्णबुद्धिः जटिलपरिस्थितीनां विवेचनं साधयति स्म। तस्य वाक्सामर्थ्यं रामस्य संदेशस्य आदरयुक्तं प्रस्तुतीं सुनिश्चितं कुर्वन्ति स्म। तस्य अनन्यभक्तिः तं अचलनिष्ठं चकार। सीता अपि तस्य गुणान् प्रशशंस, उक्तवती च—एवमेव धर्मिष्ठः जनः रामवाक्यं पवित्रतया वहितुं शक्नुयात्।"
+        }
+      },
+      {
+        question: "How did Hanuman gain access to Lanka and evade detection?", //Q.12
+        answers: {
+          english: "Hanuman entered Lanka by assuming a tiny form and leaping across the ocean. Upon reaching the city, he disguised himself and moved silently during the night. He used his powers of subtlety and observation to avoid the patrolling Rakshasas. His mastery of illusion and his cautious movements allowed him to locate Sita in Ashoka Vatika without being seen. His success lay in his intelligence, agility, and divine skills.",
+          hindi: "हनुमान ने समुद्र को लांघकर सूक्ष्म रूप धारण करके लंका में प्रवेश किया। उन्होंने रात के समय चुपचाप नगर में प्रवेश किया और राक्षसों की निगरानी से बचते हुए आगे बढ़े। उन्होंने अपनी माया और सूक्ष्म बुद्धि का प्रयोग कर अशोक वाटिका में सीता को खोज निकाला। उनकी सफलता उनकी बुद्धि, चपलता और दिव्य क्षमताओं में निहित थी, जिससे वे बिना देखे अपने कार्य में सफल हुए।",
+          gujarati: "હનુમાનએ લઘુરૂપ ધારણ કરી અને સમુદ્ર પર છલાંગ મારતાં લંકામાં પ્રવેશ કર્યો. રાત્રિના સમયે તેમણે શાંત રીતે શહેરમાં પ્રવેશ કર્યો અને રાક્ષસોની પેટ્રોલિંગમાંથી બચતા રહ્યા. તેણે માયા અને ચતુરાઈથી પોતાના લક્ષ્ય સુધી પહોંચ્યા. તેણે સીતાજીને અશોકવાટિકામાં શોધી કાઢ્યા. તેની સફળતા તેના ચતુરબુદ્ધિ, ઝડપ અને દૈવી શક્તિઓ પર આધારિત હતી.",
+          sanskrit: "हनूमान् लघुरूपं धृत्वा समुद्रं लंघयित्वा लङ्कां प्रविष्टवान्। रात्रौ नगरं प्रविश्य चूप्तेन सञ्चरन् राक्षससंविधानं अपसृतवान्। सः मायया च प्रज्ञया च संयोज्य अशोकवाटिकायां सीतां अनुपश्यत्। तस्य यशः तस्य बुद्धौ, लाघवे, दिव्यशक्तिषु च निहितम्।"
+        }
+      },
+      {
+        question: "What was Sita’s initial reaction upon seeing Hanuman?", //Q.13
+        answers: {
+          english: "At first, Sita was startled and doubtful when Hanuman appeared before her in Ashoka Vatika. She feared it might be another illusion of Ravana. Hanuman respectfully greeted her and narrated Rama’s story and mission, showing the ring as proof. This gradually calmed Sita, and she recognized Hanuman as a true messenger. Her doubt turned into hope, and her heart filled with renewed courage.",
+          hindi: "जब हनुमान अशोक वाटिका में प्रकट हुए, तो सीता पहले चकित और सशंकित हो गईं। उन्हें भय था कि यह कहीं रावण की माया न हो। हनुमान ने आदरपूर्वक उन्हें प्रणाम किया और राम की कथा व उद्देश्य बताया, तथा अंगूठी दिखाकर प्रमाण दिया। इससे सीता का मन धीरे-धीरे शांत हुआ और उन्होंने हनुमान को सच्चा दूत स्वीकार किया। उनका भय आशा में परिवर्तित हो गया और उनमें नया साहस उत्पन्न हुआ।",
+          gujarati: "હનુમાન અશોકવાટિકામાં દેખાયા ત્યારે સીતાજી શરૂમાં ઘબરાઈ અને શંકા કરી કે એ રાવણની માયા તો નહીં હોય. હનુમાનએ તેમને નમસ્કાર કરી રામની કહાની અને મિશન કહ્યો અને આંગળીમાં રામની મૂદ્રાવાળી અંગૂઠી બતાવી. ધીમે ધીમે સીતાનું મન શાંત થયું અને તેમણે હનુમાનને સાચા દૂત તરીકે ઓળખ્યા. તેમની શંકા આશામાં બદલાઈ અને નવી હિંમત ઊભી થઈ.",
+          sanskrit: "यदा हनूमान् अशोकवाटिकायां प्रादुरभवत्, तदा सीता प्रारम्भे विस्मिता च सशङ्का च आसीत्। सा रावणस्य माया इति भीता आसीत्। हनूमान् आदरेण तां प्रणम्य रामकथां उद्देशं च निगदित्वा मुद्रिकां दर्शितवान्। तेन सीतायाः चित्तं शमितम्। सा हनूमन्तं सत्यम् दूतं अवगच्छत्। तस्याः शङ्का आशायाम् परिवर्तिता, नवं धैर्यं तस्यां उत्पन्नम्।"
+        }
+      },
+      {
+        question: "Why didn’t Hanuman bring Sita back with him from Lanka?", //Q.14
+        answers: {
+          english: "Sita refused to return with Hanuman, stating that it would be against dharma for her to be rescued by anyone other than her husband. She wished Rama to come and defeat Ravana in battle, thereby restoring her honor publicly. Hanuman respected her decision and agreed that Rama’s victory would be more righteous and glorious. This moment highlights Sita’s strength and Hanuman’s understanding of honor and duty.",
+          hindi: "हनुमान ने सीता से चलने का आग्रह किया, परंतु सीता ने मना कर दिया। उन्होंने कहा कि धर्म के अनुसार केवल उनके पति ही उन्हें वापस ला सकते हैं। वे चाहती थीं कि राम रावण को युद्ध में हराकर उन्हें सम्मानपूर्वक पुनः प्राप्त करें। हनुमान ने उनके इस निर्णय का आदर किया और माना कि यह अधिक धार्मिक और यशस्वी मार्ग होगा। यह प्रसंग सीता की शक्ति और हनुमान की समझ को दर्शाता है।",
+          gujarati: "હનુમાનએ સીતાજીને પોતાના સાથે પાછા ચાલવા કહ્યું, પરંતુ સીતાએ ઇનકાર કર્યો. તેણીએ કહ્યું કે ધર્મ અનુસાર તેમનું ઉદ્ધાર માત્ર તેમના પતિ રામ દ્વારા જ થવું જોઈએ. તેણી ઈચ્છતી હતી કે રામ રાવણને યુદ્ધમાં હારીને જાહેરમાં તેમને સાચવી લે. હનુમાનએ તેના નિર્ણયને સ્વીકાર્યો અને સમજ્યું કે એ વધુ ધાર્મિક અને ગૌરવભર્યો માર્ગ છે. આ પ્રસંગ સીતાની આંતરિક શક્તિ અને હનુમાનની સમજણ દર્શાવે છે.",
+          sanskrit: "हनूमान् सीतां सह गन्तुं प्रार्थितवान्, किन्तु सा प्रत्याख्यातवती। सा उक्तवती यत् धर्मतः केवलं पतिः एव ताम् उद्धर्तुं अर्हति। सा इच्छति स्म यत् रामः रावणं युद्धे जित्वा ताम् सार्वजनिकं सम्मानपूर्वकं प्रतिपद्येत। हनूमान् तस्याः निर्णयं सम्मानितवान्, चैतत् धर्मयुक्तं यशस्वि च इति स्वीचकार। अयं प्रसङ्गः सीतायाः बलं हनूमतः विवेकं च प्रकाशयति।"
+        }
+      },
+      {
+        question: "What was Hanuman’s role in bringing Sanjeevani for Lakshmana?", //Q.15
+        answers: {
+          english: "When Lakshmana was grievously wounded in battle, Hanuman was sent to fetch the Sanjeevani herb from the Himalayas. Unable to identify the exact herb, he lifted the entire mountain and brought it to the battlefield. His swift action saved Lakshmana’s life. This act of strength, urgency, and devotion made Hanuman a legendary figure and a symbol of hope, service, and divine power in times of crisis.",
+          hindi: "जब युद्ध में लक्ष्मण गंभीर रूप से घायल हुए, तब हनुमान को हिमालय से संजीवनी बूटी लाने भेजा गया। परंतु हनुमान बूटी की पहचान न कर सके, अतः उन्होंने पूरा पर्वत ही उठा लिया और युद्धभूमि में ले आए। उनके इस शीघ्र और बलशाली कार्य से लक्ष्मण का जीवन बच गया। यह कार्य हनुमान की शक्ति, तत्परता और भक्ति का प्रतीक बन गया, जिससे वे संकट में आशा और सेवा के प्रतीक बने।",
+          gujarati: "યુદ્ધમાં જ્યારે લક્ષ્મણ ગંભીર રીતે ઘાયલ થયા ત્યારે હનુમાનને સંજીવની લાવવા હિમાલય મોકલવામાં આવ્યા. હનુમાન એ ચિહ્નિત કરી શક્યા નહીં કે કઈ ઔષધિ સંજીવની છે, તેથી તેમણે આખું પર્વત ઉંચકી લાવ્યું. તેમના આ ઝડપી અને શક્તિશાળી પ્રયાસથી લક્ષ્મણનું જીવન બચ્યું. આ હનુમાનની શક્તિ, તત્પરતા અને ભક્તિનું પ્રતીક બની ગયું અને તેઓ સહાયતા અને આશાનો પ્રતિક બની ઊભા રહ્યાં.",
+          sanskrit: "यदा युद्धे लक्ष्मणः गम्भीरतया आहतः आसीत्, तदा हनूमन्तं संजीवनीमूल्यं हृतुं हिमालयं प्रेषितम्। हनूमान् तस्य विशेषं औषधिं न ज्ञातवान्, अतः सः समस्तं पर्वतं एव उत्थाप्य युद्धस्थलं नीतवान्। तस्य शीघ्रता, बलं, भक्तिश्च लक्ष्मणस्य प्राणरक्षणे सहायं कृतवत्यः। एषः कार्यः हनूमतः दिव्यशक्तेः प्रतीकः जातः।"
+        }
+      },
+      {
+        question: "How did Hanuman demonstrate his strength during his return from Lanka?", //Q.16
+        answers: {
+          english: "After meeting Sita and assuring her of Rama’s arrival, Hanuman allowed himself to be captured so he could assess the enemy. When Ravana ordered his tail to be set on fire, Hanuman used this as an opportunity. He enlarged his tail and set the city of Lanka ablaze. This daring act demonstrated not just his immense strength, but also his cleverness and fearlessness. It sent a powerful message to Ravana of the impending doom.",
+          hindi: "सीता से मिलने और उन्हें राम के आगमन का आश्वासन देने के बाद, हनुमान ने जानबूझकर स्वयं को बंदी बनवाया ताकि वे शत्रु की स्थिति का अवलोकन कर सकें। रावण ने उनके पूंछ में आग लगवाने का आदेश दिया, जिसका हनुमान ने उपयोग किया। उन्होंने अपनी पूंछ को बड़ा किया और पूरी लंका में आग लगा दी। यह साहसिक कार्य न केवल उनकी शक्ति, बल्कि चतुराई और निर्भयता का भी प्रमाण था।",
+          gujarati: "સીતાજી સાથે મળીને તેમને રામના આવવાનો આશ્વાસન આપ્યા પછી, હનુમાને જાણબૂજીને પોતાને પકડાવ્યા જેથી શત્રુના બળોની જાણકારી મળી શકે. રાવણે તેમની પૂંછે આગ લગાડવાનો આદેશ આપ્યો. હનુમાનએ પોતાની પૂંછ મોટો કરીને આખી લંકામાં આગ લગાડી. આ સાહસિક કાર્ય તેમના બળ, ચતુરાઈ અને નિર્ભયતાનું દ્રષ્ટાંત હતું.",
+          sanskrit: "सीतां सम्प्राप्य रामस्य आगमनं निवेद्य च, हनूमान् जानाति यः यथासंभवं रिपोः बलं निरीक्षेत। सः स्वेच्छया बद्धोऽभवत्। रावणेन तस्य पुच्छे अग्निदानं आज्ञापितम्। हनूमान् तदा स्वं पुच्छं विस्तारितवान्, लङ्कां दग्धवान्। एषः पराक्रमः तस्य बले, प्रज्ञायाः, निर्भयत्वस्य च प्रतीकः आसीत्।"
+        }
+      },
+      {
+        question: "What was the reaction of Rama upon hearing about Hanuman’s meeting with Sita?", //Q.17
+        answers: {
+          english: "When Hanuman returned and described Sita’s condition and her message, Rama was deeply moved. He was overwhelmed with gratitude, admiration, and emotion. Hanuman's success brought him joy, and Rama embraced him, declaring that his service could never be repaid. Rama praised Hanuman’s wisdom, devotion, and bravery, calling him the perfect servant and devotee. It was a touching moment of divine friendship and respect.",
+          hindi: "हनुमान के लौटकर सीता की स्थिति और संदेश बताने पर राम अत्यंत भावुक हो गए। वे कृतज्ञता, प्रेम और गर्व से भर उठे। उन्होंने हनुमान को गले लगाया और कहा कि उनकी सेवा का प्रतिदान नहीं किया जा सकता। राम ने हनुमान की बुद्धि, भक्ति और वीरता की प्रशंसा की और उन्हें अपना सर्वश्रेष्ठ सेवक कहा। यह एक दिव्य मित्रता और सम्मान का भावुक क्षण था।",
+          gujarati: "હનુમાન જ્યારે પાછા આવીને સીતાજીની સ્થિતિ અને સંદેશ જણાવ્યો ત્યારે રામ ખૂબ ભાવુક થઈ ગયા. તેઓ કૃતજ્ઞતા અને ગૌરવથી ભરાયા. તેમણે હનુમાનને ભેટી પાડ્યા અને કહ્યું કે તેમની સેવા અપરિહારી છે. રામે હનુમાનની બુદ્ધિ, ભક્તિ અને શૂરવીરતાની પ્રશંસા કરી અને તેમને શ્રેષ્ઠ ભક્ત ગણાવ્યા. આ એક દિવ્ય મિત્રતા અને સન્માનનો ક્ષણ હતો.",
+          sanskrit: "हनूमता आगत्य सीतायाः स्थितिं संदेशं च कथयतः, रामः अतिविṣण्णः अभवत्। सः कृतज्ञतया, प्रेम्णा च आकुलः। तं आलिङ्ग्य, रामः उक्तवान् — एषा सेवा न प्रतिकर्तुं शक्या। सः हनूमतः बुद्धिं, भक्तिं, वीर्यं च स्तुतवान्। एषः क्षणः दिव्यं सख्यम् सम्मानं च दर्शयति।"
+        }
+      },
+      {
+        question: "Why is Hanuman considered an ideal devotee in the Ramayana?", //Q.18
+        answers: {
+          english: "Hanuman's devotion was selfless, unwavering, and action-oriented. He did not seek rewards or recognition. Every act he performed—from finding Sita to burning Lanka to bringing Sanjeevani—was done solely for Rama’s cause. He saw Rama not just as a king, but as the Supreme Lord. His humility, loyalty, and tireless service made him the embodiment of perfect devotion (bhakti) in the Ramayana.",
+          hindi: "हनुमान की भक्ति निष्काम, अडिग और कर्मप्रधान थी। उन्होंने कभी किसी फल या मान की इच्छा नहीं की। उन्होंने सीता की खोज, लंका दहन और संजीवनी लाना जैसे सभी कार्य केवल राम की सेवा के लिए किए। उन्होंने राम को केवल राजा नहीं, बल्कि भगवान के रूप में देखा। उनकी विनम्रता, निष्ठा और अटूट सेवा भावना ने उन्हें रामायण में आदर्श भक्त बना दिया।",
+          gujarati: "હનુમાનની ભક્તિ નિઃસ્વાર્થ, અડગ અને કર્મમય હતી. તેમણે કદી પ્રતિફળ કે માનની ઈચ્છા રાખી નહીં. સીતાજીની શોધ, લંકા દહન અને સંજીવની લાવવાનો દરેક કાર્ય માત્ર રામ માટે કર્યું. તેમને રામ માત્ર રાજા નહિ, ભગવાન રૂપે લાગ્યા. તેમની વિનમ્રતા, નિષ્ઠા અને સેવાના ભાવથી તેઓ રામાયણમાં સર્વોત્તમ ભક્ત બનેલા છે.",
+          sanskrit: "हनूमतः भक्तिर्निष्कामिता, अचलता च कर्मप्रधानता च आसीत्। सः न कदापि फलम् वा कीर्तिं वा कामयत। यानि कार्याणि कृतानि—सीतायाः अनुसंधानम्, लङ्कादाहः, संजीवनीप्राप्तिः—सर्वाणि रामसेवायै एव। सः रामं केवलं नृपं न, अपि तु परमेश्वरं दृष्टवान्। तेन तस्य नम्रता, भक्तिः, सेवाभावः च तं उत्तमं भक्तं कृतवान्।"
+        }
+      },
+      {
+        question: "How did Hanuman encourage the vanaras before the battle of Lanka?", //Q.19
+        answers: {
+          english: "Before the great war, Hanuman inspired the vanaras by reminding them of Rama’s divinity and their duty. He spoke with confidence, recounting their victories and the righteousness of their cause. He encouraged them to fight bravely, saying that the support of Rama made them invincible. His words ignited courage and unity in the army, boosting their morale before the battle began.",
+          hindi: "लंका युद्ध से पूर्व हनुमान ने वानरों को उत्साहित किया। उन्होंने राम के दिव्य स्वरूप और धर्मयुक्त उद्देश्य की याद दिलाई। आत्मविश्वास के साथ उन्होंने वानरों की पूर्व सफलताओं का उल्लेख किया और कहा कि राम के साथ होने से वे अजेय हैं। उनकी वाणी ने सेना में साहस और एकता का संचार किया, जिससे उनका मनोबल अत्यधिक बढ़ गया।",
+          gujarati: "લંકાના યુદ્ધ પહેલા હનુમાનએ વાનરોને પ્રોત્સાહિત કર્યા. તેમણે રામના દૈવી સ્વરૂપ અને ધર્મયુક્ત ધ્યેય યાદ અપાવ્યા. તેમણે પુર્વજયોનું સ્મરણ કરાવ્યું અને કહ્યું કે રામના સાથથી તેઓ અજેય છે. તેમના વચનોથી સેનામાં સાહસ અને એકતા જાગી અને યુદ્ધ પહેલા ઉન્નત મનોબળ ઊભું થયું.",
+          sanskrit: "लङ्कायाः युद्धात् पूर्वं हनूमान् वानरान् उत्साहितवान्। सः रामस्य दिव्यस्वरूपं धर्मसंयुक्तं च उद्देश्यं स्मारयत्। आत्मविश्वासेन पूर्वविजयानां वर्णनं कृत्वा उक्तवान् — रामसन्निधौ यः तु वयं अजिताः स्मः। तस्य वाक्यैः सैन्ये धैर्यं, ऐक्यम् च उत्पन्नम्। तेषां उत्साहो युद्धे बृहद् जातः।"
+        }
+      },
+      {
+        question: "What is Hanuman’s role after the end of the Ramayana?", //Q.20
+        answers: {
+          english: "Though the Ramayana concludes with Rama's coronation, Hanuman chooses to stay on Earth, serving Rama eternally. He declines liberation, preferring to chant Rama’s name and aid his devotees. His presence continues in various stories and traditions, symbolizing tireless devotion and spiritual strength. Hanuman becomes a timeless figure—ever-living, ever-serving, and ever-inspiring across ages.",
+          hindi: "राम के राज्याभिषेक के बाद, जब रामायण समाप्त होती है, हनुमान पृथ्वी पर ही रहना पसंद करते हैं। वे मुक्ति को अस्वीकार करते हैं और कहते हैं कि वे सदा राम की सेवा और नाम जप करना चाहते हैं। वे अपने भक्तों की सहायता करते रहते हैं। अनेक कथाओं में उनकी उपस्थिति देखी जाती है। वे शाश्वत भक्ति और आध्यात्मिक शक्ति के प्रतीक बन जाते हैं।",
+          gujarati: "રામાયણ રામના રાજ્યાભિષેકથી પૂરુ થાય છે છતાં હનુમાન પૃથ્વી પર રહેવાનું પસંદ કરે છે. તેઓ મોક્ષ લેવાનું ઈનકાર કરે છે અને કહે છે કે તેમને સદા રામના ભજન અને સેવા કરવી છે. તેઓ ભક્તોને મદદ કરતા રહે છે. અનેક કથાઓમાં તેમનો ઉલ્લેખ થાય છે. હનુમાન શાશ્વત ભક્તિ અને આધ્યાત્મિક શક્તિનો પ્રતિક બની જાય છે.",
+          sanskrit: "रामस्य राज्याभिषेकानन्तरं रामायणस्य समाप्तिः जाताऽपि, हनूमान् पृथिव्यां स्थातुं इच्छति। सः मोक्षमपि न इच्छति, किन्तु रामनामस्मरणं सेवा च यावत् कालं कर्तुम् इच्छति। भक्तानां सहायः सः यथासंभवं करोति। अन्येषु कथासु अपि तस्य उल्लेखः अस्ति। सः शाश्वतभक्तेः, आध्यात्मिकबलस्य च प्रतीकः जातः।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

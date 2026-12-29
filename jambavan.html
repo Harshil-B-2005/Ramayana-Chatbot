@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Jambavan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Jambavan</h2>
+      <p>
+        Jambavan is an ancient and wise bear-king in the Ramayana, created by Brahma during the churning of the ocean. Known for his immense strength, experience, and devotion, he plays a vital role in guiding Hanuman and supporting Lord Rama in his mission to defeat Ravan.   </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who is Jambavan and what is his origin according to the Valmiki Ramayana?", //Q.1
+            answers: {
+              english: "Jambavan, also known as Jambavat, is one of the oldest and wisest characters in the Ramayana. He was created by Brahma during the churning of the ocean to assist the Devas. Jambavan is often referred to as the King of the Bears (Riksharaj) and is blessed with immense knowledge and strength. He lived through several yugas and is known for his devotion and righteousness. His experience and wisdom were invaluable in Rama’s war against Ravana.",
+              hindi: "जाम्बवान, जिन्हें जाम्बवत भी कहा जाता है, रामायण के सबसे प्राचीन और ज्ञानी पात्रों में से एक हैं। उनका सृजन ब्रह्मा जी ने समुद्र मंथन के समय देवताओं की सहायता के लिए किया था। वे भालुओं के राजा (ऋक्षराज) कहे जाते हैं और अत्यधिक बल व ज्ञान से युक्त हैं। उन्होंने कई युगों का अनुभव किया है और धर्मपरायण व भक्तिपूर्ण जीवन जीया है। राम और रावण के युद्ध में उनकी बुद्धिमत्ता अत्यंत उपयोगी सिद्ध हुई।",
+              gujarati: "જામ્બવાન, જેમને જામ્બવંત પણ કહેવામાં આવે છે, તેઓ રામાયણના સૌથી પૌરાણિક અને જ્ઞાની પાત્રોમાંના એક છે. બ્રહ્માજીએ તેમને સમુદ્ર મंथન વખતે દેવતાઓની મદદ માટે સર્જ્યા હતા. તેઓ રીક્ષરાજ એટલે કે ભાલૂઓના રાજા તરીકે ઓળખાય છે અને અત્યંત જ્ઞાન તથા બળ ધરાવે છે. તેમણે અનેક યુગો જીવીને ધર્મનિષ્ઠ જીવન જીવી છે. રામ અને રાવણના યુદ્ધમાં તેમની સમજદારી અત્યંત મહત્વની રહી હતી.",
+              sanskrit: "जाम्बवान्, जाम्बवत् इत्यपि ख्यातः, रामायणे प्राचीनतमः ज्ञानी च पात्रः अस्ति। समुद्रमन्थनकाले ब्रह्मणा देवानां साहाय्यार्थं सृष्टः। सः ऋक्षराजः (भल्लूकानां राजा) इत्युच्यते, महान् बलवान् च विज्ञानी च। सः बहून् युगान् जीवन् धर्मनिष्ठः भक्तः च आसीत्। रामरावणयुद्धे तस्य बुद्धिः अतिविशिष्टा आसीत्।"
+            }
+          },
+    {
+            question: "What role did Jambavan play in helping Hanuman realize his strength?", //Q.2
+            answers: {
+              english: "When the Vanara army reached the seashore searching for Sita, they were disheartened by the vast ocean. Jambavan, with his great wisdom, reminded Hanuman of his divine powers and past feats. He narrated how Hanuman had once flown into the sky and swallowed the sun, awakening his hidden strength. Motivated by Jambavan’s words, Hanuman leapt across the ocean to Lanka, marking a pivotal moment in the Ramayana.",
+              hindi: "जब वानर सेना सीता की खोज में समुद्र किनारे पहुँची, तो विशाल समुद्र देखकर वे निराश हो गए। तब जाम्बवान ने अपनी बुद्धिमत्ता से हनुमान को उनकी दिव्य शक्तियों और पुराने पराक्रम की याद दिलाई। उन्होंने बताया कि हनुमान ने कभी सूर्य को निगल लिया था। इससे हनुमान को अपनी शक्ति का स्मरण हुआ और उन्होंने समुद्र लांघकर लंका की ओर प्रस्थान किया, जो रामायण का महत्वपूर्ण क्षण बन गया।",
+              gujarati: "જ્યારે વાનર સેના સીતાની શોધમાં સમુદ્રના કાંઠે પહોંચી, ત્યારે વિશાળ સમુદ્ર જોઈ તેઓ નિરાશ થયા. ત્યારે જામ્બવંતે હનુમાનને તેમની દિવ્ય શક્તિઓ અને ભૂતકાળની કાર્યોની યાદ અપાવી. તેમણે કહ્યું કે હનુમાને ક્યારેય સૂર્યને ગળી લીધો હતો. જામ્બવંતના વચનોને પ્રેરણા માનીને હનુમાને મહાસાગર ફાળવી લંકા પહોંચી — રામાયણનું મહત્વપૂર્ણ ઘડીભર.",
+              sanskrit: "सीतायाः अन्वेषणे वानरसेना यदा सागरतटं प्राप्तवती, तदा विशालं सागरं दृष्ट्वा ते विषण्णाः अभवन्। तदा जाम्बवान् स्वबुद्ध्या हनूमन्तं तस्य दिव्यशक्तिं च स्मारयामास। सः कथितवान् यः सूर्यं निगीलितवान्। तेन प्रेरितः हनुमान् समुद्रं लंघित्वा लङ्कां प्राप्तः — रामायणस्य महत्त्वपूर्णः क्षणः।"
+            }
+          },
+          {
+            question: "Why is Jambavan considered one of the oldest beings in the Ramayana?", //Q.3
+            answers: {
+              english: "Jambavan is considered ancient because he was created by Brahma during the churning of the ocean, long before the events of the Ramayana. He had witnessed many divine occurrences over several yugas and had even interacted with avatars like Vamana. His immense experience, age, and wisdom earned him respect from gods and beings alike. His longevity symbolizes eternal wisdom and devotion.",
+              hindi: "जाम्बवान को प्राचीनतम माना जाता है क्योंकि उनका सृजन समुद्र मंथन के समय ब्रह्मा द्वारा हुआ था, जो रामायण की घटनाओं से बहुत पहले की बात है। उन्होंने कई युगों के दिव्य घटनाक्रम देखे हैं और वामन अवतार जैसे रूपों से भी मिले हैं। उनके अनुभव, आयु और ज्ञान के कारण सभी देवता और प्राणी उनका सम्मान करते थे। उनकी दीर्घायु शाश्वत ज्ञान और भक्ति का प्रतीक है।",
+              gujarati: "જામ્બવનને પૌરાણિક માનવામાં આવે છે કારણ કે તેમનું સર્જન બ્રહ્માજીએ સમુદ્ર મंथનના સમય દરમિયાન કર્યું હતું, જે રામાયણની ઘટનાઓથી પણ પહેલાંની વાત છે. તેમણે ઘણા યુગોના દિવ્ય પ્રસંગો જોયા છે અને વામન અવતાર જેવા દેવતાઅવતારો સાથે પણ સંવાદ કર્યો છે. તેમના અનુભવ, વય અને જ્ઞાનને કારણે તેઓ સર્વેમાં માન પામ્યા. તેમની લાંબી આયુષ્ય શાશ્વત જ્ઞાન અને ભક્તિનું પ્રતિક છે.",
+              sanskrit: "जाम्बवान् प्राचीनतमः इत्युच्यते यतः सः समुद्रमन्थनकाले ब्रह्मणा सृष्टः, यः रामायणकथायाः पूर्वं आसीत्। सः बहून् युगानां दिव्यकार्याणि दृष्टवान्, वामनावतारं च प्राप्तवान्। तस्य दीर्घायु, अनुभवः, च ज्ञानं सर्वैः पूजितम्। सः शाश्वतं ज्ञानं भक्तिं च प्रतीकः अस्ति।"
+            }
+          },
+          {
+            question: "How did Jambavan contribute to the search for Sita?", //Q.4
+            answers: {
+              english: "Jambavan was part of the southern search party led by Angad. His wisdom guided the team through difficult terrains and decisions. When the group discovered Sampati, Jambavan encouraged dialogue, leading to crucial information about Sita’s location. Later, when the team reached the seashore, his reminder to Hanuman of his powers enabled the leap to Lanka. Thus, Jambavan’s insight was instrumental in the success of the mission.",
+              hindi: "जाम्बवान अंगद के नेतृत्व में दक्षिण दिशा की खोज दल का हिस्सा थे। उन्होंने अपनी बुद्धिमत्ता से दल को मार्गदर्शन दिया। जब दल को सम्पाती मिला, तो जाम्बवान ने वार्तालाप को प्रेरित किया, जिससे सीता की स्थिति की जानकारी मिली। बाद में समुद्र किनारे पहुँचकर उन्होंने हनुमान को उनकी शक्ति स्मरण कराई, जिससे लंका तक पहुँचना संभव हुआ। इस प्रकार उनका योगदान अत्यंत महत्वपूर्ण रहा।",
+              gujarati: "જામ્બવંત અંગદના નેતૃત્વ હેઠળ દક્ષિણ દિશાની શોધ ટુકડીમાં સામેલ હતા. તેમણે તેમની સમજદારીથી ટુકડીને માર્ગદર્શન આપ્યું. જ્યારે તેમને સપાતિ મળ્યો, ત્યારે જામ્બવંતે સંવાદ માટે પ્રેરણા આપી, જેનાથી સીતાની જગ્યાની માહિતી મળી. પછી, સમુદ્ર કાંઠે પહોંચીને તેમણે હનુમાનને તેમની શક્તિની યાદ અપાવી, જેનાથી લંકા સુધી પહોંચવું શક્ય બન્યું. તેમનું યોગદાન અત્યંત મહત્વનું હતું.",
+              sanskrit: "जाम्बवान् अंगदस्य नेतृत्त्वे दक्षिणदिक्गामी अन्वेषणदले आसीत्। तेन स्वबुद्ध्या पथप्रदर्शनं कृतम्। यदा सम्पातिः दृष्टः, तदा सः संवादं प्रेरितवान्, येन सीतायाः स्थितिः ज्ञाता। अनन्तरं समुद्रतीरे हनूमन्तं शक्तिं स्मारयित्वा लङ्कागमनं साधितम्। एवमेव तस्य योगदानं अतिमहत्त्वपूर्णम्।"
+            }
+          },
+          {
+            question: "What qualities of Jambavan made him a respected leader among the Vanaras?", //Q.5
+            answers: {
+              english: "Jambavan's age and vast experience across yugas made him a respected advisor among the Vanaras. He was wise, patient, and spiritually evolved. Despite his strength, he led through calm reasoning and deep insight. He never sought personal glory, instead serving Rama’s cause with devotion. His humility, intellect, and leadership earned him the reverence of kings and warriors alike.",
+              hindi: "जाम्बवान की आयु और युगों का अनुभव उन्हें वानरों में सम्मानित सलाहकार बनाता है। वे बुद्धिमान, धैर्यवान और आध्यात्मिक रूप से उन्नत थे। शक्ति होते हुए भी वे शांत और तर्कपूर्ण मार्गदर्शन करते थे। वे कभी भी व्यक्तिगत यश की इच्छा नहीं करते थे, बल्कि श्रीराम की सेवा को ही सर्वोपरि मानते थे। उनका विनम्र स्वभाव, बुद्धि और नेतृत्व उन्हें सभी के लिए पूज्य बनाते हैं।",
+              gujarati: "જામ્બવંતની ઉંમર અને યુગોનો અનુભવ તેમને વાનરોમાં બહુ માન્ય સલાહકાર બનાવે છે. તેઓ બુદ્ધિશાળી, ધૈર્યવાન અને આધ્યાત્મિક રીતે ઉન્નત હતા. તેમનાં બળ હોવા છતાં તેઓ શાંત અને સુચિત માર્ગદર્શન આપતા. તેઓ કદી પોતાની ખ્યાતિની ઈચ્છા કરતા નહોતાં, પરંતુ શ્રીરામની સેવા જ તેમને શ્રેષ્ઠ લાગતી. તેમનો વિનમ્ર સ્વભાવ, બુદ્ધિ અને નેતૃત્વ તેમને સૌનેમાં માન્ય બનાવે છે.",
+              sanskrit: "जाम्बवतः आयुः युगानां अनुभवश्च तं वानरेषु आदरणीयं कर्तुम् अर्हन्ति। सः बुद्धिमान्, धैर्यवान्, च आध्यात्मिकदृष्ट्या उन्नतः आसीत्। स्वबलं सत्त्वं च सन्ति अपि, सः सदा शान्तयुक्तया मार्गं प्रदर्शयति। तस्य आत्मप्रशंसायाः स्पृहाऽनास्ति, रामसेवां प्रधानं मन्यते। तस्य विनयः, प्रज्ञा, च नेतृत्त्वं तं सर्वैः पूज्यमानं कृतवन्ति।"
+            }
+          },
+          {
+            question: "What was Jambavan’s relationship with Lord Rama during the war against Ravana?", //Q.6
+            answers: {
+              english: "Jambavan shared a relationship of deep reverence and loyalty toward Lord Rama. As a wise elder, he offered guidance and strategic counsel throughout the war. He fought valiantly in the battle of Lanka, defeating many rakshasas. His calm demeanor and devotion were instrumental in maintaining the morale of the Vanara army. Rama treated Jambavan with great respect, valuing his ancient wisdom.",
+              hindi: "जाम्बवान का भगवान राम के प्रति गहरा सम्मान और निष्ठा का संबंध था। वे एक बुद्धिमान वृद्ध की तरह युद्ध में मार्गदर्शन और रणनीति प्रदान करते थे। लंका युद्ध में उन्होंने कई राक्षसों से युद्ध किया। उनका धैर्य और भक्ति वानर सेना के मनोबल को बनाए रखने में सहायक रही। श्रीराम भी उन्हें अत्यंत आदर देते थे और उनके ज्ञान का मूल्य समझते थे।",
+              gujarati: "જામ્બવંતને ભગવાન રામ પ્રત્યે ઊંડો આદર અને ભક્તિભર્યો સંબંધ હતો. તેઓ એક જ્ઞાની વડીલ તરીકે યુદ્ધ દરમિયાન માર્ગદર્શન અને વ્યૂહરચના આપતા હતા. લંકાના યુદ્ધમાં તેમણે ઘણા રાક્ષસો સામે યુદ્ધ કર્યું. તેમનો શાંતિસભર સ્વભાવ અને ભક્તિ વાનર સેનાનું ઉત્સાહ જાળવી રાખવામાં સહાયક રહ્યા. ભગવાન રામ પણ તેમનો આદર કરતા અને તેમના જ્ઞાનને મૂલ્ય આપતા.",
+              sanskrit: "जाम्बवतः श्रीरामे प्रतिः गम्भीरः श्रद्धायुक्तः च सम्बन्धः आसीत्। सः वृद्धज्ञानी इव युद्धे मार्गदर्शनं रणनीतिं च दत्तवान्। लङ्कायां युद्धे बहून् राक्षसान् विजितवान्। तस्य शमशीलता भक्तिश्च वानरसेनायाः उत्साहवर्धनाय सहायिका आसीत्। श्रीरामः अपि तं सदा ससम्मानं पश्यन् तस्य ज्ञानं समादृतवान्।"
+            }
+          },
+          {
+            question: "How did Jambavan help in the construction of the bridge to Lanka?", //Q.7
+            answers: {
+              english: "During the construction of the bridge (Setu) to Lanka, Jambavan participated actively. Though older, he carried huge rocks and trees, proving that age did not diminish his strength. He inspired other Vanaras with his dedication. His disciplined efforts symbolized unity and selfless service in Rama’s cause. His involvement showed that wisdom and action can go hand in hand.",
+              hindi: "लंका तक पुल (सेतु) निर्माण के समय जाम्बवान ने सक्रिय रूप से भाग लिया। वृद्ध होने के बावजूद वे विशाल पत्थर और वृक्ष उठाकर लाते थे, जिससे उनकी शक्ति स्पष्ट होती थी। उन्होंने अपनी निष्ठा से अन्य वानरों को भी प्रेरित किया। उनका अनुशासित प्रयास श्रीराम के कार्य हेतु एकता और निःस्वार्थ सेवा का प्रतीक था। इससे यह सिद्ध हुआ कि ज्ञान और कर्म दोनों साथ चल सकते हैं।",
+              gujarati: "લંકા સુધીના પુલ (સેતુ)ના નિર્માણ સમયે જામ્બવંતે સક્રિય ભાગ લીધો. વયસ્ક હોવા છતાં તેઓ વિશાળ પથ્થરો અને વૃક્ષો ઉઠાવતાં, જેનાથી તેમનું બળ સ્પષ્ટ હતું. તેમની ભક્તિ અન્ય વાનરો માટે પ્રેરણારૂપ હતી. તેમનો શિસ્તબદ્ધ પ્રયાસ રામના કાર્યમાં એકતા અને નિઃસ્વાર્થ સેવાનું પ્રતિક બની ગયો. આ દર્શાવે છે કે જ્ઞાન અને કર્મ સાથે ચાલે શકે છે.",
+              sanskrit: "लङ्कायाः सेतुनिर्माणकाले जाम्बवान् सक्रियम् आसीत्। वृद्धत्वं सन् अपि, सः महाशिलाः वृक्षांश्च वहन् शक्तिं दर्शयामास। तस्य भक्तिः अन्यवानरान् प्रेरयति स्म। तस्य अनुशासितं प्रयत्नं रामकार्ये ऐक्यं निःस्वार्थसेवां च दर्शयति। अनेन ज्ञातं यत् ज्ञानं कर्म च युगपद् गच्छतः।"
+            }
+          },
+          {
+            question: "What does Jambavan symbolize in the context of the Ramayana?", //Q.8
+            answers: {
+              english: "Jambavan symbolizes ancient wisdom, patience, and dharmic strength. As a being who had lived through multiple ages, he represents timeless knowledge and devotion to righteousness. He is a reminder that age is not a limitation, and true service to dharma transcends physical ability. His character teaches leadership through humility and action through purpose.",
+              hindi: "रामायण में जाम्बवान प्राचीन ज्ञान, धैर्य और धर्ममय शक्ति के प्रतीक हैं। युगों से जीवित रहने वाले वे शाश्वत ज्ञान और धर्म के प्रति समर्पण को दर्शाते हैं। वे यह संदेश देते हैं कि आयु कोई बाधा नहीं है, और सच्ची सेवा शारीरिक सामर्थ्य से ऊपर होती है। उनका चरित्र विनम्रता से नेतृत्व और उद्देश्यपूर्ण कर्म का पाठ पढ़ाता है।",
+              gujarati: "રામાયણમાં જામ્બવંત પૌરાણિક જ્ઞાન, ધૈર્ય અને ધર્મમય શક્તિનું પ્રતિક છે. અનેક યુગોથી જીવંત રહેલો આ પાત્ર શાશ્વત જ્ઞાન અને ધર્મનિષ્ઠાને દર્શાવે છે. તેઓ સંદેશ આપે છે કે ઉંમર કોઈ અવરોધ નથી, અને સાચી સેવા શરીરિક શક્તિથી ઉપર છે. તેમનો પાત્ર વિનમ્રતાથી નેતૃત્વ અને હેતુસર કરમ કરવાનો પાઠ આપે છે.",
+              sanskrit: "रामायणे जाम्बवान् प्राचीनं ज्ञानं धैर्यं धर्मबलं च प्रतीकः। युगेषु जीवन् सः शाश्वतज्ञानं धर्मनिष्ठां च दर्शयति। सः सूचयति यत् वृद्धत्वं बाधा न भवति, धर्मसेवा शक्तेः परं भवति। तस्य चरित्रं नम्रतया नेतृत्वं, उद्देश्ययुक्तं कर्म च शिक्षयति।"
+            }
+          },
+          {
+            question: "How did Jambavan’s encouragement lead to Hanuman’s leap to Lanka?", //Q.9
+            answers: {
+              english: "When the Vanaras hesitated at the seashore, unsure who could leap to Lanka, Jambavan reminded Hanuman of his dormant divine strength. He recounted Hanuman's childhood feats, awakening his confidence. This motivation ignited Hanuman’s energy, enabling him to leap the ocean. Without Jambavan’s encouragement, Hanuman may not have remembered his power, making Jambavan’s words a turning point in the epic.",
+              hindi: "जब वानर समुद्र तट पर लंका तक पहुँचने में असमर्थ प्रतीत हुए, तब जाम्बवान ने हनुमान को उनकी सुप्त दिव्य शक्ति की याद दिलाई। उन्होंने बाल्यकाल की घटनाएँ बताईं जिससे हनुमान का आत्मविश्वास जाग्रत हुआ। यह प्रेरणा हनुमान में ऊर्जा भरने वाली बनी और उन्होंने समुद्र लांघा। यदि जाम्बवान की यह प्रेरणा न होती, तो संभवतः हनुमान अपनी शक्ति को न पहचानते। यह रामायण का निर्णायक क्षण बन गया।",
+              gujarati: "જ્યારે વાનરો સમુદ્રના કિનારે લંકા સુધી પહોંચવામાં અસમર્થ જણાતા હતા, ત્યારે જામ્બવંતે હનુમાનને તેમની સુપ્ત દિવ્ય શક્તિ યાદ અપાવી. તેમણે બાળપણની ઘટનાઓ કહીને હનુમાનનો આત્મવિશ્વાસ જાગૃત કર્યો. આ પ્રેરણાએ હનુમાનમાં ઊર્જાનો સંચાર કર્યો અને તેમણે સમુદ્ર ફાળવ્યો. જો જામ્બવંતની પ્રેરણા ન હોત, તો હનુમાન કદાચ પોતાની શક્તિ ઓળખી ન શકત — આ રામાયણનો મહત્ત્વપૂર્ણ વળાંક છે.",
+              sanskrit: "यदा वानराः सागरतीरे लङ्कागमनाय असमर्थाः आसन्, तदा जाम्बवान् हनूमन्तं तस्य सुप्तां दिव्यशक्तिं स्मारयामास। सः बाल्यकथाः उक्तवान्, येन आत्मविश्वासः उद्बोधितः। तेन प्रेरितः हनुमान् शक्तियुक्तः भूत्वा सागरं लंघितवान्। यदि जाम्बवतः प्रेरणा न अभविष्यत्, तर्हि हनूमान् शक्तिं न स्मरिष्यत् — अयं रामायणस्य निर्णायकः क्षणः।"
+            }
+          },
+          {
+            question: "How did Jambavan influence the morale of the Vanara army?", //Q.10
+            answers: {
+              english: "Jambavan, with his composed nature and elder wisdom, kept the Vanara army united during difficult times. He calmed their fears, offered strategic ideas, and reminded them of their duties. His encouragement to Hanuman was not only an individual upliftment but also raised the collective morale. His presence reassured the warriors and reinforced their faith in Rama’s mission.",
+              hindi: "जाम्बवान ने अपने शांत स्वभाव और वृद्धज्ञान से वानर सेना को कठिन समय में एकजुट रखा। उन्होंने उनके भय को शांत किया, रणनीतिक सुझाव दिए और कर्तव्य की याद दिलाई। हनुमान को दी गई प्रेरणा केवल एक व्यक्ति की नहीं थी, बल्कि पूरी सेना का मनोबल बढ़ाने वाली थी। उनकी उपस्थिति सेनानियों को आश्वस्त करती थी और श्रीराम के कार्य में विश्वास को दृढ़ बनाती थी।",
+              gujarati: "જામ્બવંતે તેમના શાંત સ્વભાવ અને વૃદ્ધજ્ઞાનથી વાનર સેના તણાવભર્યા સમયમાં એકતામાં રાખી. તેમણે ડર દૂર કર્યા, વ્યૂહરચના આપી અને કર્તવ્યની યાદ અપાવી. હનુમાનને આપેલી પ્રેરણા માત્ર એક વ્યક્તિ માટે નહીં, પરંતુ આખી સેનાનું મનોબળ વધારતું કારણ બની. તેમની હાજરી વીર સૈનિકોને આશ્વાસન આપી અને શ્રીરામના કાર્યમાં શ્રદ્ધાને મજબૂત કરી.",
+              sanskrit: "जाम्बवान् स्वशान्तस्वभावेन च वृद्धज्ञानवता वानरसेनां कठिनकाले एकीकृतां कृतवान्। सः भयं शांतमकरोत्, रणनीतिं प्रदत्तवान्, च कर्तव्यं स्मारयामास। हनूमन्तं प्रेरणया केवलं तं न, अपि तु सर्वसेनायाः उत्साहवर्धनं जातम्। तस्य सन्निधिः सेनायाः आश्वासनं, च रामकार्ये श्रद्धायाः दृढीकरणं कृतवती।"
+            }
+          },
+          {
+            question: "Why did Jambavan not take a leading role in the war despite his strength and experience?", //Q.11
+            answers: {
+              english: "Jambavan, though immensely powerful and experienced, chose not to take a front-line role in the war due to his advanced age. He knew that others like Hanuman and Angad were physically more suited for direct combat. Instead, he focused on strategy, guidance, and inspiration. His wisdom and leadership from the rear ensured cohesion and morale, making his role indispensable even without active combat.",
+              hindi: "जाम्बवान अत्यंत शक्तिशाली और अनुभवी होने के बावजूद अपने वृद्धावस्था के कारण युद्ध में अग्रणी भूमिका में नहीं आए। उन्होंने समझा कि हनुमान और अंगद जैसे योद्धा सीधे युद्ध के लिए अधिक उपयुक्त हैं। उन्होंने रणनीति, मार्गदर्शन और प्रेरणा देने का कार्य किया। उनके पीछे से नेतृत्व ने सेना को एकजुट रखा, और भले ही उन्होंने सीधे युद्ध न किया हो, उनका योगदान अमूल्य रहा।",
+              gujarati: "જામ્બવંતે અસાધારણ બળ અને અનુભવ હોવા છતાં તેમની વૃદ્ધાવસ્થાને કારણે યુદ્ધમાં મુખ્ય ભૂમિકા ભજવવાનું પસંદ કર્યું નહોતું. તેમને ખબર હતી કે હનુમાન અને અંગદ જેવા યુવાન યોદ્ધાઓ આગળ લડવા વધુ યોગ્ય છે. તેમનું ધ્યાન વ્યૂહરચના, માર્ગદર્શન અને પ્રેરણામાં હતું. તેમનો પ્રબળ પીઠાભાગી નેતૃત્વ વાનર સેના માટે અવિભાજ્ય બન્યું—even યુદ્ધમાં વિક્રમ ન દેખાડતા.",
+              sanskrit: "जाम्बवान् अतिशक्तिमान् च अनुभवी च सन्, वृद्धत्वात् अग्रपंक्तौ युद्धं न अकरोत्। सः जानाति यः हनूमत्-अङ्गदादयः समराय अधिकं योग्याः। सः रणनीतौ, मार्गदर्शने, च प्रेरणायाम् अवस्थितः। तस्य पृष्ठतः नेतृत्वं वानरसेनायाः ऐक्यं च उत्साहं च सुनिश्चितवान्—स्वयं युद्धे अप्रवृत्तः अपि।"
+            }
+          },
+          {
+            question: "What lessons can we learn from Jambavan’s character in the Ramayana?", //Q.12
+            answers: {
+              english: "Jambavan teaches the importance of wisdom, humility, and guidance over physical prowess. He demonstrates how age and experience can contribute immensely through thoughtful leadership. His ability to inspire others, especially Hanuman, shows the power of mentorship. His selfless service, patience, and dharma-centric life are timeless virtues relevant to all generations.",
+              hindi: "रामायण में जाम्बवान का चरित्र हमें यह सिखाता है कि शारीरिक बल से अधिक ज्ञान, विनम्रता और मार्गदर्शन महत्वपूर्ण होते हैं। उन्होंने यह प्रमाणित किया कि वृद्ध अनुभव से नेतृत्व कैसे प्रभावशाली बनता है। हनुमान जैसे योद्धाओं को प्रेरित करना उनके मार्गदर्शक रूप की महत्ता दर्शाता है। उनका निःस्वार्थ सेवा, धैर्य और धर्ममय जीवन सभी के लिए प्रेरणादायक है।",
+              gujarati: "રામાયણમાં જામ્બવંતનો પાત્ર આપણને શીખવે છે કે શારીરિક શક્તિ કરતાં જ્ઞાન, વિનમ્રતા અને માર્ગદર્શન વધુ મહત્વપૂર્ણ છે. તેમણે બતાવ્યું કે વૃદ્ધ અનુભવ સાથે નેતૃત્વ કેટલી અસરકારક રીતે થઈ શકે છે. હનુમાનને પ્રેરણા આપવી mentorship ની શક્તિ બતાવે છે. તેમનો નિઃસ્વાર્થ સેવા, ધૈર્ય અને ધર્મમય જીવન સર્વે માટે સિદ્ધાંતરૂપ છે.",
+              sanskrit: "रामायणे जाम्बवतः चरित्रं दर्शयति यत् ज्ञानं, विनयः, च मार्गदर्शनं बलात् अधिकं महत्त्वं वहन्ति। सः प्रदर्शयति यः वृद्धानुभवेन प्रभावपूर्णं नेतृत्वं शक्यते। हनूमन्तं प्रेरयन् सः गुरोः प्रभावं दर्शयति। तस्य निःस्वार्थसेवा, धैर्यं, च धर्मनिष्ठता सर्वेषां कालेषु आदर्शरूपं अस्ति।"
+            }
+          },
+          {
+            question: "What was Jambavan’s connection to previous Yugas and major events?", //Q.13
+            answers: {
+              english: "Jambavan is one of the few characters in the Ramayana with a presence across multiple Yugas. He was created by Brahma to assist during the churning of the ocean (Samudra Manthan) in the Satya Yuga. This ancient origin highlights his deep cosmic significance. His memory of those events also symbolizes the continuity of dharma across ages, reinforcing his role as a timeless witness and guide.",
+              hindi: "जाम्बवान उन कुछ पात्रों में से एक हैं जो अनेक युगों में उपस्थित रहे हैं। उन्हें ब्रह्मा ने सतयुग में समुद्र मंथन के समय सहायता के लिए उत्पन्न किया था। उनका यह प्राचीन उद्भव उन्हें एक दिव्य और गूढ़ महत्व देता है। वे इन घटनाओं की स्मृति रखते हैं, जो धर्म के युग-युगांतर में निरंतर प्रवाह का प्रतीक है। इस कारण वे एक कालजयी साक्षी और मार्गदर्शक बनते हैं।",
+              gujarati: "જામ્બવંત એ અમુક વિરળ પાત્રોમાંથી એક છે જેમની હાજરી અનેક યુગોમાં રહી છે. તેમને બ્રહ્માજીએ સત્યયુગમાં સમુદ્રમંથનમાં મદદ માટે સર્જ્યા હતા. તેમનો આ પ્રાચીન ઉત્પત્તિ તેમનું દૈવી મહત્વ દર્શાવે છે. તેઓ એ ઘટનાની યાદ રાખે છે જે ધર્મના યુક્તિભર્યા પ્રવાહનો પ્રતીક છે. તેઓ યુગોપયુક્ત સાક્ષી અને માર્ગદર્શક છે.",
+              sanskrit: "जाम्बवान् विरलः पात्रः यस्य उपस्थितिः अनेकेषु युगेषु अस्ति। सः ब्रह्मणा सतयुगे समुद्रमन्थनकाले सहाय्यार्थं सृष्टः। तस्य प्राचीनः उत्पत्तिः दिव्यं महत्त्वं दर्शयति। सः तानि घटनानि स्मरति, ये धर्मस्य युगेषु प्रवाहं सूचयन्ति। अतः सः युगान्तरसाक्षी च मार्गदर्शकश्च अस्ति।"
+            }
+          },
+          {
+            question: "How did Jambavan’s personality impact others in the Vanara army?", //Q.14
+            answers: {
+              english: "Jambavan’s calm, wise, and composed nature had a stabilizing influence on the often energetic and impulsive Vanaras. His words carried weight, and his experience earned deep respect. He mediated conflicts, encouraged discipline, and mentored younger warriors. His presence balanced youthful energy with seasoned wisdom, making the army more unified and effective.",
+              hindi: "जाम्बवान का शांत, ज्ञानी और संतुलित स्वभाव वानर सेना पर स्थिरकारी प्रभाव डालता था। उनकी बातें गंभीरता से ली जाती थीं और उनका अनुभव अत्यधिक सम्माननीय था। वे विवादों का समाधान करते, अनुशासन को बढ़ावा देते और युवाओं को मार्गदर्शन प्रदान करते थे। उनकी उपस्थिति ऊर्जा और अनुभव का संतुलन बनाकर सेना को एकजुट और प्रभावशाली बनाती थी।",
+              gujarati: "જામ્બવંતનું શાંત, જ્ઞાની અને સંયમિત સ્વભાવ વાનર સેનામાં સ્થિરતા લાવતું હતું. તેમનાં શબ્દોનું મૂલ્ય હતું અને તેમનો અનુભવ ઘણો માનનીય હતો. તેઓ મતભેદ ઉકેલતા, અનુશાસન લાવતા અને યુવાન યોદ્ધાઓને માર્ગદર્શન આપતા. તેમની હાજરી યુવા ઊર્જા અને વૃદ્ધ જ્ઞાન વચ્ચે સંતુલન લાવીને સેનાને વધુ એકત્ર અને અસરકારક બનાવતી.",
+              sanskrit: "जाम्बवतः शान्तः, ज्ञानी, च संतुलितः स्वभावः वानरसेनायाः स्थिरतां जनयति स्म। तस्य वाक्यानि गुरुत्वं वहन्ति स्म, अनुभवः च सम्मानार्हः आसीत्। सः विवादानां समाधानम्, अनुशासनस्य वृद्धिः, च युवानां मार्गदर्शनं अकरोत्। तेन सेना ऊर्जा-ज्यानयोः संतुलनं प्राप्तवती, च एकतया शक्तिमती जातवती।"
+            }
+          },
+          {
+            question: "What was the significance of Jambavan’s role in Rama’s divine mission?", //Q.15
+            answers: {
+              english: "Jambavan played a crucial supporting role in Lord Rama’s divine mission. As a symbol of ancient dharma and endurance, he ensured the Vanaras stayed aligned with the cause of righteousness. His presence added legitimacy and sanctity to the mission. By inspiring key actions—like Hanuman’s leap—he fulfilled the purpose for which Brahma created him: to uphold dharma in critical times.",
+              hindi: "जाम्बवान ने भगवान राम के दिव्य उद्देश्य में सहायक भूमिका निभाई। वे प्राचीन धर्म और सहनशीलता का प्रतीक रहे, और वानर सेना को धर्म के मार्ग पर बनाए रखा। उनकी उपस्थिति ने इस मिशन को पवित्रता और वैधता प्रदान की। हनुमान की लंका यात्रा जैसी घटनाओं को प्रेरित कर उन्होंने ब्रह्मा द्वारा सौंपे गए धर्म-रक्षण के उद्देश्य को पूर्ण किया।",
+              gujarati: "જામ્બવંતે ભગવાન રામના દૈવી કાર્યમાં સહાયક ભૂમિકા ભજવી. તેઓ પૌરાણિક ધર્મ અને સહનશક્તિના પ્રતિક હતા, અને વાનર સેનાને ધર્મના માર્ગે રાખ્યા. તેમની હાજરીએ રામના કાર્યને પવિત્રતા અને માન્યતા આપી. હનુમાનના કાર્ય જેવી મહત્વપૂર્ણ ઘટનાઓને પ્રેરણા આપીને તેમણે બ્રહ્માજી દ્વારા આપેલા ધર્મના રક્ષણના હેતુને પૂર્ણ કર્યો.",
+              sanskrit: "जाम्बवान् श्रीरामस्य दिव्यकार्यार्थं महत्त्वपूर्णं सहायकं भूमिं वहन्। सः प्राचीनधर्मस्य धैर्यस्य च प्रतीकः, वानरान् धर्मपथे स्थापयन्। तस्य सन्निधिः मिशनाय पावनतां वैधतां च योजयति स्म। हनूमतः लङ्कागमनादीनि प्रेरयन् सः ब्रह्मणः आदेशेन धर्मरक्षणं कृतवान्।"
+            }
+          },
+          {
+            question: "What did Jambavan symbolize in the Vanara army?", //Q.16
+            answers: {
+              english: "Jambavan symbolized wisdom, experience, and continuity in the Vanara army. While others brought energy and enthusiasm, he brought calm leadership and insight. His presence reminded the Vanaras of their larger purpose and helped maintain discipline. He served as a guiding light who balanced youthful passion with thoughtful strategy.",
+              hindi: "वानर सेना में जाम्बवान ज्ञान, अनुभव और निरंतरता का प्रतीक थे। जहाँ अन्य वानर उत्साह और ऊर्जा लाते थे, वहीं वे शांत नेतृत्व और सूझ-बूझ लाते थे। उनकी उपस्थिति वानरों को उनके उच्च उद्देश्य की याद दिलाती थी और अनुशासन बनाए रखती थी। वे युवा जोश और गहन रणनीति के बीच संतुलन का प्रकाशस्तंभ थे।",
+              gujarati: "જામ્બવંત વાનર સેના માટે જ્ઞાન, અનુભવ અને સ્થિરતાનું પ્રતિક હતા. જ્યારે અન્ય વાનરો ઉર્જા અને ઉત્સાહ લાવતા, ત્યારે તેઓ શાંત નેતૃત્વ અને જ્ઞાન લાવતા. તેમની હાજરી વાનરોને તેમના મહાન લક્ષ્યની યાદ અપાવતી અને અનુશાસન જાળવતી. તેઓ યુવાનીની ઉગ્રતાને વિવેકભર્યા માર્ગદર્શનથી સંતુલિત કરતા.",
+              sanskrit: "वानरसेनायां जाम्बवान् बुद्धेः, अनुभवस्य च प्रतीकः आसीत्। यदा अन्ये वानराः उत्साहं च ऊर्जा च आनयन्ति, सः शान्तं नेतृत्वं विवेकं च दत्तवान्। तेन वानराणां धर्मलक्ष्ये स्मरणं च अनुशासनं च स्थाप्यते स्म। सः यौवनजोषं रणनीतिसंयुक्तया संतुलयन् दीपवत् आसीत्।"
+            }
+          },
+          {
+            question: "Why was Jambavan called the “King of Bears”?", //Q.17
+            answers: {
+              english: "Jambavan is known as the King of Bears because he belonged to the Riksha (bear) race, created by Brahma. As the eldest and most powerful of his kind, he led the Rikshas and commanded great respect. His wisdom, age, and divine origin gave him a kingly stature among his peers in the Vanara army.",
+              hindi: "जाम्बवान को भालुओं का राजा इसलिए कहा जाता है क्योंकि वे ऋक्ष जाति से थे, जिसे ब्रह्मा ने उत्पन्न किया था। वे अपने वंश के सबसे पुराने और शक्तिशाली सदस्य थे और उन्होंने ऋक्षों का नेतृत्व किया। उनका ज्ञान, उम्र और दिव्य उत्पत्ति उन्हें एक राजसी स्थान प्रदान करते थे।",
+              gujarati: "જામ્બવંતને રીક્ષા (ભાલુઓ) ના રાજા કહેવાતા હતા કારણ કે તેઓ રીક્ષા જાતિમાંથી હતા, જેને બ્રહ્માએ સર્જી હતી. તેઓ તેમના વંશના સૌથી વરિષ્ઠ અને શક્તિશાળી સભ્ય હતા. તેમનો જ્ઞાન, ઉંમર અને દૈવી ઉદ્ભવ તેમને રાજસ ગૌરવ આપતો હતો.",
+              sanskrit: "जाम्बवान् “ऋक्षराजः” इति ख्याता यः ऋक्षवर्गस्य सदस्यः, ब्रह्मणा सृष्टः। सः तस्य कुलस्य ज्येष्ठतमः बलिष्ठतमश्च आसीत्। तस्य ज्ञानं, आयुः, च दिव्योत्पत्तिः तं राजवत् प्रतिष्ठां दत्तवती।"
+            }
+          },
+          {
+            question: "How did Jambavan ensure unity among the Vanaras?", //Q.18
+            answers: {
+              english: "Jambavan used his age, authority, and calm demeanor to resolve disputes and promote unity among the Vanaras. His words carried wisdom, and others respected his impartiality. By being a father-like figure, he ensured that the focus remained on Rama’s mission, not personal ego. His leadership was key to the harmony in the army.",
+              hindi: "जाम्बवान ने अपने अनुभव, सम्मान और शांत स्वभाव के द्वारा वानरों में एकता बनाए रखी। उनके वचनों में ज्ञान था और उनकी निष्पक्षता का सभी सम्मान करते थे। वे एक पिता तुल्य व्यक्ति थे, जिन्होंने यह सुनिश्चित किया कि सभी का ध्यान राम के उद्देश्य पर केंद्रित रहे, न कि व्यक्तिगत अहंकार पर।",
+              gujarati: "જામ્બવંતે તેમનાં અનુભવ, સન્માન અને શાંત સ્વભાવ વડે વાનરો વચ્ચે એકતા જાળવી. તેમના શબ્દોમાં જ્ઞાન હતું અને તેઓની નિષ્પક્ષતા માટે સૌ માન કરતા. તેઓ પિતૃતુલ્ય પાત્ર હતા, જેમણે વાનરોનું ધ્યાન રામના ધર્મિક કાર્ય પર કેન્દ્રિત રાખ્યું.",
+              sanskrit: "जाम्बवान् स्ववृद्ध्याः, सम्मानस्य, च शान्तभावस्य साहाय्येन वानराणां ऐक्यं स्थापयन्। तस्य वाक्येषु ज्ञानं आसीत्, च तस्य निष्पक्षता सर्वैः सम्मानिता। सः पितृतुल्यः व्यक्तिः, यः रामस्य ध्येयलक्ष्ये सर्वान् समाहितान् अकरोत्।"
+            }
+          },
+          {
+            question: "What is the spiritual significance of Jambavan's character?", //Q.19
+            answers: {
+              english: "Spiritually, Jambavan represents endurance, humility, and devotion to dharma. He doesn’t seek glory but selflessly serves a divine mission. His character shows that spiritual strength lies in inner wisdom, not outward action. He reminds us that age and experience are blessings when used in service of righteousness.",
+              hindi: "आध्यात्मिक दृष्टि से जाम्बवान धैर्य, विनम्रता और धर्म के प्रति समर्पण का प्रतीक हैं। वे कभी कीर्ति की इच्छा नहीं करते, बल्कि निःस्वार्थ भाव से दिव्य कार्य में लगे रहते हैं। उनका चरित्र दर्शाता है कि आध्यात्मिक बल बाहरी कर्मों में नहीं, बल्कि आंतरिक ज्ञान में होता है। वे यह सिखाते हैं कि उम्र और अनुभव भी धर्मसेवा में उपयोगी हो सकते हैं।",
+              gujarati: "આధ్యાત્મિક રીતે, જામ્બવંત ધૈર્ય, વિનમ્રતા અને ધર્મપ્રતિ નિષ્ઠાનું પ્રતિક છે. તેઓ ક્યારેય ખ્યાતિ ઇચ્છતા નથી, માત્ર દૈવી કાર્ય માટે નિઃસ્વાર્થ સેવા આપે છે. તેમનું પાત્ર બતાવે છે કે સાચી આધ્યાત્મિકતા આંતરિક જ્ઞાનમાં છે, ન કે બહારની કામગીરીમાં. તેઓ બતાવે છે કે વૃદ્ધાવસ્થા અને અનુભવ પણ ધર્મસેવામાં મૂલ્યવાન છે.",
+              sanskrit: "आध्यात्मिकदृष्ट्या जाम्बवान् धैर्यस्य, विनयस्य, धर्मनिष्ठायाः च प्रतीकः। सः यशः न वाञ्छति, केवलं निःस्वार्थं दैवकार्ये प्रवृत्तः। तस्य चरित्रं दर्शयति यत् आध्यात्मिकबलं बहिःकर्मसु नास्ति, किन्तु अन्तर्ग्याने अस्ति। सः दर्शयति यत् वृद्धिः च अनुभवः च धर्मसेवायां उपयोगी भवतः।"
+            }
+          },
+          {
+            question: "How did Jambavan’s words influence Rama’s army before battle?", //Q.20
+            answers: {
+              english: "Before major battles, Jambavan’s speeches offered clarity, courage, and spiritual grounding to the army. He reminded them of the dharma behind their mission and helped calm fears. His words motivated warriors not just with tactics, but with deeper conviction. His guidance fortified morale and unity, strengthening the army’s resolve.",
+              hindi: "प्रमुख युद्धों से पहले जाम्बवान के भाषण सेना को स्पष्टता, साहस और आध्यात्मिक आधार प्रदान करते थे। वे उन्हें उनके कार्य के धर्म का स्मरण कराते और भय को शांत करते। उनके शब्द केवल रणनीति नहीं, बल्कि गहरे विश्वास से प्रेरणा देते। उनका मार्गदर्शन सेना की एकता और मनोबल को दृढ़ करता था।",
+              gujarati: "મુખ્ય યુદ્ધો પહેલા જામ્બવંતના ઉદબોધન વાનર સેનેને સ્પષ્ટતા, હિંમત અને આધ્યાત્મિક આધાર આપતા. તેઓ તેમને ધર્મ અને કાર્યના મહાત્મ્યની યાદ અપાવતા અને ભયને શાંત કરતાં. તેમનાં શબ્દો માત્ર વ્યૂહરચનાથી નહિ, પરંતુ આત્મવિશ્વાસથી પ્રેરિત કરતા. તેમનું માર્ગદર્શન સેનાનું મનોબળ અને એકતા મજબૂત કરતું.",
+              sanskrit: "मुख्येषु संग्रामेषु पूर्वं जाम्बवतः वाक्यानि सेनायै स्पष्टता, धैर्यं, च आध्यात्मिकं स्थैर्यं च प्रदत्तवन्ति। सः तान् धर्मकार्ये स्मारयन् भयं शमयति स्म। तस्य वाक्यानि केवलं नीति-निरूपणं न, अपि तु गाढं विश्वासं प्रेरयन्ति। तस्य मार्गदर्शनं सेनायाः ऐक्यं च उत्साहं च दृढं कृतवन्।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

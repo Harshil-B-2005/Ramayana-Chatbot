@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Kush</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Kush</h2>
+      <p>
+        Kush was the son of Lord Ram and Sita, born in Valmiki’s ashram after Sita’s exile. Trained in scriptures, warfare, and dharma by Sage Valmiki, he later helped preserve and recite the Ramayana along with his twin brother Lav. Kush embodied courage, wisdom, and devotion to righteousness.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Kush, and what is his origin story in the Valmiki Ramayana?", //Q.1
+            answers: {
+              english: "Kush was the son of Lord Ram and Sita, born during Sita’s exile at Sage Valmiki’s hermitage. Along with his twin brother Lav, Kush was raised and educated by Valmiki in spiritual wisdom, warfare, and scriptures. He was born from the sacred grass during a yajna performed by Valmiki to help Sita complete the ritual without Ram's presence. Kush’s upbringing away from royal life imbued him with humility and strength.",
+              hindi: "कुश भगवान राम और सीता के पुत्र थे, जिनका जन्म सीता के वनवास के दौरान वाल्मीकि ऋषि के आश्रम में हुआ था। अपने जुड़वां भाई लव के साथ, कुश ने वाल्मीकि से धर्म, युद्ध कौशल और शास्त्रों का ज्ञान प्राप्त किया। उनका जन्म एक यज्ञ के दौरान पवित्र कुश घास से हुआ था, जिससे सीता राम के बिना यज्ञ पूर्ण कर सकें। राजसी जीवन से दूर परवरिश ने उन्हें विनम्रता और बल प्रदान किया।",
+              gujarati: "કુશ ભગવાન રામ અને સીતા ના પુત્ર હતા, જેમનો જન્મ સીતા ના વનમાં વાસ દરમિયાન વાલ્મીકી ઋષિના આશ્રમમાં થયો હતો. તેમના જમલી ભાઈ લવ સાથે, કુશે વાલ્મીકી પાસેથી ધર્મ, યુદ્ધકલા અને શાસ્ત્રોનું જ્ઞાન પ્રાપ્ત કર્યું. વાલ્મીકી દ્વારા કરાયેલા યજ્ઞમાં પવિત્ર કુશ ઘાસમાંથી તેમનો જન્મ થયો હતો. રાજવંશથી દૂર પરવરીશએ તેમને નમ્રતા અને શક્તિ આપી.",
+              sanskrit: "कुशः श्रीरामस्य सीतायाश्च पुत्रः आसीत्, यस्य जन्म वाल्मीक्याश्रमे वनवासकाले अभवत्। सः स्वभ्रात्रा लवेन सह वाल्मीकिना धर्मे, युद्धकौशले, शास्त्रेषु च शिक्षितः। यज्ञकाले पवित्रकुशतृणात् तस्य उत्पत्तिः अभवत्। राजजीवनात् दूर पालनं तं विनयशीलं बलशालिनं च अकरोत्।"
+            }
+          },
+    {
+            question: "How did Valmiki educate Kush, and what subjects did he master?", //Q.2
+            answers: {
+              english: "Valmiki educated Kush and Lav in a balanced way, blending spiritual knowledge, scriptural recitation, and martial arts. Kush mastered the Ramayana composed by Valmiki himself. He learned Vedas, archery, ethics, and leadership. His training was not only intellectual but also practical, preparing him for future challenges as a royal prince.",
+              hindi: "वाल्मीकि ने कुश और लव को संतुलित रूप से शिक्षा दी, जिसमें आध्यात्मिक ज्ञान, शास्त्रों का पाठ और युद्धकला शामिल थी। कुश ने स्वयं वाल्मीकि द्वारा रचित रामायण का गहन अध्ययन किया। उन्होंने वेद, धनुर्विद्या, नैतिकता और नेतृत्व सीखा। उनकी शिक्षा बौद्धिक ही नहीं, बल्कि व्यावहारिक भी थी, जो उन्हें भविष्य की चुनौतियों के लिए तैयार करती थी।",
+              gujarati: "વાલ્મીકી એ કુશ અને લવને આધ્યાત્મિક જ્ઞાન, શાસ્ત્ર પઠન અને યુદ્ધકલા સાથે સંતુલિત રીતે શિક્ષિત કર્યા. કુશે સ્વયં વાલ્મીકી રચિત રામાયણનો ઊંડો અભ્યાસ કર્યો. તેમણે વેદ, ધનુર્વિદ્યા, નૈતિકતા અને નેતૃત્વમાં પારંગતતા મેળવી. તેમની શિક્ષા માત્ર બુદ્ધિગમ્ય ન હતી પરંતુ વ્યવહારિક પણ હતી, જેના કારણે તેઓ ભવિષ્યની પડકારોનો સામનો કરી શક્યા.",
+              sanskrit: "वाल्मीकिः कुशं लवं च सम्यग् अध्यापयत् – धर्मज्ञानं, शास्त्रपाठं, युद्धविद्यां च। कुशः स्वयं वाल्मीकिना रचितां रामायणां सम्यग् अधीतवान्। सः वेदान्, धनुर्वेदं, नीतिशास्त्रं, नेतृत्वं च सम्यग् अवाप्तवान्। तस्य शिक्षणं न केवलं बौद्धिकम्, किन्तु व्यवहारसिद्धं च आसीत्।"
+            }
+          },
+          {
+            question: "What role did Kush play in the recitation of the Ramayana?", //Q.3
+            answers: {
+              english: "Kush, along with Lav, played a key role in spreading the Ramayana. Valmiki trained them to sing the epic in poetic verses. They recited it melodiously in Lord Ram’s court, unknowingly revealing their identity. Their soulful rendition moved Ram and the courtiers deeply, leading to the recognition of their lineage.",
+              hindi: "कुश ने लव के साथ मिलकर रामायण के प्रसार में महत्वपूर्ण भूमिका निभाई। वाल्मीकि ने उन्हें काव्यरूप में रामायण गाने का प्रशिक्षण दिया। वे राम के दरबार में इसे मधुर स्वर में गाते थे, बिना यह जाने कि वे स्वयं राम के पुत्र हैं। उनके भावपूर्ण गायन ने राम और सभा को गहराई से प्रभावित किया और उनके वंश का खुलासा हुआ।",
+              gujarati: "કુશે લવ સાથે મળીને રામાયણના પ્રસારમાં મહત્વપૂર્ણ ભૂમિકા ભજવી. વાલ્મીકી એ તેમને કાવ્યરૂપે રામાયણ ગાવાની તાલીમ આપી. તેમણે રામના દરબારમાં અનજાણે જ પોતાના પિતા સમક્ષ રમણીય રીતે રામાયણનો પાઠ કર્યો. તેમના હ્રદયસ્પર્શી પઠનથી રામ અને સભા દ્રવિત થઈ ગઈ અને તેમનો વંશજ હોવાનો ખુલાસો થયો.",
+              sanskrit: "कुशः लवेण सह रामायणस्य प्रचाराय प्रधानं कर्तृत्वं अकुर्वत। वाल्मीकिः तौ काव्यरूपेण गायनाय शिक्षितवान्। तौ रामस्य सभायां मधुरस्वरेण रामायणं अपठताम्, स्वं पितरं न जानन्। तयोः हृदयस्पर्शि गायनं रामं सभ्यान् च अतिवा प्रभावितवन्, यतः तयोः वंशः प्रकाशितः।"
+            }
+          },
+          {
+            question: "How did Lord Ram react upon learning Kush and Lav were his sons?", //Q.4
+            answers: {
+              english: "When Lord Ram heard the Ramayana sung by Kush and Lav, he was deeply moved by their knowledge and expression. Upon discovering their true identity, he was overwhelmed with emotion. Though bound by royal duties, he longed for reunion. Eventually, he accepted them and gave them rightful place in the royal lineage, marking a turning point in the epic.",
+              hindi: "जब भगवान राम ने कुश और लव से रामायण सुनी, तो वे उनके ज्ञान और भावों से अत्यंत प्रभावित हुए। जब उन्हें पता चला कि ये उनके ही पुत्र हैं, तो वे भावनाओं से भर गए। यद्यपि राजधर्म में बंधे थे, फिर भी उन्होंने पुत्रों को अपनाने की इच्छा प्रकट की। अंततः उन्होंने कुश और लव को स्वीकार किया और उन्हें राजवंश में स्थान दिया।",
+              gujarati: "જ્યારે ભગવાન રામે કુશ અને લવ પાસેથી રામાયણ સાંભળી, ત્યારે તેઓ તેમના જ્ઞાન અને ભાવનાઓથી ખૂબ જ પ્રભાવિત થયા. જ્યારે તેમને ખબર પડી કે આ તેમના પોતાના પુત્રો છે, ત્યારે તેમની આંખો આનંદથી ભરાઈ ગઈ. રાજધર્મના બંધનો હોવા છતાં, રામે પુત્રોને સ્વીકારવાનું નક્કી કર્યું અને તેમનું સ્વાગત કર્યું.",
+              sanskrit: "यदा श्रीरामः कुशलवयोः मुखात् रामायणं श्रुतवान्, तदा तयोः ज्ञानेन भावेन च सः अतिवा स्पृष्टः। यदा तौ स्वपुत्रौ इति ज्ञातम्, तदा सः अत्यन्तं हृष्टः अभवत्। राजधर्मबन्धनैः बाध्यमानः अपि, तयोः ग्रहणाय सः उद्यतः। अन्ते तौ स्वीकृतौ, राजवंशे प्रतिष्ठापितौ च।"
+            }
+          },
+          {
+            question: "What qualities did Kush inherit from his parents, Ram and Sita?", //Q.5
+            answers: {
+              english: "Kush inherited valor and righteousness from Lord Ram, and compassion and resilience from Sita. He displayed moral integrity, bravery in battle, devotion to dharma, and deep emotional intelligence. Though raised in a hermitage, his royal blood and virtues naturally surfaced in his actions and choices.",
+              hindi: "कुश ने भगवान राम से वीरता और धर्मनिष्ठा, तथा माता सीता से करुणा और सहनशीलता प्राप्त की। वह नैतिकता, युद्ध में पराक्रम, धर्म के प्रति निष्ठा और भावनात्मक समझ में निपुण था। यद्यपि उनका पालन-पोषण आश्रम में हुआ, परंतु उनके शाही गुण उनके व्यवहार में स्पष्ट झलकते थे।",
+              gujarati: "કુશે ભગવાન રામ પાસેથી પરાક્રમ અને ધર્મનિષ્ઠા, તથા માતા સીતા પાસેથી કરુણા અને સહનશક્તિ વારસામાં મેળવી. તેમણે નૈતિકતા, યુદ્ધમાં શૌર્ય, ધર્મપ્રતિ પ્રતિબદ્ધતા અને ભાવનાત્મક બુદ્ધિ દર્શાવી. આશ્રમમાં ઉછેર થયો હોવા છતાં, રાજવંશના ગુણો તેમનાં વર્તનમાં સ્પષ્ટ દેખાયા.",
+              sanskrit: "कुशः श्रीरामात् वीर्यं धर्मनिष्ठां च, सीतायाः करुणां सहनशीलतां च प्राप्तवान्। सः नीतिशीलः, युद्धे पराक्रमी, धर्मनिष्ठः, भावनाबुद्धिमांश्च आसीत्। आश्रमवर्धनः अपि, तस्य राजवंशीयगुणाः कर्मसु व्यवहारेषु च प्रत्यक्षतया दृश्यन्ते।"
+            }
+          },
+          {
+            question: "How did Kush demonstrate his martial abilities?", //Q.6
+            answers: {
+              english: "Kush, trained in warfare by Valmiki, demonstrated exceptional archery skills. He, along with Lav, defeated Ram’s powerful army during a horse sacrifice yajna, not knowing Ram was their father. Their valor amazed even seasoned warriors, proving their potential as true Kshatriyas.",
+              hindi: "वाल्मीकि द्वारा युद्धकला में प्रशिक्षित कुश ने अद्वितीय धनुर्विद्या का प्रदर्शन किया। अश्वमेध यज्ञ के दौरान उन्होंने लव के साथ मिलकर राम की सेना को पराजित कर दिया, यह जाने बिना कि वे उनके पिता हैं। उनका शौर्य अनुभवी योद्धाओं को भी आश्चर्यचकित कर गया।",
+              gujarati: "વાલ્મીકી દ્વારા યુદ્ધકલા શીખેલા કુશે અજોડ ધનુર્વિદ્યા દર્શાવી. અશ્વમેઘ યજ્ઞ દરમિયાન તેમણે લવ સાથે મળીને રામની શક્તિશાળી સેના પર વિજય મેળવ્યો, જાણ્યા વિના કે રામ તેમના પિતા છે. તેમનું શૌર્ય અનુભવી યોદ્ધાઓને પણ આશ્ચર્યચકિત કરી દીધું.",
+              sanskrit: "वाल्मीकिना युद्धकले शिक्षितः कुशः अद्वितीयं धनुर्विद्यां प्रदर्शितवान्। अश्वमेधयज्ञकाले लवेन सह श्रीरामस्य सेनां विजितवान्, पितरं न ज्ञात्वा। तस्य शौर्यं अनुभवीषु योद्धृषु अपि विस्मयं जनयत्।"
+            }
+          },
+          {
+            question: "What happened during the Ashwamedha Yajna involving Kush and Lav?", //Q.7
+            answers: {
+              english: "During the Ashwamedha Yajna performed by Ram, his horse wandered into Valmiki’s hermitage. Kush and Lav, unaware of their lineage, captured the horse, considering it a threat. A fierce battle followed where they defeated Ram’s generals. This event ultimately led to the revelation of their true identity.",
+              hindi: "राम द्वारा किए गए अश्वमेध यज्ञ के दौरान यज्ञ का घोड़ा वाल्मीकि के आश्रम में पहुंच गया। कुश और लव, जो अपनी पहचान से अनभिज्ञ थे, ने घोड़े को पकड़ लिया। इसके बाद राम की सेना से उनका घमासान युद्ध हुआ। इस घटना से अंततः उनकी असली पहचान सामने आई।",
+              gujarati: "રામ દ્વારા કરાયેલા અશ્વમેઘ યજ્ઞ દરમિયાન યજ્ઞનો ઘોડો વાલ્મીકીના આશ્રમ સુધી પહોંચ્યો. પોતાની ઓળખ વિશે અજાણ રહેતા કુશ અને લવે ઘોડાને પકડી લીધો. ત્યારબાદ રામની સેના સાથે ઘમાસાન યુદ્ધ થયું. આ ઘટનાથી તેમની સાચી ઓળખ બહાર આવી.",
+              sanskrit: "रामेण कृत अश्वमेधयज्ञकाले यज्ञाश्वः वाल्मीक्याश्रमं प्राप्तवान्। कुशलवौ तं पश्यन्तौ तं ग्रह्य शत्रुभूतं इति चिन्तयामासतुः। तदा रामस्य सेनया युद्धं जातम्। एषा घटना तयोः यथार्थपरिचयाय कारणमभवत्।"
+            }
+          },
+          {
+            question: "How did Kush react upon learning about his father, Lord Ram?", //Q.8
+            answers: {
+              english: "Upon discovering that Ram was his father, Kush was filled with awe, confusion, and reverence. Raised without knowledge of his royal heritage, the truth deeply moved him. He felt honored yet overwhelmed, realizing the divine nature of his origins and the destiny awaiting him.",
+              hindi: "जब कुश को यह ज्ञात हुआ कि भगवान राम उनके पिता हैं, तो वे विस्मित, भावुक और श्रद्धा से भर गए। राजसी पृष्ठभूमि की जानकारी के बिना पले-बढ़े कुश को यह सत्य अत्यंत प्रभावित कर गया। वे गर्वित तो थे ही, साथ ही इस दिव्य सत्य से अभिभूत भी थे।",
+              gujarati: "જ્યારે કુશને ખબર પડી કે ભગવાન રામ તેમના પિતા છે, ત્યારે તે આશ્ચર્ય, ભાવનાત્મકતા અને શ્રદ્ધાથી ભરાઈ ગયો. રાજવી પૃષ્ઠભૂમિ વિશે કોઈ જ્ઞાન વિના ઉછેરાયેલા કુશને આ સત્ય ખુબ જ સ્પર્શ્યું. તેઓ ગર્વ અનુભવી રહ્યા હતા અને આ દિવ્ય સત્યથી અભિભૂત થયા.",
+              sanskrit: "यदा कुशः श्रीरामः तस्य पिता इति ज्ञातवान्, तदा सः विस्मयेन, भावेन, श्रद्धया च पूर्णः अभवत्। राजवंशपरिचयवर्जितवर्धनः सः सत्यं जानित्वा अतिगभीरं स्पृष्टः। सः गौरवं अनुभवन् तस्य दिव्यपरंपरायाः आत्मबोधं च अलभत।"
+            }
+          },
+          {
+            question: "How did the citizens of Ayodhya receive Kush after his identity was revealed?", //Q.9
+            answers: {
+              english: "After the revelation of his identity, the people of Ayodhya welcomed Kush with great joy and respect. They saw in him a reflection of Ram’s virtues. His bravery, humility, and wisdom impressed the citizens, and they gladly accepted him as the rightful heir to the throne.",
+              hindi: "कुश की पहचान सामने आने के बाद अयोध्या की जनता ने उनका अत्यंत स्वागत और सम्मान किया। उन्होंने कुश में राम के गुणों की छवि देखी। उनकी वीरता, विनम्रता और ज्ञान ने नागरिकों को प्रभावित किया और वे उन्हें सिंहासन का योग्य उत्तराधिकारी मानने लगे।",
+              gujarati: "કુશની ઓળખ બહાર આવ્યા પછી અયોધ્યાના લોકો એ તેમનું ઉત્સાહપૂર્વક સ્વાગત કર્યું. તેમને કુશમાં રામના ગુણો દેખાયા. તેમનું શૌર્ય, નમ્રતા અને જ્ઞાનથી પ્રજાજનો પ્રભાવિત થયા અને તેમને યોગ્ય રાજગાદી વારસદાર તરીકે સ્વીકાર્યો.",
+              sanskrit: "कुशस्य यथार्थपरिचये जाते अयोध्याजनाः तं अत्यन्तं सम्मानपूर्वकं स्वागतवन्तः। तेषां दृष्टौ तस्मिन् रामगुणानां प्रतिबिम्बं आसीत्। तस्य शौर्यं, विनयः, ज्ञानं च तान् आकर्षितवन्ति, तं च योग्यं राजसिंहासनवारसिनं अङ्गीकृतवन्तः।"
+            }
+          },
+          {
+            question: "How did Kush’s upbringing in Valmiki’s hermitage influence his character?", //Q.10
+            answers: {
+              english: "Kush's upbringing in Valmiki’s hermitage instilled in him discipline, spiritual wisdom, and a deep connection to dharma. Surrounded by sages and nature, he developed humility, inner strength, and a contemplative mindset. This balanced his warrior traits with moral grounding and compassion.",
+              hindi: "वाल्मीकि के आश्रम में पालन-पोषण से कुश में अनुशासन, आध्यात्मिक ज्ञान और धर्म के प्रति गहरी निष्ठा उत्पन्न हुई। ऋषियों और प्रकृति के सान्निध्य में वे विनम्रता, आंतरिक शक्ति और चिंतनशील स्वभाव को प्राप्त कर सके। इससे उनकी योद्धा प्रवृत्ति संतुलित हुई।",
+              gujarati: "વાલ્મીકીના આશ્રમમાં ઉછેરના કારણે કુશમાં અનુશાસન, આધ્યાત્મિક જ્ઞાન અને ધર્મપ્રતિ ભાવ ઊંડો થયો. ઋષિઓ અને પ્રકૃતિ વચ્ચે તેઓએ વિનમ્રતા, આંતરિક શક્તિ અને વિચારશીલતા વિકસાવી. આ ગુણોએ તેમને પરાક્રમ અને નૈતિકતા વચ્ચે સંતુલન આપ્યું.",
+              sanskrit: "वाल्मीकीयाश्रमे वर्धितः कुशः अनुशासनं, आध्यात्मिकं ज्ञानं, धर्मे गाढं विश्वासं च प्राप्तवान्। ऋषिमण्डले प्रकृतेः च सन्निधौ तस्य विनयः, आन्तरिकशक्तिः, मननशीलताच विकसिता। एते गुणाः तं धर्मयुक्तयोद्धारूपेण सन्तुलितवन्तः।"
+            }
+          },
+          {
+            question: "How was Kush’s relationship with his twin brother Lav depicted?", //Q.11
+            answers: {
+              english: "Kush shared a deep bond with Lav, rooted in shared experiences and values. They trained, played, and fought together, showing unwavering loyalty. Their unity was evident during the Ashwamedha Yajna, where they fought side by side with perfect coordination and trust.",
+              hindi: "कुश और लव के बीच गहरा संबंध था जो समान अनुभवों और मूल्यों पर आधारित था। वे साथ में प्रशिक्षण लेते, खेलते और युद्ध करते थे। अश्वमेध यज्ञ के समय उनकी एकता और समर्पण स्पष्ट दिखाई दिया जब उन्होंने एकजुट होकर वीरता दिखाई।",
+              gujarati: "કુશ અને લવ વચ્ચેનો સંબંધ ઘણો ગાઢ હતો, જે તેમની જીવનશૈલી અને મૂલ્યો પર આધારિત હતો. તેઓ સાથે તાલીમ લેતા, રમતા અને લડતા. અશ્વમેઘ યજ્ઞ દરમિયાન તેમની એકતા અને સમર્પણ સ્પષ્ટ જોવા મળ્યું જ્યારે તેઓએ સાથે મળીને યુદ્ધ કર્યું.",
+              sanskrit: "कुशस्य लवेन सह गाढः सम्बन्धः आसीत्, यो समानानुभवैः मूल्यैश्च आधारितः। तौ सह अभ्यासं, क्रीडनं, संग्रामं च अकुर्वताम्। अश्वमेधयज्ञकाले तयोः ऐक्यम् विश्वासश्च स्पष्टं दृष्टम्।"
+            }
+          },
+          {
+            question: "How did Kush balance his warrior duties with spiritual values?", //Q.12
+            answers: {
+              english: "Though born a Kshatriya and trained in warfare, Kush upheld the spiritual teachings of Valmiki. He never let power cloud his judgment and always aligned actions with dharma. This harmony of strength and wisdom made him a just and compassionate leader.",
+              hindi: "यद्यपि कुश क्षत्रिय थे और युद्धकला में निपुण थे, परंतु उन्होंने वाल्मीकि के आध्यात्मिक उपदेशों को सदैव सम्मान दिया। उन्होंने कभी भी शक्ति के कारण अन्याय नहीं किया और सदा धर्म के अनुसार कार्य किया। इस संतुलन ने उन्हें न्यायप्रिय और करुणामय शासक बनाया।",
+              gujarati: "જોકે કુશ ક્ષત્રિય હતા અને યુદ્ધમાં નિપુણ હતા, તેમણે વાલ્મીકીના આધ્યાત્મિક ઉપદેશોનો સહેજપણ અવમાન નહોતો કર્યો. તેઓએ શક્તિનો દુરુપયોગ ક્યારેય ન કર્યો અને હંમેશાં ધર્મમાર્ગે ચાલ્યા. આ સંતુલને તેમને ન્યાયી અને દયાળુ શાસક બનાવ્યા.",
+              sanskrit: "यद्यपि कुशः क्षत्रियः आसीत् युद्धकले च निपुणः, सः वाल्मीकेः आध्यात्मिकोपदेशान् सदा मान्यं अकरोत्। सः न कदापि शक्तेः मोहं गतो न च अधर्ममाचरत्। बलबुद्ध्योः समन्वयः तं धर्मिष्ठं करुणावन्तं च नेता अकुरुत।"
+            }
+          },
+          {
+            question: "What role did Kush play in the reunion of Ram and Sita?", //Q.13
+            answers: {
+              english: "Kush, alongside Lav, unknowingly catalyzed the reunion of Ram and Sita. By participating in the Ashwamedha Yajna and defeating Ram’s army, their identity was revealed. This confrontation led to Valmiki bringing Sita before Ram, eventually uniting the family, though briefly.",
+              hindi: "कुश ने लव के साथ मिलकर अनजाने में राम और सीता के पुनर्मिलन का मार्ग प्रशस्त किया। अश्वमेध यज्ञ में भाग लेकर और राम की सेना को हराकर उनकी पहचान उजागर हुई। इसके परिणामस्वरूप वाल्मीकि ने सीता को राम के समक्ष प्रस्तुत किया और उनका पुनर्मिलन हुआ।",
+              gujarati: "કુશે લવ સાથે મળીને અજાણતાં જ રામ અને સીતા વચ્ચેના પુનર્મિલનનો માર્ગ બનાવ્યો. અશ્વમેઘ યજ્ઞમાં ભાગ લઈને અને રામની સેના પર વિજય મેળવી તેઓની ઓળખ બહાર આવી. પરિણામે વાલ્મીકીએ સીતાને રામ સમક્ષ રજૂ કરી અને પરિવારનું મિલન થયું.",
+              sanskrit: "कुशः लवेन सह अनजञातया रामसीतयोः पुनर्मिलनस्य कारणं जातः। अश्वमेधयज्ञे भागं गृहीत्वा रामसेनां विजित्य तयोः यथार्थं प्रकटितम्। ततः वाल्मीकिः सीतां रामाय दर्शितवान्, येन तद्वंशस्य मिलनं जातम्।"
+            }
+          },
+          {
+            question: "What was Kush’s role in preserving the legacy of Ramayana?", //Q.14
+            answers: {
+              english: "Kush, along with Lav, memorized and sang the verses of the Ramayana composed by Valmiki. As young bards, they introduced the epic to the world, ensuring Ram’s legacy was immortalized through oral tradition. Their singing moved hearts and spread the values of dharma.",
+              hindi: "कुश ने लव के साथ मिलकर वाल्मीकि द्वारा रचित रामायण के श्लोकों को कंठस्थ किया और उनका गान किया। बालगायकों के रूप में उन्होंने इस महाकाव्य को जनमानस तक पहुँचाया। उनके गीतों ने लोगों को भावविभोर किया और धर्म के संदेश को फैलाया।",
+              gujarati: "કુશે લવ સાથે મળીને વાલ્મીકી રચિત રામાયણના શ્લોકો યાદ કર્યા અને તેમને ગાયા. બાળગાયક તરીકે તેમણે રામકથા લોકો સુધી પહોંચાડી. તેમના સંગીતે લોકોના દિલ સ્પર્શ્યા અને ધર્મના સંદેશને પ્રસાર કર્યો.",
+              sanskrit: "कुशः लवेन सह वाल्मीकिरचितरामायणस्य श्लोकान् कण्ठस्थं कृत्वा गायनं च अकरोत्। बालगायकौ भूत्वा तौ महाकाव्यं जनानां समीपं नीतवन्तौ। तयोः गीतं जनानां हृदयानि स्पृष्टवान् धर्मस्य च प्रचारं कृतवान्।"
+            }
+          },
+          {
+            question: "How did Kush respond to learning about Sita’s final departure?", //Q.15
+            answers: {
+              english: "When Kush learned about Sita’s return to Mother Earth, he was overwhelmed with sorrow. Though raised away from her, he deeply respected and loved her. Her sacrifice taught him strength in silence and devotion to truth, leaving an indelible impact on his soul.",
+              hindi: "जब कुश को सीता के पृथ्वी में समा जाने की जानकारी मिली, तो वे अत्यंत शोकाकुल हुए। यद्यपि वे उनसे दूर पले थे, परंतु उनका सम्मान और प्रेम गहरा था। उनकी तपस्या ने कुश को मौन की शक्ति और सत्य के प्रति भक्ति का पाठ पढ़ाया।",
+              gujarati: "જ્યારે કુશને સીતા માતાના પૃથ્વીમાં વિલય વિશે જાણ્યું, ત્યારે તેઓ ખૂબ શોકી થયા. તેમનો ઉછેર ભિન્ન હતો, પણ માતા માટે તેમનો સન્માન અને પ્રેમ ઊંડો હતો. માતાની તપસ્યાએ તેમને મૌન અને સત્ય માટેની ભક્તિ શીખવી.",
+              sanskrit: "यदा कुशः सीतायाः भूमिगमनं शुश्राव, तदा सः अत्यन्तं शोकाकुलः जातः। यद्यपि सः तया दूरं वर्धितः, तथापि तस्य मातृस्नेहः श्रद्धा च गाढं आसीत्। तस्याः त्यागेन सः मौनबलं सत्यभक्तिं च प्राप्तवान्।"
+            }
+          },
+          {
+            question: "How did Kush react when he first encountered Ram during the Ashwamedha Yajna?", //Q.16
+            answers: {
+              english: "Kush, unaware that Ram was his father, saw him only as a powerful king intruding into their sacred territory. He stood firm, confident in his training and purpose. His courage and sense of justice were evident as he challenged Ram's army without hesitation.",
+              hindi: "जब कुश ने पहली बार राम को अश्वमेध यज्ञ के दौरान देखा, तब वह यह नहीं जानता था कि राम उसके पिता हैं। उसने उन्हें एक शक्तिशाली राजा के रूप में देखा जो उनके क्षेत्र में प्रवेश कर रहे थे। उसने बिना डरे उनका सामना किया, जिससे उसका साहस और न्यायभाव परिलक्षित हुआ।",
+              gujarati: "અશ્વમેઘ યજ્ઞ દરમિયાન જ્યારે કુશે પ્રથમ વખત રામને જોયા, ત્યારે તેને ખબર ન હતી કે રામ તેના પિતા છે. તેણે રામને એક શક્તિશાળી રાજા તરીકે જોયા, જે તેમના ક્ષેત્રમાં પ્રવેશ કરી રહ્યા હતા. તેણે નિર્ભયપણે સામનો કર્યો, જે તેના ધૈર્ય અને ન્યાયની ભાવનાનું પ્રતિબિંબ હતું.",
+              sanskrit: "यदा कुशः प्रथमं रामं अश्वमेधयज्ञकाले अद्राक्षीत्, तदा सः न जानाति स्म यः सः तस्य जनकः। तं केवलं बलवानं राजानं इति दृष्टवान्। निर्भयं तेन तस्य सेनायाः प्रतिरोधः कृतः, यस्मात् तस्य धैर्यं धर्मनिष्ठा च प्रकटिता।"
+            }
+          },
+          {
+            question: "What qualities did Kush demonstrate during the battle at the Ashwamedha Yajna?", //Q.17
+            answers: {
+              english: "During the Ashwamedha Yajna battle, Kush displayed bravery, discipline, strategic thinking, and loyalty to righteousness. Though young, he fought with wisdom and restraint, never acting out of ego. His skills amazed seasoned warriors, showing his exceptional potential.",
+              hindi: "अश्वमेध यज्ञ के युद्ध में कुश ने साहस, अनुशासन, रणनीतिक बुद्धि और धर्मनिष्ठा का परिचय दिया। यद्यपि वह युवा था, उसने विवेक और संयम से युद्ध किया। अहंकार से प्रेरित होकर उसने कोई कार्य नहीं किया, जिससे वह अनुभवी योद्धाओं को भी चकित कर गया।",
+              gujarati: "અશ્વમેઘ યજ્ઞના યુદ્ધ દરમિયાન કુશે શૂરવીરતા, અનુશાસન, રણનૈતિક બુદ્ધિ અને ધર્મપ્રતિ નિષ્ઠા દર્શાવી. જમનાવયય હોવા છતાં તેણે સમજદારી અને સંયમથી યુદ્ધ કર્યું. તેને કોઈ પણ સમયે અહંકારને જાગૃત થવા دیا નહિ અને અનુભવી યુદ્ધાઓને પણ આશ્ચર્યચકિત કરી દીધા.",
+              sanskrit: "अश्वमेधयज्ञे युद्धकाले कुशः साहसं, अनुशासनं, रणनीतिजन्यं चिन्तनं, धर्मे निष्ठां च दर्शितवान्। यद्यपि युवा आसीत्, तेन युक्त्या संयमेन च युद्धं कृतम्। न कदाचित् अहंकारेण प्रेरितः सः जातः, येन वरिष्ठयोधाः अपि विस्मिता अभवन्।"
+            }
+          },
+          {
+            question: "How did Ram feel upon realizing that Kush was his son?", //Q.18
+            answers: {
+              english: "Ram was deeply moved and filled with both joy and sorrow upon learning Kush was his son. The pride of seeing his son’s valor was shadowed by the pain of lost years. He embraced Kush with affection, recognizing the divine plan that had brought them together.",
+              hindi: "जब राम को यह ज्ञात हुआ कि कुश उनका पुत्र है, तब वे अत्यंत भावुक हो गए। पुत्र के साहस पर गर्व हुआ परंतु वर्षों की दूरी का दुःख भी था। उन्होंने कुश को स्नेहपूर्वक गले लगाया और इस पुनर्मिलन को ईश्वर की योजना का भाग माना।",
+              gujarati: "જ્યારે રામને ખબર પડી કે કુશ તેમનો પુત્ર છે, ત્યારે તેઓ ખૂબ ભાવુક થઈ ગયા. પુત્રના શૂરવીરતાનો ગર્વ પણ થયો અને વર્ષોની વિયોગના દુઃખનો અનુભવ પણ થયો. તેમણે કુશને પ્રેમથી ઝાંખી લીધો અને માન્યું કે આ મિલન ઈશ્વરનિષ્ઠ યોજના હતી.",
+              sanskrit: "यदा रामः अज्ञातवान् यः कुशः तस्य पुत्रः अस्ति, तदा सः अतीव भावुकः अभवत्। पुत्रस्य पराक्रमे गौरवम् अनुभूतं, किन्तु वर्षाणां वियोगेन दुःखं अपि। सः कुशं प्रेम्णा आलिङ्गितवान्, तं संगमं दिव्ययोजनाया अंशं इति ज्ञातवान्।"
+            }
+          },
+          {
+            question: "What was the symbolic meaning of Kush’s battle against his own lineage?", //Q.19
+            answers: {
+              english: "Kush’s battle against Ram’s army unknowingly symbolized a test of righteousness over attachment. It showed that true dharma may demand opposition even to one’s own kin if justice calls for it. It also symbolized the purity of intent and strength of character in Kush.",
+              hindi: "कुश द्वारा राम की सेना से युद्ध करना, यद्यपि अनजाने में, एक प्रतीक था कि धर्म का पालन कभी-कभी आत्मीय संबंधों के विरुद्ध भी करना पड़ता है। यह उसकी निष्कलंक भावना और चरित्र की दृढ़ता का प्रतीक था।",
+              gujarati: "કુશે રામની સેના સામે યુદ્ધ કર્યું, તે ભલે અજાણતાં થયું હોય, પણ તેનું પ્રતીક ધર્મ પરિક્ષાનું હતું કે જ્યારે ન્યાયની વાત આવે ત્યારે પોતાના જ વર્ગ સામે જવું પડે છે. આ ઘટનાએ કુશની નિઃસ્વાર્થ ભાવના અને ચરિત્રશક્તિ દર્શાવી.",
+              sanskrit: "कुशेन स्वपिता रामस्य सेनायाः विरोधः अज्ञानतः अपि धर्मस्य परीक्षारूपः आसीत्। यदा धर्मः आह्वयति, तदा आत्मीयजनानाम् अपि विरोधः आवश्यकः। अयं कुशस्य शुद्धनिष्ठाया चरित्रबलस्य च प्रतीकः आसीत्।"
+            }
+          },
+          {
+            question: "What legacy did Kush leave behind in the Valmiki Ramayana?", //Q.20
+            answers: {
+              english: "Kush’s legacy in the Valmiki Ramayana is one of valor, wisdom, and devotion to dharma. As a prince, bard, and son of Ram and Sita, he upheld righteousness and contributed to preserving their story. His journey reflected the values of the Ramayana itself—truth, courage, and compassion.",
+              hindi: "वाल्मीकि रामायण में कुश की विरासत साहस, ज्ञान और धर्म के प्रति निष्ठा की है। राजकुमार, गायक और राम-सीता के पुत्र के रूप में उन्होंने न्याय और धर्म की रक्षा की। उनकी जीवनयात्रा स्वयं रामायण के मूल सिद्धांतों—सत्य, साहस और करुणा—को प्रतिबिंबित करती है।",
+              gujarati: "વલ્મીકી રામાયણમાં કુશની વારસાપત્રી શૂરવીરતા, જ્ઞાન અને ધર્મપ્રતિ નિષ્ઠા પર આધારિત છે. રાજકુમાર, કવિ અને રામ-સીતા ના પુત્ર તરીકે તેમણે ધર્મની રક્ષા કરી. તેમની યાત્રા રામાયણના તત્વો જેમ કે — સત્ય, ધૈર્ય અને દયા — ના પ્રતિબિંબરૂપ હતી.",
+              sanskrit: "वाल्मीकिरामायणे कुशस्य विरासतिः साहसम्, ज्ञानम्, धर्मे निष्ठा च आसीत्। राजकुमारः, कविः, रामसीतयोः पुत्रः च सन्, धर्मरक्षणे योगदानं कृतवान्। तस्य जीवनयात्रा एव रामायणस्य मूलमूल्येषु — सत्ये, धैर्ये, करुणायाम् — प्रतिबिम्बितम्।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+        let currentQuestions = [];
+    
+        const questionButtonsDiv = document.getElementById("question-buttons");
+        const answerBox = document.getElementById("answer-box");
+        const languageSelect = document.getElementById("language-select");
+
+        let activeQuestion = null;
+
+
+        function renderSelectedAnswer() {
+
+          if (!activeQuestion) return;
+
+
+          const lang = languageSelect.value.toLowerCase();
+
+          const answer = activeQuestion.answers[lang] || "Answer not available.";
+
+          answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+
+        }
+
+
+        // Update the displayed answer immediately when the language changes.
+
+        languageSelect.addEventListener("change", renderSelectedAnswer);
+    
+        function getRandomQuestion() {
+          if (availableQuestions.length === 0) return null;
+          const index = Math.floor(Math.random() * availableQuestions.length);
+          return availableQuestions.splice(index, 1)[0];
+        }
+    
+        function showInitialQuestions() {
+          for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+            const q = getRandomQuestion();
+            if (q) currentQuestions.push(q);
+          }
+          renderQuestions();
+        }
+    
+        function renderQuestions() {
+          questionButtonsDiv.innerHTML = "";
+          currentQuestions.forEach((q, index) => {
+            const btn = document.createElement("button");
+            btn.className = "question-btn";
+            btn.textContent = q.question;
+            btn.onclick = () => {
+
+              activeQuestion = q;
+
+              renderSelectedAnswer();
+    
+              const newQ = getRandomQuestion();
+              if (newQ) {
+                currentQuestions[index] = newQ;
+              }
+              renderQuestions();
+            };
+            questionButtonsDiv.appendChild(btn);
+          });
+        }
+    
+        showInitialQuestions();
+      </script>
+    </body>
+    </html>
+    
+    

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Sugriv</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Sugriv</h2>
+      <p>
+        Sugriv is the exiled king of Kishkindha in the Valmiki Ramayana, known for his alliance with Lord Rama. With Rama’s help, he regains his kingdom and, in return, assists Rama by sending his vanara army to search for Sita and fight in the war against Ravana.</p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Why was Sugriv exiled from Kishkindha?", //Q.1
+        answers: {
+          english: "Sugriv was exiled from Kishkindha by his elder brother Vali, who misunderstood Sugriv’s intentions. When Vali entered a cave to fight a demon, Sugriv waited outside for days. Hearing demonic sounds and seeing blood flow out, Sugriv presumed Vali was dead and closed the cave. Vali survived and blamed Sugriv for treachery. Fueled by anger and suspicion, Vali banished Sugriv and took away his wife and throne.",
+          hindi: "सुग्रीव को उसके बड़े भाई वाली ने निष्कासित कर दिया क्योंकि उसने सुग्रीव के इरादों को गलत समझा। जब वाली एक राक्षस से लड़ने गुफा में गया, तो सुग्रीव कई दिनों तक बाहर इंतजार करता रहा। गुफा से रक्त बहते देखकर और राक्षसी ध्वनियाँ सुनकर, उसने वाली के मृत होने का अनुमान लगाकर गुफा बंद कर दी। वाली जीवित निकला और सुग्रीव को धोखेबाज समझकर उसे राज्य और पत्नी से वंचित कर निष्कासित कर दिया।",
+          gujarati: "સુગ્રીવને તેના મોટાભાઈ વાલીએ રાજ્યમાંથી કાઢી મૂક્યો હતો કારણ કે તેણે સુગ્રીવના ઉદ્દેશ્યોને ખોટાં સમજ્યાં. જ્યારે વાલી એક રાક્ષસ સાથે લડવા ગુફામાં ગયો, ત્યારે સુગ્રીવે ઘણી બધી દિવસો સુધી બહાર રાહ જોઈ. ગુફામાંથી લોહી વહેતું જોઈ અને ભયાનક અવાજો સાંભળી, તેણે વાલી મૃત છે એવું માન્યું અને ગુફાનું મુખ બંધ કરી દીધું. વાલી જીવિત નીકળ્યો અને સુગ્રીવને વિશ્વાસઘાતી સમજીને તેને રાજ્ય અને પત્નીથી વિમુખ કરી દીધી.",
+          sanskrit: "सुग्रीवः तेन भ्रात्रा वालिना निष्कासितः अभवत्, यः तस्य उद्देश्यं मिथ्या अज्ञातवान्। यदा वाली राक्षसेन सह युद्धाय गुहां प्रविष्टः, तदा सुग्रीवः बहून् दिनान् बहिः अपि प्रतिक्षां कृतवान्। तस्मिन्नेव समये रुधिरं निर्गतम् श्रुत्वा राक्षसीं घोषं च, तेन मरणं निश्चित्य गुहां रुद्धा। जीवन् वाली बहिर्गतः, सुग्रीवं कपटिनं मत्वा तं राज्यात् पत्नी च अपहरत्।"
+        }
+      },
+      {
+        question: "How did Sugriv meet Lord Rama?", //Q.2
+        answers: {
+          english: "Sugriv met Lord Rama during his exile in the forest. Rama and Lakshman were searching for Sita when they arrived at Mount Rishyamukha, where Sugriv was hiding from Vali. Hanuman, Sugriv’s minister, first approached Rama and Lakshman to learn about their identity. After understanding their purpose, he introduced Sugriv to them. This meeting became the foundation of a strong alliance between Sugriv and Rama.",
+          hindi: "सुग्रीव की भेंट भगवान राम से वनवास के दौरान हुई। जब राम और लक्ष्मण सीता की खोज में ऋश्यमुख पर्वत पर पहुँचे, जहाँ सुग्रीव वाली से छुपा हुआ था। सुग्रीव के मंत्री हनुमान पहले राम-लक्ष्मण से मिलने गए और उनका परिचय जाना। उद्देश्य समझने के बाद हनुमान ने सुग्रीव से मिलवाया। यही मिलन राम और सुग्रीव की मजबूत मित्रता की नींव बना।",
+          gujarati: "સુગ્રીવની ભેટ ભગવાન રામ સાથે તેમના વનવાસ દરમિયાન થઈ હતી. જ્યારે રામ અને લક્ષ્મણ સિતાના શોધમાં ઋષ્યમૂક પર્વત પર પહોંચ્યા, ત્યાં સુગ્રીવ વાલીથી છુપાયો હતો. સુગ્રીવના મંત્રી હનુમાન પહેલા રામ-લક્ષ્મણને મળવા ગયા અને તેમનો પરિચય લીધો. ઉદ્દેશ સમજ્યા પછી હનુમાને સુગ્રીવને મળાવ્યો. આ મુલાકાત રામ અને સુગ્રીવ વચ્ચે મજબૂત મિત્રતાની શરૂઆત બની.",
+          sanskrit: "सुग्रीवस्य रामेण सह सङ्गमः तस्य वनवासे अभवत्। रामः लक्ष्मणश्च सीतायाः अन्वेषणं कुर्वन्तौ ऋश्यमूकपर्वतम् अगच्छताम्, यत्र सुग्रीवः वालिनः भयात् वसति स्म। सुग्रीवस्य मन्त्रिणा हनुमता प्रथमं तयोः समीपं गत्वा परिचयं ज्ञातं। तदनन्तरं सः सुग्रीवं रामलक्ष्मणाभ्यां संयोजयत्। अयं संगमः दृढमित्रत्वस्य आधारः अभवत्।"
+        }
+      },
+      {
+        question: "Why did Sugriv form an alliance with Rama?", //Q.3
+        answers: {
+          english: "Sugriv formed an alliance with Rama based on mutual benefit and trust. Rama promised to help Sugriv regain his kingdom from Vali, while Sugriv pledged to assist Rama in finding Sita. Both were suffering—Rama due to Sita's abduction and Sugriv due to Vali's oppression. Their shared grief and common goals forged a strong bond of friendship and purpose.",
+          hindi: "सुग्रीव ने भगवान राम से पारस्परिक लाभ और विश्वास के आधार पर मित्रता की। राम ने सुग्रीव को वचन दिया कि वे उसे वाली से राज्य दिलाने में सहायता करेंगे, और बदले में सुग्रीव सीता की खोज में सहायता करेगा। दोनों दुखी थे—राम सीता की अपहरण से और सुग्रीव वाली के अत्याचार से। उनके समान दुःख और उद्देश्य ने एक सशक्त मित्रता बनाई।",
+          gujarati: "સુગ્રીવે રામ સાથે પરસ્પર લાભ અને વિશ્વાસના આધારે મિત્રતા ગાંઠી. રામે સુગ્રીવનું રાજ્ય પાછું મેળવવામાં સહાય કરવાનો વચન આપ્યો, અને તેના બદલામાં સુગ્રીવે રામને સીતા શોધવામાં મદદ કરવાનો સંકલ્પ લીધો. બંને દુઃખી હતા—રામ સીતા અપહરણથી અને સુગ્રીવ વાલીના અત્યાચારથી. એમનો સંયુક્ત દુઃખ અને લક્ષ્યે એક મજબૂત મિત્રતાનો બંધન બાંધ્યો.",
+          sanskrit: "सुग्रीवेन रामस्य सह मैत्री स्नेहेन च लाभस्य आधारतया कृतम्। रामः तस्मै वचनं दत्तवान् यत् सः वालिनः अधीनं राज्यं पुनरापादयिष्यति। प्रतिदत्तं सुग्रीवः अपि सीतान्वेषणे सहायं करिष्यति। उभौ दुःखितौ आस्ताम्—रामः सीताहरणात्, सुग्रीवः वालिना। तयोः साम्यदुःखं समानः च उद्देशः स्नेहबन्धं निर्मितवान्।"
+        }
+      },
+      {
+        question: "What role did Hanuman play in Sugriv's alliance with Rama?", //Q.4
+        answers: {
+          english: "Hanuman played a pivotal role in Sugriv's alliance with Rama. As Sugriv’s most trusted minister, Hanuman first approached Rama and assessed his character and intentions. Upon confirming Rama’s noble nature, Hanuman facilitated a meeting between him and Sugriv. Throughout their alliance, Hanuman became a crucial link—assisting both sides with loyalty, wisdom, and diplomacy.",
+          hindi: "हनुमान ने सुग्रीव और राम की मित्रता में महत्वपूर्ण भूमिका निभाई। सुग्रीव के विश्वस्त मंत्री के रूप में, उन्होंने पहले राम से मिलकर उनके स्वभाव और उद्देश्य को परखा। जब उन्हें राम की महानता का विश्वास हुआ, तब उन्होंने सुग्रीव से उनकी भेंट करवाई। मित्रता के दौरान, हनुमान एक सेतु बने—जो दोनों पक्षों की सहायता में बुद्धि, निष्ठा और नीति से काम करते रहे।",
+          gujarati: "હનુમાને સુગ્રીવ અને રામની મિત્રતા ગાંઠવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી. સુગ્રીવના વિશ્વસનીય મંત્રી તરીકે, તેણે પહેલા રામનો સ્વભાવ અને ઇરાદા સમજવા મળ્યા. રામના પુણ્ય અને નમ્ર સ્વભાવનો વિશ્વાસ થતા, તેણે તેમને સુગ્રીવ સાથે મળાવ્યો. સમગ્ર મિત્રતા દરમિયાન હનુમાન બંને પક્ષ માટે એક વિશ્વસનીય પુલ બની રહ્યો.",
+          sanskrit: "हनुमता सुग्रीवरामयोः मैत्र्यां प्रमुखं योगदानं दत्तम्। सः सुग्रीवस्य प्रियमन्त्रिणः रूपेण प्रथमं रामं समीपं गत्वा तस्य स्वभावं लक्ष्यं च परिक्षितवान्। रामस्य महात्म्यं ज्ञात्वा, सुग्रीवस्य साकं तं मिलापयत्। सम्पूर्णमैत्र्यां मध्ये, सः सेतुबन्धनं कृत्वा उभयोः पक्षयोः बुद्ध्या, निष्ठया च सहायता अकरोत्।"
+        }
+      },
+      {
+        question: "How did Rama kill Vali and fulfill his promise to Sugriv?", //Q.5
+        answers: {
+          english: "Rama fulfilled his promise to Sugriv by killing Vali during a duel between the brothers. As Vali and Sugriv fought fiercely, Rama, hidden behind trees, shot an arrow at Vali, fatally wounding him. Though questioned for striking from hiding, Rama justified his act by citing dharma—Vali had taken Sugriv’s wife unjustly. This act restored Sugriv’s honor and his right to the throne.",
+          hindi: "राम ने सुग्रीव से किए गए वचन को निभाते हुए वाली का वध किया, जब वह दोनों भाइयों के बीच द्वंद्व हो रहा था। राम ने छिपकर एक बाण चला कर वाली को घायल कर दिया। जब वाली ने इस पर आपत्ति जताई, तो राम ने धर्म का हवाला दिया—कि वाली ने अन्यायपूर्वक सुग्रीव की पत्नी को अपने पास रखा। इस कृत्य से सुग्रीव को उसका सम्मान और राज्य पुनः प्राप्त हुआ।",
+          gujarati: "રામે સુગ્રીવને આપેલા વચનને નિભાવતાં વાલીનો વધ કર્યો. જ્યારે સુગ્રીવ અને વાલી વચ્ચે યુદ્ધ ચાલી રહ્યું હતું, ત્યારે રામે ઝાડ પાછળથી બાણ મારી વાલીનો વિરામ કર્યો. વાલીએ છુપાઈને હુમલો કરવો અનૈતિક ગણાવ્યો, પરંતુ રામે ધર્મના આધારે તેના પાપોને જણાવ્યા—સુગ્રીવની પત્ની હરણ કરવી અયોગ્ય હતી. આથી સુગ્રીવનું માન અને રાજ્ય પાછું મળ્યું.",
+          sanskrit: "रामः सुग्रीवाय दत्तं वचः पालयन्, वालिनं भ्रातृयोः युद्धे हत्वा तस्य साहाय्यं कृतवान्। रामः वनस्य वृक्षाणां मध्ये स्थितः, एकं बाणं सन्धान्य वालिनं घातितवान्। यद्यपि वालिना आलोचितः, रामेण धर्मदृष्ट्या उत्तरं दत्तम्—वलिनः कर्म अधार्मिकं, यतः सः भ्रातुः भार्यां हृतवान्। अनेन कृत्येन सुग्रीवस्य कीर्तिः च राज्यं पुनराप्तम्।"
+        }
+      },
+      {
+        question: "Why was Mount Rishyamukha safe for Sugriv, and why did Vali not go there?", //Q.6
+        answers: {
+          english: "Mount Rishyamukha was a safe haven for Sugriv because of a curse placed upon Vali. Once, Vali had insulted the sage Matanga. In anger, the sage cursed Vali that if he ever stepped foot on Rishyamukha, he would die instantly. Fearing the curse, Vali never approached the mountain, and thus Sugriv took refuge there, living safely away from Vali’s reach.",
+          hindi: "ऋश्यमूक पर्वत सुग्रीव के लिए सुरक्षित स्थान था क्योंकि उस पर वली को श्राप था। एक बार वली ने महर्षि मतंग का अपमान किया, जिससे क्रोधित होकर उन्होंने श्राप दिया कि यदि वली कभी ऋश्यमूक पर कदम रखेगा, तो तत्काल मृत्यु को प्राप्त होगा। इस श्राप से भयभीत होकर वली उस पर्वत के निकट भी नहीं गया। अतः सुग्रीव वहीं शरण लेकर सुरक्षित रहा।",
+          gujarati: "ઋષ્યમૂક પર્વત સુગ્રીવ માટે સલામત આશરો હતો કારણ કે વાલી પર તે સ્થળે જવાનું શાપ હતું. એક વખત વાલીએ મહર્ષિ મતંગનું અપમાન કર્યું હતું. મહર્ષિએ ગુસ્સામાં વાલી ને શાપ આપ્યો કે જો તે કદી ઋષ્યમૂક પર્વત પર પગ મૂકે તો તત્કાળ મૃત્યુ પામશે. આથી વાલી એ જગ્યાએ ક્યારેય ગયો નહીં અને સુગ્રીવે ત્યાં આશરો લીધો.",
+          sanskrit: "ऋश्यमूकपर्वतः सुग्रीवस्य सुरक्षितं आश्रयस्थानं आसीत्, यतः वालिनं ऋषेः शापः प्राप्तः। कदाचित् वालिना महर्षेः मतंगस्य अवमानं कृतम्। सः क्रुद्धः तं शप्तवान्—यदि वानरराजः ऋश्यमूके पादं स्थापयति, तत्क्षणं मृत्युम् प्राप्नोति। अतो हि वानरपतिः तं पर्वतं न कदापि अगच्छत्। सुग्रीवः तत्र आश्रयमकरोत्।"
+        }
+      },
+      {
+        question: "How did Sugriv test Rama’s strength before trusting him to fight Vali?", //Q.7
+        answers: {
+          english: "Before trusting Rama with the task of fighting Vali, Sugriv wanted proof of his strength. To test him, Sugriv brought Rama to a place where a massive skeleton of a demon lay. Rama effortlessly kicked it many feet away. Then, Sugriv pointed to a large sal tree and asked Rama to pierce it. Rama shot an arrow that passed through not one, but seven sal trees, impressing Sugriv deeply and gaining his trust.",
+          hindi: "सुग्रीव ने वली से युद्ध में राम की शक्ति पर विश्वास करने से पहले उनकी परीक्षा ली। वह उन्हें एक विशाल राक्षस के कंकाल के पास ले गया, जिसे राम ने एक ही लात में दूर फेंक दिया। फिर सुग्रीव ने राम से एक साल वृक्ष को बाण से भेदने को कहा। राम का बाण एक नहीं, सात साल वृक्षों को भेदता हुआ गया। इससे सुग्रीव अत्यंत प्रभावित हुआ और उन्हें पूरी तरह से विश्वास हो गया।",
+          gujarati: "સુગ્રીવ રામની શક્તિ પર ભરોસો કરવા માટે પહેલા તેની કસોટી કરવા માગતો હતો. તેણે રામને એક એવી જગ્યા પર લઈ ગયો જ્યાં એક ભયાનક રાક્ષસનો કંકાલ પડેલો હતો. રામે તેને સરળતાથી લાત મારીને દૂર ફેંકી દીધો. ત્યારબાદ સુગ્રીવે રામને મોટા સાળ વૃક્ષને વીંધવા કહ્યું. રામના બાણે એક નહીં, પણ સાત સાળ વૃક્ષો વીંધ્યા. આથી સુગ્રીવ ખૂબ પ્રભાવિત થયો અને વિશ્વાસ કર્યો.",
+          sanskrit: "सुग्रीवः रामेण वालिना सह युद्धे विश्वासं कर्तुं तस्य शक्तेः परीक्षा अकरोत्। प्रथमं सः रामं एकस्मिन् स्थले नेतवान्, यत्र एकः विशालः राक्षसः कंकालः आसीत्। रामः तं पादप्रहारेण दूरं प्रेषयत्। ततः सः एकं सालवृक्षं प्रदर्श्य तं भित्तुं उक्तवान्। रामस्य बाणः सप्त सालवृक्षान् व्यभिद्यत्। सुग्रीवः तेन अतीव विस्मितः विश्वसनीयः च जातः।"
+        }
+      },
+      {
+        question: "How did Sugriv initially fail to defeat Vali and what was Rama’s response?", //Q.8
+        answers: {
+          english: "In their first duel, Sugriv challenged Vali with Rama’s support. However, both brothers looked alike, and Rama hesitated to shoot his arrow, fearing he might strike Sugriv by mistake. As a result, Vali overpowered Sugriv and beat him. Sugriv returned humiliated, and Rama promised to mark Sugriv with a garland in the next encounter so he could distinguish and shoot the right target.",
+          hindi: "पहली बार युद्ध में सुग्रीव ने राम के समर्थन से वली को ललकारा, परन्तु दोनों भाइयों की समानता के कारण राम को भ्रम हुआ और उन्होंने बाण नहीं चलाया। परिणामस्वरूप, वली ने सुग्रीव को हरा दिया और उसे अपमानित किया। फिर राम ने वचन दिया कि अगली बार वह सुग्रीव को पुष्पमाला पहनाएंगे, जिससे वह सही लक्ष्य पहचान सकें।",
+          gujarati: "પ્રથમ વારના યુદ્ધમાં સુગ્રીવે રામના સહકારથી વાલીને લલકાર્યો, પણ વાલી અને સુગ્રીવ એક જેવા લાગતા હોવાથી રામને સંશય થયો અને તેણે બાણ ન માર્યો. પરિણામે, વાલીએ સુગ્રીવને હરાવી દીધો. ત્યારબાદ રામે વચન આપ્યું કે બીજી વાર સુગ્રીવને પુષ્પમાળા પહેરાવવામાં આવશે જેથી તે સાચા લક્ષ્યને ઓળખી શકે.",
+          sanskrit: "प्रथमसंग्रामे सुग्रीवः रामस्य सहाय्येन वालिनं आमंत्रितवान्। किन्तु उभौ भ्रातरौ समरूपौ स्तः, अतः रामः संदेहेन बाणं न अयच्छत्। तेन वानरपतिः सुग्रीवः पराजितः अपमानितः च। तदा रामः प्रतिज्ञां कृतवान् यत् द्वितीयसंग्रामे सः सुग्रीवाय पुष्पमालां धास्यति, येन तं सहजं लक्षं चिन्वेत्।"
+        }
+      },
+      {
+        question: "What was Sugriv's behavior after gaining the throne, and how did Rama react?", //Q.9
+        answers: {
+          english: "After Vali's death and reclaiming his throne, Sugriv indulged in royal pleasures and forgot his promise to help Rama. He delayed organizing the search for Sita, absorbed in enjoyment. Rama, disappointed and angered, sent Lakshman to remind Sugriv of his duties. The stern words of Lakshman jolted Sugriv, and he immediately took steps to fulfill his commitment.",
+          hindi: "वाली की मृत्यु और राज्य की प्राप्ति के बाद, सुग्रीव भोग-विलास में लिप्त हो गया और राम से किया वचन भूल गया। सीता की खोज को टालता रहा। राम ने क्रोधित होकर लक्ष्मण को भेजा ताकि वह सुग्रीव को उसके कर्तव्यों की याद दिला सकें। लक्ष्मण के कठोर शब्दों से सुग्रीव जागा और तुरंत कार्यवाही करने लगा।",
+          gujarati: "વાલી મૃત્યુ પામ્યા પછી અને રાજ્ય પ્રાપ્ત થયા પછી, સુગ્રીવ ભોગવિલાસમાં મસ્ત થઇ ગયો અને રામ સાથે કરેલું વચન ભૂલી ગયો. તેણે સીતા શોધવાનું કામ વિલંબાવ્યું. રામે ગુસ્સે થઈને લક્ષ્મણને સુગ્રીવને તેમના કર્તવ્ય યાદ કરવા મોકલ્યા. લક્ષ્મણના કડક શબ્દોથી સુગ્રીવ ચોંકી ઉઠ્યો અને તરત જ કાર્ય શરૂ કર્યું.",
+          sanskrit: "वालिनः निधनानन्तरं राज्यप्राप्त्याः पश्चात्, सुग्रीवः विलासेषु निमग्नः जातः, रामस्य प्रति कृतं वचः विस्मृतवान्। सः सीतान्वेषणं विलम्बितवान्। रामः क्रुद्धः सन् लक्ष्मणं तस्य कर्तव्यानां स्मरणाय प्रेषितवान्। लक्ष्मणस्य कठोरवचनैः ताडितः सुग्रीवः सत्वरं प्रतिज्ञां पूर्त्यर्थं प्रक्रमितवान्।"
+        }
+      },
+      {
+        question: "How did Sugriv contribute to Sita’s rescue after being reminded by Lakshman?", //Q.10
+        answers: {
+          english: "After Lakshman’s stern reminder, Sugriv acted swiftly. He summoned the vanara chiefs from all directions and sent them in search of Sita. He appointed Hanuman as the leader of the southern search party, believing in his wisdom and strength. Sugriv’s coordination and leadership played a vital role in setting the large-scale search operation in motion, which ultimately led to Sita’s discovery.",
+          hindi: "लक्ष्मण की कड़ी चेतावनी के बाद, सुग्रीव ने शीघ्र कार्यवाही की। उसने चारों दिशाओं से वानर नायकों को बुलाया और उन्हें सीता की खोज में भेजा। उसने दक्षिण दिशा की टोली का नेतृत्व हनुमान को सौंपा, क्योंकि वह उसकी बुद्धि और शक्ति में विश्वास करता था। सुग्रीव के नेतृत्व से सीता की खोज का महाअभियान आरंभ हुआ।",
+          gujarati: "લક્ષ્મણની કડક ટકોર પછી, સુગ્રીવે તરત પગલાં લીધા. તેણે ચારેય દિશાના વાનર નાયકોને બોલાવ્યા અને તેમને સીતા શોધવા મોકલ્યા. દક્ષિણ દિશાના જૂથનું નેતૃત્વ હનુમાનને આપ્યું, કારણ કે તે તેની બુદ્ધિ અને શક્તિમાં વિશ્વાસ કરતો હતો. સુગ્રીવના માર્ગદર્શનથી સીતા શોધનો મહાન પ્રયાસ શરૂ થયો.",
+          sanskrit: "लक्ष्मणस्य तीव्रस्मरणानन्तरं सुग्रीवः शीघ्रं कार्यारम्भं कृतवान्। सः समस्तदिग्भ्यः वानरसेनापतीन् आमन्त्र्य सीतान्वेषणाय प्रेषितवान्। दक्षिणदिशायाः नेतृत्वं हनूमन्तं प्रदत्तवान्, यतः सः तस्य बुद्ध्याः शक्तेः च विश्वासं अकरोत्। सुग्रीवस्य संचालनं महत्तरस्य अन्वेषणयोजनायाः आरम्भः अभवत्।"
+        }
+      },
+      {
+        question: "Why did Sugriv choose Hanuman to approach Rama when they first saw him on Rishyamukha?", //Q.11
+        answers: {
+          english: "Sugriv was initially wary upon seeing Rama and Lakshman near Mount Rishyamukha. Fearing they were sent by Vali, he sent Hanuman to investigate. Hanuman was known for his intelligence, eloquence, and diplomatic skill. Sugriv trusted Hanuman’s ability to understand the strangers' intentions without provoking hostility. Hanuman's approach led to the alliance between Rama and Sugriv.",
+          hindi: "सुग्रीव ने जब पहली बार राम और लक्ष्मण को ऋश्यमूक के पास देखा, तो उन्हें संदेह हुआ कि ये वली द्वारा भेजे गए हैं। अतः उसने हनुमान को भेजा जो बुद्धिमान, वाक्पटु और कुशल दूत था। हनुमान की सूझबूझ पर सुग्रीव को पूर्ण विश्वास था। हनुमान की मधुर वाणी और विनम्रता के कारण राम से मैत्री स्थापित हुई।",
+          gujarati: "જ્યારે સુગ્રીવે પ્રથમ વખત રામ અને લક્ષ્મણને ઋષ્યમૂક નજીક જોયા ત્યારે તેણે શંકા વ્યક્ત કરી કે કદાચ વાલી દ્વારા મોકલવામાં આવ્યા છે. તેથી તેણે હનુમાનને મોકલ્યા. હનુમાન બುದ್ಧિશાળી, બોલવામાં પારંગત અને રાજદૂત તરીકે કુશળ હતો. સુગ્રીવને હનુમાન પર પૂરો વિશ્વાસ હતો કે તે એ અજાણ્યા વ્યક્તિત્વને વિના વિવાદ ઓળખી શકશે. હનુમાનની વાતચીતથી રામ અને સુગ્રીવ વચ્ચે મિત્રતા સ્થપાઈ.",
+          sanskrit: "सुग्रीवः प्रथमं रामं लक्ष्मणं च ऋश्यमूकपर्वतस्य समीपे दृष्ट्वा संदेहेन अभवत् यत् एतौ वालिना प्रेषितौ। अतः सः हनूमन्तं प्रेषितवान्। हनूमान् बुद्धिमान्, वाग्मी, राजदूतस्य कौशलं च यः। सुग्रीवः तस्य विवेकाय विश्वसनीयः आसीत्। हनुमतः मधुरवाक्यैः रामसुग्रीवयोः मैत्री स्थापितं जातम्।"
+        }
+      },
+      {
+        question: "What role did Sugriv’s knowledge of geography play in the search for Sita?", //Q.12
+        answers: {
+          english: "Sugriv had extensive knowledge of the world due to his travels and experiences. He knew the terrain, rivers, mountains, and regions where Sita could be found. This made him a key strategist in organizing the search. He gave specific directions to each search party and described the places they might encounter, aiding greatly in the mission's success.",
+          hindi: "सुग्रीव को अपने पूर्व के भ्रमणों और अनुभवों के कारण भूगोल का अच्छा ज्ञान था। उसे नदियों, पर्वतों, जंगलों और अन्य स्थानों की जानकारी थी। इस कारण वह सीता की खोज की योजना बनाने में मुख्य भूमिका निभा सका। उसने प्रत्येक वानर दल को दिशानिर्देश दिए और महत्वपूर्ण स्थानों का वर्णन किया।",
+          gujarati: "સુગ્રીવને પોતાના પ્રવાસના અનુભવથી ભૂગોળનો ઊંડો જ્ઞાન હતો. તેને નદીઓ, પર્વતો અને પ્રદેશોની સારી સમજૂતી હતી. તેથી તે સીતા શોધ અભિયાન માટે મુખ્ય સંચાલક બન્યો. તેણે દરેક વાનર ટોળીને ચોક્કસ દિશાઓ આપી અને માર્ગમાં આવનારા મહત્વના સ્થળોનું વર્ણન કર્યું.",
+          sanskrit: "सुग्रीवः स्वयम् यत्र तत्र भ्रमणं कृत्वा भूगोलज्ञानं प्राप्तवान्। नद्यः, गिरयः, प्रदेशाः च तेन ज्ञाताः। अतः सः सीतान्वेषणयोजनाय मुख्यः रणनीतिकः आसीत्। सः प्रतिदलाय निर्दिष्टं दिशाविन्यासं प्रदत्तवान्, प्रदेशवर्णनं च कृतवान्, येन अन्वेषणं सफलं जातम्।"
+        }
+      },
+      {
+        question: "How did Sugriv motivate the vanaras to search for Sita with dedication?", //Q.13
+        answers: {
+          english: "Sugriv inspired the vanaras by reminding them of their duty to Rama and the gravity of Sita’s abduction. He emphasized the honor of service and the importance of unity and perseverance. For motivation, he promised rewards to those who brought news of Sita. His powerful leadership stirred the vanaras' spirit, and they set out with determination.",
+          hindi: "सुग्रीव ने वानरों को राम के प्रति अपने कर्तव्य और सीता के अपहरण की गंभीरता की याद दिलाकर प्रेरित किया। उसने सेवा के गौरव, एकता और परिश्रम की महत्ता पर बल दिया। इसके अलावा, जो भी सीता की खबर लाएगा, उसे पुरस्कार देने का वचन दिया। इस प्रेरणा से वानर उत्साहपूर्वक खोज के लिए निकले।",
+          gujarati: "સુગ્રીવે વાનરોને રામના પ્રત્યેના ફરજ અને સીતા અપહરણની ગંભીરતા યાદ અપાવીને પ્રેરણા આપી. તેણે સેવા અને એકતાનો મહિમા સમજાવ્યો. જેને સીતા વિશે માહિતી મળશે તેને ઈનામ આપવાની ઘોષણા પણ કરી. તેના નેતૃત્વથી વાનરો ઉલ્લાસભેર શોધ કાર્ય માટે નીકળ્યા.",
+          sanskrit: "सुग्रीवः वानरान् प्रेरयामास यत् रामस्य प्रति कर्तव्यं, सीताहरणस्य गंभीरता च अवगम्यते। तेन सेवायाः गौरवं, ऐक्यम्, परिश्रमस्य च महत्वं प्रतिपादितम्। यः अपि सीतायाः वार्ता आनयति, तस्मै पुरस्कारं प्रदास्यति इति सः प्रतिज्ञां अकरोत्। तेन वानराः उत्साहेन गत्वा अन्वेषणं आरब्धवन्तः।"
+        }
+      },
+      {
+        question: "What were Sugriv’s instructions to Hanuman before he left to search for Sita?", //Q.14
+        answers: {
+          english: "Sugriv advised Hanuman to use wisdom and restraint in his mission. He emphasized the need for patience, caution, and clarity in speech. He reminded Hanuman that he alone had the capability to achieve success where others might fail. Sugriv placed full trust in Hanuman and urged him to return with accurate news of Sita.",
+          hindi: "सुग्रीव ने हनुमान को सलाह दी कि वह अपनी बुद्धि और संयम का प्रयोग करे। उन्होंने धैर्य, सतर्कता और स्पष्ट वाणी पर बल दिया। उन्होंने कहा कि जहाँ अन्य विफल हो सकते हैं, वहाँ केवल हनुमान ही सफल हो सकते हैं। सुग्रीव ने पूर्ण विश्वास प्रकट करते हुए हनुमान से सटीक समाचार लाने का आग्रह किया।",
+          gujarati: "સુગ્રીવે હનુમાનને સલાહ આપી કે તે પોતાના વિવેક અને સંયમથી કાર્ય કરે. તેણે ધીરજ, સતર્કતા અને સ્પષ્ટ ભાષાના ઉપયોગ પર ભાર મૂક્યો. તેણે કહ્યું કે જ્યાં બીજાઓ નિષ્ફળ થાય ત્યાં હનુમાન જરૂર સફળ થશે. સુગ્રીવે હનુમાન પર સંપૂર્ણ વિશ્વાસ દર્શાવ્યો અને તેને સાચી માહિતી લાવવાની વિનંતી કરી.",
+          sanskrit: "सुग्रीवः हनूमन्तं उपदिशत् यत् सः स्वबुद्धिं संयमं च यथोचितं प्रयुञ्जीत। धैर्यम्, सतर्कता, स्पष्टवाणी च आवश्यकाः इति उक्तवान्। अन्ये विफलाः स्युः, किन्तु हनूमान् एव सफलः भविष्यति इति सः अभिप्रेतवान्। सः सम्पूर्णं विश्वासं कृत्वा तं यथार्थं समाचारं आनयतु इति आज्ञापयत्।"
+        }
+      },
+      {
+        question: "What did Sugriv do after Hanuman successfully found Sita?", //Q.15
+        answers: {
+          english: "After Hanuman returned with news of Sita, Sugriv quickly mobilized his army. He gathered lakhs of vanaras from various kingdoms and prepared them for war. He organized the march towards Lanka with Rama and Lakshman, showing loyalty and gratitude. Sugriv’s leadership ensured that the mission to rescue Sita advanced with strength and unity.",
+          hindi: "हनुमान के सीता का समाचार लाने के बाद, सुग्रीव ने तुरंत अपनी सेना को संगठित किया। उसने विभिन्न वानर राज्यों से लाखों वानरों को बुलाकर युद्ध की तैयारी की। राम और लक्ष्मण के साथ लंका की ओर कूच किया और निष्ठा तथा कृतज्ञता का परिचय दिया। सुग्रीव के नेतृत्व से सीता की खोज और उद्धार की योजना सशक्त हुई।",
+          gujarati: "હનુમાન સીતા વિશેની માહિતી લાવ્યા પછી, સુગ્રીવે તરત પોતાની સેના એકઠી કરી. તેણે વિવિધ વાનર રાજ્યોમાંથી લાખો વાનરો ભેગા કર્યા અને યુદ્ધ માટે તૈયાર કર્યાં. તેણે રામ અને લક્ષ્મણ સાથે લંકા તરફ કૂચ કર્યું અને પોતાની નિષ્ઠા દર્શાવી. સુગ્રીવના નેતૃત્વથી સિતા શોધ અને મુક્તિ માટેનું મિશન મજબૂત બન્યું.",
+          sanskrit: "हनूमता सीतायाः समाचारं आनयित्वा, सुग्रीवः शीघ्रं स्वसेनां सञ्चालितवान्। सः विविधान् वानरराज्येभ्यः लक्षसंख्याकान् वानरान् आहूय युद्धाय सज्जीक्रियाम् अकरोत्। रामलक्ष्मणाभ्यां सह लङ्कां प्रति गमनं कृतवान्, निष्ठा कृतज्ञता च प्रदर्शितवान्। सुग्रीवस्य नेतृत्वे सीतासंरक्षणयात्रा बलवती जाताः।"
+        }
+      },
+      {
+        question: "How did Sugriv fulfill his promise to help Rama after regaining his kingdom?", //Q.16
+        answers: {
+          english: "After reclaiming Kishkindha with Rama's help, Sugriv initially became immersed in royal pleasures. However, upon Lakshman's stern reminder, he realized his duty. Sugriv then fulfilled his promise by assembling a massive army of vanaras from various regions to help Rama search for Sita. His support became a turning point in Rama's journey to rescue Sita.",
+          hindi: "राम की सहायता से राज्य पुनः प्राप्त करने के बाद, प्रारंभ में सुग्रीव भोग-विलास में लिप्त हो गया। लेकिन लक्ष्मण के कठोर स्मरण के बाद, उसने अपने कर्तव्य को समझा। फिर उसने अपना वचन निभाते हुए विभिन्न क्षेत्रों से वानरों की विशाल सेना एकत्र की और राम की सहायता की। यह सहयोग राम की सीता की खोज में एक निर्णायक मोड़ बन गया।",
+          gujarati: "રામની મદદથી પોતાનું રાજ્ય પાછું મેળવ્યા પછી, શરૂઆતમાં સુગ્રીવ ભોગવિલાસમાં તણાઈ ગયો. પરંતુ લક્ષ્મણના કડક સંસ્મરણ બાદ તેણે પોતાની ફરજ સમજી. ત્યારબાદ તેણે વચન પાળીને વિવિધ પ્રદેશોમાંથી વાનરોની વિશાળ સેના ભેગી કરી. તેનું સહકાર રામના સીતા શોધના યાત્રામાં મહત્વપૂર્ણ તબક્કો સાબિત થયું.",
+          sanskrit: "रामस्य सहाय्येन स्वराज्यं पुनः प्राप्त्वा, आरम्भे सुग्रीवः विलासे निमग्नः अभवत्। किन्तु लक्ष्मणेन तस्य कर्तव्यं स्मारितं क्रुद्धेन च। ततः सः प्रतिज्ञां पूरयन् विभिन्नप्रदेशेभ्यः वानरसेनां संहितवान्। एषः सहयोगः रामस्य सीतान्वेषणायां निर्णायकः अभवत्।"
+        }
+      },
+      {
+        question: "Why was Sugriv afraid of Vali and chose to stay on Rishyamukha mountain?", //Q.17
+        answers: {
+          english: "Sugriv feared Vali deeply due to his immense strength and anger. After Vali misunderstood Sugriv and exiled him, Sugriv took refuge on Mount Rishyamukha. This mountain was cursed for Vali — he could not step on it without facing death. Knowing this, Sugriv made it his safe haven to avoid confrontation until he found help.",
+          hindi: "सुग्रीव को वाली के बल और क्रोध से अत्यंत भय था। जब वाली ने उसे गलत समझकर राज्य से निष्कासित कर दिया, तब वह ऋश्यमूक पर्वत पर शरण लेने गया। यह पर्वत वाली के लिए शापित था — वह उस पर पग नहीं रख सकता था। इस कारण, सुग्रीव ने वहीं शरण ली जब तक उसे सहायता न मिल जाए।",
+          gujarati: "સુગ્રીવ વાલીના અસાધારણ બળ અને ક્રોધથી ડરતો હતો. વાલીએ તેને ભૂલથી રાજ્યમાંથી કાઢી મૂક્યો ત્યારબાદ સુગ્રીવ ઋષ્યમૂક પર્વત પર જઈને છુપાયો. આ પર્વત વાલી માટે શાપિત હતું — તે ત્યાં જઇ શકતો નહોતો. આ જાણીને સુગ્રીવ ત્યાં સુરક્ષા માટે રહ્યો જ્યાં સુધી કોઈ સહાય ન મળે.",
+          sanskrit: "सुग्रीवः वालिनः अतिबलं क्रोधं च दृष्ट्वा भयभीतः आसीत्। वालिना तं दुष्टदृष्ट्या राज्यात् निष्कास्य, सुग्रीवः ऋश्यमूकपर्वते शरणं गत्वा। एषः पर्वतः वालिने शप्तः — सः तत्र गत्वा मृत्युम् आप्नोति। तद्विदित्वा, सुग्रीवः तत्र पर्यन्तं स्थितवान् यावत् सहाय्यं न लभते।"
+        }
+      },
+      {
+        question: "How did Sugriv assist in building the bridge to Lanka?", //Q.18
+        answers: {
+          english: "Sugriv provided his full support during the construction of the bridge to Lanka. He motivated his vanara warriors to work tirelessly under Nala’s guidance. Sugriv also ensured the organization and supply of resources needed for the task. His leadership helped maintain morale and discipline, making the building of the bridge swift and efficient.",
+          hindi: "लंका के लिए पुल निर्माण में सुग्रीव ने पूर्ण सहयोग दिया। उसने अपने वानर योद्धाओं को नल के निर्देशन में अथक परिश्रम करने के लिए प्रेरित किया। साथ ही, उसने आवश्यक संसाधनों की आपूर्ति और संगठन सुनिश्चित किया। उसके नेतृत्व में वानर अनुशासित और उत्साहित रहे, जिससे पुल शीघ्र और सफलतापूर्वक बना।",
+          gujarati: "સુગ્રીવ લંકા સુધી પુલના નિર્માણમાં સંપૂર્ણ રીતે સહાયક રહ્યો. તેણે વાનરોને નલના માર્ગદર્શન હેઠળ સતત મહેનત માટે પ્રોત્સાહિત કર્યા. તેણે જરૂરી સામગ્રી અને વ્યવસ્થાનો સંકલન પણ સુનિશ્ચિત કર્યો. તેના નેતૃત્વ હેઠળ વાનરોને શિસ્ત અને ઉત્સાહ મળ્યો અને પુલ ઝડપથી બની ગયો.",
+          sanskrit: "लंकां प्रति सेतुबन्धने सुग्रीवेन पूर्णः सहाय्यः कृतः। सः स्ववानरान् नलस्य नेतृत्वे कर्मण्यतया प्रेरितवान्। आवश्यकवस्तूनां आपूर्ति व्यवस्था च सुनिश्चितवान्। तस्य नेतृत्वे वानराः अनुशासिताः उत्साहिताः च आसन्, येन सेतु शीघ्रं सम्यक् च निर्मितः।"
+        }
+      },
+      {
+        question: "How did Sugriv show his loyalty during the war against Ravana?", //Q.19
+        answers: {
+          english: "During the battle against Ravana, Sugriv stood firmly beside Rama. He personally fought bravely against many powerful rakshasas. His valor and strategic advice were instrumental in supporting Rama’s forces. Despite being a king himself, Sugriv prioritized Rama’s mission above all, proving his loyalty through action, courage, and devotion.",
+          hindi: "रावण के विरुद्ध युद्ध में सुग्रीव राम के साथ अडिग रहा। उसने स्वयं कई बलशाली राक्षसों से वीरता से युद्ध किया। उसका पराक्रम और रणनीतिक परामर्श राम की सेना के लिए अत्यंत सहायक सिद्ध हुआ। राजा होने के बावजूद, सुग्रीव ने राम के उद्देश्य को सर्वोपरि रखा और अपने कर्म, साहस और समर्पण से अपनी निष्ठा सिद्ध की।",
+          gujarati: "રાવણ વિરુદ્ધના યુદ્ધ દરમિયાન સુગ્રીવ રામની બાજુએ અડગ રહ્યો. તેણે ઘણા શક્તિશાળી રાક્ષસો સામે ખુદ યુદ્ધ કર્યું. તેનો શૂરવીરત્વ અને રણનીતિક માર્ગદર્શન રામની સેનાને મદદરૂપ બન્યું. પોતે રાજા હોવા છતાં, સુગ્રીવે રામના ધ્યેયને પ્રથમ માની પોતાની નिष्ठા સાબિત કરી.",
+          sanskrit: "रावणस्य विरुद्धं युद्धे सुग्रीवः रामस्य पार्श्वे दृढः आसीत्। सः स्वयम् बलाढ्यैः राक्षसैः सह युद्धं कृतवान्। तस्य शौर्यं रणनीतिपरामर्शः च रामसेनायाः महदुपकारकम् अभवत्। राजा सन् अपि, सः रामस्य कार्यं प्राथमिकं कृत्वा स्वकर्मणा, साहसेन, भक्त्या च निष्ठां दर्शितवान्।"
+        }
+      },
+      {
+        question: "What is Sugriv’s legacy in the Valmiki Ramayana?", //Q.20
+        answers: {
+          english: "Sugriv is remembered as a devoted ally of Rama who overcame personal hardship to stand for dharma. His transformation from a fearful exile to a powerful and loyal king showcases the importance of courage, friendship, and redemption. His role in Sita’s search and the Lanka war was pivotal, earning him a respected place in the Ramayana’s moral and heroic landscape.",
+          hindi: "वाल्मीकि रामायण में सुग्रीव को एक समर्पित मित्र के रूप में स्मरण किया जाता है, जिसने अपने कष्टों को पार कर धर्म के लिए खड़ा हुआ। एक भयभीत निर्वासित से शक्तिशाली और वफादार राजा तक का उसका परिवर्तन साहस, मित्रता और प्रायश्चित का प्रतीक है। सीता की खोज और लंका युद्ध में उसकी भूमिका अत्यंत महत्वपूर्ण रही।",
+          gujarati: "સુગ્રીવને વાલ્મીકી રામાયણમાં એક સમર્પિત મિત્ર તરીકે યાદ રાખવામાં આવે છે, જેણે પોતાની મુશ્કેલીઓને પછાડી ધર્મ માટે ઊભો રહ્યો. એક ડરેલા ત્યાજકથી મજબૂત અને વફાદાર રાજા બનવાનો તેનું પરિવર્તન સાહસ, મિત્રતા અને પ્રાયશ્ચિતનું પ્રતિબિંબ છે. સીતા શોધ અને લંકા યુદ્ધમાં તેનું યોગદાન મહત્વપૂર્ણ રહ્યું.",
+          sanskrit: "वाल्मीकीयरामायणे सुग्रीवः एकः भक्तमित्ररूपेण स्मृतः। सः स्वदुःखानि अतिक्रम्य धर्मार्थं स्थितवान्। भीतः निर्वासितः सन् सः शक्तिशाली विश्वसनीयश्च राजा जातः। तस्य रूपान्तरणं धैर्यस्य, मैत्र्याः, प्रायश्चित्तस्य च प्रतीकं। सीतान्वेषणं लङ्कायुद्धं च तस्य कृते अत्यन्तं महत्वपूर्णम्।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

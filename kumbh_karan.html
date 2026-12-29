@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Kumbh Karan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Kumbh Karan</h2>
+      <p>
+        Kumbhkarn, the younger brother of Ravan in the Valmiki Ramayana, was a mighty Rakshasa known for his immense strength and long periods of sleep due to a divine curse. Despite his loyalty to Ravan, he possessed wisdom and recognized the righteousness of Ram, making him a tragic yet noble warrior.
+      </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Why did Kumbhkaran sleep for six months at a time?", //Q.1
+        answers: {
+          english: "Kumbhkaran was cursed to sleep for six months after every day of wakefulness. When he performed a penance to please Lord Brahma, the Devas became fearful of his immense power and intellect. Indra asked Saraswati to manipulate his tongue while asking for a boon. Instead of asking for Indraasan (Indra's throne), he asked for Nidraasan (sleep). Thus, he was granted long slumber as a boon, which turned into a curse.",
+          hindi: "कुंभकर्ण को हर जागने के एक दिन बाद छह महीने सोने का शाप मिला था। जब उसने ब्रह्मा जी को प्रसन्न करने के लिए तप किया, तो देवता उसकी शक्ति से डर गए। इन्द्र ने सरस्वती जी से उसकी वाणी को भ्रमित करने को कहा। कुंभकर्ण इन्द्रासन के स्थान पर निद्रासन मांग बैठा। परिणामस्वरूप उसे यह वरदान मिला जो एक शाप जैसा बन गया।",
+          gujarati: "કુંભકર્ણને દર દિવસ જાગ્યા પછી છ મહિનાનું નિદ્રા-શાપ મળ્યો હતો. જ્યારે તેણે બ્રહ્માજીને ખુશ કરવા તપ કર્યો ત્યારે દેવતાઓ તેની શક્તિથી ડરી ગયા. ઇન્દ્રે સરસ્વતીજીને વિનંતી કરી કે તેની જીભ પર અસર કરે. તેથી કુંભકર્ણ “ઇન્દ્રાસન” બદલે “નિદ્રાસન” માંગી બેઠો. તેથી તેણે લાંબી ઊંઘનું વર્દાન મેળવ્યું, જે પછી શાપરૂપ બની ગયું.",
+          sanskrit: "कुम्भकर्णः प्रतिदिनं जागरणानन्तरं षण्मासपर्यन्तं निद्रां प्राप्नोति। यदा स ब्रह्माणं तपसा तुष्टवान्, तदा देवाः तस्य महाशक्तिं दृष्ट्वा भयभीताः अभवन्। इन्द्रः सरस्वत्यै प्रार्थयामास यत् तस्य जिह्वायाः भ्रमं करोतु। स इन्द्रासनं न प्रार्थयन्, अपितु निद्रासनं प्रार्थितवान्। अतः स दीर्घनिद्रायाः वरं लब्धवान्, यत् शापवत् अभवत्।"
+        }
+      },
+      {
+        question: "What qualities made Kumbhkaran a fearsome warrior despite his long sleep?", //Q.2
+        answers: {
+          english: "Kumbhkaran was renowned for his immense size, unmatched strength, and battle skills. Despite his long periods of sleep, whenever he awoke, he was unstoppable on the battlefield. His roar shook the earth, and he could defeat many Vanaras single-handedly. His sense of duty, fearlessness, and loyalty towards Ravan made him one of Lanka’s mightiest warriors.",
+          hindi: "कुंभकर्ण का विशाल शरीर, अद्वितीय बल और युद्ध कौशल उसे एक भयावह योद्धा बनाते थे। भले ही वह लंबे समय तक सोता रहा, लेकिन जागने पर युद्ध में अजेय हो जाता था। उसकी गर्जना से पृथ्वी कांप उठती थी और वह अकेले कई वानरों को पराजित कर सकता था। उसका कर्तव्यबोध, निडरता और रावण के प्रति निष्ठा उसे लंका का महान योद्धा बनाते थे।",
+          gujarati: "કુંભકર્ણની ભયાનક કાયાં, અજોડ શક્તિ અને યુદ્ધકૌશલ્યને લીધે તે એક ભયંકર યુદ્ધા ગણાતો હતો. ભલે તે લાંબા સમય સુધી સૂતો રહે, પણ જ્યારે જાગે ત્યારે તેણે યુદ્ધમાં કોઈને ન સાંપડતો પરાક્રમ બતાવ્યો. તેની ગર્જનાથી ધરતી કંપી ઉઠતી અને તે એકલાં અનેક વાનરોને હરાવી શકતો. તેનો કર્તવ્યનિષ્ઠા, નિર્ભયતા અને રાવણપ્રત્યેની ભક્તિએ તેને વિશિષ્ટ બનાવ્યો.",
+          sanskrit: "कुम्भकर्णः स्वविस्तीर्णशरीरेण, अप्रतिमशक्त्या च, युद्धकौशलतः च प्रख्यातः आसीत्। यद्यपि स दीर्घकालं निद्रां यापयति, जाग्रतः च सः रणभूमौ अजेयः भवति। तस्य निनादः पृथिवीं कम्पयति, सः एकाकी बहून् वानरान् विजेतुं शक्नोति। तस्य कर्तव्यबुद्धिः, निर्भयता, रावणप्रतिस्था च तं लङ्कायाः महान् योद्धा अकुर्वन्।"
+        }
+      },
+      {
+        question: "What advice did Kumbhkaran give Ravan before going to war?", //Q.3
+        answers: {
+          english: "Before going to war, Kumbhkaran advised Ravan to return Sita to Ram and avoid conflict. He acknowledged Ram's righteousness and divine nature. Though loyal to his brother, Kumbhkaran was wise and understood the consequences of wrong actions. However, when Ravan refused, Kumbhkaran chose to fight for his king and kingdom, upholding his duty above all.",
+          hindi: "युद्ध में जाने से पहले कुंभकर्ण ने रावण को सलाह दी कि वह सीता को श्रीराम को लौटा दे और संघर्ष से बचे। उसने श्रीराम के धर्म और दिव्यता को स्वीकार किया। वह रावण का वफादार था, लेकिन समझदार भी, जो गलत कार्यों के परिणाम जानता था। रावण के मना करने पर उसने अपना कर्तव्य निभाते हुए युद्ध में भाग लिया।",
+          gujarati: "યુદ્ધમાં જવાને પહેલાં કુંભકર્ણે રાવણને સલાહ આપી કે તે સીતાને શ્રીરામને પરત આપે અને યુદ્ધ ટાળે. તેણે શ્રીરામની ધર્મનিষ্ঠા અને દૈવી સ્વરૂપને સ્વીકાર્યું. રાવણ પ્રત્યે વફાદાર હોવા છતાં, તે બુદ્ધિશાળી હતો અને ખોટાં કાર્યોનાં પરિણામ જાણતો હતો. જ્યારે રાવણે ના પાડી, ત્યારે તેણે પોતાનું કર્તવ્ય નિભાવતા યુદ્ધ કર્યો.",
+          sanskrit: "युद्धात् पूर्वं कुम्भकर्णः रावणं उपदिशत् यत् सः सीतां रामाय प्रतिदद्यात् संघर्षं च त्यजेत्। स रामस्य धर्मशीलतां दिव्यस्वरूपं च स्वीकृतवान्। रावणाय प्रति निष्ठावान् अपि, स बुद्धिमान् आसीत्, अधर्मस्य फलानि जानाति। रावणस्य नकारे, सः स्वकर्तव्यं पालनं कृत्वा युद्धं अकरोत्।"
+        }
+      },
+      {
+        question: "How did Kumbhkaran react when he learned about Sita's abduction?", //Q.4
+        answers: {
+          english: "Kumbhkaran did not support the abduction of Sita. When he learned about it, he criticized Ravan for bringing such danger upon Lanka. He acknowledged that Ram was not an ordinary human and that abducting his wife would bring destruction. However, being bound by loyalty and dharma as a brother, he still stood with Ravan when the war began.",
+          hindi: "जब कुंभकर्ण को सीता हरण के बारे में पता चला, तो उसने रावण की आलोचना की। उसने कहा कि यह कार्य लंका के लिए विनाशकारी सिद्ध होगा। उसने श्रीराम को साधारण मानव नहीं माना और उनकी पत्नी का हरण धर्म के विरुद्ध बताया। फिर भी, भाई धर्म के कारण वह युद्ध के समय रावण के पक्ष में खड़ा रहा।",
+          gujarati: "જ્યારે કુંભકર્ણને સીતાના અપહરણની ખબર પડી, ત્યારે તેણે રાવણની ટીકા કરી. તેણે કહ્યું કે આ કાર્ય લંકા માટે વિનાશ લાવશે. તેણે શ્રીરામને સામાન્ય મનુષ્ય ન માન્યો અને પત્નીનું અપહરણ અધીર્મ ગણ્યું. છતાં, ભાઈ ધર્મને કારણે તેણે યુદ્ધ સમયે રાવણનો સાથ આપ્યો.",
+          sanskrit: "यदा कुम्भकर्णः सीताहरणस्य वृत्तान्तं ज्ञातवान्, तदा स रावणं निन्दितवान्। स उक्तवान् यत् एषः कर्म लङ्कायाः विनाशं जनयिष्यति। रामं न सामान्यं मनुष्यं मन्यते स्म, तस्य भार्यायाः हरणं अधर्मः इति। तथापि, भ्रातृधर्मतः, सः युद्धे रावणपक्षे स्थितवान्।"
+        }
+      },
+      {
+        question: "How did Kumbhkaran die and what was his final act of valor?", //Q.5
+        answers: {
+          english: "Kumbhkaran died in battle against Ram and the Vanara army. Despite knowing the outcome, he fought valiantly and caused massive destruction. He killed thousands of Vanaras, crushed entire divisions, and even challenged Ram himself. Ultimately, Ram used divine arrows to pierce his body and decapitate him. Kumbhkaran died a warrior’s death, fulfilling his duty till his last breath.",
+          hindi: "कुंभकर्ण की मृत्यु श्रीराम और वानर सेना के साथ युद्ध में हुई। उसे परिणाम ज्ञात था, फिर भी उसने वीरता से युद्ध किया। उसने हजारों वानरों का वध किया, कई दलों को नष्ट कर दिया और स्वयं श्रीराम को चुनौती दी। अंततः श्रीराम ने दिव्य बाणों से उसका वध किया। उसने एक योद्धा की तरह मृत्यु प्राप्त की, अंतिम सांस तक अपना धर्म निभाया।",
+          gujarati: "કુંભકર્ણની મરણ શ્રીરામ અને વાનર સેના સાથેના યુદ્ધમાં થઈ હતી. પરિણામ જાણતાં હોવા છતાં તેણે શૂરવીરતાથી યુદ્ધ કર્યું. તેણે હજારોથી વધુ વાનરોને માર્યા, અનેક દળોને તબાહ કર્યા અને શ્રીરામને પડકાર્યો. અંતે શ્રીરામે દૈવી તીરો વડે તેનું શિરચ્છેદ કર્યું. તેણે એક વીરની માફક મૃત્યુ પામ્યું અને અંત સુધી કર્તવ્ય નિભાવ્યું.",
+          sanskrit: "कुम्भकर्णस्य निधनं रामस्य वानरसैन्येन सह युद्धे अभवत्। फलं जानन् अपि, सः साहसं कृत्वा युद्धं अकरोत्। सः सहस्रशः वानरान् हत्वा, सेनां च नाशयित्वा, रामं अपि आह्वयत्। अन्ते रामेण दिव्यबाणैः सः विदारितः, शिरश्छेदः च कृतः। सः वीरमरणं प्राप, अन्तिमश्वासपर्यन्तं स्वधर्मं अकरोत्।"
+        }
+      },
+      {
+        question: "What role did Kumbhkaran play in the war strategy of Lanka?", //Q.6
+        answers: {
+          english: "Kumbhkaran was considered the last line of defense for Lanka. His awakening was a strategic move when Ravan realized the war was turning against him. Ravan hoped that Kumbhkaran’s unmatched strength would change the course of battle. His arrival on the battlefield was planned as a turning point, showing how much Lanka relied on his might.",
+          hindi: "कुंभकर्ण को लंका की अंतिम रक्षा पंक्ति के रूप में देखा जाता था। जब रावण को युद्ध में हार का आभास हुआ, तो उसने कुंभकर्ण को जगाया। रावण को आशा थी कि उसकी शक्ति से युद्ध की दिशा बदल सकती है। कुंभकर्ण का युद्ध में उतरना एक रणनीतिक निर्णय था, जिससे लंका की उसकी शक्ति पर निर्भरता स्पष्ट होती है।",
+          gujarati: "કુંભકર્ણને લંકાની છેલ્લી રક્ષણ રેખા માનવામાં આવતો હતો. જ્યારે રાવણને લાગ્યું કે યુદ્ધ હાર તરફ જઈ રહ્યું છે, ત્યારે તેણે કુંભકર્ણને જગાડ્યો. રાવણને આશા હતી કે તેની શક્તિ યુદ્ધનું ત્રાજવું ફેરવી શકે છે. કુંભકર્ણનું યુદ્ધમાં પ્રવેશવું એ લંકાની તેમની શક્તિ પર નિર્ભરતા દર્શાવતું રણનૈતિક પગલું હતું.",
+          sanskrit: "कुम्भकर्णः लङ्कायाः अन्तिमा रक्षणपंक्तिः इति गण्यते स्म। यदा रावणः युद्धे पराजयं समीपं दृष्ट्वा, तदा सः कुम्भकर्णं जागरयामास। तस्य आशा आसीत् यत् तस्य अप्रतिमशक्तिः युद्धस्य प्रवाहं परिवर्तयिष्यति। कुम्भकर्णस्य युद्धे प्रवेशनं लङ्कायाः तस्मिन् विश्वासस्य प्रमाणं आसीत्।"
+        }
+      },
+      {
+        question: "How did the Rakshasas react to Kumbhkaran’s entry into battle?", //Q.7
+        answers: {
+          english: "The Rakshasas were filled with hope and renewed courage when Kumbhkaran entered the battlefield. His presence boosted morale and temporarily reversed the fear caused by Ram's army. Many believed that with Kumbhkaran awake, victory was still possible. His reputation as an unstoppable force gave the demons a final chance to fight with pride.",
+          hindi: "जब कुंभकर्ण युद्धभूमि में आया, तब राक्षसों में आशा और साहस का संचार हुआ। उसकी उपस्थिति ने राम की सेना द्वारा उत्पन्न भय को कुछ समय के लिए मिटा दिया। राक्षसों को लगा कि कुंभकर्ण के जागने से अब भी विजय संभव है। उसकी अजेय छवि ने उन्हें गर्व से लड़ने की एक अंतिम प्रेरणा दी।",
+          gujarati: "જ્યારે કુંભકર્ણ યુદ્ધભૂમિમાં આવ્યો, ત્યારે રાક્ષસોમાં નવી આશા અને સાહસ ઊભા થયા. તેની હાજરીએ શ્રીરામની સેના દ્વારા ઉભેલા ભયને ટાંક માટે દૂર કર્યો. રાક્ષસોને લાગ્યું કે હવે કુંભકર્ણના જાગવાથી વિજય શક્ય છે. તેની અજય પ્રતિષ્ઠાએ તેમને છેલ્લો ગૌરવપૂર્વકનો યુદ્ધ મોકો આપ્યો.",
+          sanskrit: "यदा कुम्भकर्णः रणभूमिं प्राप्तवान्, तदा राक्षसाः आशया च साहसेन च पूर्णाः अभवन्। तस्य उपस्थितिः रामसैन्या उत्पन्नं भयम् अपगमयत्। राक्षसाः मन्यन्ते स्म यत् कुम्भकर्णस्य जागरणेन विजयः सम्भवः। तस्य अजेयप्रसिद्धिः तान् गर्वेण युध्दं कर्तुं प्रेरयामास।"
+        }
+      },
+      {
+        question: "What was Kumbhkaran’s relationship with his brothers?", //Q.8
+        answers: {
+          english: "Kumbhkaran shared a complex but loyal relationship with his brothers. He loved and respected Ravan, despite often disagreeing with his actions. He was also affectionate towards Vibhishan, appreciating his wisdom. Though torn between the two, Kumbhkaran chose to side with Ravan due to his sense of duty and familial loyalty, even while understanding Vibhishan’s righteousness.",
+          hindi: "कुंभकर्ण का अपने भाइयों से संबंध जटिल लेकिन निष्ठावान था। वह रावण से प्रेम करता था और उसका सम्मान करता था, यद्यपि उसके कर्मों से सहमत नहीं था। वह विभीषण की बुद्धिमत्ता को भी मानता था। दोनों के बीच झूलते हुए भी, उसने अपने कर्तव्य और भाईचारे के कारण रावण का साथ दिया, हालांकि विभीषण की धर्मनिष्ठा को समझता था।",
+          gujarati: "કુંભકર્ણનો ભાઈઓ સાથેનો સંબંધ જટિલ છતાં વફાદાર હતો. તેને રાવણથી પ્રેમ હતો અને તેનાનું માન પણ કરતો, ભલે તેના કૃત્યો સાથે એ સહમત ન હતો. તે વિભીષણની બુદ્ધિની પ્રશંસા કરતો હતો. બંને વચ્ચે ઝૂલતો છતાં, તેણે કર્તવ્ય અને ભાઈચારા માટે રાવણનો સાથ આપ્યો, ભલે તે વિભીષણની ધાર્મિકતાને સમજતો હતો.",
+          sanskrit: "कुम्भकर्णस्य भ्रातृणां सह सम्बन्धः जटिलः किन्तु निष्ठावान् आसीत्। सः रावणं स्नेहेन च सम्माननेन च पश्यति स्म, यद्यपि तस्य कर्माणि न अनुमन्यते स्म। सः विभीषणस्य बुद्धिं च आद्रियते स्म। उभयोः मध्ये स्थित्वा अपि, सः स्वकर्तव्ये भ्रातृनिष्ठायां च रावणं अन्वगच्छत्, विभीषणस्य धर्मनिष्ठां च जानाति स्म।"
+        }
+      },
+      {
+        question: "How did Kumbhkaran’s character represent dharma in a complex situation?", //Q.9
+        answers: {
+          english: "Kumbhkaran’s character is a unique example of dharma under conflict. Though he advised Ravan to return Sita, when his advice was ignored, he did not abandon his brother. He fulfilled his duty as a warrior and family member, even knowing the moral flaws of the war. His actions reflect the tension between loyalty and righteousness, making him a tragic but noble figure.",
+          hindi: "कुंभकर्ण का चरित्र संघर्ष की स्थिति में धर्म का अनूठा उदाहरण है। उसने रावण को सीता लौटाने की सलाह दी, परंतु जब उसकी बात नहीं मानी गई, तो भी उसने भाई का साथ नहीं छोड़ा। वह योद्धा और परिवार के सदस्य के रूप में अपने कर्तव्य का पालन करता रहा। उसके कार्य धर्म और निष्ठा के द्वंद्व को दर्शाते हैं, जिससे वह एक दुखद परंतु महान पात्र बन जाता है।",
+          gujarati: "કુંભકર્ણનો પાત્ર ધર્મના સંઘર્ષમાં એક અનોખું ઉદાહરણ છે. તેણે રાવણને સીતાને પરત આપવાનું કહ્યું, પરંતુ વાત ન માનતાં છતાં તેણે ભાઈને છોડી ન દીધો. તેણે યોદ્ધા અને પરિવારના સભ્ય તરીકે પોતાનું કર્તવ્ય નિભાવ્યું. તેના આચરણ ધર્મ અને વફાદારી વચ્ચેનો સંઘર્ષ દર્શાવે છે, જેને કારણે તે દુ:ખદ છતાં મહાન પાત્ર બને છે.",
+          sanskrit: "कुम्भकर्णस्य चरित्रं सङ्कटसमये धर्मस्य अद्वितीयं उदाहरणं अस्ति। सः रावणं सीतां प्रतिदातुं उपदिशत्, परं तस्य वचने अस्वीकृते अपि, सः भ्रातरं न परित्यजत्। सः योधा च कुटुम्बसदस्यः च स्वकर्तव्यं अन्विष्टवान्। तस्य कर्माणि धर्मनिष्ठायाश्च भ्रातृनिष्ठायाश्च सङ्घर्षं दर्शयन्ति, यः तं शोकदायकं किन्तु महनीयं पात्रं करोति।"
+        }
+      },
+      {
+        question: "What made Kumbhkaran a tragic hero in the Ramayana?", //Q.10
+        answers: {
+          english: "Kumbhkaran is seen as a tragic hero due to his loyalty, wisdom, and fate. He understood that Ravan’s actions were wrong but chose to stand by him. He fought valiantly even when he knew he would die. His inner conflict, sacrifice, and sense of duty highlight his nobility. Unlike a villain, he is remembered with sympathy and honor for his moral complexity.",
+          hindi: "कुंभकर्ण को रामायण का एक दुखद नायक माना जाता है। वह समझता था कि रावण गलत है, फिर भी वह उसके साथ खड़ा रहा। उसने जानते हुए भी वीरता से युद्ध किया। उसका आंतरिक संघर्ष, बलिदान और कर्तव्यबोध उसे महान बनाते हैं। वह खलनायक नहीं, बल्कि एक ऐसे पात्र हैं जिन्हें सहानुभूति और सम्मान के साथ याद किया जाता है।",
+          gujarati: "કુંભકર્ણને રામાયણમાં એક દુ:ખદ નાયક તરીકે ઓળખવામાં આવે છે. તેને ખબર હતી કે રાવણ ખોટો છે, છતાં તેણે તેનું સાથ ન છોડ્યું. તેને પોતાની મૌત જાણતાં હોવા છતાં શૂરવીરતાથી યુદ્ધ કર્યું. તેની આંતરિક ઉથલપાથલ, ત્યાગ અને કર્તવ્યબોધ તેને મહાન બનાવે છે. તે દુષ્ટ નહીં, પરંતુ સહાનુભૂતિ અને સન્માનથી યાદ રહે છે.",
+          sanskrit: "कुम्भकर्णः रामायणे दुःखदायकः नायकः इति दृष्टः। सः जानाति स्म यत् रावणः अधर्ममार्गे स्थितः, तथापि सः तं न परित्यजत्। मरणं निश्चितं ज्ञात्वा अपि, सः वीरतया युध्दं अकरोत्। तस्य आन्तरिकसङ्घर्षः, त्यागः, कर्तव्यबुद्धिः च तं महनीयं करोति। सः दुष्टः न, किन्तु करुणया सम्माननेन च स्मर्यते।"
+        }
+      },
+      {
+        question: "How did Kumbhkaran die in the battle?", //Q.11
+        answers: {
+          english: "Kumbhkaran fought with immense valor against Ram’s army. He destroyed many Vanaras and caused chaos on the battlefield. However, Ram eventually confronted him and used divine arrows to pierce his mighty frame. Despite his resistance, Ram’s divine power proved superior. Kumbhkaran fell only after a long and heroic struggle, earning respect even in death.",
+          hindi: "कुंभकर्ण ने राम की सेना के विरुद्ध अत्यंत वीरता से युद्ध किया। उसने अनेक वानरों का वध किया और युद्धभूमि में हाहाकार मचा दिया। अंततः राम ने उसका सामना किया और दिव्य बाणों से उसके विशाल शरीर को भेद दिया। यद्यपि उसने प्रतिरोध किया, लेकिन राम की दिव्यता के आगे वह टिक नहीं सका। लंबी और वीरतापूर्ण लड़ाई के बाद वह गिरा और मृत्यु में भी सम्मान पाया।",
+          gujarati: "કુંભકર્ણે શ્રીરામની સેના સામે અત્યંત શૂરવીરતાથી યુદ્ધ કર્યું. તેણે ઘણા વાનરોને સંહાર્યા અને યુદ્ધભૂમિમાં હાહાકાર મચાવ્યો. અંતે શ્રીરામે તેને સામનો કર્યો અને તેમના દિવ્ય બાણોથી તેના વિશાળ શરીરને ભેદી નાંખ્યું. તેણે ભારે પ્રતિરોધ કર્યો, પરંતુ શ્રીરામની દિવ્ય શક્તિ સામે તે ટકી શક્યો નહિ. લાંબી અને શૂરવીર યુદ્ધ પછી તે પડ્યો અને મૃત્યુમાં પણ માન મેળવો.",
+          sanskrit: "कुम्भकर्णः रामस्य सेनां प्रति अतिवीर्येण युध्दं अकरोत्। सः अनेकान् वानरान् निहत्य युद्धभूमौ उथलः उत्पन्नः। अन्ते रामः तं साक्षात् युद्धाय प्राप्तः, तस्य दिव्यबाणैः तस्य महाकायं विदारितम्। प्रतिरोधः यत्नेन कृतः, परं रामस्य दिव्यतेजः अग्रे स्थातुं न शक्नोत्। दीर्घं वीरयुद्धं कृत्वा सः पतितः, मृत्यौ अपि सम्मानं लब्धवान्।"
+        }
+      },
+      {
+        question: "How did Ravan react to Kumbhkaran’s death?", //Q.12
+        answers: {
+          english: "Ravan was heartbroken upon hearing of Kumbhkaran’s death. Though he expected his brother to fall in battle, the loss deeply affected him. He mourned Kumbhkaran not just as a warrior but as a beloved brother. His grief reflected the emotional cost of his war. Ravan realized that even the strongest bonds could not withstand the consequences of his pride.",
+          hindi: "कुंभकर्ण की मृत्यु की खबर सुनकर रावण का हृदय टूट गया। यद्यपि उसे ज्ञात था कि उसका भाई युद्ध में मारा जा सकता है, फिर भी यह क्षति उसे अत्यंत दुखी कर गई। वह कुंभकर्ण को केवल योद्धा नहीं, बल्कि प्रिय भ्राता मानता था। उसका शोक इस युद्ध की भावनात्मक क्षति को दर्शाता है। रावण समझ गया कि उसका अहंकार सबसे मजबूत संबंधों को भी तोड़ सकता है।",
+          gujarati: "કુંભકર્ણના મૃત્યુની ખબર સાંભળી રાવણનો હ્રદય તૂટી ગયો. તેને ખબર હતી કે યુદ્ધમાં તેનો ભાઈ મૃત્યુ પામે તે શક્ય છે, છતાં આ નુકશાનથી તે ખૂબ દુઃખી થયો. તેણે કુંભકર્ણને માત્ર યોદ્ધા નહિ, પરંતુ પ્રેમભર્યો ભાઈ માનતો. તેનું શોક યુદ્ધની ભાવનાત્મક કિંમત બતાવે છે. રાવણને સમજાયું કે તેનો અહંકાર સૌથી મજબૂત બંધનને પણ તોડી શકે છે.",
+          sanskrit: "कुम्भकर्णस्य निधनं श्रुत्वा रावणस्य हृदयं भग्नं जातम्। यद्यपि सः जानाति स्म यत् भ्राता रणाङ्गणे मृत्युम् प्राप्स्यति, तथापि तस्य वियोगः अतिदुःखदः आसीत्। सः तं केवलं योधा न, अपितु प्रियः भ्राता इति मन्यते स्म। तस्य शोकः युद्धस्य भावनिकविपत्तिं दर्शयति। रावणः ज्ञातवान् यत् तस्य गर्वः बन्धूनामपि सम्बन्धान् भङ्क्तुं शक्नोति।"
+        }
+      },
+      {
+        question: "How does Kumbhkaran’s character differ from that of Ravan?", //Q.13
+        answers: {
+          english: "While Ravan was consumed by ego and desire, Kumbhkaran was more grounded, wise, and duty-bound. He recognized Ravan’s mistakes and advised him wisely, showing moral clarity. Unlike Ravan, he did not seek power for personal gain. His loyalty stemmed from love and responsibility, not arrogance. This contrast highlights Kumbhkaran’s nobility in a kingdom led astray.",
+          hindi: "जहाँ रावण अहंकार और इच्छा से प्रेरित था, वहीं कुंभकर्ण अधिक व्यावहारिक, बुद्धिमान और कर्तव्यनिष्ठ था। उसने रावण की भूलों को समझा और उचित सलाह दी, जिससे उसकी नैतिक दृष्टि स्पष्ट होती है। वह शक्ति को व्यक्तिगत लाभ के लिए नहीं चाहता था। उसकी निष्ठा प्रेम और ज़िम्मेदारी से उत्पन्न थी, न कि घमंड से। यह अंतर कुंभकर्ण की महानता को दर्शाता है।",
+          gujarati: "જ્યાં રાવણ અહંકાર અને ઇચ્છાઓથી ભરેલો હતો, ત્યાં કુંભકર્ણ વધુ સમજદાર, વિવેકી અને કર્તવ્યનિષ્ઠ હતો. તેણે રાવણના ભૂલોને ઓળખી અને યોગ્ય સલાહ આપી, જે તેની નૈતિક દૃષ્ટિ દર્શાવે છે. તેને વ્યક્તિગત લોભ માટે શક્તિ જોઇતી ન હતી. તેની નમ્રતા પ્રેમ અને જવાબદારી પરથી ઊભી હતી, ઘમંડ પર નહિ. આ તફાવત કુંભકર્ણના મહત્ત્વને સ્પષ્ટ કરે છે.",
+          sanskrit: "यत्र रावणः अहङ्कारकामनाभिः प्रेरितः आसीत्, तत्र कुम्भकर्णः स्थिरः, बुद्धिमान्, कर्तव्यनिष्ठः च आसीत्। सः रावणस्य दोषान् ज्ञात्वा तं सम्यगुपदिशत्, यस्याः तस्मिन् नीतिबुद्धिः प्रकटिता। सः न कदापि स्वार्थाय शक्तिम् इच्छत्। तस्य निष्ठा स्नेहात् उत्तरदायित्वात् च जातः, अहङ्कारात् न। एषः भेदः तस्य महत्त्वं दर्शयति।"
+        }
+      },
+      {
+        question: "Why is Kumbhkaran remembered with respect in the Ramayana?", //Q.14
+        answers: {
+          english: "Kumbhkaran is remembered with respect because of his bravery, wisdom, and moral dilemma. Despite knowing Ravan was wrong, he chose to fight for his brother with honor. His loyalty did not stem from blindness, but from a sense of dharma. He acted selflessly and died valiantly, making him a symbol of complex virtue. His character evokes sympathy, not condemnation.",
+          hindi: "कुंभकर्ण को उसकी वीरता, बुद्धिमत्ता और नैतिक द्वंद्व के कारण सम्मान के साथ याद किया जाता है। उसने यह जानते हुए कि रावण गलत है, फिर भी भाई के लिए सम्मानपूर्वक युद्ध किया। उसकी निष्ठा अंधभक्ति नहीं, बल्कि धर्म के भाव से उत्पन्न थी। उसने निःस्वार्थ भाव से कार्य किया और वीरगति पाई। उसका चरित्र सहानुभूति जगाता है, न कि निंदा।",
+          gujarati: "કુંભકર્ણને તેની શૂરવીરતા, વિવેક અને નૈતિક સંઘર્ષ માટે સન્માનથી યાદ કરવામાં આવે છે. તેણે જાણતાં કે રાવણ ખોટો છે, છતાં ભાઈ માટે ગૌરવપૂર્વક યુદ્ધ કર્યું. તેની નમ્રતા આંધળી નષ્ઠા ન હતી, પરંતુ ધર્મના ભાવ પરથી હતી. તેણે નિઃસ્વાર્થ રીતે કાર્ય કર્યું અને શૂરવીરતાથી મૃત્યુ પામ્યો. તેનું પાત્ર નિંદા નહિ, પરંતુ સહાનુભૂતિ ઉપજાવે છે.",
+          sanskrit: "कुम्भकर्णः तस्य वीरता, प्रज्ञा, धर्मसङ्घर्षश्च कारणेन सन्मानेन स्मर्यते। सः रावणः अधर्मे स्थितः इति जानन् अपि भ्रातरं प्रति गौरवेण युद्धम् अकरोत्। तस्य निष्ठा न अन्धभक्तिः आसीत्, किन्तु धर्मबुद्धेः फलम्। सः निःस्वार्थतया कर्म कृत्वा वीरमृत्युम् लब्धवान्। तस्य चरित्रं न निन्दां, अपितु करुणां जनयति।"
+        }
+      },
+      {
+        question: "What lessons can be learned from Kumbhkaran’s life?", //Q.15
+        answers: {
+          english: "Kumbhkaran teaches the importance of balancing loyalty and righteousness. He shows that it is possible to advise against wrongdoing while still upholding familial duty. His story is a reminder that inner conflict does not diminish one’s nobility. By standing with honor even in a doomed cause, Kumbhkaran embodies selflessness, courage, and moral complexity — valuable lessons for all.",
+          hindi: "कुंभकर्ण का जीवन निष्ठा और धर्म के बीच संतुलन की महत्ता सिखाता है। वह दिखाता है कि किसी गलत कार्य का विरोध करते हुए भी पारिवारिक कर्तव्य निभाया जा सकता है। उसकी कथा यह याद दिलाती है कि आंतरिक संघर्ष किसी की महानता को कम नहीं करता। वह निःस्वार्थता, साहस और नैतिक जटिलता का प्रतीक बनकर हमें जीवन के महत्वपूर्ण पाठ सिखाता है।",
+          gujarati: "કુંભકર્ણનું જીવન વફાદારી અને ધર્મ વચ્ચે સંતુલન કેવી રીતે રાખવો તે શીખવે છે. તે બતાવે છે કે ખોટી બાબતનો વિરોધ કરતો હોવા છતાં કુટુંબ માટે કર્તવ્ય પાળવી શકાય છે. તેની વાર્તા બતાવે છે કે આંતરિક સંઘર્ષ કોઈની મહત્તા ઘટાડતો નથી. નિઃસ્વાર્થતા, સાહસ અને નૈતિક જટિલતાના પાત્ર તરીકે તે અમૂલ્ય જીવનપાઠ આપે છે.",
+          sanskrit: "कुम्भकर्णस्य जीवनं निष्ठा-धर्मयोः मध्ये सम्यग्सन्तुलनस्य पाठं दत्ते। सः दर्शयति यत् पापकर्मणः विरोधं कृत्वापि पारिवारिककर्तव्यं पालनं शक्यते। तस्य कथा दर्शयति यत् आन्तरिकसङ्घर्षः महत्त्वं न नाशयति। सः निःस्वार्थता, साहसम्, नैतिकजटिलतां च अङ्गीकृत्य जीवने मूल्यवान् पाठान् दत्ते।"
+        }
+      },
+      {
+        question: "What role did Kumbhkaran play in the final phase of the war?", //Q.16
+        answers: {
+          english: "Kumbhkaran entered the battlefield during the final and most intense phase of the war. His presence brought fear among the Vanaras. He destroyed thousands with his sheer strength and massive form. Even Ram’s army struggled to stop his onslaught. His participation delayed the inevitable fall of Lanka and gave Ravan a temporary advantage. He served as Ravan’s last hope.",
+          hindi: "कुंभकर्ण ने युद्ध के अंतिम और सबसे भीषण चरण में युद्धभूमि में प्रवेश किया। उसकी उपस्थिति से वानरों में भय फैल गया। उसने अपनी शक्ति और विशाल शरीर से हजारों को नष्ट कर दिया। राम की सेना भी उसे रोकने में संघर्ष कर रही थी। उसकी भागीदारी ने लंका के पतन को थोड़े समय के लिए टाल दिया और रावण को अस्थायी बढ़त दी। वह रावण की अंतिम आशा था।",
+          gujarati: "યુદ્ધના અંતિમ અને ભયાનક તબક્કામાં કુંભકર્ણે યુદ્ધમાં પ્રવેશ કર્યો. તેની હાજરીથી વાનર સેના ડરી ગઈ. તેણે પોતાની શક્તિ અને મહાકાય દ્વારા હજારોનો સંહાર કર્યો. શ્રીરામની સેના પણ તેને અટકાવવા માટે સંઘર્ષ કરી રહી હતી. તેની હાજરીએ લંકાનું પતન થોડું વિલંબિત કર્યું અને રાવણને થોડીક આશા આપી. તે રાવણની અંતિમ આશા હતો.",
+          sanskrit: "कुम्भकर्णः युध्दस्य अन्तिमभीषणपदे प्रविष्टः। तस्य सान्निध्येन वानराणां मध्ये भीतः उत्पन्नः। सः स्वबलात् महाकायेन च सहस्रशः वानरान् नाशयामास। रामस्य सेनापि तं निरोद्धुं संघर्षम् अकरोत्। तस्य उपस्थिति लङ्कायाः विनाशं विलम्बयामास, रावणाय च क्षणिकं बलं दत्तम्। सः रावणस्य अन्त्याशा आसीत्।"
+        }
+      },
+      {
+        question: "How did Kumbhkaran address Ram during the war?", //Q.17
+        answers: {
+          english: "Kumbhkaran, though an enemy, addressed Ram with great respect. He acknowledged Ram’s divine nature and strength. He did not insult or underestimate him. Instead, he expressed sorrow that duty bound him to oppose such a noble soul. His words reflect his understanding of righteousness and his regret for fighting against dharma, even if out of loyalty.",
+          hindi: "यद्यपि कुंभकर्ण राम का शत्रु था, फिर भी उसने राम को अत्यंत सम्मान के साथ संबोधित किया। उसने राम के दिव्य स्वरूप और शक्ति को स्वीकार किया। उसने उन्हें न तो अपमानित किया और न ही कम आंका। बल्कि उसने यह दुःख प्रकट किया कि वह ऐसे पुण्यात्मा के विरुद्ध कर्तव्यवश लड़ रहा है। उसके शब्द उसके धर्मबोध और पश्चाताप को दर्शाते हैं।",
+          gujarati: "જ્યાં કુંભકર્ણ શ્રીરામનો શત્રુ હતો, ત્યાં પણ તેણે રામને ખૂબ જ આદરપૂર્વક સંબોધન કર્યું. તેણે રામના દિવ્ય સ્વરૂપ અને શક્તિને સ્વીકારી. તેણે તેમને ન અપમાન્યા કે અંડરએસ્ટિમેટ કર્યા. તેના બદલે તેણે દુઃખ વ્યક્ત કર્યું કે તે એક ધર્મમય વ્યક્તિ સામે કર્તવ્યથી લડી રહ્યો છે. તેના શબ્દો તેના નૈતિકતાના જ્ઞાન અને અફસોસ દર્શાવે છે.",
+          sanskrit: "यद्यपि कुम्भकर्णः रामस्य शत्रुः आसीत्, तथापि सः तं मह्यं पूजया संबोधितवान्। सः रामस्य दिव्यस्वरूपं बलं च स्वीकार्य तं न कदापि तिरस्कृतवान्। सः दुःखं प्रकटयामास यत् धर्मात्मनं प्रति स्वकर्तव्येन युद्धं कुर्वन् अस्ति। तस्य वाक्यं तस्य धर्मबुद्धिं खेदं च दर्शयति।"
+        }
+      },
+      {
+        question: "What is the symbolism behind Kumbhkaran’s long sleep?", //Q.18
+        answers: {
+          english: "Kumbhkaran’s six-month-long sleep symbolizes the consequences of unchecked desires and the power of divine will. It also shows how fate, despite strength and intelligence, can limit one’s potential. His sleep was a divine punishment, but it also protected him from constant conflict. Symbolically, it represents detachment from worldly affairs until duty demands awakening.",
+          hindi: "कुंभकर्ण की छह महीने की निद्रा अनियंत्रित इच्छाओं के परिणाम और दिव्य इच्छा की शक्ति का प्रतीक है। यह दिखाता है कि भाग्य, चाहे बल और बुद्धि हो, किसी की क्षमता को सीमित कर सकता है। उसकी निद्रा एक दैवी दंड थी, पर यह उसे निरंतर संघर्ष से भी बचाती थी। प्रतीकात्मक रूप से, यह संसार से विरक्ति और कर्तव्य के समय जागरण का संकेत है।",
+          gujarati: "કુંભકર્ણની છ મહિનાની ઊંઘ અવિશિષ્ટ ઇચ્છાઓના પરિણામ અને દિવ્ય ઈચ્છાની શક્તિનું પ્રતિક છે. તે દર્શાવે છે કે ભલે કોઈમાં શક્તિ અને બુદ્ધિ હોય, તેમ છતાં કismet તેની ક્ષમતા મર્યાદિત કરી શકે છે. તેની ઊંઘ દૈવી શાપ હતી, પણ તેણે તેને સતત સંઘર્ષથી બચાવ્યું. પ્રતિકાત્મક રીતે, તે વિશ્વથી વિરક્તિ અને કર્તવ્ય સમયે જાગૃતિનું સૂચન કરે છે.",
+          sanskrit: "कुम्भकर्णस्य षण्मासीयनिद्रा अनियन्त्रितकामनायाः परिणामं च दिव्येच्छायाः प्रभावं च सूचयति। सः दर्शयति यत् दैवम्, शक्तिमत्त्वं बुद्धिमत्त्वं च सन्ति चेत् अपि, पुरुषस्य सामर्थ्यं सीमितं कर्तुं शक्नोति। तस्य निद्रा दैवदण्डः आसीत्, किन्तु सः निरन्तरयुद्धतः रक्षणं अपि प्राप्तवान्। प्रतीकेन, सा संसारवैराग्यं तथा कर्तव्यसमये जागरणं सूचयति।"
+        }
+      },
+      {
+        question: "How does Kumbhkaran’s character highlight the concept of dharma?", //Q.19
+        answers: {
+          english: "Kumbhkaran’s internal conflict between his loyalty to Ravan and his recognition of Ram’s righteousness exemplifies the complexity of dharma. Though he disagreed with Ravan, he chose to fulfill his duty as a brother. His actions reflect that dharma is not always clear-cut but often involves painful choices. His loyalty, though tragic, was rooted in honor and duty.",
+          hindi: "कुंभकर्ण का अपने भाई रावण के प्रति निष्ठा और राम के धर्म का स्वीकार, धर्म की जटिलता को दर्शाता है। यद्यपि वह रावण से सहमत नहीं था, फिर भी उसने भाई के रूप में अपना कर्तव्य निभाया। उसके कर्म यह दिखाते हैं कि धर्म सदैव स्पष्ट नहीं होता, बल्कि वह कठिन निर्णयों में छिपा होता है। उसकी निष्ठा, यद्यपि दुखद थी, सम्मान और कर्तव्य पर आधारित थी।",
+          gujarati: "કુંભકર્ણના રાવણ પ્રત્યેની વફાદારી અને રામના ધર્મનું સ્વીકારવું ધર્મની જટિલતા દર્શાવે છે. તે રાવણથી સહમત ન હતો, છતાં ભાઈ તરીકે પોતાનું કર્તવ્ય નિભાવ્યું. તેના કર્મો બતાવે છે કે ધર્મ હંમેશાં સ્પષ્ટ નથી, ઘણીવાર તે કઠિન નિર્ણયો સાથે જોડાયેલો હોય છે. તેની વફાદારી દુઃખદ હોવા છતાં સન્માન અને કર્તવ્ય પર આધારિત હતી.",
+          sanskrit: "कुम्भकर्णस्य रावणप्रति निष्ठा रामस्य धर्मस्य च स्वीकारः धर्मस्य जटिलतां प्रकाशयति। सः रावणेन न सहमतः अपि, भ्रातृरूपेण कर्तव्यं निर्वहति स्म। तस्य क्रियाः दर्शयन्ति यत् धर्मः न सदा स्पष्टः, अपि तु दुःखदनिर्णयानां मध्ये एव अस्ति। तस्य निष्ठा दुःखपूर्णा आसीत्, किन्तु सन्मानकर्तव्ययोः आधारितम्।"
+        }
+      },
+      {
+        question: "In what ways is Kumbhkaran a tragic hero?", //Q.20
+        answers: {
+          english: "Kumbhkaran is a tragic hero because he possessed wisdom, strength, and loyalty, yet his fate was bound by circumstances beyond his control. His devotion to Ravan conflicted with his moral insight. He chose to die upholding his values, knowing he was on the losing side. His death evokes both admiration and sorrow, making him one of the most layered characters in the Ramayana.",
+          hindi: "कुंभकर्ण एक त्रासदीपूर्ण नायक है क्योंकि उसके पास बुद्धि, शक्ति और निष्ठा थी, फिर भी उसका भाग्य उसके नियंत्रण से बाहर की परिस्थितियों से बंधा था। उसकी रावण के प्रति भक्ति उसके नैतिक ज्ञान से टकराती थी। उसने अपने मूल्यों को निभाते हुए मृत्यु को स्वीकार किया, यह जानते हुए भी कि वह हारने वाले पक्ष में है। उसकी मृत्यु प्रशंसा और करुणा दोनों उत्पन्न करती है।",
+          gujarati: "કુંભકર્ણ એક દુ:ખદ નાયક છે કારણ કે તેણે જ્ઞાન, શક્તિ અને નમ્રતા ધરાવતી હોવા છતાં તેના ભવિષ્ય પર તેની બહારની પરિસ્થિતિઓનો પ્રભાવ હતો. રાવણ પ્રત્યેની તેની ભક્તિ તેના નૈતિક જ્ઞાન સાથે ટકરાતી હતી. તેણે પોતાના મૂલ્યો જાળવી રાખીને મૃત્યુનો સ્વીકાર કર્યો, જાણતા કે તે હારના પક્ષમાં છે. તેની મૃત્યુ પ્રત્યે પ્રશંસા અને દુઃખ બંને ઉભા કરે છે.",
+          sanskrit: "कुम्भकर्णः दुःखदनायकः अस्ति यतः सः बुद्धिमान्, शक्तिमान्, निष्ठावान् च आसीत्, तथापि तस्य भाग्यं तस्य नियन्त्रणात् बहिः स्थितपरिस्थितिभिः नियंत्रितम्। तस्य रावणप्रति भक्तिः तस्य नैतिकबुद्ध्या सह संघर्षमकरोत्। सः निजमूल्यानि पालनं कृत्वा मृत्युमङ्गीकरोत्, यद्यपि सः पराजितपक्षे स्थितः। तस्य मृत्युः गौरवं च करुणां च उत्पादयति।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

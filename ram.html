@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Ram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Ram</h2>
+      <p>
+        In the Valmiki Ramayana, Shri Ram is portrayed as the Maryada Purushottam — the perfect man. He is noble, just, compassionate, and unwavering in his duty. His life exemplifies the highest ideals of dharma, sacrifice, and virtuous leadership. </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "What qualities made Ram an ideal king according to Valmiki Ramayana?", //Q.1
+        answers: {
+          english: "Ram was described as an ideal king because he was just, compassionate, truthful, and obedient. He prioritized the welfare of his people over his personal desires. He respected elders, followed dharma strictly, and treated even his enemies with dignity. His rule, known as Rama Rajya, was a time of peace and prosperity, where no one suffered injustice. His balanced leadership between valor and humility set a standard for rulers.",
+          hindi: "राम को एक आदर्श राजा कहा गया क्योंकि वह न्यायप्रिय, करुणामय, सत्यवादी और आज्ञाकारी थे। उन्होंने व्यक्तिगत इच्छाओं से पहले प्रजा के कल्याण को प्राथमिकता दी। वह बड़ों का सम्मान करते थे, धर्म का पालन करते थे और शत्रुओं के साथ भी मर्यादा से पेश आते थे। उनके शासनकाल को राम राज्य कहा जाता है, जो शांति और समृद्धि का प्रतीक था। उनके नेतृत्व में वीरता और विनम्रता का अद्भुत संतुलन था।",
+          gujarati: "રામને આદર્શ રાજા કહેવામાં આવ્યા છે કારણ કે તેઓ ન્યાયપ્રિય, કરુણાવાન, સત્યવાદી અને આજ્ઞાકારી હતા. તેમણે પોતાના ઈચ્છાઓ કરતાં જનતાના હિતને મહત્વ આપ્યું. તેઓ વડીલોનો આદર કરતા, ધર્મનુ પાલન કરતા અને શત્રુઓ સાથે પણ આદરપૂર્વક વર્તતા. તેમનું શાસન “રામરાજ્ય” તરીકે ઓળખાયું છે, જ્યાં શાંતિ અને સમૃદ્ધિ હતી. તેમનું નેતૃત્વ સાહસ અને વિનમ્રતાનું શ્રેષ્ઠ સમીકરણ હતું.",
+          sanskrit: "रामः न्यायप्रियः, करुणायुक्तः, सत्यव्रती च आज्ञाकारकः च आसीत्। सः स्वेच्छायाः पूर्वं प्रजासुखाय कर्म करोति स्म। बृद्धान् पूजयति स्म, धर्मस्य पथं अनुसरति स्म, शत्रुषु अपि मर्यादां पालयति स्म। तस्य राज्यं “रामराज्यम्” इति प्रसिद्धम्, यत्र सर्वे सुखिनः आसन्। तस्य नेतृत्वं शौर्यं च विनयश्च सम्यक् समीकृतम्।"
+        }
+      },
+      {
+        question: "Why did Ram agree to go into exile without resistance?", //Q.2
+        answers: {
+          english: "Ram agreed to go into exile for fourteen years without protest to honor his father Dasharatha’s word to Kaikeyi. He believed in upholding dharma above all personal ambition. Though he was the rightful heir to the throne, he calmly accepted the exile, demonstrating his discipline and detachment. His actions preserved the sanctity of his father's promise and showed that a true Kshatriya maintains honor at all costs.",
+          hindi: "राम ने बिना किसी विरोध के चौदह वर्षों का वनवास इसलिए स्वीकार किया क्योंकि वह अपने पिता दशरथ द्वारा कैकेयी को दिए गए वचन को निभाना चाहते थे। उन्होंने धर्म को व्यक्तिगत महत्वाकांक्षा से ऊपर माना। यद्यपि वह राजगद्दी के वास्तविक उत्तराधिकारी थे, उन्होंने शांति से वनवास को स्वीकार किया, जिससे उनका संयम और वैराग्य प्रकट हुआ। उनके इस निर्णय ने उनके पिता के वचन की मर्यादा को बनाए रखा।",
+          gujarati: "રામે કોઈ વિવાદ વગર ચૌદ વર્ષનોવનમાં જવાનું સ્વીકાર્યું કારણ કે તેઓ પોતાના પિતા દશરથ દ્વારા કૈકેયીને આપવામાં આવેલું વચન પાલન કરવાનું માનતા હતા. તેમણે ધર્મને વ્યક્તિગત મહત્ત્વાકાંક્ષાથી ઉંચું માન્યું. યથાર્થ વારસ હોવા છતાં તેમણે શાંતિપૂર્વક વનમાં જવાનું મંજુર કર્યું. તેમનું આ પગલું સંયમ અને વૈરાગ્યનું દ્રષ્ટાંત હતું. આથી પિતાના વચનની લાજ રાખવામાં આવી.",
+          sanskrit: "रामः बिना विरोधेन चतुर्दशवर्षाणि वनवासं स्वीकारयामास, कारणं यत् तेन पितुः दशरथस्य कैकेय्यै दत्तं वचनं पालयितुं आसीत्। सः धर्मं स्वार्थात् ऊर्ध्वं मन्यते स्म। यद्यपि सः योग्यः राजा आसीत्, तथापि वनवासं शान्तया स्वीचकार। तेन पितुः वचने प्रतिष्ठा रक्षिता, च सः आत्मसंयमं च दर्शितवान्।"
+        }
+      },
+      {
+        question: "How did Ram respond to the killing of Vali?", //Q.3
+        answers: {
+          english: "After killing Vali, Ram explained that he acted according to dharma. He stated that Vali had committed adharma by taking his brother Sugriva’s wife and banishing him unjustly. As a king-in-exile, Ram claimed his duty was to protect righteousness and help the virtuous. He justified shooting Vali from hiding because Vali was a threat to justice and had misused his power.",
+          hindi: "राम ने वालि को मारने के बाद स्पष्ट किया कि उन्होंने धर्म के अनुसार कार्य किया। वालि ने अपने भाई सुग्रीव की पत्नी को ले लिया था और उसे अन्यायपूर्वक राज्य से निकाल दिया था, जो अधर्म था। एक वनवासी राजा के रूप में राम ने धर्म की रक्षा करना अपना कर्तव्य बताया। उन्होंने छिपकर बाण चलाने को न्यायसंगत ठहराया क्योंकि वालि ने अपने बल का दुरुपयोग किया था।",
+          gujarati: "વાલીને માર્યા પછી રામે જણાવ્યું કે તેમણે ધર્મ અનુસાર કાર્ય કર્યું છે. વાલીએ પોતાના ભાઈ સુગ્રીવની પત્નીને લઈ લીધી હતી અને અન્યાયથી તેને હાંકી કાઢ્યો હતો, જે અધર્મ હતો. એક વનમાં રહેલા રાજા તરીકે રામે ધર્મનું રક્ષણ કરવાનું પોતાનું કર્તવ્ય માનીને આ પગલું ભર્યું. છુપાઈને બાણ ચલાવવાનો નિર્ણય તેમણે વાલીના અન્યાયના પગલે યોગ્ય ગણાવ્યો.",
+          sanskrit: "रामः वालिनं हत्वा उक्तवान् यत् सः धर्मानुसारं कार्यं कृतवान्। वालिः भ्रातुः सुग्रीवस्य भार्यां हरित्वा अन्यायेन तं निष्कासयामास। अयं अधर्मः आसीत्। वनस्थराजस्य रूपेण रामः धर्मरक्षणं स्वकं कर्तव्यं इति मन्यते। तेन गुह्यात् शरं प्रक्षिप्य न्यायः साधितः, यतः वालिः बलस्य दुरुपयोगं कृतवान्।"
+        }
+      },
+      {
+        question: "What was Ram’s relationship with his brothers, especially Lakshman?", //Q.4
+        answers: {
+          english: "Ram shared a deep bond with all his brothers, but his relationship with Lakshman was especially profound. Lakshman accompanied him through all hardships during the exile, always protecting and serving him. Ram treated Lakshman with immense affection, yet guided him with wisdom. Their bond exemplified selfless love and brotherly devotion, and Lakshman's loyalty became legendary because of Ram's noble character.",
+          hindi: "राम का अपने सभी भाइयों से गहरा संबंध था, लेकिन लक्ष्मण के साथ उनका संबंध विशेष था। लक्ष्मण वनवास की कठिनाइयों में सदैव उनके साथ रहे, उनकी सेवा और रक्षा करते रहे। राम ने लक्ष्मण से अत्यंत स्नेह किया और साथ ही उन्हें धर्म की शिक्षा भी दी। उनका संबंध निष्काम प्रेम और भ्रातृ-भक्ति का प्रतीक था, और लक्ष्मण की निष्ठा राम के सद्गुणों के कारण प्रसिद्ध हुई।",
+          gujarati: "રામનો તેના બધા ભાઈઓ સાથે સારો સંબંધ હતો, પરંતુ લક્ષ્મણ સાથેનો સંબંધ ખાસ હતો. લક્ષ્મણ રામ સાથે વનમાં તમામ સંઘર્ષમાં રહીને તેમની સેવા અને રક્ષા કરતા રહ્યા. રામ લક્ષ્મણ સાથે ખૂબ પ્રેમથી વર્તતા અને ધર્મના માર્ગે તેમને માર્ગદર્શન આપતા. તેમનો સંબંધ નિઃસ્વાર્થ પ્રેમ અને ભાઈચારા માટે ઓળખાય છે. લક્ષ્મણની વફાદારી રામના ઉત્તમ સ્વભાવને કારણે પ્રસિદ્ધ થઈ.",
+          sanskrit: "रामस्य सर्वैः भ्रातृभिः सह स्नेहमयं सम्बन्धः आसीत्, किन्तु लक्ष्मणेन सह सम्बन्धः विशेषः आसीत्। लक्ष्मणः सर्वे दुःखेषु रामं अनुगतः, सेवां च रक्षणं च अकरोत्। रामः लक्ष्मणं प्रति परमं स्नेहं प्रदत्तवान्, च तं धर्मपथं प्रति शिक्षां अपि दत्तवान्। तयोः सम्बन्धः निष्कामप्रेमस्य भ्रातृभक्तेः च आदर्शः आसीत्।"
+        }
+      },
+      {
+        question: "Why did Ram abandon Sita even after rescuing her?", //Q.5
+        answers: {
+          english: "Though Ram personally trusted Sita's purity, he abandoned her to uphold his duty as a king and maintain the trust of his people. Rumors questioning Sita's chastity after her captivity forced Ram to choose between personal love and public responsibility. He prioritized his subjects' perception of justice, even though it pained him. This act highlights Ram's extreme commitment to dharma and impartiality, however tragic.",
+          hindi: "राम ने सीता की पवित्रता में स्वयं विश्वास किया, फिर भी उन्होंने उन्हें त्याग दिया क्योंकि एक राजा के रूप में उन्हें प्रजा के विश्वास को बनाए रखना था। सीता की अग्निपरीक्षा के बाद भी लोगों के बीच संदेह बना रहा, जिससे राम को अपने निजी प्रेम और सार्वजनिक उत्तरदायित्व के बीच चयन करना पड़ा। उन्होंने न्याय की भावना को प्राथमिकता दी, भले ही यह उनके लिए अत्यंत पीड़ादायक था।",
+          gujarati: "રામે પોતાની રીતે સીતા પર વિશ્વાસ કર્યો હતો, છતાં તેમણે સીતાને છોડવાનું પસંદ કર્યું કારણ કે એક રાજા તરીકે તેમને પ્રજાનું વિશ્વાસ જાળવવું જરૂરી હતું. અગ્નિપરીક્ષાના પછી પણ લોકો વચ્ચે શંકા રહી, જેના કારણે રામે અંગત પ્રેમ અને જાહેર જવાબદારી વચ્ચે પસંદગી કરી. તેમણે ન્યાય અને ધર્મને પ્રથમ સ્થાન આપ્યું, ભલે તેમને દુઃખ થયો હોય.",
+          sanskrit: "रामः आत्मतः सीतायाः पावित्र्ये विश्वासं अकरोत्, तथापि प्रजायाः विश्वासं रक्षितुं तां त्यक्तवान्। अग्निपरीक्षां अनन्तरं अपि जनानां मध्ये संशयः आसीत्। अतः रामः स्वप्रेमं च राज्यकर्तव्यं च मध्ये धर्मं अवलम्ब्य निर्णयं कृतवान्। अयं निर्णयः दुःखदः अपि धर्मनिष्ठायाः उत्कृष्टं उदाहरणं भवति।"
+        }
+      },
+      {
+        question: "How did Ram win Sita’s hand in marriage?", //Q.6
+        answers: {
+          english: "Ram won Sita’s hand by lifting and stringing the mighty bow of Lord Shiva, which no other suitor could even move. During Sita’s Swayamvara, King Janaka declared that only the man who could string the bow would marry his daughter. Ram not only lifted it with ease but also broke it while stringing it. This event demonstrated his unmatched strength and divine favor.",
+          hindi: "राम ने भगवान शिव के विशाल धनुष को उठाकर और उसे प्रत्यंचा चढ़ाकर सीता का विवाह प्राप्त किया। सीता के स्वयंवर में राजा जनक ने घोषणा की थी कि जो पुरुष इस धनुष को उठाकर प्रत्यंचा चढ़ाएगा, वही उनकी पुत्री से विवाह करेगा। राम ने सहजता से धनुष को उठाया और उसे चढ़ाते समय तोड़ भी दिया। यह उनकी अद्वितीय शक्ति और दिव्यता का प्रमाण था।",
+          gujarati: "રામે ભગવાન શિવના ભاری ધનુષ્યને ઊભું કરીને તથા તેમાં તાર ચઢાવીને સીતાને પતિરૂપ બન્યા. સીતાના સ્વયંવરમાં રાજા જનકે ઘોષણા કરી હતી કે જે પુરૂષ આ ધનુષ્ય ઊભું કરીને તેમાં તાર ચઢાવશે, તે જ સીતાનું પતિ બનશે. રામે સરળતાથી ધનુષ્ય ઊભું કર્યું અને તેને ચડાવતી વખતે તોડી નાંખ્યું. આ તેમના અવિસ્મરણીય બળ અને દૈવીતાની નિશાની હતી.",
+          sanskrit: "रामः शिवधनुः उत्थाप्य प्रत्यञ्चं च स्थापयित्वा सीतां प्राप्तवान्। जनकः स्वयंवरे उक्तवान् यः धनुः उत्थापयेत् सः एव सीतायाः पतिः भविष्यति। रामः सुलभतया धनुः उत्थापयामास च प्रत्यञ्चं स्थापयन् तं अपि चूर्णयामास। अयं घटना तस्य अतुलबलं च दिव्यस्यानुग्रहम् दर्शयति।"
+        }
+      },
+      {
+        question: "How did Ram deal with the golden deer that distracted Sita?", //Q.7
+        answers: {
+          english: "The golden deer was actually the demon Maricha in disguise, sent by Ravana to lure Ram away. Sita, enchanted by its beauty, insisted Ram catch it for her. Ram pursued the deer and eventually killed it, but as Maricha died, he imitated Ram’s voice to mislead Sita and Lakshman. This event led to Sita’s abduction and marked a turning point in the Ramayana’s plot.",
+          hindi: "सोने का हिरण वास्तव में रावण द्वारा भेजा गया राक्षस मारीच था, जिसने राम को वन से दूर ले जाने की योजना बनाई थी। सीता उसकी सुंदरता से मोहित हो गईं और राम से उसे पकड़ने का आग्रह किया। राम ने हिरण का पीछा किया और अंततः उसे मार डाला। मरते समय मारीच ने राम की आवाज़ में पुकारा, जिससे सीता और लक्ष्मण भ्रमित हो गए। यह घटना सीता के हरण की भूमिका बनी।",
+          gujarati: "સોનાનું હરણ વાસ્તવમાં રાવણ દ્વારા મોકલાયેલો રાક્ષસ મારીચ હતો, જે રામને દૂર ખેંચવા માટે આવ્યો હતો. સીતાને તેનો સુંદર દેખાવ ખૂબ ભાવ્યો અને તેમણે રામને પકડવા કહ્યું. રામે તેનું પીછો કરીને તે મારી નાખ્યું. મરતી વખતે મારીચે રામની આવાજે મદદ માટે બોલાવ્યું, જેનાથી સિતા અને લક્ષ્મણ ધ્રુજાવી ગયા. આ ઘટના સીતાના હરણનું કારણ બની.",
+          sanskrit: "सुवर्णमृगः वास्तवतः रावणेन प्रेषितः मारीचः राक्षसः आसीत्। सः रामं वनात् दूरं नेतुं प्रयुक्तः। सीता तस्य सौन्दर्येन मोहिताभूत्, च रामं तं ग्रहीतुं याचितवती। रामः तं अनुययौ, अन्ते तं हत्वा च मारीचः रामवाणीं अनुकरणं कृत्वा चिच्छेद मोहं। अनेन कारणेन सीताहरणस्य आरम्भः अभवत्।"
+        }
+      },
+      {
+        question: "What was the significance of Ram’s alliance with the Vanaras?", //Q.8
+        answers: {
+          english: "Ram’s alliance with the Vanaras, especially Sugriva and Hanuman, was crucial for locating and rescuing Sita. The Vanaras possessed great strength, knowledge of the forests, and loyalty. Ram helped Sugriva reclaim his kingdom, and in return, Sugriva promised assistance in the search. This alliance led to the formation of a powerful army that eventually stormed Lanka and defeated Ravana.",
+          hindi: "राम का वानरों, विशेषतः सुग्रीव और हनुमान से किया गया गठबंधन सीता को खोजने और बचाने के लिए अत्यंत महत्वपूर्ण था। वानर अत्यंत शक्तिशाली, वन के जानकार और निष्ठावान थे। राम ने सुग्रीव को उसका राज्य वापस दिलवाया और बदले में सुग्रीव ने सहायता का वचन दिया। इस सहयोग से एक शक्तिशाली सेना का निर्माण हुआ, जिसने अंततः लंका पर चढ़ाई की और रावण को पराजित किया।",
+          gujarati: "રામે વાનરો સાથે, ખાસ કરીને સુગ્રીવ અને હનુમાન સાથે કરેલો જોડાણ સીતાની શોધ અને ઉદ્ધાર માટે મહત્વપૂર્ણ હતો. વાનરો શૂરવીર, વનના જાણકાર અને વફાદાર હતા. રામે સુગ્રીવને તેનું રાજ્ય પાછું અપાવ્યું અને બદલામાં સુગ્રીવે રામને મદદ આપવાનું વચન આપ્યું. આ જોડાણથી શક્તિશાળી સેના બની અને તે લંકા સુધી પહોંચી રાવણને હરાવી.",
+          sanskrit: "रामस्य वानरैः, विशेषतः सुग्रीवः हनुमांश्च सह संधिः अतीव महत्वपूर्णः आसीत्। वानराः बलवन्तः, वनज्ञानिनः, च भक्ताः आसन्। रामः सुग्रीवस्य राज्यं पुनरप्रापयत्, तेन च साहाय्यं वचनेन प्रतिज्ञातम्। एषा संधिः महाबलिनः सेनायाः निर्माणं कृतवती, या लंकां गत्वा रावणं पराजितवती।"
+        }
+      },
+      {
+        question: "How did Ram meet Hanuman and what was their first interaction?", //Q.9
+        answers: {
+          english: "Ram met Hanuman when he was searching for Sita alongside Lakshman. Disguised as a Brahmin, Hanuman approached them and spoke with great knowledge and humility. Ram was immediately impressed by his speech and sensed his devotion. Hanuman revealed his identity and led them to Sugriva. This meeting marked the beginning of an unbreakable bond between Ram and Hanuman.",
+          hindi: "राम की हनुमान से भेंट तब हुई जब वह लक्ष्मण के साथ सीता की खोज में थे। ब्राह्मण का वेश धारण कर हनुमान उनके पास आए और विद्वत्ता व विनम्रता से बात की। राम उनके वचनों से अत्यंत प्रभावित हुए और उनकी भक्ति को पहचाना। हनुमान ने फिर अपनी पहचान बताई और उन्हें सुग्रीव से मिलवाया। यह भेंट राम-हनुमान के अटूट संबंध की शुरुआत थी।",
+          gujarati: "રામે હનુમાનને ત્યારે મળ્યા જ્યારે તેઓ લક્ષ્મણ સાથે સીતાની શોધમાં હતા. બ્રાહ્મણના વેશમાં હનુમાન આવ્યા અને જ્ઞાનપૂર્વક અને વિનમ્રતાથી વાત કરી. રામ તેમના બોલે આનંદિત થયા અને તેમની ભક્તિને ઓળખી. પછી હનુમાનએ પોતાની ઓળખ આપી અને રામને સુગ્રીવ પાસે લઈ ગયા. આ મળકાત રામ અને હનુમાન વચ્ચેના અખંડ સંબંધની શરૂઆત હતી.",
+          sanskrit: "रामः लक्ष्मणेन सह सीतायाः अन्वेषणं कुर्वन् हनुमन्तं मिलितवान्। ब्राह्मणवेषेण हनुमान् आगत्य ज्ञानयुक्तया विनयेन च भाषितवान्। रामः तस्य भाषायाः सौम्यत्वेन च तस्य भक्तिं अनुभूतवान्। हनुमान् आत्मनं प्रकट्य सुग्रीवं प्रति नेतुं आरब्धवान्। एषा भेंट राम-हनुमतः दृढस्य सम्बन्धस्य आरम्भः आसीत्।"
+        }
+      },
+      {
+        question: "What role did Hanuman play in confirming Sita’s location?", //Q.10
+        answers: {
+          english: "Hanuman played a pivotal role by leaping across the ocean and reaching Lanka. He discovered Sita in Ashok Vatika, consoled her, and gave her Ram’s ring as a sign of hope. He reassured her of Ram’s arrival and then caused havoc in Lanka before returning. His journey confirmed Sita’s location and gave Ram the motivation and direction for war.",
+          hindi: "हनुमान ने समुद्र पार कर लंका पहुंचकर सीता की स्थिति की पुष्टि की। उन्होंने अशोक वाटिका में सीता को खोजा, उन्हें सांत्वना दी और राम की अंगूठी दी। उन्होंने सीता को राम के आने का आश्वासन दिया और लंका में आतंक मचाकर वापस लौटे। इस यात्रा से राम को न केवल दिशा मिली बल्कि युद्ध का संकल्प भी सुदृढ़ हुआ।",
+          gujarati: "હનુમાને સમુદ્ર ઓળંગી લંકા જઈને સીતાનું સ્થાન શોધી કાઢ્યું. તેમણે અશોકવાટિકામાં સીતાને શોધી, ધીરજ આપી અને રામની અંગૂઠી આપી. તેમણે સીતાને રામના આવવાની ખાતરી આપી અને પછી લંકામાં ધમાલ મચાવી પાછા આવ્યા. તેમની આ યાત્રાએ રામને યોગ્ય દિશા આપી અને યુદ્ધનો ઉદ્દેશ મજબૂત કર્યો.",
+          sanskrit: "हनुमान् सागरं लंघित्वा लंकां प्राप्तवान्। तत्र अशोकवाटिकायां सीतां दृष्ट्वा ताम् सान्त्वनां दत्तवान् च रामस्य मुद्रिकां दत्तवान्। तस्य आगमनस्य विश्वासं दत्त्वा लङ्कायाम् उत्पातं कृत्वा प्रतिनिवृत्तवान्। एषा यात्रा रामं सीतायाः स्थाने अभिज्ञं कृत्वा युद्धाय प्रेरयामास।"
+        }
+      },
+      {
+        question: "Why did Ram kill Vali instead of challenging him openly?", //Q.11
+        answers: {
+          english: "Ram killed Vali from hiding because Vali had misused his power and taken his brother Sugriva’s wife, which was against dharma. Ram explained that Vali, by behaving like an adharmi, lost the right to be treated like a noble warrior. Since Ram was assisting Sugriva in reclaiming justice, he deemed it righteous to kill Vali from a distance, like one would destroy evil when it arises.",
+          hindi: "राम ने वाली को छिपकर इसलिए मारा क्योंकि वाली ने अपने बल का दुरुपयोग करके अपने भाई सुग्रीव की पत्नी को छीन लिया था, जो धर्म के विरुद्ध था। राम ने स्पष्ट किया कि अधर्म का आचरण करने वाला व्यक्ति योद्धा के समान सम्मान नहीं पा सकता। राम ने न्याय के समर्थन में सुग्रीव की सहायता करते हुए अधर्मी वाली को दूर से मारना उचित समझा।",
+          gujarati: "રામે વાળીને છુપાઈને એટલા માટે માર્યો કારણ કે વાળીએ પોતાની તાકાતનો દુરુપયોગ કરીને સુગ્રીવની પત્ની છીનવી લીધી હતી, જે ધર્મ વિરુદ્ધ હતું. રામે સમજાવ્યું કે અધર્મી પુરુષ યોદ્ધા તરીકે માનવાવો યોગ્ય નથી. તેણે સુગ્રીવના ન્યાય માટે તેમનો સાથ આપીને વાળી જેવા પાપીને દૂરથી મારવો યોગ્ય માન્યો.",
+          sanskrit: "रामः वालिनं रहसि हत्वा, तस्य अधार्मिकाचारात् कृतवान्। वालिः स्वबलस्य दुरुपयोगं कृत्वा भ्रातुः पत्नीं हरितवान्, यः धर्मविरोधि आचरणम्। रामः उक्तवान्—अधार्मिकः पुरुषः क्षत्रियसदृशं सम्मानं न अर्हति। न्यायस्य संरक्षणाय रामः दूरात् वालिनं निवारितवान्।"
+        }
+      },
+      {
+        question: "What vow did Ram take after Sita was abducted?", //Q.12
+        answers: {
+          english: "After Sita was abducted by Ravana, Ram vowed not to rest until she was rescued and justice was served. His grief turned into determination, and he began the arduous journey of searching for her with unshaken resolve. This vow reflects his unwavering love, commitment to dharma, and the strength of his character, as he undertook a war for her honor.",
+          hindi: "सीता के अपहरण के बाद राम ने यह व्रत लिया कि जब तक वे उन्हें पुनः प्राप्त नहीं कर लेते, वे विश्राम नहीं करेंगे। उनका शोक दृढ़ संकल्प में परिवर्तित हो गया और उन्होंने सीता की खोज में कठिन यात्रा आरंभ की। यह व्रत उनके अटूट प्रेम, धर्म के प्रति निष्ठा और उनके चरित्र की दृढ़ता को दर्शाता है।",
+          gujarati: "સીતાના હરણ બાદ રામે પ્રતિજ્ઞા લીધી કે જ્યાં સુધી તેઓ તેને પાછી ન લાવે ત્યાં સુધી આરામ નહીં કરે. તેમના શોકે સંકલ્પનો સ્વરૂપ ધારણ કર્યો અને તેઓ સીતાની શોધ માટે કઠિન યાત્રા પર નીકળ્યા. આ પ્રતિજ્ઞા તેમની પ્રેમભાવના, ધર્મ પ્રત્યેની નિષ્ઠા અને દ્રઢ સંસ્કાર દર્શાવે છે.",
+          sanskrit: "सीताहरणानन्तरं रामः प्रतिज्ञां कृतवान् यत् यावत् तां न प्राप्नोति, तावत् विश्रामं न करिष्यति। तस्य शोकः निष्कम्पसंकल्परूपेण परिवर्तितः। सः सीतायाः अन्वेषणाय दुःखदं पन्थानं आरब्धवान्। एषा प्रतिज्ञा तस्य अचलं प्रेम, धर्मनिष्ठां च प्रदर्शयति।"
+        }
+      },
+      {
+        question: "How did Ram treat Ravana during their final battle?", //Q.13
+        answers: {
+          english: "During the final battle, Ram showed immense respect for Ravana as a learned and capable king, even though he was an enemy. After critically wounding Ravana, Ram asked Lakshman to learn from him, recognizing Ravana’s knowledge despite his flaws. Ram’s behavior reflected his dignity, adherence to dharma, and ability to see virtue even in adversaries.",
+          hindi: "अंतिम युद्ध के समय राम ने रावण को एक विद्वान और सक्षम राजा के रूप में सम्मान दिया, यद्यपि वह उनका शत्रु था। जब रावण गम्भीर रूप से घायल हुआ, तब राम ने लक्ष्मण से कहा कि वे उससे कुछ ज्ञान प्राप्त करें। यह दर्शाता है कि राम धर्मप्रिय, गरिमामय और अपने विरोधियों में भी गुण देखने की क्षमता रखते थे।",
+          gujarati: "અંતિમ યુદ્ધ દરમિયાન રામે રાવણને એક શત્રુ હોવા છતાં એક વિદ્વાન અને સક્ષમ રાજા તરીકે સન્માન આપ્યું. જ્યારે રાવણ ગંભીર રીતે ઘાયલ થયો ત્યારે રામે લક્ષ્મણને કહ્યું કે તે રાવણ પાસેથી કંઈક શીખે. રામનું આ વર્તન તેમના ધર્મનું પાલન અને દુશ્મનમાં પણ ગુણ જોવાની ક્ષમતા દર્શાવે છે.",
+          sanskrit: "अन्त्ये युद्धे रामः रावणं शत्रुं सत्त्वान्वितं विद्वानं च इव सम्मानं प्रदत्तवान्। यदा रावणः गम्भीरं व्रणं प्राप्नोत्, तदा रामः लक्ष्मणं प्रति उक्तवान् यत् तस्मात् किञ्चित् शिक्षां प्राप्नुहि। अयं रामस्य धर्मनिष्ठां, शीलसम्पन्नतां च दर्शयति।"
+        }
+      },
+      {
+        question: "Why did Ram refuse to take Sita back immediately after the war?", //Q.14
+        answers: {
+          english: "After rescuing Sita, Ram hesitated to accept her immediately to uphold public trust and dharma. Though he loved her deeply, he declared that she needed to prove her purity before the world. Sita underwent the trial by fire (Agni Pariksha), from which she emerged unharmed, proving her chastity. Ram’s action was based on his duty as a ruler, not personal doubt.",
+          hindi: "युद्ध के बाद राम ने सीता को तुरंत स्वीकार करने से यह कहते हुए इनकार कर दिया कि एक राजा को प्रजा के सामने न्यायसंगत और धर्म का पालन करने वाला होना चाहिए। उन्होंने व्यक्तिगत प्रेम से ऊपर उठकर यह कहा कि सीता को अपनी पवित्रता का प्रमाण देना होगा। सीता ने अग्नि परीक्षा दी और सकुशल बाहर निकलीं। राम का निर्णय धर्म और राज्य कर्तव्य से प्रेरित था।",
+          gujarati: "યુદ્ધ પછી રામે સીતા માટેનો પ્રેમ હોવા છતાં તરત જ તેને સ્વીકારવાનું નક્કી ન કર્યું કારણ કે એક રાજાએ પ્રજાના ધર્મ અને વિશ્વાસનું પાલન કરવું જોઈએ. તેણે જાહેરમાં જણાવ્યું કે સીતા પોતાનું પવિત્રત્વ સાબિત કરે. ત્યારબાદ સીતાએ અગ્નિ પરીક્ષા આપી અને તેનું પવિત્રત્વ સાબિત કર્યું. રામનો નિર્ણય વ્યક્તિગત નહિ પરંતુ રાજધર્મ પરથી આધારિત હતો.",
+          sanskrit: "युद्धात् परं रामः सीतां त्वरितं न स्वीकृतवान्, धर्मस्य च लोकविवेकस्य कारणेन। यद्यपि सः ताम् अतीव स्नेहितवान्, सः उक्तवान् यत् पवित्रता लोकसामक्षं दर्शनीया। सीता अग्निपरीक्षां कृत्वा सम्यग् बहिः आगता। रामस्य निर्णयः व्यक्तिगतः न आसीत्, किं तु राज्यधर्मनिष्ठः।"
+        }
+      },
+      {
+        question: "What is the symbolic meaning of Ram’s return to Ayodhya after exile?", //Q.15
+        answers: {
+          english: "Ram’s return to Ayodhya symbolizes the victory of righteousness over evil and the restoration of order. After fulfilling his exile and defeating Ravana, Ram returned as a just king, signifying dharma’s triumph. His coronation (Ram Rajya) marked a golden era where justice, peace, and prosperity prevailed, making his return a divine and cultural symbol of hope.",
+          hindi: "राम का वनवास समाप्त कर अयोध्या लौटना धर्म की अधर्म पर विजय और व्यवस्था की पुनःस्थापना का प्रतीक है। रावण को पराजित करने के बाद राम एक धर्मनिष्ठ राजा के रूप में लौटे। उनका राज्याभिषेक राम राज्य की शुरुआत थी, जहाँ न्याय, शांति और समृद्धि का वास हुआ। यह वापसी सांस्कृतिक और आध्यात्मिक आशा का प्रतीक बन गई।",
+          gujarati: "રામનો અવસાનો પછી અયોધ્યામાં પરત ફરવો એ ધર્મની અધર્મ પર વિજય અને વ્યવસ્થાની પુનઃસ્થાપનાનું પ્રતીક છે. રાવણને હરાવ્યા પછી રામ ધર્મનિષ્ઠ રાજા તરીકે પાછા ફર્યા. તેમનું રાજ્યાભિષેક ‘રામ રાજ્ય’ તરીકે ઓળખાયું જ્યાં ન્યાય, શાંતિ અને સમૃદ્ધિ હતી. આ પરતફેર એક દિવ્ય અને સાંસ્કૃતિક આશાનું પ્રતીક છે.",
+          sanskrit: "रामस्य अयोध्यां प्रत्यागमनं धर्मस्य अधर्मे विजयस्य च प्रतीकः अस्ति। सः रावणं विजित्य धर्मिष्ठराजा इव प्रतिनिवृत्तवान्। तस्य अभिषेकः ‘रामराज्य’ इति प्रसिद्धः जातः, यत्र न्यायः, शान्तिः, समृद्धिः च आसीत्। अयं प्रत्यागमनं सांस्कृतिकं, आध्यात्मिकं च आशाप्रदं प्रतीकं अभवत्।"
+        }
+      },
+      {
+        question: "How did Ram form an alliance with Sugriva?", //Q.16
+        answers: {
+          english: "Ram met Sugriva at Rishyamukha mountain while searching for Sita. Sugriva, who had been exiled by his brother Vali, found common ground with Ram, who had also faced exile and loss. Hanuman introduced them, and Ram promised to help Sugriva regain his kingdom. In return, Sugriva pledged to assist Ram in finding Sita. This alliance was based on mutual support and the pursuit of justice.",
+          hindi: "राम ने सीता की खोज करते समय ऋष्यमूक पर्वत पर सुग्रीव से मुलाकात की। सुग्रीव, जो अपने भाई वाली द्वारा निष्कासित था, राम से सहानुभूति रखता था क्योंकि राम स्वयं भी वनवास में थे। हनुमान ने दोनों का परिचय करवाया। राम ने सुग्रीव को राज्य वापस दिलाने का वचन दिया, और सुग्रीव ने सीता की खोज में सहायता का। यह गठबंधन आपसी सहयोग और न्याय पर आधारित था।",
+          gujarati: "રામે સીતાની શોધ દરમ્યાન ઋષ્યમૂક પર્વત પર સુગ્રીવને મળ્યા. સુગ્રીવ જે તેના ભાઈ વાળી દ્વારા હાંસલ કરાયેલો હતો, તેણે રામ સાથે સહાનુભૂતિ રાખી, કેમ કે રામ પણ વનમાં હતા. હનુમાને બંનેને ઓળખાવ્યા. રામે સુગ્રીવને તેનો રાજ્ય પાછું અપાવવાનું વચન આપ્યું અને સુગ્રીવે સીતાની શોધમાં મદદ કરવાનો વચન આપ્યો. આ જોડાણ ન્યાય અને પરસ્પર સહયોગ પર આધારિત હતું.",
+          sanskrit: "रामः सीतायाः अन्वेषणे ऋष्यमूकपर्वते सुग्रीवम् अपश्यत्। सुग्रीवः, येन भ्रात्रा वालिना निष्कासितः, रामस्य दुःखं अनुभवति स्म। हनूमता तयोः परिचयः कृतः। रामः सुग्रीवस्य राज्यं पुनः प्राप्तुं प्रतिज्ञां कृतवान्, सुग्रीवः च सीतां अन्वेष्टुं साहाय्यम् अङ्गीकृतवान्। एषः संधिः न्याये च सहकार्ये च आधारितः।"
+        }
+      },
+      {
+        question: "What role did Hanuman play in helping Ram?", //Q.17
+        answers: {
+          english: "Hanuman became Ram’s most devoted ally and played a crucial role throughout the Ramayana. He first met Ram through Sugriva and instantly recognized his divinity. Hanuman located Sita in Lanka, delivered Ram’s message, and reassured her. He later burned Lanka to show Ram’s power and led the Vanara army with great valor during the war. His unwavering devotion made him Ram’s most trusted companion.",
+          hindi: "हनुमान राम के सबसे समर्पित सहयोगी बन गए और पूरी रामायण में महत्वपूर्ण भूमिका निभाई। उन्होंने पहली बार राम से सुग्रीव के माध्यम से मुलाकात की और तुरंत उनकी दिव्यता को पहचाना। हनुमान ने लंका जाकर सीता को ढूंढा, राम का संदेश दिया और उन्हें आश्वस्त किया। फिर उन्होंने लंका जलाकर राम की शक्ति का परिचय कराया और युद्ध में वीरता से नेतृत्व किया। उनकी भक्ति राम के प्रति अटूट थी।",
+          gujarati: "હનુમાન રામના સૌથી સમર્પિત સાથી બની ગયા અને આખી રામાયણમાં મહત્વપૂર્ણ ભૂમિકા ભજવી. તેમણે સુગ્રીવ દ્વારા રામને મળ્યા અને તરત જ તેમની દિવ્યતા ઓળખી. હનુમાને લંકામાં જઈને સીતાને શોધી, રામનો સંદેશો પહોંચાડ્યો અને તેમને આશ્વાસન આપ્યું. ત્યારપછી લંકાને બળાવી અને યુદ્ધમાં વાનર સેના નું નેતૃત્વ કર્યું. તેમની ભક્તિ અવિચલિત હતી.",
+          sanskrit: "हनुमान् रामस्य परमभक्तः सहयोगी च जातः। तेन प्रथमं रामं सुग्रीवेन सह दृष्ट्वा तस्य दिव्यता अवगता। लङ्कायां गत्वा सीतां दृष्ट्वा रामस्य सन्देशं दत्तवान्, तां च आश्वासयत्। ततः लङ्कां दग्धवान्, युद्धे च वानरसैन्यस्य नेतृत्वं कृतवान्। तस्य भक्ति रामे प्रति अचलम् आसीत्।"
+        }
+      },
+      {
+        question: "How did Ram cross the ocean to reach Lanka?", //Q.18
+        answers: {
+          english: "To reach Lanka, Ram and his army faced the vast ocean. Ram prayed to the ocean god for a path, but when the ocean remained silent, Ram grew angry and prepared to dry it up with his bow. The ocean god then appeared and advised building a bridge. With the help of Nala, a Vanara architect, Ram’s army built the Setu (bridge) over the sea, allowing them to cross and attack Lanka.",
+          hindi: "लंका पहुँचने के लिए राम और उनकी सेना को समुद्र पार करना था। राम ने समुद्र देवता से मार्ग देने की प्रार्थना की, परंतु उत्तर न मिलने पर वे क्रोधित हो गए और समुद्र को सुखाने के लिए धनुष उठाया। तब समुद्र देवता प्रकट हुए और पुल बनाने की सलाह दी। वानर नल की सहायता से समुद्र पर सेतु बनाया गया, जिससे सेना लंका पहुँची।",
+          gujarati: "લંકા પહોંચવા માટે રામ અને તેમની સેને સમુદ્રને પાર કરવો પડ્યો. રામે સમુદ્રદેવતાને રસ્તો આપવાની પ્રાર્થના કરી, પણ જવાબ ન મળતાં ક્રોધિત થયા અને સમુદ્ર સુકવવા ધનુષ ઉપાડ્યું. સમુદ્રદેવતાએ પછી ઉપસ્થિત થઇ પુલ બનાવવાની સલાહ આપી. વાનર નલની મદદથી સમુદ્ર પર પુલ બન્યો અને લંકા સુધી પહોંચવામાં સફળતા મળી.",
+          sanskrit: "लङ्कां गन्तुं रामस्य सैन्यं च सागरं अतिक्रमितुम् आवश्यकम्। रामः सागरे देवतायै प्रार्थनां कृतवान्, किन्तु तस्य मौनेन सः कुपितः, धनुषा तं शोषयितुं उद्युक्तः। ततः सागरदेवः प्रकट्य, सेतुबन्धनस्य उपदेशं दत्तवान्। वानरनलस्य साहाय्येन सेतुः निर्मितः, येन ते लङ्कां प्राप्तवन्तः।"
+        }
+      },
+      {
+        question: "What was Ram’s reaction after defeating Ravana?", //Q.19
+        answers: {
+          english: "After defeating Ravana, Ram showed no pride or hatred. Instead, he performed Ravana’s last rites with due respect, acknowledging his knowledge and greatness despite his flaws. Ram viewed the war not as personal revenge but as a necessary act to restore dharma. His noble behavior even toward his enemy highlighted his elevated character and kingly virtue.",
+          hindi: "रावण को पराजित करने के बाद राम ने अहंकार या द्वेष नहीं दिखाया। उन्होंने रावण के अंतिम संस्कार को विधिपूर्वक करवाया और उसके ज्ञान और महानता को स्वीकार किया। राम ने इस युद्ध को व्यक्तिगत प्रतिशोध नहीं, बल्कि धर्म की पुनःस्थापना के रूप में देखा। अपने शत्रु के प्रति भी उनका सम्मानजनक व्यवहार उनके उच्च चरित्र को दर्शाता है।",
+          gujarati: "રાવણને હરાવ્યા પછી રામે કોઈ અહંકાર કે દ્વેષ દેખાડ્યો નહીં. તેમણે રાવણના અંતિમ સંસ્કાર સંપન્ન કરાવ્યા અને તેના જ્ઞાન અને મહાનતાનું સ્વીકાર કર્યું. રામ માટે આ યુદ્ધ વ્યક્તિગત બદલો નહોતો, પણ ધર્મની પુનઃસ્થાપનાનો ભાગ હતો. તેમના શત્રુ પ્રત્યે પણ દર્શાવેલો આદર તેમના ઉંચા વ્યક્તિત્વને દર્શાવે છે.",
+          sanskrit: "रावणं विजित्य रामः न अभिमानं न द्वेषं दर्शितवान्। तेन रावणस्य अन्त्यकर्म विधिवत् कृतं, तस्य ज्ञानं महत्त्वं च अङ्गीकृतम्। रामस्य युद्धं प्रतिशोधाय न आसीत्, अपि तु धर्मसंस्थापनाय। शत्रौ अपि समादरं प्रदर्शयन् तस्य उच्चं स्वभावं प्रकाशयत्।"
+        }
+      },
+      {
+        question: "Why did Ram eventually leave Sita even after rescuing her?", //Q.20
+        answers: {
+          english: "Though Ram loved Sita dearly and had rescued her from Lanka, he later sent her to the forest due to public doubt about her chastity. As a king, Ram placed his duty to the people above personal emotions. This painful decision was made to preserve public trust in the throne. It highlights the tragic cost of dharma and how Ram prioritized righteousness even at great personal loss.",
+          hindi: "राम ने सीता को लंका से बचाया और उनसे गहरा प्रेम किया, फिर भी उन्होंने जनमत के संदेह के कारण उन्हें वनवास भेजा। राजा होने के नाते उन्होंने व्यक्तिगत भावनाओं से ऊपर उठकर प्रजाजन के विश्वास को प्राथमिकता दी। यह निर्णय अत्यंत पीड़ादायक था, परंतु धर्म की रक्षा के लिए लिया गया। यह दर्शाता है कि राम ने धर्म को अपनी व्यक्तिगत इच्छाओं से ऊपर रखा।",
+          gujarati: "રામે સીતાને લંકામાંથી બચાવી અને તેમને ખૂબ પ્રેમ કર્યો હોવા છતાં, લોકશંકાને લીધે તેમણે તેમને વનમાં મોકલી દીધી. રાજા તરીકે રામે પોતાના ભાવનાઓને પાછળ રાખીને પ્રજાના વિશ્વાસને પહેલ આપી. આ નિર્ણય દુઃખદ હતો, પણ ધર્મ માટે જરૂરિયાતભર્યો હતો. રામે વ્યકિતગત લાગણીઓ કરતા પણ ધર્મને મહત્વ આપ્યું.",
+          sanskrit: "रामः यद्यपि सीतां लङ्कायाः उद्धृत्य तां स्नेहितवान्, तथापि जनानां सन्देहात् तां वनं प्रेषितवान्। राजा इव सः स्वप्रेमं परित्यज्य प्रजाविश्वासं अग्रे स्थापयत्। अयं निर्णयः दुःखदः, किन्तु धर्मरक्षणाय कृतः। एषः दर्शयति यत् रामः धर्मं स्वस्नेहात् अपि उच्चं स्थितवान्।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

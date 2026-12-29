@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Kaikeyi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Kaikeyi</h2>
+      <p>
+        Kaikeyi, one of King Dasharath’s three queens in the Ramayana, was initially loving and devoted but later played a pivotal role in Rama’s exile due to manipulation by her maid Manthara. Her actions, driven by ambition and fear, led to deep sorrow, regret, and the downfall of her family’s harmony.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Why did Kaikeyi demand Ram's exile and Bharat's coronation?", //Q.1
+        answers: {
+          english: "Kaikeyi was manipulated by her maid Manthara, who incited her jealousy and fear that Kaikeyi would lose her influence once Ram became king. Reminded of the two boons granted by Dasharath during a past battle, Kaikeyi demanded Ram’s exile for 14 years and Bharat's coronation. Her decision was driven by insecurity and misguided maternal ambition, not hatred toward Ram.",
+          hindi: "कैकेयी ने राम के वनवास और भरत के राज्याभिषेक की माँग इसलिए की क्योंकि उसकी दासी मंथरा ने उसमें ईर्ष्या और भय भर दिया था कि राम के राजा बनने पर उसकी महत्ता घट जाएगी। मंथरा ने उसे दशरथ द्वारा युद्ध के समय दिए गए दो वरदानों की याद दिलाई। इन वरों के माध्यम से कैकेयी ने राम को 14 वर्ष के लिए वनवास और भरत को राजा बनाने की माँग की। यह निर्णय उसकी असुरक्षा और माँ के रूप में भ्रमित महत्वाकांक्षा से प्रेरित था।",
+          gujarati: "કૈકેયી એ રામને વનમાં મોકલવા અને ભરતનો રાજ્યાભિષેક કરવાની માગણી કરી હતી કારણ કે તેની દાસી મંત્રાએ તેને ઈર્ષા અને ભયથી ભરેલી હતી કે રામના રાજા બનતા તેનો પ્રભાવ ઘટી જશે. મંત્રાએ કૈકેયીને યાદ અપાવ્યું કે રાજા દશરથે ભૂતકાળના યુદ્ધમાં તેને બે વરદાન આપ્યા હતા. આ વરદાનોની મદદથી કૈકેયીએ રામને ૧૪ વર્ષ માટે વનમાં મોકલવાનો અને ભરતને રાજગાદી આપવાનો અહિર્દયી નિર્ણય લીધો. એનો નિર્ણય તટસ્થત્વ અને ભ્રામક માતૃત્વી ઈચ્છાઓથી પ્રેરિત હતો.",
+          sanskrit: "कैकेयी रामस्य वनवासं च भरतस्य अभिषेकं च याचिता, यतः तस्याः दासी मन्थरा ताम् ईर्ष्या भयश्चापूरयत्। सा रामे राज्यं प्राप्स्यमाने स्वस्य प्रभावं ह्रासं कर्तुं शङ्किता। मन्थरया दशरथेन कदाचित् युद्धे प्रदत्ते द्वौ वरौ स्मारितौ। तेन कैकेयी तैः वरैः रामं चतुर्दशवर्षपर्यन्तं वनं गन्तुं भरतं च राज्यान् अभिषिक्तुं याचिता। एषः निर्णयः अस्याः असुरक्षा च मोहिता मातृत्वकामना च प्रेरितः आसीत्।"
+        }
+      },
+      {
+        question: "What were the two boons that Dasharath granted to Kaikeyi?", //Q.2
+        answers: {
+          english: "During a past battle, Kaikeyi saved Dasharath’s life by expertly driving his chariot. In gratitude, Dasharath granted her two boons, to be claimed at any time. Kaikeyi chose to use them during Ram’s coronation—one to exile Ram for 14 years, and the other to make Bharat the king. These boons, originally acts of love, became tools of heartbreak.",
+          hindi: "एक युद्ध के दौरान कैकेयी ने रथ चलाकर दशरथ की जान बचाई थी। प्रसन्न होकर दशरथ ने उसे दो वरदान दिए थे, जो वह कभी भी मांग सकती थी। राम के राज्याभिषेक के समय कैकेयी ने इन वरों का उपयोग किया—एक वर से राम को 14 वर्षों के लिए वनवास और दूसरे से भरत को राजा बनवाया। ये वरदान, जो प्रेम के प्रतीक थे, बाद में दुःख का कारण बन गए।",
+          gujarati: "એક યુદ્ધ દરમિયાન કૈકેયીએ દશરથનો રથ ચલાવીને તેની જાન બચાવી હતી. તેની આ કૃતજ્ઞતામાં દશરથે કૈકેયીને બે વરદાન આપ્યાં હતાં, જેને તે જ્યારે ઈચ્છે ત્યારે માગી શકે. રામના રાજ્યાભિષેક સમયે કૈકેયીએ એ વરદાનનો ઉપયોગ કર્યો—એક રામને ૧૪ વર્ષ માટે વનમાં મોકલવાનું અને બીજું ભરતને રાજા બનાવવાનું. જે વરદાન પ્રેમનું પ્રતિક હતું, તે અંતે દુઃખનું સાધન બની ગયું.",
+          sanskrit: "कदाचित् युद्धे कैकेयी दशरथस्य रथं चालयित्वा तस्य प्राणान् रक्षितवती। तदा प्रसन्नः दशरथः तस्यै द्वौ वरौ दत्तवान्, यं कालं इच्छेत तं समये याचनीयौ। रामस्य राज्याभिषेककाले कैकेयी तौ वरौ प्रयुक्तवती—रामं चतुर्दशवर्षाणि वनं प्रेषयितुं, भरतं च राज्ये स्थापयितुं। एते वरौ प्रेमचिन्हवतौ सन्तौ पश्चात् दुःखहेतू जातौ।"
+        }
+      },
+      {
+        question: "How did Kaikeyi’s actions affect King Dasharath?", //Q.3
+        answers: {
+          english: "Kaikeyi’s demands shattered King Dasharath emotionally. He was devastated at having to exile his beloved son Ram. Though bound by honor to fulfill his boons, Dasharath could not bear the grief and died in anguish shortly after Ram left for the forest. Her actions, driven by ambition, unintentionally caused the demise of her husband.",
+          hindi: "कैकेयी की माँगों ने राजा दशरथ को मानसिक रूप से तोड़ दिया। प्रिय पुत्र राम को वनवास देने का निर्णय उनके लिए अत्यंत पीड़ादायक था। यद्यपि वह अपने वचनों के प्रति प्रतिबद्ध थे, लेकिन शोक सहन नहीं कर सके और राम के वनगमन के कुछ समय बाद ही दुःख में प्राण त्याग दिए। कैकेयी की यह महत्वाकांक्षा, अनजाने में उनके पति की मृत्यु का कारण बनी।",
+          gujarati: "કૈકેયીની માગણીએ રાજા દશરથને માનસિક રીતે તોડી નાંખ્યા. તેને પોતાનો પ્રિય પુત્ર રામને વનમાં મોકલવાનો નિર્ણય ખૂબ જ દુઃખદ હતો. જો કે તે પોતાનાં વચનોનું પાલન કરવા બાધ્ય હતા, પરંતુ તેઓ શોક સહન ન કરી શક્યા અને રામના વનગમન પછી દુઃખમાં તેમનું અવસાન થયું. કૈકેયીનું આ મહત્વાકાંક્ષા ભરેલું પગલું તેમના પતિના અવસાનનું કારણ બની ગયું.",
+          sanskrit: "कैकेय्याः याचनया दशरथः मानसिकरूपेण विह्वलः जातः। प्रियपुत्रं रामं वनं प्रेषयितुं तस्य चित्तं दुःखेन व्याप्नोत्। यद्यपि सः स्ववचनेषु दृढः आसीत्, किन्तु शोकेन न सहते स्म। रामस्य वनगमनात् शीघ्रं पश्चात् सः दुःखात् प्राणान् त्यक्तवान्। कैकेय्याः कर्म, यद्यपि महत्वाकांक्षया प्रेरितम्, पतिस्य मृत्येः कारणं जातम्।"
+        }
+      },
+      {
+        question: "Did Kaikeyi truly hate Ram, or was she misled?", //Q.4
+        answers: {
+          english: "Kaikeyi did not hate Ram. In fact, she loved him deeply like her own son. However, Manthara’s constant manipulation and fear-mongering clouded her judgment. She believed Bharat’s future was at risk and acted out of misplaced maternal concern. Her actions stemmed from delusion and fear, not hatred.",
+          hindi: "कैकेयी राम से घृणा नहीं करती थी। वह उन्हें अपने पुत्र के समान प्रेम करती थी। लेकिन मंथरा की चालाकी और भय की कहानियों ने उसकी बुद्धि पर प्रभाव डाला। उसने सोचा कि भरत का भविष्य संकट में है और उसी भ्रमित मातृत्व की भावना से उसने कार्य किया। उसकी गतिविधियाँ घृणा नहीं, बल्कि भ्रम और भय से उत्पन्न हुई थीं।",
+          gujarati: "કૈકેયી રામથી દ્વેષ કરતી નહોતી. તેને રામને પોતાનાં પુત્ર સમાન પ્રેમ હતો. પણ મંત્રાએ તેના મનમાં ભય અને શંકાનું વીજાણું રોપી દીધું. કૈકેયી ભ્રમમાં આવી ગઈ કે ભરતનું ભવિષ્ય જોખમમાં છે અને એ ભ્રમિત માતૃત્વની લાગણીમાંથી તેણે નિર્ણય લીધો. તેનું આ પગલું ઘૃણાથી નહિ, પણ ભ્રમ અને ડરના કારણે આવ્યું હતું.",
+          sanskrit: "कैकेयी रामं न द्वेष्टुम् आसीत्। सा तम् आत्मपुत्रवत् स्नेहेन पश्यति स्म। किन्तु मन्थरायाः कुत्सितेन प्रलोभनेन च भयप्रेरणया तस्याः बुद्धिः मोहितवती। सा भरतस्य भविष्यं संकटे इति मन्यमाना, भ्रान्तमातृस्नेहेन कार्यं कृतवती। तस्या: कर्म द्वेषात् न, किंतु मोहात् भयाच च जातम्।"
+        }
+      },
+      {
+        question: "How did Bharat react to Kaikeyi’s actions?", //Q.5
+        answers: {
+          english: "Bharat was appalled and heartbroken upon learning of his mother’s demands. He strongly condemned her decision and refused to accept the throne. Instead, he went to the forest to convince Ram to return. When Ram refused, Bharat took his sandals and ruled Ayodhya as his representative. Bharat’s actions reflected his devotion to Ram and rejection of Kaikeyi’s scheme.",
+          hindi: "भरत को जब अपनी माता की माँगों का पता चला, तो वह अत्यंत आहत और क्रोधित हुआ। उसने उनकी योजना का विरोध किया और सिंहासन को अस्वीकार कर दिया। वह राम को मनाने वन गया, लेकिन राम के मना करने पर उसने उनके खड़ाऊ लेकर अयोध्या लौटकर प्रतिनिधि स्वरूप शासन किया। भरत का यह कार्य राम के प्रति उसकी भक्ति और कैकेयी की योजना के प्रति अस्वीकृति को दर्शाता है।",
+          gujarati: "જ્યારે ભરતને તેની માતાની માગણીઓ વિશે જાણ થઈ ત્યારે તે ખૂબ દુઃખી અને આક્રોશિત થયો. તેણે તેની માતાની યોજના ના અંગીકાર કરી અને સિંહાસન લેવા ઈનકાર કર્યો. તે રામને પાછા લાવવા વનમાં ગયો, પણ રામના ઈનકાર પર તેણે તેમના ખડાવ લઈને અયોધ્યામાં પ્રતિનિધિ તરીકે રાજ કર્યું. ભરતના આ કાર્યમાં રામ પ્રત્યેની ભક્તિ અને કૈકેયી ની યોજના પ્રત્યેનો ઈનકાર સ્પષ્ટ દેખાય છે.",
+          sanskrit: "यदा भरतः मातुः याचनां ज्ञातवान्, सः अत्यन्तं दुःखितः च क्रुद्धः च जातः। सः तस्याः योजनां नाङ्गीकारयत्, सिंहासनं च न स्वीकरोत्। सः रामं प्रत्यागच्छतुं वनं गतः, किन्तु रामस्य निश्चयात् अनङ्गीकृते सः तस्य खड्गौ गृहीत्वा अयोध्यां प्रत्यागच्छत्। भरतः प्रतिनिधिरूपेण राज्यं कृत्वा रामे भक्तिं कैकेय्याः योजना च निन्दां प्रदर्शितवान्।"
+        }
+      },
+      {
+        question: "What role did Manthara play in influencing Kaikeyi’s decision?", //Q.6
+        answers: {
+          english: "Manthara, Kaikeyi’s hunchbacked maid, played a pivotal role in manipulating Kaikeyi’s mind. Upon hearing of Ram’s imminent coronation, she instilled fear that Kaikeyi’s status would decline and Bharat would lose power. She reminded Kaikeyi of the two boons granted by Dasharath and cunningly convinced her to use them to exile Ram. Her words poisoned Kaikeyi’s heart, leading to disastrous consequences.",
+          hindi: "मंथरा, कैकेयी की कूबड़वाली दासी, उसके निर्णय को प्रभावित करने में महत्वपूर्ण भूमिका निभाती है। जैसे ही उसने राम के राज्याभिषेक का समाचार सुना, उसने कैकेयी में यह भय भर दिया कि उसकी महत्ता घट जाएगी और भरत की स्थिति कमजोर हो जाएगी। उसने दशरथ द्वारा दिए गए वरदानों की याद दिलाकर कैकेयी को राम को वन भेजने और भरत को राजा बनाने के लिए उकसाया। उसके शब्दों ने कैकेयी के मन को विषाक्त कर दिया।",
+          gujarati: "મંત્રા, કૈકેયીની કુબડી દાસી, તેના નિર્ણયમાં મુખ્ય ભૂમિકા ભજવે છે. જેમજ તે રામના રાજ્યાભિષેક વિશે જાણે છે, તે તરત કૈકેયીમાં ભય ઉભો કરે છે કે રામ રાજા બનશે તો તેની મહત્તા ઘટી જશે અને ભરતનું ભવિષ્ય ખોટું થઈ જશે. તેણે દશરથના વરદાનોની યાદ અપાવીને કૈકેયીને રામને વનમાં મોકલવા અને ભરતને રાજા બનાવવાની ચાલાકીથી સમજ આપી. તેના કથનોથી કૈકેયીનો હૃદય વિષભર્યું થઈ ગયું.",
+          sanskrit: "मन्थरा नाम कैकेय्याः कुब्जा दासी तस्या निर्णयस्य प्रभावकः प्रमुखः पात्रं आसीत्। रामस्य राज्याभिषेकवृत्तान्तं श्रुत्वा, सा कैकेय्याः चित्ते भयम् उत्पादयत्—यत् तस्याः मानं ह्रासं गमिष्यति, भरतः च शक्तिं न प्राप्स्यति। सा दशरथस्य प्रदत्तयोः वरयोः स्मरणं कृत्वा, रामस्य वनवासं च भरतस्य राज्याभिषेकं च योजयितुम् प्रवृत्ता। तस्या वाक्यानि कैकेय्याः हृदयं विषेण पूरयन्ति स्म।"
+        }
+      },
+      {
+        question: "How did Kaikeyi justify her demand to King Dasharath?", //Q.7
+        answers: {
+          english: "Kaikeyi reminded King Dasharath of the two boons he had promised her during the war, stating it was her right to claim them. She insisted that her demands were justified and asked for Ram’s exile and Bharat’s coronation. Despite Dasharath’s pleas, she stood firm, presenting herself as a queen demanding her rightful reward, not realizing the emotional cost of her request.",
+          hindi: "कैकेयी ने राजा दशरथ को युद्ध के समय दिए गए दो वरदानों की याद दिलाई और कहा कि अब वह उन्हें मांग रही है। उसने अपनी माँग को उचित ठहराया और राम का वनवास तथा भरत का राज्याभिषेक मांगा। दशरथ के विनती करने पर भी वह नहीं मानी और स्वयं को एक रानी के रूप में प्रस्तुत किया जो अपने अधिकार की माँग कर रही है, यह सोचे बिना कि इससे कितना दुःख होगा।",
+          gujarati: "કૈકેયીએ રાજા દશરથને યાદ અપાવ્યું કે તેણે યુદ્ધ સમયે તેને બે વરદાન આપ્યા હતા અને હવે તે તેને માગી રહી છે. તેણે પોતાની માગણીને યોગ્ય ગણાવી અને રામનો વનવાસ અને ભરતનો રાજ્યાભિષેક માગ્યો. દશરથની વિનંતી છતાં તેણે પોતાના નિર્ણયમાંથી પાંજરે ન ખાધું અને પોતાને રાણી તરીકે રજૂ કરી રહી હતી કે જે પોતાનો અધિકાર માગી રહી છે—તે વિચાર્યા વિના કે એના માટે શું દુઃખદ પરિણામ થશે.",
+          sanskrit: "कैकेयी युद्धकाले प्राप्तयोः द्वयोः वरयोः स्मरणं दशरथं कृतवती। सा उक्तवती यत् एते मम अधिकारवत्यौ स्तः, अहं तौ याचे। रामस्य वनगमनं भरतस्य अभिषेकं च सा याचिता। दशरथस्य प्रार्थनां न श्रुत्वा, सा आत्मनं धर्मयुक्तं स्वं अधिकारं याचमाना इव स्थितवती। तस्या अयं निर्णयः भावनात्मकविपत्तेः कारणम् आसीत्।"
+        }
+      },
+      {
+        question: "How did the other queens react to Kaikeyi's actions?", //Q.8
+        answers: {
+          english: "The other queens, especially Kausalya and Sumitra, were deeply hurt by Kaikeyi’s actions. Kausalya, Ram’s mother, was heartbroken and grieved over the injustice done to her son. She confronted Kaikeyi, expressing her sorrow and disappointment. Sumitra, though calmer, also mourned Lakshman's exile. Their reactions reflect the emotional turmoil caused by Kaikeyi's choices.",
+          hindi: "अन्य रानियाँ, विशेषकर कौसल्या और सुमित्रा, कैकेयी की गतिविधियों से अत्यंत आहत हुईं। कौसल्या, जो राम की माता थीं, अत्यंत दुखी हुईं और अपने पुत्र के साथ हुए अन्याय पर शोक व्यक्त किया। उन्होंने कैकेयी को अपने दुःख और निराशा का स्पष्ट रूप से वर्णन किया। सुमित्रा ने भी लक्ष्मण के वनवास पर शोक प्रकट किया। उनकी प्रतिक्रियाएँ कैकेयी के निर्णय से उत्पन्न भावनात्मक उथल-पुथल को दर्शाती हैं।",
+          gujarati: "બીજી રાણીઓ, ખાસ કરીને કૌશલ્યા અને સુમિત્રા, કૈકેયી ના કાર્યથી ખૂબ દુઃખી થઈ. કૌશલ્યા, જે રામની માતા હતી, તેણે પોતાને અણ્યાય લાગ્યો અને પોતાના પુત્ર માટે દુઃખ વ્યક્ત કર્યું. તેણીએ કૈકેયી સામે પોતાના દુઃખ અને નિરાશા વ્યક્ત કરી. સુમિત્રાએ પણ લક્ષ્મણના વનગમન માટે દુઃખ વ્યક્ત કર્યું. તેમની તમામ પ્રતિસાદો કૈકેયી દ્વારા ઉત્પન્ન થયેલ ભાવનાત્મક સંકટને દર્શાવે છે.",
+          sanskrit: "अन्याः राण्यः, विशेषतः कौसल्या सुमित्रा च, कैकेय्याः कर्मणा अत्यन्तं दुःखिता आस्ताम्। कौसल्या या रामस्य माता, पुत्रस्य अन्यायेन दुःखिता, कैकेयीं प्रति शोकं क्रोधं च व्यक्तवती। सुमित्रा अपि लक्ष्मणस्य वनगमनं प्रति शोकं कृतवती। एतेषां राणीनां प्रतिक्रियाः कैकेय्याः निर्णयेन जातं भावनात्मककम्पं सूचयन्ति।"
+        }
+      },
+      {
+        question: "Did Kaikeyi feel remorse after Ram’s exile?", //Q.9
+        answers: {
+          english: "Yes, Kaikeyi later realized the gravity of her mistake. After Dasharath’s death and witnessing Bharat’s anger and sorrow, she was overwhelmed with guilt. She deeply regretted being misled by Manthara and causing such destruction. Kaikeyi sought forgiveness from both Bharat and Ram, realizing too late that her ambition had destroyed her family’s harmony.",
+          hindi: "हाँ, कैकेयी को बाद में अपनी गलती का एहसास हुआ। दशरथ की मृत्यु और भरत के क्रोध तथा दुःख को देखकर वह अत्यंत पश्चाताप में डूब गई। उसने मंथरा की बातों में आकर परिवार को जो नुकसान पहुँचाया, उसका उसे गहरा दुःख हुआ। उसने भरत और राम दोनों से क्षमा माँगी, परंतु तब तक बहुत देर हो चुकी थी।",
+          gujarati: "હા, કૈકેયીને પાછળથી પોતાની ભૂલની ગંભીરતા સમજાઈ. દશરથના અવસાન પછી અને ભરતના ગુસ્સા અને દુઃખને જોઈને તે પસ્તાવામાં ડૂબી ગઈ. મંત્રાના કપટમાં આવીને પરિવારને જે નુકસાન થયું તેનો તેને ઊંડો ખેદ થયો. તેણે રામ અને ભરત બંનેની માફી માંગી—પરંતુ એ સુધી ખૂબ મોડું થઈ ગયું હતું.",
+          sanskrit: "आम्, कैकेयी स्वकृतदोषस्य गाम्भीर्यं पश्चात् अनुभूतवती। दशरथस्य निधनं भरतस्य रोषं शोकं च दृष्ट्वा सा घोरं खेदं अनुभूतवती। मन्थरायाः वचनेन मोहितत्वेन या क्षतिः जातासौ, तस्या विषये सा विषण्णा। सा भरतं रामं च क्षमां याचिता, किन्तु तदा विलम्बः जातः।"
+        }
+      },
+      {
+        question: "How did Kaikeyi’s relationship with Bharat change after the exile incident?", //Q.10
+        answers: {
+          english: "After the exile incident, Bharat’s relationship with Kaikeyi became strained. Though he respected her as his mother, he condemned her actions and distanced himself emotionally. Bharat refused to accept the throne and made it clear he did not approve of her manipulation. This created a deep rift between them, though Kaikeyi later repented and sought to rebuild their bond.",
+          hindi: "वनवास की घटना के बाद, भरत और कैकेयी के संबंधों में दूरी आ गई। भरत ने उन्हें माँ का सम्मान तो दिया, लेकिन उनके कृत्य की निंदा की और भावनात्मक रूप से उनसे दूर हो गया। उसने राज्य को अस्वीकार कर दिया और स्पष्ट किया कि वह उनकी योजना से सहमत नहीं है। इससे उनके बीच एक गहरी खाई बन गई, जिसे कैकेयी ने पश्चाताप के साथ भरने का प्रयास किया।",
+          gujarati: "વનવાસની ઘટનાના પછી, ભરત અને કૈકેયી વચ્ચેના સંબંધોમાં તણાવ આવી ગયો. ભરતે તેમને માતાનું માન આપ્યું, પણ તેમના કાર્યની નિંદા કરી અને ભાવનાત્મક રીતે પોતે દૂર થયો. તેણે રાજ્યગાદી નકારી દીધી અને સ્પષ્ટ જણાવ્યું કે તેને તેની માતાની યોજના મંજુર નથી. આથી તેમનાં સંબંધોમાં ઊંડી ભિન્નતા આવી ગઈ, જેને કૈકેયીએ પસ્તાવા સાથે પુનઃ જોડવાનો પ્રયાસ કર્યો.",
+          sanskrit: "वनवासकथायाः अनन्तरं भरतः कैकेय्या सह सम्बन्धं विरक्तः। सः मातृरूपेण ताम् समाद्रियत, किन्तु तस्या कर्म निन्दनीयम् इति मन्यते स्म। सः राज्यं न अङ्गीकारयत्, तस्याः कुयोजनां न स्वीकृतवान् इति प्रकाशयत्। तयोः मध्ये गम्भीरं विच्छेदं जातम्, यं कैकेयी खेदेन पुनरुद्धर्तुं यतिता।"
+        }
+      },
+      {
+        question: "What was Kaikeyi’s initial relationship with Rama like before the exile?", //Q.11
+        answers: {
+          english: "Before the exile, Kaikeyi loved Rama dearly and treated him as her own son. She was known to favor him even over Bharat at times, admiring his virtues, obedience, and affection. Rama too held Kaikeyi in high regard and often sought her blessings. Their relationship was warm, nurturing, and filled with mutual respect—making her later betrayal all the more shocking.",
+          hindi: "वनवास से पहले, कैकेयी राम से अत्यंत स्नेह करती थीं और उन्हें अपने पुत्र के समान मानती थीं। कभी-कभी तो वह राम को भरत से भी अधिक प्रिय मानती थीं, क्योंकि वह उनके गुणों, आज्ञाकारिता और प्रेमभाव से प्रभावित थीं। राम भी उन्हें बहुत सम्मान देते थे और उनका आशीर्वाद लेते थे। उनका संबंध अत्यंत मधुर और सम्मानपूर्ण था, जिससे बाद की घटना और भी चौंकाने वाली प्रतीत होती है।",
+          gujarati: "વનવાસ પહેલા, કૈકેયી રામને ખૂબ પ્રેમ કરતી હતી અને તેને પોતાનું સંતાન જ સમજીને ઉછેરી હતી. તે અનેક વખત રામને ભરત કરતા પણ વધુ માનતી હતી કારણ કે તે રામના ગુણો, આજ્ઞાપાલન અને પ્રેમથી પ્રભાવિત હતી. રામ પણ કૈકેયીનો ખૂબ સન્માન કરતા અને તેમનો આશીર્વાદ લેતા. તેમનો સંબંધ પ્રેમભર્યો અને સન્માનપૂર્વકનો હતો—અને ત્યારબાદનો ઘાતક ફેરફાર ખૂબ જ ચોંકાવનારો હતો.",
+          sanskrit: "वनवासात् पूर्वं कैकेयी रामं आत्मसुतवत् स्निह्यति स्म। सा तं भरतादपि अधिकं प्रियं मन्यते स्म, तस्य गुणैः, विनयेन, प्रेम्णा च आकृष्टा। रामः अपि तां मातरं सममान्य, नित्यं तस्याः आशीर्वादं याचते स्म। तयोः सम्बन्धः स्नेहपूर्णः, मानपूर्वकः च आसीत्—यतः परं तस्या विश्वासघातः अत्यन्तं विस्मयकारकः जातः।"
+        }
+      },
+      {
+        question: "How did Kaikeyi react when Bharat rejected the throne?", //Q.12
+        answers: {
+          english: "Kaikeyi was stunned and deeply pained when Bharat rejected the throne. She had assumed he would accept it gladly, but his refusal and rebuke left her shattered. Bharat called her actions sinful and disassociated himself from her plans. Her realization of how wrong she had been intensified as she saw her own son condemn her decisions.",
+          hindi: "जब भरत ने सिंहासन ठुकराया, तो कैकेयी स्तब्ध और अत्यंत दुखी हो गईं। उन्हें लगा था कि भरत खुशी से राज्य स्वीकार करेगा, लेकिन जब उसने न केवल इंकार किया बल्कि उन्हें पापिनी कहा, तब वह टूट गईं। भरत ने उनके कृत्यों की निंदा की और उनके षड्यंत्र से स्वयं को अलग कर लिया। अपने पुत्र से ऐसी प्रतिक्रिया पाकर उन्हें अपनी भूल और अधिक स्पष्ट हुई।",
+          gujarati: "જ્યારે ભરતએ રાજગાદી નકારી, ત્યારે કૈકેયી ચકિત અને ઘેરી વ્યથા અનુભવી. તેને લાગ્યું કે ભરત આનંદપૂર્વક સિંહાસન સ્વીકારી લેશે, પણ જ્યારે તેણે નમ્રતાથી નकार કર્યો અને કૈકેયીને પાપી ગણાવી, ત્યારે તે તૂટી ગઈ. ભરતએ તેની માટી ચાલની નિંદા કરી અને પોતાને તેમાંથી અલગ રાખ્યો. પોતાનો પુત્ર જ જ્યારે તેના નિર્ણયનો વિરોધ કરે, ત્યારે તેની ખોટ વધુ સ્પષ્ટ રીતે સામે આવી.",
+          sanskrit: "यदा भरतः सिंहासनं त्यक्तवान्, तदा कैकेयी स्तब्धा च अतिदुःखिता च अभवत्। सा मन्यते स्म यत् भरतः तत् स्वीकुर्यात्, किन्तु तस्य तिरस्कारं, अपराधनिन्दनं च तां भग्नां कृतवान्। भरतः तस्या कुचेष्टायाः निन्दां कृत्वा तस्मादपकृष्य आत्मानं स्थितवान्। स्वपुत्रस्य निन्दां श्रुत्वा कैकेयी आत्मदोषं अधिकं बुबोध।"
+        }
+      },
+      {
+        question: "What was Dasharath’s emotional reaction to Kaikeyi’s demands?", //Q.13
+        answers: {
+          english: "King Dasharath was devastated by Kaikeyi’s demands. He could not believe the woman he once loved the most would ask for Rama’s exile. He pleaded with her to reconsider, wept bitterly, and even collapsed in anguish. Her unwavering stance broke his heart, and he eventually died of grief and shock caused by her betrayal and Rama’s departure.",
+          hindi: "राजा दशरथ कैकेयी की माँगों से पूर्णतः टूट गए। उन्हें विश्वास ही नहीं हुआ कि जिसे वह सबसे अधिक प्रेम करते थे, वही राम के वनवास की माँग कर रही है। उन्होंने बार-बार विनती की, रोए और अंततः शोक में गिर पड़े। कैकेयी की कठोरता ने उनका हृदय तोड़ दिया और अंततः वह राम के वियोग और पत्नी की छलना से दुखी होकर प्राण त्याग देते हैं।",
+          gujarati: "રાજા દશરથ કૈકેયીની માંગોથી ધ્રુજજાઇ ગયા. તેમને વિશ્વાસ જ નહોતો કે જેને તેઓ સૌથી વધુ પ્રેમ કરતા હતા, તે રામના વનવાસની માગણી કરશે. તેમણે ઘણી વિનંતીઓ કરી, ખૂબ રડ્યા અને શોકથી ઢળી પડ્યા. કૈકેયીની કઠિનતા તેના હૃદય માટે અસહ્ય બની ગઈ અને અંતે તેઓ દુઃખ અને શોકના કારણે જીવન વિદાય લે છે.",
+          sanskrit: "राजा दशरथः कैकेय्याः याचनया भग्नः आसीत्। या स्त्री यां सः सर्वाधिकं स्निह्यति स्म, सा एव रामस्य वनवासं याचेति सः न शशाक्त् विश्वासितुम्। सः तां पुनःपुनः प्रार्थयामास, अश्रूणि विससर्ज च, अन्ततः दुःखेन भूमौ पतितः। कैकेय्याः कठोरता तस्य हृदयं विदारयति स्म, सः दुःखात्, वियोगात् च निधनं गच्छति स्म।"
+        }
+      },
+      {
+        question: "How did the people of Ayodhya perceive Kaikeyi after the exile?", //Q.14
+        answers: {
+          english: "After Rama’s exile, the people of Ayodhya were outraged with Kaikeyi. She was viewed as the villain who caused the departure of their beloved prince. Citizens openly expressed disdain for her and some even refused to speak to her. Her popularity and honor collapsed, and she became isolated in the palace, burdened by guilt and shame.",
+          hindi: "राम के वनवास के बाद अयोध्या की जनता कैकेयी से अत्यंत क्रोधित हो गई। वह उन्हें एक खलनायिका के रूप में देखने लगे जिन्होंने उनके प्रिय राम को वंचित किया। लोगों ने खुले रूप से निंदा की और कई लोगों ने उनसे बात तक करना बंद कर दिया। उनकी प्रतिष्ठा पूरी तरह समाप्त हो गई और वह अपराधबोध तथा लज्जा से ग्रस्त होकर एकाकी जीवन जीने लगीं।",
+          gujarati: "રામના વનવાસ પછી અયોધ્યાની જનતામાં કૈકેયી માટે ક્રોધ ફાટી નીકળ્યો. લોકો તેને પાપી અને દુષ્ટ માનવા લાગ્યા કે જેના કારણે તેમનો પ્રિય રામ જતો રહ્યો. ઘણીજ લોકોએ તેની સામે ખુલ્લેઆમ વિરોધ કર્યો અને તેને અવગણનામાં રાખી દીધું. કૈકેયીનો સન્માન ગુમાવાઈ ગયો અને તે શરમ અને પસ્તાવાથી પીડાઈ રહી.",
+          sanskrit: "रामस्य वनगमनानन्तरं अयोध्यायाः जनः कैकेयीं प्रति अत्यन्तं क्रुद्धः अभवत्। सा एव तेषां प्रियतमस्य रामस्य वियोगकारिणी खलनायिका इति दृष्टा। जनाः तस्याः निन्दां कुर्वन्तः, तां स्पृशितुं वार्तायामपि विरमन्ति स्म। तस्याः मानः पतितः, सा लज्जया, दोषबोधेन च विविक्तं जीवनं यापयति स्म।"
+        }
+      },
+      {
+        question: "Did Kaikeyi ever reunite emotionally with Rama after his return?", //Q.15
+        answers: {
+          english: "Upon Rama’s return, Kaikeyi approached him with guilt and tears, seeking his forgiveness. Rama, ever compassionate and dutiful, forgave her without resentment. He reassured her of his love and respect, restoring peace to her heart. Though the emotional damage could never fully heal, Rama’s graciousness helped reconcile their relationship to some extent.",
+          hindi: "राम के लौटने पर, कैकेयी अपराधबोध और आँसुओं के साथ उनके पास गईं और क्षमा माँगी। राम, जो सदैव करुणामय और धर्मनिष्ठ थे, ने उन्हें बिना किसी रोष के क्षमा कर दिया। उन्होंने उन्हें आश्वासन दिया कि उनका प्रेम और सम्मान अब भी वैसा ही है। यद्यपि पूर्ण रूप से संबंध ठीक नहीं हो सका, फिर भी राम की उदारता ने उन्हें कुछ शांति प्रदान की।",
+          gujarati: "રામના પરત આવ્યા પછી, કૈકેયી પસ્તાવા અને આંખોમાં પાણી સાથે તેમના પાસે ગઈ અને માફી માંગી. રામ, જેમને કરુણા અને ધર્મમાર્ગી તરીકે ઓળખવામાં આવે છે, તેણે તેમને કોઈ રોષ વિના માફ કરી દીધા. રામે તેમને ભરોસો આપ્યો કે તેમનો પ્રેમ અને સન્માન યથાવત્ છે. ભલે સંબંધમાં પહેલો પ્રેમ ન રહ્યો હોય, તેમ છતાં રામની મહાનતાએ કૈકેયીના હૃદયમાં શાંતિ પુરી પાડી.",
+          sanskrit: "रामस्य आगमने, कैकेयी ग्लान्या अश्रुभिः च सह तस्य समीपं गता, क्षमां च याचिता। रामः, सदैव करुणामयः धर्मनिष्ठः च, तां रुष्टो न जातः, अपि तु क्षमामकरोत्। सः ताम् अभ्याश्वासयत् यत् मम तव प्रति प्रेम सन्मानं च अपरिवर्तितम्। यद्यपि पूर्णतः सम्बन्धः न पुनः सञ्जातः, रामस्य उदारता तस्याः हृदये शान्तिं न्यवेशयत्।"
+        }
+      },
+      {
+        question: "How did Kaikeyi’s actions impact her son Bharat emotionally and spiritually?", //Q.16
+        answers: {
+          english: "Kaikeyi’s actions deeply hurt Bharat both emotionally and spiritually. He was devastated to learn that his mother was responsible for Rama’s exile and his father's death. Bharat denounced her choices, refused the throne, and considered himself unworthy of kingship. Spiritually, he felt burdened by guilt and sought redemption by living like a hermit in Nandigram, ruling only in Rama’s name.",
+          hindi: "कैकेयी के कार्यों ने भरत को मानसिक और आध्यात्मिक रूप से गहरा आघात पहुँचाया। जब उन्हें ज्ञात हुआ कि उनकी माता राम के वनवास और पिता की मृत्यु की कारण थीं, तो वह टूट गए। उन्होंने सिंहासन को अस्वीकार कर दिया और स्वयं को शासन के योग्य नहीं समझा। आध्यात्मिक रूप से, उन्होंने प्रायश्चित्त स्वरूप नंदिग्राम में तपस्वी जीवन जीकर केवल राम के नाम पर राज्य का संचालन किया।",
+          gujarati: "કૈકેયી ના કાર્યોથી ભરત ભાવનાત્મક અને આધ્યાત્મિક રીતે ખૂબ દુઃખી થયો. જયારે તેને ખબર પડી કે તેની માતા રામના વનવાસ અને પિતાના મૃત્યુ માટે જવાબદાર છે, ત્યારે તે તૂટી પડ્યો. તેણે સિંહાસન સ્વીકારવામાં અસ્વીકાર કર્યો અને પોતાને શાસન માટે અયોગ્ય માન્યો. આધ્યાત્મિક રીતે, તેણે નંદિગ્રામમાં તપસ્વી જીવન અપનાવ્યું અને રામના નામે રાજ ચલાવ્યું.",
+          sanskrit: "कैकेय्याः कर्मणः भरतः भावनात्मकं आध्यात्मिकं च दुःखं अनुभूतवान्। यदा तस्य जननी रामस्य वनवासस्य पितुः निधनस्य च कारणं आसीत्, तदा सः शोकेन भग्नः अभवत्। सः राज्यम् अस्वीकृत्य आत्मानं तस्मिन् अयोग्यं मन्यते स्म। आध्यात्मिकतया, नन्दिग्रामे तपस्विवत् जीवनं यापयन् केवलं रामस्य नाम्ना राज्यं सञ्चालयत्।"
+        }
+      },
+      {
+        question: "What was the promise Dasharath had made to Kaikeyi that she later used?", //Q.17
+        answers: {
+          english: "During a battle against the Asuras, Kaikeyi had once saved Dasharath’s life by driving his chariot skillfully. Out of gratitude, Dasharath granted her two boons of her choice, to be claimed any time. Kaikeyi preserved this promise and later used it strategically—to make Bharat the king and send Rama into exile—manipulating the situation to her perceived benefit.",
+          hindi: "असुरों के विरुद्ध एक युद्ध के दौरान कैकेयी ने कुशलतापूर्वक रथ चलाकर दशरथ की जान बचाई थी। इस पर प्रसन्न होकर दशरथ ने उन्हें दो वरदान दिए थे, जिन्हें वे कभी भी मांग सकती थीं। कैकेयी ने इस वचन को संभाल कर रखा और बाद में इसका उपयोग चतुराई से किया—भरत को राजा बनाने और राम को वन भेजने के लिए।",
+          gujarati: "અસુરો સામેના એક યુદ્ધ દરમિયાન કૈકેયી એ ماهેરથી રથ ચલાવીને દશરથને બચાવ્યા હતા. આથી દશરથએ ખુશ થઈને તેમને બે વરદાન આપ્યા હતા, જે તે કોઈ પણ સમયે માગી શકે. કૈકેયી એ આ વચનને સાચવી રાખ્યું અને પાછળથી તેને વાપરીને ભરતને રાજા બનાવવા અને રામને વનમાં મોકલવાનો પ્રયત્ન કર્યો.",
+          sanskrit: "असुरैः सह युद्धकाले कैकेय्या रथं चालयित्वा दशरथं रक्षितवती। तस्मात् प्रसन्नः दशरथः तस्यै द्वौ वरौ अयाचत्, यौ यदा किञ्चिदपि याचनीयं स्यात्। कैकेयी तं वचः स्मृतवती च, तयोः वरेण भरतं राज्ये स्थापयितुं रामं च वनं प्रति प्रेषयितुं प्रयुक्तवती।"
+        }
+      },
+      {
+        question: "What influence did Manthara have over Kaikeyi’s decision-making?", //Q.18
+        answers: {
+          english: "Manthara, Kaikeyi’s maid, played a pivotal role in shaping her decision. She poisoned Kaikeyi’s mind with thoughts of insecurity, suggesting that if Rama became king, Kaikeyi and Bharat would lose their power. Manthara stoked jealousy and fear, turning Kaikeyi against Rama. Without Manthara’s manipulations, Kaikeyi might never have acted against Rama.",
+          hindi: "मंथरा, कैकेयी की दासी, उनके निर्णय में एक महत्वपूर्ण भूमिका निभाती है। उसने कैकेयी के मन में असुरक्षा की भावना उत्पन्न की और समझाया कि यदि राम राजा बने, तो कैकेयी और भरत की स्थिति कमजोर हो जाएगी। मंथरा ने ईर्ष्या और भय को भड़काया, जिससे कैकेयी राम के विरुद्ध हो गईं। यदि मंथरा का प्रभाव न होता, तो शायद कैकेयी ऐसा निर्णय कभी न लेतीं।",
+          gujarati: "મન્થરા, કૈકેયી ની દાસી, તેના નિર્ણયમાં મોટું પ્રભાવક બની. તેણે કૈકેયી ના મનમાં અસુરક્ષા ભાવ જમાવ્યો કે જો રામ રાજા બનશે, તો કૈકેયી અને ભરત નબળા પડી જશે. મન્થરાએ ઈર્ષ્યા અને ડર ફેલાવ્યો અને કૈકેયી ને રામ વિરુદ્ધ ભડકાવી. મન્થરા ના ભ્રમ નહિ હોત તો કદાચ કૈકેયી આ રખડો ન ભરેત.",
+          sanskrit: "मन्थरा नाम कैकेय्याः दासी तस्याः निर्णये मुख्यं स्थानं धारयति। सा तस्याः मनसि असुरक्षां सञ्चार्य उक्तवती यत् रामे राज्ये स्थिते कैकेयी भरतश्च दुर्बलौ भविष्यतः। मन्थरायाः प्रेरणया कैकेयी रामस्य विरुद्धा जाता। यदि सा न प्रेरयेत्, तर्हि कैकेयी न कदापि तादृशं निर्णयं स्वीकुर्वीत।"
+        }
+      },
+      {
+        question: "Did Kaikeyi regret her actions later in life?", //Q.19
+        answers: {
+          english: "Yes, Kaikeyi deeply regretted her actions after realizing the pain she caused to Dasharath, Rama, and Bharat. When Bharat condemned her and Dasharath died heartbroken, her illusion of political gain shattered. Guilt consumed her, and she spent her remaining life in solitude and remorse, seeking inner peace for the choices she had made.",
+          hindi: "हाँ, कैकेयी को अपने कृत्यों पर गहरा पश्चाताप हुआ। जब भरत ने उनकी निंदा की और दशरथ हृदयविदारक स्थिति में मृत्यु को प्राप्त हुए, तो उनकी सत्ता की लालसा का भ्रम टूट गया। अपराधबोध ने उन्हें घेर लिया और उन्होंने अपना शेष जीवन एकांत व पश्चाताप में व्यतीत किया, अपने कर्मों से शांति की खोज में।",
+          gujarati: "હા, કૈકેયી ને પોતાના કૃત્યો પર ખૂબ જ પસ્તાવો થયો. જ્યારે ભરતએ તેને ઘોષિત નકાર્યો અને દશરથનું દુઃખથી અવસાન થયું, ત્યારે તેના રાજસત્તા માટેના સ્વપ્ન તૂટી પડ્યા. પસ્તાવાએ તેને ઘેરી લીધી અને તેણે જીવનના બાકી દિવસો એકાંત અને પાશ્ચાતાપમાં વિતાવ્યા.",
+          sanskrit: "आम्, कैकेयी स्वकृत्येषु अत्यन्तं विषण्णा अभवत्। यदा भरतः तां निन्दितवान्, दशरथः च शोकात् मृतः, तदा तस्या राज्यलाभस्य भ्रमः भग्नः अभवत्। अपराधबोधेन सा ग्रस्तासीत्, शेषं जीवनं निःसंगतया पश्चात्तापेन च अपश्यत्, स्वकर्मणां शमं अन्विष्यन्ती।"
+        }
+      },
+      {
+        question: "What lesson does Kaikeyi’s character teach us in the Ramayana?", //Q.20
+        answers: {
+          english: "Kaikeyi’s story teaches that unchecked ambition and manipulation can lead to ruin. Her desire for power, fueled by fear and bad counsel, destroyed the happiness of her family and her own peace. It reminds us that wisdom, self-awareness, and discernment in choosing advisors are vital. Kaikeyi's arc is a powerful lesson in the dangers of ego and impulsive decisions.",
+          hindi: "कैकेयी की कथा सिखाती है कि जब महत्वाकांक्षा और चालाकी पर नियंत्रण न हो, तो वे विनाश का कारण बनती हैं। सत्ता की चाह, भय और गलत सलाह ने उनके परिवार की शांति छीन ली। यह हमें सिखाता है कि विवेक, आत्मचिंतन और योग्य सलाहकार चुनना अत्यंत आवश्यक है। कैकेयी का चरित्र अहंकार और जल्दबाजी के निर्णयों की हानिकारकता को दर्शाता है।",
+          gujarati: "કૈકેયી નું પાત્ર શીખવે છે કે અશમિત અને ખોટી સલાહના આધારે લેવામાં આવેલા નિર્ણય વિનાશ તરફ લઈ જાય છે. સત્તાની લાલસા અને ડરનાં કારણે તેણે પોતાનું પરિવાર અને શાંતિ ગુમાવી. આ આપણને બતાવે છે કે સમજદારી, આત્મમંથન અને યોગ્ય સલાહદાતાઓનું મહત્વ કેટલું છે. કૈકેયી ના પાત્રમાંથી અહંકાર અને આકસ્મિક નિર્ણયોની ખોટ સ્પષ્ટ થાય છે.",
+          sanskrit: "कैकेय्याः चरित्रं दर्शयति यत् अतिवाञ्छा, दुष्प्रेरणा च मनुष्यं विनाशाय नेतुम् अर्हतः। तस्या राज्यलालसा, भीतिः, दुर्जनसंगः च तस्याः कुलं च स्वशान्तिं च नाशयन्। एषः पाठः स्मारयति यत् विवेकः, आत्मविश्लेषणं, सुसंगः च अतीव आवश्यकं। कैकेय्याः चरित्रं अहंकारस्य, त्वरितनिर्णयस्य च दोषं प्रकाशयति।"
+        }
+      },
+    ];
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

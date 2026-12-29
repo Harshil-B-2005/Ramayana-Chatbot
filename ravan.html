@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Ravan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Ravan</h2>
+      <p>
+        Ravan, the ten-headed king of Lanka in the Ramayana, was a powerful and learned ruler known for his mastery of the Vedas and devotion to Lord Shiva. Despite his intellect and strength, his ego, arrogance, and desire led him to commit adharmic acts—most notably the abduction of Sita—ultimately causing his downfall. </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Why did Ravan perform penance, and what boon did he receive from Brahma?", //Q.1
+        answers: {
+          english: "Ravan performed intense penance for thousands of years to please Lord Brahma. He offered each of his heads in sacrifice, one by one, demonstrating unmatched devotion. Finally, Brahma appeared and granted him a boon. Ravan asked for invincibility against devas, rakshasas, and other celestial beings, but he arrogantly overlooked humans and animals, thinking them insignificant. This omission ultimately led to his downfall when Lord Vishnu incarnated as Rama, a human.",
+          hindi: "रावण ने ब्रह्मा जी को प्रसन्न करने के लिए हजारों वर्षों तक कठोर तपस्या की। उसने अपनी दसों में से एक-एक करके सिर अर्पित किए, जिससे उसकी भक्ति की तीव्रता सिद्ध हुई। अंततः ब्रह्मा जी प्रकट हुए और उसे वरदान दिया। रावण ने देवता, राक्षस और अन्य दिव्य प्राणियों से अमरता मांगी, परंतु उसने मनुष्यों और पशुओं को तुच्छ समझकर छोड़ दिया। यही उसकी पराजय का कारण बना, जब भगवान विष्णु ने राम रूप में जन्म लिया।",
+          gujarati: "રાવણે ભગવાન બ્રહ્માને પ્રસન્ન કરવા માટે હજારો વર્ષો સુધી ઘોર તપ કર્યું હતું. તેણે પોતાની દરેક માથું એક પછી એક ચઢાવ્યું, જે તેની અદ્ભુત ભક્તિ દર્શાવે છે. અંતે બ્રહ્માજી પ્રસન્ન થયા અને તેને વર્દાન આપ્યું. રાવણે દેવો, રાક્ષસો અને અન્ય દૈવિક પ્રાણીઓ સામે અજય થવાનું વર્દાન માંગ્યું, પણ મનુષ્યો અને પ્રાણીઓની અવગણના કરી. એજ તેની વિનાશનું કારણ બન્યું, જ્યારે ભગવાન વિષ્ણુ શ્રીરામ રૂપે માનવ રૂપે અવતર્યા.",
+          sanskrit: "रावणः ब्रह्माणं तोषयितुं सहस्रवर्षाणि कठोरं तपः अकरोत्। सः स्वस्य शिरांसि एकस्मात् एकं यज्ञे समर्पयामास। अन्ते ब्रह्मा तेन संतुष्टः अभवत्। रावणः देवैः, राक्षसैः च सह अजेयत्वं वररूपेण याचितवान्, परन्तु सः मानवान् पशून् च लघु मान्य त्यक्तवान्। अयं एव तस्य विनाशस्य कारणं बभूव, यदा विष्णुः रामरूपेण मानुषत्वेन अवतरत्।"
+        }
+      },
+      {
+        question: "What is the significance of Ravan’s ten heads?", //Q.2
+        answers: {
+          english: "Ravan’s ten heads are symbolic of his vast knowledge, power, and ego. They represent mastery over the four Vedas and six Shastras, making him a scholar of unmatched intellect. However, they also represent his overwhelming desires and arrogance. Despite his brilliance, his inability to control his passions led to his downfall. The ten heads also signify the ten negative qualities he possessed, such as anger, pride, and lust.",
+          hindi: "रावण के दस सिर उसके ज्ञान, शक्ति और अहंकार का प्रतीक हैं। वे चार वेदों और छह शास्त्रों में उसकी विद्वत्ता को दर्शाते हैं, जिससे वह एक महान पंडित माना जाता है। परंतु ये सिर उसकी वासनाओं और घमंड का भी संकेत हैं। अपने गुणों के बावजूद, रावण अपने विकारों पर नियंत्रण नहीं रख सका। दस सिर दस नकारात्मक गुणों जैसे क्रोध, काम, लोभ आदि का प्रतीक भी हैं।",
+          gujarati: "રાવણના દસ માથાં તેનું અત્યાધિક જ્ઞાન, શક્તિ અને અહંકારનું પ્રતીક છે. તે ચાર વેદ અને છ શાસ્ત્રમાં નિપુણ હતો, તેથી તે મહાન પંડિત તરીકે ઓળખાતો. તેમ છતાં, આ દસ માથાં તેની વાસનાઓ અને અહંકારને પણ દર્શાવે છે. પોતાની બુદ્ધિમત્તા હોવા છતાં, તે પોતાના દુરાશાઓ પર કાબૂ રાખી શક્યો નહીં. દસ માથાં દસ નકારાત્મક ગુણોનું પણ પ્રતિક છે જેમ કે ક્રોધ, આસક્તિ અને લોભ.",
+          sanskrit: "रावणस्य दश शिरांसि तस्य महाज्ञानस्य, शक्तेः च अहंकारस्य च प्रतीकानि सन्ति। सः चतुर्वेदेषु षड्शास्त्रेषु च पारङ्गतः आसीत्। तथापि, एतानि शिरांसि तस्य असंयतवासनानां, गर्वस्य च चिन्हानि अपि सन्ति। ज्ञानी सन् अपि सः आत्मदोषान् न निगृह्णाति स्म। दश शिरांसि दश दोषानां - क्रोधस्य, मदस्य, कामस्य, इत्यादीनां - प्रतीकानि अपि सन्ति।"
+        }
+      },
+      {
+        question: "How did Ravan acquire the Pushpaka Vimana?", //Q.3
+        answers: {
+          english: "Ravan acquired the Pushpaka Vimana after defeating his half-brother Kubera, the god of wealth. Originally owned by Kubera, the magical flying chariot was capable of flying at will and changing size. Ravan, driven by envy and pride, defeated Kubera and took the Vimana for himself. This incident shows Ravan’s ambition to dominate even his own kin, illustrating his relentless thirst for power and grandeur.",
+          hindi: "रावण ने पुष्पक विमान अपने सौतेले भाई कुबेर से छीनकर प्राप्त किया। कुबेर, जो धन के देवता हैं, इसके मूल स्वामी थे। यह विमान इच्छानुसार उड़ सकता था और आकार बदल सकता था। रावण ने ईर्ष्या और घमंड के कारण कुबेर को हराया और विमान अपने पास रख लिया। यह घटना रावण की शक्ति और वैभव की लालसा को दिखाती है, यहाँ तक कि वह अपने ही भाई पर अत्याचार करने से नहीं हिचकिचाया।",
+          gujarati: "રાવણે પુષ્પક વિમાન તેના સાઉદો ભાઈ કુબેરને હરાવીને મેળવ્યું હતું. કુબેર ધનની દેવી તરીકે વિખ્યાત છે અને વિમાનનો મૂળ માલિક હતો. આ વિમાન ઈચ્છા મુજબ ઉડી શકે અને પોતાનું કદ બદલાવી શકે છે. રાવણે ઈર્ષ્યા અને અહંકારથી પ્રેરાઈને કુબેરને પરાજય આપ્યો અને વિમાન હડપ કરી લીધું. આ ઘટનાથી રાવણની અદમ્ય સત્તા લાલસા અને પોતાની જાતના સામે પણ ક્રૂર બનવાની તૈયારી જણાય છે.",
+          sanskrit: "रावणः पुष्पकविमानं तदा प्राप्तवान् यदा सः स्वपितृभ्रातरं कुबेरं युद्धे पराजितवान्। कुबेरः, धनाध्यक्षः, तस्य पूर्वस्वामी आसीत्। तत् विमानं इच्छायाः अनुकूलं गतिशीलं आकारपरिवर्तनक्षमं च आसीत्। रावणः ईर्ष्यया गर्वेण च प्रेरितः तं जित्वा विमानं स्वीकृतवान्। एषा घटना तस्य शक्ति-पिपासां भ्रातृविरोधं च प्रकाशयति।"
+        }
+      },
+      {
+        question: "Why did Ravan abduct Sita, and how was it planned?", //Q.4
+        answers: {
+          english: "Ravan abducted Sita to avenge the insult to his sister Shurpanakha, whose nose was cut off by Lakshman. He planned the abduction with the help of Maricha, who transformed into a golden deer to lure Rama and Lakshman away. Once Sita was alone, Ravan appeared disguised as a sage and kidnapped her. His act was driven by revenge and desire, but it violated the dharma of hospitality and righteousness, marking the beginning of his doom.",
+          hindi: "रावण ने सीता का हरण अपनी बहन शूर्पणखा का अपमान चुकता करने के लिए किया, जिसकी नाक लक्ष्मण ने काटी थी। उसने मारीच की सहायता से योजना बनाई, जिसने स्वर्ण मृग का रूप लिया ताकि राम और लक्ष्मण को वन से दूर ले जाया जा सके। जब सीता अकेली रह गई, तब रावण साधु का वेश धर कर आया और सीता का अपहरण कर लिया। यह कार्य प्रतिशोध और वासना से प्रेरित था और धर्म की मर्यादा का उल्लंघन था।",
+          gujarati: "રાવણે સીતા નો અપહરણ તેની બહેન શૂર્પણખાની નાક કપાતી નિંદાને લીધે કર્યું હતું. તેણે મારીચની મદદથી યોજના બનાવી, જેણે સુવર્ણ હરણનો રૂપ ધારણ કર્યો જેથી રામ અને લક્ષ્મણને દૂર લઈ જઈ શકાય. જ્યારે સીતા એકલી રહી, ત્યારે રાવણ ઋષિના વેશમાં આવ્યો અને તેના અપહરણ કરી લીધું. તેની આ ક્રિયા બદલો અને કામવાસનાથી ઉદ્ભવેલી હતી અને ધર્મના સિદ્ધાંતોના વિરુદ્ધ હતી.",
+          sanskrit: "रावणः सीतां हर्तुं निश्चितवान्, स्वस्य भगिन्याः शूर्पणखायाः अपमानस्य प्रतिकृत्यै। लक्ष्मणेन तस्या नासिका छिन्ना आसीत्। सः मारीचेन सह योजितवन्तः। मारीचः स्वर्णमृगस्य रूपं धारयामास, येन रामः लक्ष्मणश्च वनात् दूरं नीतौ। यदा सीता एकाकिनी आसीत्, तदा रावणः मुनिवेषं धृत्वा आगत्य तां अपहरत्। अयं कर्म रागप्रतिशोधयोः प्रेरितं धर्मस्य उल्लंघनं च आसीत्।"
+        }
+      },
+      {
+        question: "What was Ravan’s relationship with Lord Shiva?", //Q.5
+        answers: {
+          english: "Ravan was an ardent devotee of Lord Shiva. He once tried to lift Mount Kailash, Shiva’s abode, to demonstrate his strength. Shiva, angered by this arrogance, pressed the mountain down with his toe, trapping Ravan underneath. Ravan then sang hymns in praise of Shiva, composing the Shiva Tandava Stotra. Pleased by his devotion, Shiva forgave him. This event reflects Ravan’s complex character—egoistic, yet deeply devotional.",
+          hindi: "रावण भगवान शिव का महान भक्त था। एक बार उसने अपनी शक्ति दिखाने के लिए कैलाश पर्वत उठाने का प्रयास किया। भगवान शिव ने क्रोधित होकर अपने पैर से पर्वत को दबा दिया, जिससे रावण नीचे दब गया। तब रावण ने शिव की स्तुति में स्तोत्र गाया, जिसे शिव तांडव स्तोत्र कहा जाता है। शिव उसकी भक्ति से प्रसन्न होकर उसे क्षमा कर देते हैं। यह घटना रावण के व्यक्तित्व की जटिलता को दर्शाती है—अहंकारी फिर भी भक्त।",
+          gujarati: "રાવણ ભગવાન શિવનો ઊંડો ભક્ત હતો. એક વખત તેણે પોતાની શક્તિ બતાવવા માટે કૈલાસ પર્વત ઉઠાવવાનો પ્રયાસ કર્યો. ભગવાન શિવે ક્રોધથી પર્વતને પોતાના અંગૂઠાથી દબાવી દીધો અને રાવણ તેના નીચે આવી ગયો. રાવણે ત્યારબાદ શિવની ભક્તિમાં તાંડવ સ્તોત્ર રચન કર્યું. શિવ તેની ભક્તિથી પ્રસન્ન થઈને તેને માફ કરી દીધો. આ ઘટના રાવણના ઘટસ્ફોટી સ્વભાવને દર્શાવે છે—અહંકારથી ભરેલો પરંતુ ભક્તિપૂર્ણ.",
+          sanskrit: "रावणः महाशिवभक्तः आसीत्। एकदा सः स्वबलं दर्शयितुं कैलासं शैलं उद्धर्तुं प्रायतवान्। शिवः कोपितः, स्वाङ्गुष्ठेन कैलासं निष्पीड्य रावणं तस्य अधः संस्थापितवान्। रावणः ततः शिवं स्तुत्वा शिवताण्डवस्तोत्रं रचयामास। शिवः तस्य भक्त्या संतुष्टः तम् अक्षमयत्। एषा कथा रावणस्य द्वैधस्वभावं दर्शयति—अभिमानी च भक्तश्च।"
+        }
+      },
+      {
+        question: "How did Ravan treat Sita during her captivity in Lanka?", //Q.6
+        answers: {
+          english: "Ravan kept Sita in the Ashoka Vatika under strict guard but did not physically harm her. He visited her regularly, trying to persuade her to become his queen, offering riches and status. Despite her firm refusals and devotion to Rama, Ravan continued his advances with arrogance. He gave her twelve months to surrender or face death. His obsession with Sita showed both his lust and his inability to conquer through virtue or respect.",
+          hindi: "रावण ने सीता को अशोक वाटिका में सख्त निगरानी में रखा लेकिन उसे शारीरिक हानि नहीं पहुँचाई। वह बार-बार उसे रानी बनने का प्रस्ताव देता, धन और वैभव का लालच दिखाता। सीता ने हर बार दृढ़ता से इंकार किया और राम की निष्ठा बनाए रखी। रावण ने उसे बारह महीने का समय दिया, नहीं मानने पर मृत्यु की धमकी दी। यह उसकी कामना और धर्म से विमुख प्रवृत्ति का परिचायक था।",
+          gujarati: "રાવણે સીતાને અશોક વાટિકા માં કડક દેખરેખ હેઠળ રાખી હતી પણ તેની શારીરિક હાનિ કરવી નહીં. તે વારંવાર સીતા પાસે આવ્યો અને તેને રાણી બનવાની તેમજ ધન વૈભવની લાલચ આપતો. સીતાએ દરેક વખતે શ્રીરામ પ્રત્યેની ભક્તિ સાથે ના પાડી. રાવણે તેને બાર મહિનાનો સમય આપ્યો, પછી મૃત્યુની ધમકી આપી. તેની આ લાગણી તેના લાલસાભરેલા અને અધર્મી સ્વભાવને દર્શાવે છે.",
+          sanskrit: "रावणः सीतां अशोकवाटिकायां निगूढरक्षया सहितां स्थापयामास, किन्तु ताम् न हिंसितवान्। सः प्रति दिने सीतां आगत्य ताम् रञ्जयितुं प्रयत्नं अकरोत्, स्वधनं राज्यं च प्रदत्तवान्। सीता रामे भक्त्या स्थित्वा सदा प्रतिनिषेधं दत्तवती। रावणः तस्यै द्वादशमासान् समर्प्य, ततः परं मृत्युदण्डं योजयामास। अयं तस्य अनधर्मः कामाश्रितः च दृष्टव्यः।"
+        }
+      },
+      {
+        question: "What role did Ravan's arrogance play in his downfall?", //Q.7
+        answers: {
+          english: "Ravan's arrogance blinded him to reason and dharma. Despite many warnings from his ministers, brother Vibhishan, and even signs from the heavens, he refused to return Sita. His inflated ego led him to believe he was invincible. He underestimated Rama, thinking a human could never defeat him. His refusal to listen to wise counsel, driven by pride and desire, directly led to the war and his ultimate defeat.",
+          hindi: "रावण का अहंकार उसकी विनाश का मुख्य कारण बना। उसके मंत्रियों, भाई विभीषण और स्वर्गीय संकेतों द्वारा चेतावनी देने के बावजूद, उसने सीता को लौटाने से इंकार कर दिया। उसे अपने बल पर इतना घमंड था कि वह राम को तुच्छ समझ बैठा। उसकी बुद्धिमत्ता होते हुए भी, वह अहंकारवश किसी की सलाह नहीं सुन सका और युद्ध को आमंत्रित किया। यही उसके अंत का कारण बना।",
+          gujarati: "રાવણનો અહંકાર તેના પતનનું મુખ્ય કારણ હતો. તેના મંત્રીગણ, ભાઈ વિભીષણ અને દેવીય સંકેતો દ્વારા ચેતવવામાં આવ્યા છતાં તેણે સીતા ને પાછી મોકલવાનો ઇનકાર કર્યો. તેને પોતાના પર એટલો અભિમાન હતો કે તેણે રામને ક્ષુદ્ર માન્યો. બુદ્ધિશાળી હોવા છતાં તેણે અહંકારવશ કોઈની વાત સાંભળી નહીં અને યુદ્ધને આમંત્રણ આપ્યું. આ તેના વિનાશનું કારણ બન્યું.",
+          sanskrit: "रावणस्य गर्वः एव तस्य विनाशस्य मूलं बभूव। मन्त्रिभिः, भ्रात्रा विभीषणेन, दिव्यैः चिह्नैः च अपि चेतितः सन् अपि, सः सीतां न प्रत्यर्पितवान्। आत्मबलं च्युत्वा अतीव अभिमानी सन् रामं लघु मन्यते स्म। सः ज्ञानी अपि अभिमानात् कस्यानपि उपदेशं न श्रुतवान्। अयं गर्वः एव तस्य पराजयस्य हेतुर्भूतः।"
+        }
+      },
+      {
+        question: "Who was Vibhishan and why did he leave Ravan’s side?", //Q.8
+        answers: {
+          english: "Vibhishan was Ravan’s younger brother, known for his wisdom and adherence to dharma. He repeatedly advised Ravan to return Sita and avoid war with Rama, but his counsel was rejected. Seeing Ravan’s stubbornness and adharma, Vibhishan left Lanka and sought refuge with Rama. Rama accepted him with open arms. Vibhishan’s departure symbolized the moral decay of Ravan’s reign and the shift of dharma towards Rama.",
+          hindi: "विभीषण रावण का छोटा भाई था, जो धर्म और विवेक के लिए प्रसिद्ध था। उसने बार-बार रावण को सीता लौटाने और राम से युद्ध न करने की सलाह दी, लेकिन रावण ने उसकी बात नहीं मानी। रावण के अधर्म को देखकर विभीषण ने लंका छोड़ दी और राम की शरण ली। राम ने उसे खुले दिल से स्वीकार किया। विभीषण का जाना रावण के राज्य में धर्म के पतन का संकेत था।",
+          gujarati: "વિભીષણ રાવણનો નાના ભાઈ હતો, જે ધર્મ અને વિવેક માટે પ્રસિદ્ધ હતો. તેણે વારંવાર રાવણને સીતા પાછી આપવાનું અને રામ સાથે યુદ્ધ ન કરવાનું કહ્યું, પણ રાવણે અવગણના કરી. રાવણના અધર્મથી વિભીષણ દુઃખી થઈને લંકા છોડીને રામના આશ્રયમાં ગયો. રામે તેને હર્ષથી સ્વીકારી લીધો. વિભીષણનું લંકા છોડવું રાવણના રાજ્યના નૈતિક પતનનું પ્રતીક હતું.",
+          sanskrit: "विभीषणः रावणस्य अनुजः आसीत्, यः धर्मनिष्ठः प्राज्ञः च आसीत्। सः पुनः पुनः रावणं उपदेशं कृत्वा सीतायाः प्रत्यर्पणं, रामेण युद्धस्य त्यागं च याचितवान्। रावणेन तस्य वचनं न स्वीकृतम्। अधर्मदृष्ट्वा विभीषणः लङ्कां परित्यज्य रामाश्रयं गतवान्। रामः तं सस्नेहम् अङ्गीकारयत्। एषः घटनाक्रमः रावणस्य पतनस्य सूचकः आसीत्।"
+        }
+      },
+      {
+        question: "How did Ravan prepare for war against Rama?", //Q.9
+        answers: {
+          english: "Ravan gathered a massive army of rakshasas and fortified Lanka’s defenses. He appointed capable generals like Indrajit and Kumbhakarna to lead his forces. Despite warnings and omens, he trusted only in his might. He performed yajnas to gain divine favor and sent spies to monitor Rama’s movements. However, his confidence turned to desperation as Rama and his allies crossed the ocean and reached Lanka, ready for battle.",
+          hindi: "रावण ने राम से युद्ध के लिए विशाल राक्षस सेना एकत्र की और लंका की सुरक्षा मजबूत की। उसने इन्द्रजीत और कुम्भकर्ण जैसे वीर सेनापतियों की नियुक्ति की। चेतावनियों और अशुभ संकेतों के बावजूद, वह केवल अपनी शक्ति पर निर्भर रहा। उसने यज्ञ किए और राम की गतिविधियों की जानकारी के लिए जासूस भेजे। जब राम वानर सेना के साथ समुद्र पार कर लंका पहुँचे, तब रावण की घमंड चिंता में बदल गई।",
+          gujarati: "રાવણે રામ સાથેના યુદ્ધ માટે વિશાળ રાક્ષસ સેના ભેગી કરી અને લંકાની રક્ષણ વ્યવસ્થા મજબૂત બનાવી. તેણે ઇન્દ્રજિત અને કુંભકર્ણ જેવા શક્તિશાળી નાયકોની નિયુક્તિ કરી. ચેતવણીઓ છતાં તે ફક્ત પોતાના બળ પર વિશ્વાસ કરતો રહ્યો. તેણે દેવતાઓની કૃપા માટે યજ્ઞ કર્યા અને રામની ટહુકાનો ગુપ્તચર મોકલ્યા. જ્યારે રામ અને વાનર લશ્કર લંકા પહોંચ્યા, ત્યારે રાવણને પોતાની ભૂલની જાણ થઈ.",
+          sanskrit: "रावणः रामेण सह युद्धाय विशालां राक्षससेनां सञ्चिनोति स्म, लङ्कायाः रक्षणं च दृढीकृतवान्। सः इन्द्रजितं कुम्भकर्णं च सेनापतित्वे नियुक्तवान्। अपशकुनान् दृष्ट्वा अपि सः स्वबलं एव विश्वसनीयं मन्यते स्म। सः यज्ञान् अकरोत्, रामस्य क्रियायाः विवरणाय च जासूसीन् प्रेषितवान्। यदा रामः वानरसैन्येन सह लङ्कां प्राप्तवान्, तदा रावणस्य गर्वः शङ्कायां परिवर्तितः।"
+        }
+      },
+      {
+        question: "What were the final moments of Ravan like in the battlefield?", //Q.10
+        answers: {
+          english: "In his final battle, Ravan displayed immense valor but was gradually overwhelmed by Rama’s divine strength. Rama used the Brahmastra, after Vibhishan revealed the secret of Ravan’s immortality being tied to his navel. As the arrow pierced his heart, Ravan fell—his ego shattered. In death, Ravan appeared majestic and composed, a fallen warrior who once ruled the heavens and earth. Rama ensured he was given a respectful funeral.",
+          hindi: "अपने अंतिम युद्ध में रावण ने अद्भुत पराक्रम दिखाया, लेकिन राम की दिव्य शक्ति के आगे टिक नहीं सका। विभीषण ने बताया कि उसकी अमरता का रहस्य उसके नाभि में है। राम ने ब्रह्मास्त्र का प्रयोग किया और रावण का अंत हुआ। मृत्यु के समय रावण एक वीर योद्धा की तरह गिरा, जिसका घमंड टूट चुका था। राम ने उसके अंतिम संस्कार की उचित व्यवस्था कर सम्मान दिया।",
+          gujarati: "અંતિમ યુદ્ધમાં રાવણે બહુ શૌર્ય બતાવ્યું, પણ રામની દિવ્ય શક્તિ સામે ટકી શક્યો નહીં. વિભીષણે ખુલાસો કર્યો કે તેની અમરતા તેના નાભિમાં સંકાયેલી છે. રામે બ્રહ્માસ્ત્રનો ઉપયોગ કર્યો અને રાવણનો અંત આવ્યો. મૃત્યુ સમયે રાવણ એક પડેલ પરંતુ મહાન યોદ્ધા તરીકે દેખાયો. રામે તેનું અંતિમ સંસ્કાર સન્માનપૂર્વક કર્યું.",
+          sanskrit: "रावणः समराङ्गणे अन्त्ययुद्धे महद्वीर्यं दर्शितवान्। किन्तु रामस्य दिव्यशक्तेः समीपे सः न स्थितवान्। विभीषणेन उक्तं यत् तस्य अमरत्वं नाभौ निहितं अस्ति। रामः ब्रह्मास्त्रं सन्धाय तं निहन्ति स्म। मृत्युकाले रावणः एकः पतितो अपि महायोद्धा इव दृष्टः। रामः तस्य यथोचितं अन्त्यक्रियां सम्पादितवान्।"
+        }
+      },
+      {
+        question: "What was the role of Ravan’s son Indrajit in the war against Rama?", //Q.11
+        answers: {
+          english: "Indrajit, also known as Meghanad, was Ravan’s most powerful son and a formidable warrior. He had earned the name Indrajit after defeating Indra, king of the gods. In the war, he used black magic, invisibility, and divine weapons. He wounded Lakshman and even used the Nagapasha weapon on Rama and Lakshman, rendering them unconscious until Hanuman revived them. Eventually, Lakshman killed him with the help of Vibhishan, ending a crucial chapter in the war.",
+          hindi: " इन्द्रजीत, जिसे मेघनाद भी कहा जाता है, रावण का शक्तिशाली पुत्र था। उसने इन्द्र को पराजित करके यह नाम पाया था। युद्ध में उसने मायावी शक्तियों, अदृश्यता और दिव्य अस्त्रों का प्रयोग किया। उसने लक्ष्मण को घायल किया और नागपाश से राम-लक्ष्मण को बेहोश किया। हनुमान द्वारा पुनर्जीवित किए जाने के बाद ही वे होश में आए। अंततः विभीषण की सहायता से लक्ष्मण ने उसका वध किया।",
+          gujarati: "ઇન્દ્રજિત, જેને મેઘનાદ પણ કહે છે, રાવણનો સૌથી શક્તિશાળી પુત્ર હતો. તેણે ઈન્દ્રને હરાવીને ‘ઇન્દ્રજિત’ નામ મેળવ્યું હતું. યુદ્ધ દરમિયાન તેણે માયા, અદૃશ્યતા અને દિવ્યાસ્ત્રોનો ઉપયોગ કર્યો. તેણે લક્ષ્મણને ઘાયલ કર્યા અને નાગપાશથી રામ અને લક્ષ્મણને બેભાન કર્યા. હનુમાનના પ્રયાસોથી તેઓ બચી શક્યા. અંતે વિભીષણની મદદથી લક્ષ્મણે ઇન્દ્રજિતનો વધ કર્યો.",
+          sanskrit: "इन्द्रजित्, मेघनादः नाम्ना प्रसिद्धः, रावणस्य अतिशक्तिमान् पुत्रः आसीत्। सः इन्द्रं विजित्य इन्द्रजित् इति नाम लब्धवान्। समरे तेन मायया, अदृश्यत्वेन, दिव्यास्त्रैश्च युद्धं कृतम्। तेन लक्ष्मणः घायलः कृतः, रामं लक्ष्मणं च नागपाशेन मोहितः। हनुमता पुनर्जीवनेन ते चेतनां प्राप्तवन्तौ। अन्ते विभीषणस्य सहाय्येन लक्ष्मणेन तस्य वधः कृतः।"
+        }
+      },
+      {
+        question: "How did Ravan acquire the divine boon that made him powerful?", //Q.12
+        answers: {
+          english: "Ravan performed intense tapasya (penance) for thousands of years to please Lord Brahma. He offered his own heads one by one as sacrifice. Pleased by his devotion, Brahma granted him immunity from death by gods, demons, spirits, and other celestial beings—but Ravan excluded humans and animals, thinking them insignificant. This arrogance led to his vulnerability, as Rama, in human form, ultimately brought about his end.",
+          hindi: "रावण ने ब्रह्मा को प्रसन्न करने के लिए हज़ारों वर्षों तक कठोर तप किया। उसने अपने सिरों की आहुति तक दी। उसकी भक्ति से प्रसन्न होकर ब्रह्मा ने उसे देवताओं, दानवों, यक्षों आदि से मृत्यु का वरदान दिया। परंतु रावण ने मनुष्यों और पशुओं को तुच्छ समझकर उन्हें वरदान से बाहर रखा। यही उसका दोष बना, क्योंकि श्रीराम ने मानव रूप में उसका अंत किया।",
+          gujarati: "રાવણે ભગવાન બ્રહ્માને પ્રસન્ન કરવા માટે હજારો વર્ષ સુધી ઉગ્ર તપસ્યા કરી. તેણે પોતાનું માથું એકે કરીને હોમમાં અર્પણ કર્યું. તેની ભક્તિથી પ્રસન્ન થઈને બ્રહ્માએ તેને દેવો, દાનવો અને યક્ષો જેવા જીવો તરફથી મૃત્યુનો અણકાર આપ્યો. રાવણે માનવ અને પ્રાણીઓને અલ્પ માનતાં તેમને બાકાત રાખ્યા. આ ભૂલ બની, કારણ કે રામે માનવી રૂપે તેનું અંત લાવ્યું.",
+          sanskrit: "रावणः ब्रह्माणं प्रसादयितुं सहस्रवर्षाणि कठिनं तपः अकरोत्। सः स्वशिरांसि एकं परं च यज्ञे न्यासयत्। तस्य भक्त्या संतुष्टः ब्रह्मा तं सुरासुरयक्षादिभ्यः अमृत्युत्वं दत्तवान्। परन्तु मानवान् पशून् च सः तुच्छान् मन्यमानः तेभ्यः वरं न याचत। एष एव दोषः अभवत्, यतः श्रीरामः मानवस्वरूपेण तस्य विनाशं अकरोत्।"
+        }
+      },
+      {
+        question: "Why did Kumbhakarna, Ravan’s brother, fight despite disapproving the war?", //Q.13
+        answers: {
+          english: "Kumbhakarna was known for his wisdom and strength, but also for a curse that made him sleep for six months at a time. When awakened for battle, he advised Ravan to return Sita and avoid war. However, loyal to his brother and bound by duty, he chose to fight. On the battlefield, he caused massive destruction to Rama’s army before being slain by Rama himself. His actions reflect loyalty combined with righteousness.",
+          hindi: "कुंभकर्ण, रावण का भाई, अपनी बुद्धिमत्ता और बल के लिए जाना जाता था। वह एक शाप के कारण छह महीने सोता था। युद्ध के लिए उठाए जाने पर उसने रावण को सीता लौटाने की सलाह दी, लेकिन भाईभक्ति और कर्तव्य के कारण वह युद्ध के लिए तैयार हुआ। युद्ध में उसने राम की सेना में भारी हानि पहुँचाई, लेकिन अंत में श्रीराम के द्वारा मारा गया। उसमें धर्म और निष्ठा दोनों के लक्षण थे।",
+          gujarati: "કુંભકર્ણ, રાવણનો ભાઈ, બુદ્ધિ અને બળ માટે જાણીતો હતો. તે એક શાપના કારણે છ મહિના સૂતો રહેતો. યુદ્ધ માટે જગાડવામાં આવ્યા પછી તેણે રાવણને સીતા પાછી આપવાની સલાહ આપી. છતાં, ભાઈપ્રેમ અને ફરજના કારણે તેણે યુદ્ધ સ્વીકાર્યું. યુદ્ધમાં તેણે રામની સેના પર ભારે આક્રમણ કર્યું, પણ અંતે રામે તેને સંહાર્યો. તેની કરણીમાં ધર્મ અને ભક્તિ બંને દેખાય છે.",
+          sanskrit: "कुम्भकर्णः रावणस्य भ्राता, बुद्ध्या बलं च युक्तः आसीत्। सः शापेन षण्मासं निद्रां यायात्। युद्धार्थं जागरितः सन्, रावणं उपदेशं कृत्वा सीतां प्रत्यर्पयितव्यम् इति उक्तवान्। किन्तु भ्रातृभक्त्या कर्तव्येन च युद्धाय सम्यक् सिद्धः। समरे सः रामसेनां महतीं हानिं च अकरोत्, परं श्रीरामेण हतः। तस्य कृत्ये धर्मः निष्ठा च दृश्यते।"
+        }
+      },
+      {
+        question: "How did Ravan’s kingdom of Lanka reflect his character?", //Q.14
+        answers: {
+          english: "Lanka was a magnificent golden city built by Vishwakarma and seized by Ravan from his half-brother Kubera. It reflected Ravan’s grandeur, ambition, and pride. Filled with luxury, wealth, and architectural brilliance, Lanka was the epitome of material power. However, beneath the splendor lay oppression and fear, especially under Ravan’s rule. The city symbolized both his greatness and the consequences of unchecked ego.",
+          hindi: "लंका, जिसे विश्वकर्मा ने बनाया था और जिसे रावण ने अपने भाई कुबेर से छीना था, उसकी भव्यता का प्रतीक थी। यह नगर रावण की महत्वाकांक्षा, ऐश्वर्य और अहंकार का दर्पण था। सोने की लंका में ऐश्वर्य और वैभव था, परंतु उसके भीतर भय और अधर्म भी व्याप्त था। यह रावण के वैभव और उसके अहंकार के दुष्परिणामों को दर्शाता है।",
+          gujarati: "લંકા એક ભવ્ય સોનાની નગરી હતી જે વિશ્વકર્માએ બનાવી હતી અને રાવણે તેના ભાઈ કુબેર પાસેથી કબજે કરી હતી. તે રાવણના વૈભવ, દંભ અને મહત્ત્વાકાંક્ષાનું પ્રતિબિંબ હતી. લંકામાં વૈભવ અને અદ્વિતીય સ્થાપત્ય હતું, પણ અંદરથી તે ભય અને અધર્મથી ભરેલી હતી. લંકા રાવણની મહાનતા તેમજ તેના અહંકારના પરિણામનો પ્રતિનિધિત્વ કરતી હતી.",
+          sanskrit: "लङ्का स्वर्णनगरी आसीत्, या विश्वकर्मणा निर्मिता, रावणेन कुबेरात् हृता च। सा रावणस्य वैभवम्, महत्वाकाङ्क्षां, गर्वं च दर्शयति स्म। यत्र श्रीः, ऐश्वर्यं, शिल्पवास्तु च आसीत्, तत्र भयम् अधर्मश्च अपि व्याप्तः। लङ्का रावणस्य महत्त्वं च तस्य अहङ्कारस्य परिणामं च प्रकाशयति।"
+        }
+      },
+      {
+        question: "How did the Ramayana portray Ravan after his death?", //Q.15
+        answers: {
+          english: "Despite being the antagonist, the Ramayana treats Ravan with a degree of respect after his death. Rama instructed a proper funeral be conducted, recognizing Ravan as a great scholar, Shiva devotee, and king. His downfall is shown not as a result of weakness, but of moral blindness and arrogance. Valmiki’s narrative emphasizes that even the most powerful can fall if they stray from dharma.",
+          hindi: "रावण के मृत्यु के बाद, रामायण उसे पूरी तरह नकारता नहीं। श्रीराम ने उसके अंतिम संस्कार का सम्मानपूर्वक आदेश दिया। रावण एक विद्वान, शिवभक्त और राजा था। उसका पतन उसकी कमजोरी से नहीं, बल्कि उसके अधर्म और अहंकार से हुआ। वाल्मीकि रामायण यह सिखाती है कि चाहे कोई कितना भी बलशाली हो, धर्म से भटकने पर उसका विनाश निश्चित है।",
+          gujarati: "રામાયણ રાવણને અંતમાં સંપૂર્ણ રુપે દુષ્ટ દર્શાવતું નથી. રામે તેની અંત્યવિધિ સન્માનથી કરાવી. રાવણ એક વિદ્વાન, શિવભક્ત અને શક્તિશાળી રાજા હતો. તેનો પતન તેની નબળાઈથી નહીં, પણ અધર્મ અને ઘમંડથી થયો. વાલ્મીકિ રામાયણ બતાવે છે કે કોઈ પણ ધર્મના માર્ગથી ભટકે તો તેનું પતન નિશ્ચિત છે.",
+          sanskrit: "रावणं यद्यपि प्रतिनायकं रूपेण दर्शितम्, परं मृत्योपरान्तं तस्य यथायोग्यं सम्मानं कृतम्। श्रीरामेण अन्त्यक्रिया विधाय आज्ञापिता, यतः सः एकः विद्वान्, शिवभक्तः, बलवान् च राजा आसीत्। तस्य विनाशः दुर्बलत्वेन न, किन्तु अधर्मेण गर्वेण च अभवत्। वाल्मीकिना इदं प्रतिपाद्यते यः धर्मात् अपसृतः, सः अपि पतति।"
+        }
+      },
+      {
+        question: "How did Ravan’s sister Shurpanakha contribute to the beginning of the war?", //Q.16
+        answers: {
+          english: "Shurpanakha’s encounter with Rama, Lakshman, and Sita was a major turning point. When she approached Rama with romantic interest and was rejected, she attacked Sita out of jealousy. Lakshman, in response, cut off her nose. Enraged, she went to Ravan and exaggerated her humiliation, describing Sita’s beauty and provoking him. Her emotional manipulation played a key role in Ravan’s decision to abduct Sita, which ultimately led to the war.",
+          hindi: "शूर्पणखा की राम, लक्ष्मण और सीता से भेंट युद्ध की शुरुआत का मुख्य कारण बनी। जब उसने राम से विवाह का प्रस्ताव रखा और अस्वीकार हुई, तो उसने ईर्ष्या से सीता पर आक्रमण कर दिया। लक्ष्मण ने उसकी नाक काट दी। क्रोधित होकर वह रावण के पास गई और अपनी अपमानजनक स्थिति को बढ़ा-चढ़ाकर बताया। सीता की सुंदरता का वर्णन कर उसने रावण को भड़काया। इसी कारण रावण ने सीता का हरण किया।",
+          gujarati: "શૂર્પણખાની રામ, લક્ષ્મણ અને સીતા સાથેની મુલાકાત યુદ્ધની શરૂઆતનું કારણ બની. રામ પ્રત્યે પ્રેમ દર્શાવ્યાના જવાબમાં ઇનકાર મળતા તેણે ઈર્ષ્યા કરીને સીતાને નુકસાન પહોંચાડવાનું પ્રયાસ કર્યું. લક્ષ્મણે તેની નાક કાપી નાખી. ગુસ્સામાં તેણીએ રાવણ પાસે જઈને પોતાનું અપમાન વધારવાનું વર્ણન કર્યું અને સીતાની સુંદરતાની વાત કહીને રાવણને ઉશ્કેર્યો. પરિણામે રાવણે સીતાનું અપહરણ કર્યું.",
+          sanskrit: "शूर्पणखा रामं लक्ष्मणं सीतां च दृष्ट्वा रतिरेकं समर्पयति स्म। रामेण तिरस्कृता सा सीतायाः ईर्ष्यया तां आक्रम्य लक्ष्मणेन नासिका छिन्ना। सा क्रुद्धा रावणस्य समीपं गत्वा स्ववृत्तांतं अतिरञ्जयित्वा कथयामास। सीतायाः सौन्दर्यं वर्ण्य रावणं प्रेरयामास। तदनन्तरं एव रावणेन सीताहरणं कृतम्।"
+        }
+      },
+      {
+        question: "What made Ravan’s abduction of Sita a violation of dharma?", //Q.17
+        answers: {
+          english: "Ravan’s abduction of Sita was a serious violation of dharma for multiple reasons. He used deception—disguising himself as a sage and sending Maricha as a golden deer to lure Rama and Lakshman away. He forcibly took a married woman without consent, which was condemned by scriptures. Moreover, he ignored the code of a Kshatriya by not facing Rama in battle before taking Sita. These acts defined him as adharmic and set his downfall in motion.",
+          hindi: "रावण का सीता का हरण धर्म के विरुद्ध था क्योंकि उसने छल का सहारा लिया। वह साधु का रूप धारण कर आया और मारीच को सोने के हिरण के रूप में भेजा ताकि राम और लक्ष्मण दूर चले जाएँ। फिर उसने एक विवाहित स्त्री का बलपूर्वक अपहरण किया, जो शास्त्रों में निंदनीय है। उसने एक क्षत्रिय की मर्यादा का भी उल्लंघन किया क्योंकि बिना युद्ध किए सीता को ले गया। यही अधर्म उसका पतन बना।",
+          gujarati: "રાવણનું સીતાનું અપહરણ ધર્મ વિરુદ્ધ હતું કારણ કે તેણે ઢોળસનો ઉપયોગ કર્યો. તેણે સાધુના રૂપમાં આવીને મારિચને સોના જેવા હરણ તરીકે મોકલ્યો, જેથી રામ અને લક્ષ્મણ દૂર જાય. પછી તેણે એક પરણિત સ્ત્રીને જોરથી અપહૃત કરી, જે શાસ્ત્રો પ્રમાણે પાપ છે. તેણે ક્ષત્રિય ધર્મ પણ તોડ્યો, કારણ કે યુદ્ધ કર્યા વિના સીતા લેવામાં આવી. આ અધર્મ અંતે તેના પતનનું કારણ બન્યું.",
+          sanskrit: "रावणेन सीतायाः हरणं धर्मविरुद्धं आसीत्। सः मारीचं मृगस्वरूपेण प्रेष्य, स्वयं वटुं रूपं धारयित्वा आगतः। रामं लक्ष्मणं च दूरं नेतुं छलं प्रयुक्तम्। अनया विध्या विवाहितां स्त्रीं बलात् हरति स्म। युद्धं विना क्षत्रियोचितं आचरणं न कृत्वा अधर्मं अकरोत्। एषः अधर्मः तस्य विनाशकारणं अभवत्।"
+        }
+      },
+      {
+        question: "What was the significance of Ravan’s ten heads?", //Q.18
+        answers: {
+          english: "Ravan’s ten heads are symbolic of his immense knowledge, power, and ego. They represent his mastery over the four Vedas and six Shastras, giving him profound intellect and capabilities. However, the heads also signify the ten negative emotions—lust, anger, delusion, greed, pride, envy, mind, intellect, will, and ego. Despite his wisdom, Ravan couldn’t conquer his inner demons. The symbolism shows the duality of brilliance and downfall due to uncontrolled desires.",
+          hindi: "रावण के दस सिर उसके ज्ञान, शक्ति और अहंकार के प्रतीक हैं। वे चार वेदों और छह शास्त्रों पर उसकी सिद्धि को दर्शाते हैं। परंतु ये सिर दस विकारों—काम, क्रोध, मोह, लोभ, अहंकार, ईर्ष्या, मन, बुद्धि, इच्छा और दंभ—का भी प्रतीक हैं। रावण विद्वान था, परंतु अपने भीतर के विकारों पर विजय नहीं पा सका। यह प्रतीक उसके उत्थान और पतन दोनों का संकेत देता है।",
+          gujarati: "રાવણના દસ માથાં તેનું જ્ઞાન, શક્તિ અને ઘમંડ દર્શાવે છે. તે ચાર વેદો અને છ શાસ્ત્રોમાં તેની પારંગતતા દર્શાવે છે. આ માથાં દસ દુષ્પ્રવૃત્તિઓ—કામ, ક્રોધ, મોહ, લોભ, અહંકાર, ઈર્ષ્યા, મન, બુદ્ધિ, ઇચ્છા અને દંભ—નુ પ્રતિક પણ છે. ભલે તે જ્ઞાની હતો, તે પોતાની અંદરની કમઝોરીઓ પર વિજય ન મેળવી શક્યો. આ પ્રતિક તેની ઊંચાઈ અને પતન બંને દર્શાવે છે.",
+          sanskrit: "रावणस्य दश शिरसः तस्य ज्ञानस्य, शक्तेः, अहंकारस्य च प्रतीका:। चत्वारः वेदाः, षट्शास्त्राणि च येन अधीतानि, तेन अतिविशिष्टः ज्ञानी आसीत्। परं एते शिरांसि दश दोषान् अपि दर्शयन्ति—कामः, क्रोधः, मोहः, लोभः, मदः, मात्सर्यम्, मनः, बुद्धिः, इच्छाशक्तिः, अहंकारः। तेन आत्मदोषेषु विजयः न लब्धः। एषा प्रतीकता तस्य तेजः च विनाशं च सूचयति।"
+        }
+      },
+      {
+        question: "Why did Ravan refuse to surrender even after losing his allies and sons?", //Q.19
+        answers: {
+          english: "Despite losing powerful allies like Kumbhakarna, Indrajit, and numerous warriors, Ravan’s pride blinded him. His ego prevented him from accepting defeat or returning Sita. Vibhishan’s counsel was ignored, and he believed that his own might was enough to defeat Rama. This arrogance, combined with attachment to revenge and sense of superiority, made him stubborn. His refusal to surrender was not strength, but tragic obstinacy.",
+          hindi: "कुंभकर्ण, इन्द्रजीत और अन्य योद्धाओं की मृत्यु के बाद भी रावण ने समर्पण नहीं किया। उसका घमंड उसे अंधा कर चुका था। विभीषण की सलाह को उसने अनसुना कर दिया और यह मान बैठा कि वह राम को पराजित कर सकता है। उसका यह अहंकार और प्रतिशोध की भावना उसे जिद पर ले आई। उसका समर्पण न करना शक्ति नहीं, बल्कि मूर्खता और हठ का प्रतीक था।",
+          gujarati: "કુંભકર્ણ, ઇન્દ્રજિત અને અન્ય વીર યોધ્ધાઓના મૃત્યુ પછી પણ રાવણે શરણાગતિ ન આપી. તેનો ઘમંડ તેને અંધ બનાવી રહ્યો હતો. વિભીષણની સલાહ તેણે અવગણવામાં આવી અને પોતાને અપરાજેય માનતો રહ્યો. તેનું અહંકાર અને બદલો લેવાની ઈચ્છા તેને હઠ પર લાવી. તેનું ન ઝુકવું શક્તિ નહોતું, પણ દુઃખદ હઠાગ્રહનું ચિહ્ન હતું.",
+          sanskrit: "कुम्भकर्णे, इन्द्रजिदादिषु नष्टेषु अपि रावणः आत्मसमर्पणं न अकरोत्। तस्य गर्वः तम् अन्धं कृतवान्। विभीषणस्य उपदेशः त्यक्तः, सः आत्मबलं पर्याप्तं मन्यते स्म। अहंकारः, प्रतिशोधबुद्धिः च तं हठिनं चक्रतुः। तस्य असमर्पणं न बलस्य चिन्हं, किन्तु मूढहठस्य लक्षणम्।"
+        }
+      },
+      {
+        question: "What moral lesson does Ravan’s downfall teach us in the Ramayana?", //Q.20
+        answers: {
+          english: "Ravan’s downfall is a profound moral lesson in the Ramayana. Despite his immense knowledge, power, and devotion, his ego and adharma led to his destruction. It shows that arrogance and desire, when unchecked, can ruin even the greatest. The story emphasizes the importance of humility, righteous conduct, and listening to wise counsel. Ravan’s fate teaches that brilliance without virtue leads to inevitable ruin.",
+          hindi: "रामायण में रावण का पतन एक गहरा नैतिक संदेश देता है। उसके पास ज्ञान, शक्ति और भक्ति थी, परंतु उसका अहंकार और अधर्म उसका नाश कर गया। यह दिखाता है कि घमंड और वासना जब नियंत्रण से बाहर हो जाएं, तो विनाश निश्चित है। यह कथा विनम्रता, धर्म और विवेकपूर्ण सलाह को सुनने की महत्ता बताती है। बिना सद्गुण के प्रतिभा भी व्यर्थ होती है।",
+          gujarati: "રામાયણમાં રાવણનો પતન એક ઊંડો નૈતિક પાઠ આપે છે. જ્ઞાન, શક્તિ અને ભક્તિ હોવા છતાં તેનું અહંકાર અને અધર્મ તેને ખાઈ ગયો. તે બતાવે છે કે ઘમંડ અને ઇચ્છાઓના અંકુશ વગર પતન અટલ છે. કથા વિનમ્રતા, ધર્મ અને વિવેકભર્યા માર્ગદર્શનનું મહત્વ દર્શાવે છે. ગુણ વગરની પ્રતિભા વ્યર્થ છે.",
+          sanskrit: "रामायणे रावणस्य विनाशः एकः गम्भीरः नैतिकः पाठः अस्ति। ज्ञानं, शक्ति:, भक्ति: अपि तस्य आसीत्, तथापि अहंकारः अधर्मः च तं विनाशयताम्। इदं दर्शयति यत् गर्वः, कामः च यदि निग्रहे न गच्छेतां, तदा पतनं अनिवार्यं भवति। विनयः, धर्मः, बुद्धिमतां उपदेशः च आवश्यकः इति कथा सूचयति। गुणरहितं तेजः अपि व्यर्थं भवति।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

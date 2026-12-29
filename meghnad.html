@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Meghnad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Meghnad</h2>
+      <p>
+        Meghnad, also known as Indrajit, was the mighty son of Ravan and one of the fiercest warriors in the Ramayana. He earned the name Indrajit after defeating Indra and was a master of illusionary warfare and divine weapons. His valor and strategic brilliance made him a key force in Lanka’s defense until he was slain by Lakshman.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Why was Meghnad also known as Indrajit?", //Q.1
+            answers: {
+              english: "Meghnad was known as Indrajit because he defeated Indra, the king of the gods, in a fierce battle. After capturing Indra and bringing him to Lanka, Brahma intervened and requested his release. In return, Brahma granted Meghnad a boon that made him nearly invincible in battle. From then on, he earned the title “Indrajit,” meaning “the conqueror of Indra.”",
+              hindi: "मेघनाद को इंद्रजीत कहा जाता था क्योंकि उसने एक भीषण युद्ध में इंद्र को पराजित किया था। उसने इंद्र को बंदी बनाकर लंका ले आया था, तब ब्रह्मा ने हस्तक्षेप करके इंद्र की रिहाई की याचना की। बदले में ब्रह्मा ने मेघनाद को युद्ध में लगभग अजेय होने का वरदान दिया। तभी से वह “इंद्रजीत” कहलाया, अर्थात् इंद्र को जीतने वाला।",
+              gujarati: "મેઘનાદને ઈન્દ્રજીત તરીકે ઓળખવામાં આવે છે કારણ કે તેણે એક ભારે યુદ્ધમાં ઈન્દ્રને હરાવ્યો હતો. તેણે ઈન્દ્રને બંધક બનાવી લંકા લઈ આવ્યો હતો. પછી બ્રહ્માજીએ દખલ આપીને ઈન્દ્રને મુક્ત કરવાનો અનુરોધ કર્યો. બદલામાં બ્રહ્માજીે મેઘનાદને યુદ્ધમાં અજય બનવાનો વર્દાન આપ્યો. તે દિવસથી તે “ઈન્દ્રજીત” કહેવાયો – અર્થાત્ “ઈન્દ્રનો વિજેતા”.",
+              sanskrit: "मेघनादः इन्द्रजीत् इति प्रसिद्धः आसीत् यतः सः इन्द्रं समरे विजित्य तम् लङ्कां नीतवान्। तदा ब्रह्मणा इन्द्रस्य विमोचनार्थं प्रार्थना कृता। प्रत्युत्तररूपेण ब्रह्मणा तस्मै युद्धे अजेयत्वं वरं दत्तम्। तस्मात् सः “इन्द्रजीत्” इत्याख्यातः – यः इन्द्रं विजित्य महान् कीर्तिम् अर्जितवान्।"
+            }
+          },
+    {
+            question: "What special boon did Meghnad receive from Brahma?", //Q.2
+            answers: {
+              english: "Brahma blessed Meghnad that he could not be killed in battle unless he performed a specific yagna (sacred ritual) before going to war. If the yagna was completed without disturbance, he would become invincible during that battle. This made him a terrifying warrior, as very few could reach him before the ritual was complete.",
+              hindi: "ब्रह्मा ने मेघनाद को वरदान दिया था कि वह तभी मारा जा सकता है जब युद्ध से पहले वह विशेष यज्ञ पूरा न कर सके। यदि वह यज्ञ बिना विघ्न के संपन्न हो जाता, तो वह उस युद्ध में अजेय बन जाता। इस वरदान ने उसे एक अत्यंत भयानक योद्धा बना दिया क्योंकि बहुत कम लोग यज्ञ समाप्त होने से पहले उसे रोक सकते थे।",
+              gujarati: "બ્રહ્માજીએ મેઘનાદને આ વર્દાન આપ્યું હતું કે જો તે યુદ્ધ પહેલા વિશિષ્ટ યજ્ઞ પૂર્ણ કરી લેશે, તો તેને કોઈ મારી શકતું નહીં. જો યજ્ઞ વિઘ્ન વિના પૂરો થઈ જાય, તો તે યુદ્ધમાં અજય બની જાય છે. આ વર્દાને તેને ભયંકર યોદ્ધા બનાવી દીધો હતો કારણ કે બહુ ઓછા લોકો યજ્ઞ પૂરો થાય તે પહેલા તેને રોકી શકતા હતા.",
+              sanskrit: "ब्रह्मणा मेघनादाय वरः दत्तः यः यथास्मिन् युद्धे तस्य वधः केवलं तदा संभवः यदा सः पूर्वं यज्ञं सम्पन्नं न कुर्यात्। यदि सः यज्ञं निर्विघ्नं पूर्णं कुर्यात्, तर्हि सः युद्धे अजेयः स्यात्। अनेन वरदानेन सः भयङ्करः योद्धा अभवत् यतः अल्पैः एव जनैः तं यज्ञपूर्वं निवारयितुं शक्यते।"
+            }
+          },
+          {
+            question: "How did Meghnad demonstrate his magical powers in battle?", //Q.3
+            answers: {
+              english: "Meghnad was a master of illusion and celestial weapons. He once used the “Nagapasha” weapon to entangle Ram and Lakshman in deadly serpent coils, rendering them unconscious. His skill in vanishing from the battlefield and attacking from the skies made him one of the most unpredictable warriors in the Ramayana.",
+              hindi: "मेघनाद मायावी युद्ध कौशल और दिव्य अस्त्रों में निपुण था। उसने एक बार “नागपाश” अस्त्र से राम और लक्ष्मण को नागों की जंजीरों में बाँध दिया और उन्हें अचेत कर दिया। उसकी अदृश्य होकर आक्रमण करने की शक्ति और आकाश से प्रहार करने की क्षमता ने उसे रामायण का एक अत्यंत चौंकाने वाला योद्धा बना दिया।",
+              gujarati: "મેઘનાદ માયાજાળ અને દૈવી અસ્ત્રોનો માસ્ટર હતો. તેણે એકવાર “નાગપાશ” અસ્ત્ર વડે રામ અને લક્ષ્મણને સાપ જેવી જાજમોમાં ફસાવીને અચેત બનાવી દીધા. યુદ્ધભૂમિમાંથી અદૃશ્ય થવાની તેની શક્તિ અને આકાશમાંથી હુમલો કરવાની ક્ષમતા તેને રામાયણનો સૌથી અણધાર્યો યોદ્ધા બનાવે છે.",
+              sanskrit: "मेघनादः मायायाः तथा दिव्यानाम् अस्त्राणां विशेषज्ञः आसीत्। एकदा सः “नागपाश” अस्त्रेण रामं लक्ष्मणं च नागैः बन्धनं कृत्वा अचेतनं चकार। तस्य अदृश्यत्वेन आक्रमणं कर्तुं शक्यं तथा आकाशतः प्रहारः इत्येतद् गुणद्वयं तम् अत्यन्तं विचित्रं योद्धारं चक्रत्।"
+            }
+          },
+          {
+            question: "Why was Lakshman chosen to fight Meghnad?", //Q.4
+            answers: {
+              english: "Lakshman was chosen to battle Meghnad because only a warrior with unwavering purity and dharma could defeat him. Ram, upon learning of Meghnad’s boons, understood that someone without pride, ego, or sin could interrupt Meghnad’s yagna. Lakshman, known for his discipline and righteousness, was the ideal choice.",
+              hindi: "मेघनाद से युद्ध करने के लिए लक्ष्मण को इसलिए चुना गया क्योंकि उसे हराने के लिए एक अत्यंत धर्मपरायण और निष्कलंक योद्धा की आवश्यकता थी। राम ने जब मेघनाद के वरदान के विषय में जाना, तो उन्हें ज्ञात हुआ कि केवल एक विनम्र, पवित्र और धर्मनिष्ठ व्यक्ति ही उसका यज्ञ भंग कर सकता है। लक्ष्मण, अपने संयम और धर्म के लिए प्रसिद्ध, उपयुक्त पात्र थे।",
+              gujarati: "મેઘનાદ સાથે લડવા માટે લક્ષ્મણની પસંદગી થઈ હતી કારણ કે તેને હરાવવાનો રસ્તો એક નિર્ભ્રષ્ટ અને ધાર્મિક યોદ્ધા જ હતો. જયારે રામે મેઘનાદના વર્દાનો વિશે જાણ્યું, ત્યારે તેમને સમજાયું કે માત્ર નિર્મળ અને વિનમ્ર યોદ્ધા જ તેનો યજ્ઞ ભંગ કરી શકે. લક્ષ્મણ તેમની નીતિ અને શિસ્ત માટે ઓળખાતા હતા, તેથી તે યોગ્ય પસંદગી હતા.",
+              sanskrit: "मेघनादस्य वधाय लक्ष्मणः एव नियुक्तः यतः केवलं धर्मनिष्ठः, निर्मलः च योद्धा तं जेतुं शक्नोति। रामेण यदा मेघनादस्य वरदाने ज्ञातं, तदा सः अवगच्छत् यः अहंकाररहितः पापरहितः च भवति, स एव तस्य यज्ञं बाधयितुं अर्हति। लक्ष्मणः तु संयमे धर्मे च विख्यातः, अतः सः युक्तः आसीत्।"
+            }
+          },
+          {
+            question: "How did Meghnad die in the battle with Lakshman?", //Q.5
+            answers: {
+              english: "Meghnad was killed by Lakshman after a fierce battle in which the latter disrupted Meghnad’s yagna. With the help of Vibhishan, Lakshman entered the ritual chamber and engaged Meghnad in a deadly duel. Finally, using the powerful Indrastra, Lakshman struck down Meghnad, fulfilling the prophecy and breaking Ravan’s hopes.",
+              hindi: "लक्ष्मण ने मेघनाद के यज्ञ को विघ्नित करने के बाद एक घोर युद्ध में उसे मार डाला। विभीषण की सहायता से लक्ष्मण यज्ञ स्थल में प्रवेश कर सके और वहाँ मेघनाद से भयंकर युद्ध हुआ। अंततः लक्ष्मण ने इंद्रास्त्र का प्रयोग करके मेघनाद का वध किया, जिससे भविष्यवाणी पूर्ण हुई और रावण की आशाएं टूट गईं।",
+              gujarati: "લક્ષ્મણે મેઘનાદના યજ્ઞમાં વિઘ્ન પાડી, ત્યારબાદ એક પ્રચંડ યુદ્ધમાં તેને માર્યો. વિભીષણની મદદથી લક્ષ્મણ યજ્ઞસ્થળે પહોંચ્યા અને ત્યાં મેઘનાદ સાથે ભયંકર યુદ્ધ થયું. અંતે, લક્ષ્મણે ઇન્દ્રાસ્ત્ર વડે મેઘનાદને ઘાયલ કર્યો અને મૃત્યુ આપ્યું, જેના પરિણામે રાવણની આશાઓ તૂટી ગઈ.",
+              sanskrit: "लक्ष्मणेन मेघनादस्य यज्ञं विध्वंस्य तीव्रं संग्रामं कृत्वा तं हतः। विभीषणस्य साहाय्येन सः यज्ञस्थलं प्राप्तवान् तथा मेघनादं समरे अभिव्याघातयत्। अन्ततः इन्द्रास्त्रस्य प्रयोगेन लक्ष्मणः तं निहत्य भविष्यवाणीं पूर्णां चकार, रावणस्य च अभिलाषा विनष्टा।"
+            }
+          },
+          {
+            question: "What role did Vibhishan play in the death of Meghnad?", //Q.6
+            answers: {
+              english: "Vibhishan, Meghnad’s uncle and a devotee of Rama, played a crucial role in his death. He revealed the secret of Meghnad’s yagna to Lakshman and guided him to the sacrificial site. Without this knowledge, disrupting the ritual would have been impossible. Though it was painful for Vibhishan to aid in his nephew's death, he chose dharma over family.",
+              hindi: "विभीषण, जो मेघनाद के चाचा और राम के भक्त थे, उसकी मृत्यु में महत्वपूर्ण भूमिका निभाते हैं। उन्होंने लक्ष्मण को मेघनाद के यज्ञ का रहस्य बताया और यज्ञस्थल तक पहुँचने में सहायता की। यदि यह जानकारी न होती, तो यज्ञ को भंग करना असंभव था। यह उनके लिए कष्टदायक था, परंतु उन्होंने धर्म को परिवार से ऊपर रखा।",
+              gujarati: "વિભીષણ, મેઘનાદના કાકા અને શ્રીરામના ભક્ત, તેના વઘમાં મહત્વની ભૂમિકા ભજવે છે. તેણે લક્ષ્મણને મેઘનાદના યજ્ઞનું રહસ્ય જણાવ્યું અને તેને યજ્ઞસ્થળ સુધી પહોંચવામાં મદદ કરી. જો આ જાણકારી ન હોત, તો યજ્ઞમાં વિઘ્ન પાડી શકાત ન હોત. ભલે તેના માટે દુખદાયક હતું, તોયે તેણે ધર્મને પરિવાર કરતા ઉપર રાખ્યો.",
+              sanskrit: "विभीषणः, मेघनादस्य पितृव्यः रामस्य भक्तः च, तस्य वधे महत्त्वपूर्णं कृत्यम् अकरोत्। सः लक्ष्मणं यज्ञस्य रहस्यं कथितवान्, यज्ञस्थलं च प्रदर्शितवान्। एषा जानकारी विना यज्ञविघ्नः असम्भवः आसीत्। यद्यपि एषः कार्यं तस्य कृते दुःखदं आसीत्, तथापि सः धर्मं कुटुम्बात् अधिकं मन्यते स्म।"
+            }
+          },
+          {
+            question: "What was the significance of Meghnad’s use of the Brahmastra?", //Q.7
+            answers: {
+              english: "Meghnad once attempted to use the mighty Brahmastra during battle. This divine weapon was feared for its unparalleled power. However, due to the righteous nature of Rama's army and divine protection over them, the effects were neutralized. This showed that even the strongest weapons fail against dharma and divine will.",
+              hindi: "मेघनाद ने एक बार युद्ध में ब्रह्मास्त्र का प्रयोग करने का प्रयास किया। यह अस्त्र अत्यंत शक्तिशाली था और इससे सभी डरते थे। लेकिन राम की सेना की धार्मिकता और उस पर ईश्वर की कृपा के कारण इसका प्रभाव निष्फल हो गया। इससे यह सिद्ध हुआ कि सबसे शक्तिशाली अस्त्र भी धर्म और ईश्वरीय इच्छा के सामने टिक नहीं सकते।",
+              gujarati: "મેઘનાદે યુદ્ધ દરમિયાન એકવાર શક્તિશાળી બ્રહ્માસ્ત્રનો ઉપયોગ કરવાનો પ્રયાસ કર્યો. આ દૈવી અસ્ત્ર ખૂબ જ ભયાનક અને શક્તિશાળી માનવામાં આવતું. પરંતુ રામની સેનાની ધાર્મિકતા અને તેના પર ભગવાનની કૃપાથી તે અસરો અસરકારક ન રહી. આથી સાબિત થયું કે ધર્મ અને ઈશ્વરઈચ્છા સામે સૌથી શક્તિશાળી અસ્ત્ર પણ નિષ્ફળ જાય છે.",
+              sanskrit: "मेघनादः एकदा समरे ब्रह्मास्त्रस्य प्रयोगं कर्तुं प्रयत्नं कृतवान्। एषः अस्त्रः अतीव शक्तिमान् आसीत्, सर्वैः भयभीतः। परन्तु रामसेनायाः धर्मनिष्ठा तथा तेषां ईश्वरकृपा इत्यनयोर् कारणेन अस्य प्रभावः निष्फलः जातः। अनेन प्रदर्शितं यत् बलिष्ठतमः अस्त्रः अपि धर्मस्य ईश्वरस्य च इच्छायाः पुरतः न स्थातुं शक्नोति।"
+            }
+          },
+          {
+            question: "Why was Meghnad considered the greatest warrior of Lanka?", //Q.8
+            answers: {
+              english: "Meghnad was considered the greatest warrior of Lanka due to his mastery of divine weapons, strategic brilliance, and his victory over even celestial beings. He defeated Indra, used illusion in warfare, and terrified Rama’s army. Even Hanuman, known for his strength, acknowledged Meghnad's valor and skills in battle.",
+              hindi: "मेघनाद को लंका का सबसे महान योद्धा माना जाता था क्योंकि वह दिव्य अस्त्रों का ज्ञाता, रणनीति में निपुण और देवताओं तक को पराजित करने वाला था। उसने इंद्र को हराया, युद्ध में माया का उपयोग किया और राम की सेना को भयभीत कर दिया। यहाँ तक कि बलशाली हनुमान ने भी उसकी वीरता को स्वीकार किया।",
+              gujarati: "મેઘનાદ લંકાનો સૌથી મહાન યોદ્ધા માનવામાં આવતો હતો કારણ કે તેને દૈવી અસ્ત્રોનો પારંગત વિદ્વાન ગણાતો, યુદ્ધની રણનીતિમાં કુશળ અને દેવતાઓને પણ હરાવનારો તરીકે ઓળખાતા. તેણે ઈન્દ્રને હરાવ્યો, યુદ્ધમાં માયાનું ઉપયોગ કર્યું અને રામની સેનામાં ભય પેદા કર્યો. હનુમાન જેવા શક્તિશાળી યોદ્ધાએ પણ તેની વીરતાને માન્યતા આપી હતી.",
+              sanskrit: "मेघनादः लङ्कायाः श्रेष्ठतमः योद्धा इति गणितः, यतः सः दिव्यास्त्रविज्ञः, रणनीतिप्रवीणः च, देवतानां अपि विजेता आसीत्। सः इन्द्रं पराजितवान्, समरे मायां प्रयोगितवान्, रामसेनां च भयभीतां कृतवान्। हनुमान् अपि तस्य पराक्रमं युद्धकौशलं च स्वीकृतवान्।"
+            }
+          },
+          {
+            question: "How did Meghnad’s death affect Ravan emotionally and strategically?", //Q.9
+            answers: {
+              english: "The death of Meghnad devastated Ravan emotionally, as Meghnad was not only his son but also his strongest support in the war. Ravan had immense pride in Meghnad’s strength. His death shattered Ravan’s morale and hope. Strategically, it marked the beginning of Ravan's downfall, as the backbone of his army had been destroyed.",
+              hindi: "मेघनाद की मृत्यु ने रावण को भावनात्मक रूप से तोड़ दिया। वह उसका पुत्र ही नहीं, युद्ध में उसका सबसे बड़ा सहारा भी था। रावण को उसकी शक्ति पर अत्यधिक गर्व था। उसकी मृत्यु से रावण की मनोबल और आशा टूट गई। रणनीतिक दृष्टि से भी यह एक बड़ी क्षति थी, जिससे रावण की पराजय का मार्ग प्रशस्त हुआ।",
+              gujarati: "મેઘનાદના મૃત્યુએ રાવણને ભાવનાત્મક રીતે ધ્વસ્ત કરી દીધો. મેઘનાદ તેના પુત્ર હતો જ, પરંતુ યુદ્ધમાં તેનું સૌથી મોટું આધાર પણ હતો. રાવણને તેના પર અત્યંત ગર્વ હતો. તેના મૃત્યુએ રાવણના મનોબળ અને આશાઓ તૂટી પડી. રણનીતિની દ્રષ્ટિએ પણ એ એક મોટી હાર હતી, જેનાથી રાવણનો પતન શરૂ થયો.",
+              sanskrit: "मेघनादस्य निधनं रावणं भावनात्मकतः विदारितवान्। सः तस्य पुत्रः एव न, अपि तु युद्धे प्रमुखः आधारः अपि आसीत्। रावणः तस्य बले महत्तमं गर्वं कुर्वन् आसीत्। तस्य वधेन रावणस्य मनोबलं आशा च भग्नं जातम्। सामरिकदृष्ट्या अपि एषः विनाशः तस्य पराजयाय मार्गं उद्घाटितवान्।"
+            }
+          },
+          {
+            question: "What lessons does Meghnad’s character teach in the Ramayana?", //Q.10
+            answers: {
+              english: "Meghnad’s character teaches that even the most powerful and skilled individuals can fall if they support adharma. Despite his strength and devotion to his father, Meghnad chose the wrong side. His downfall highlights the importance of aligning with righteousness, showing that dharma ultimately prevails over might and illusion.",
+              hindi: "मेघनाद का चरित्र यह सिखाता है कि चाहे कोई कितना भी शक्तिशाली या योग्य क्यों न हो, यदि वह अधर्म का साथ देता है तो उसका पतन निश्चित है। अपनी शक्ति और पिता के प्रति भक्ति के बावजूद, उसने गलत पक्ष का साथ चुना। उसका अंत यह दिखाता है कि अंततः धर्म की ही विजय होती है।",
+              gujarati: "મેઘનાદનો પાત્ર આપણને શીખ આપે છે કે ભલે વ્યક્તિ કેટલો પણ શક્તિશાળી કે કુશળ કેમ ન હોય, જો તે અધર્મના પક્ષે ઊભો રહે તો તેનો પતન નિશ્ચિત છે. પોતાના બળ અને પિતાપ્રતિની ભક્તિ છતાં તેણે ખોટી બાજુ પસંદ કરી. તેનો અંત દર્શાવે છે કે અંતે ધર્મની જ જીત થાય છે.",
+              sanskrit: "मेघनादस्य चरित्रं दर्शयति यत् यः कश्चन शक्तिमान् कुशलः वा सन् यदि अधर्मस्य पक्षं गृह्णाति तर्हि तस्य पतनं निवारणीयं नास्ति। स्वबलस्य पितृभक्तेः च सत्त्वे अपि सः पापपक्षं स्वीकृतवान्। तस्य अन्तः दर्शयति यत् धर्म एव अन्ते विजयी भवति।"
+            }
+          },
+          {
+            question: "What divine powers did Meghnad acquire from Shukracharya?", //Q.11
+            answers: {
+              english: "Meghnad was trained in powerful mystic arts and divine weaponry under the guidance of Shukracharya, the guru of the Asuras. Through intense penance and learning, he mastered astras like Brahmastra, Nagastra, and others. These weapons made him nearly invincible. His training also included war strategy and illusion, which he used effectively in battle.",
+              hindi: "मेघनाद ने शुक्राचार्य के संरक्षण में दिव्य अस्त्र-शस्त्र और मायावी कलाओं में गहन प्रशिक्षण प्राप्त किया। कठोर तप और अध्ययन के द्वारा उसने ब्रह्मास्त्र, नागास्त्र आदि का पूर्ण ज्ञान पाया। इन शक्तियों ने उसे लगभग अजेय बना दिया। उसकी शिक्षा में युद्ध नीति और माया का उपयोग भी सम्मिलित था, जिसे वह युद्ध में कुशलता से प्रयोग करता था।",
+              gujarati: "મેઘનાદે શુક્રાચાર્યના માર્ગદર્શન હેઠળ દૈવી અસ્ત્રો અને માયા કળાઓમાં ઉચ્ચતમ તાલીમ લીધી હતી. તેણે કઠિન તપસ્યા અને અભ્યાસ દ્વારા બ્રહ્માસ્ત્ર, નાગાસ્ત્ર વગેરેમાં પારંગતતા પ્રાપ્ત કરી. આ શક્તિઓએ તેને લગભગ અજેય બનાવ્યો હતો. યુદ્ધની નીતિ અને માયાનો ઉપયોગ તેની તાલીમનો ભાગ હતો, જેને તેણે યુદ્ધમાં ખુબ સફળતાપૂર્વક વાપર્યો.",
+              sanskrit: "मेघनादः शुक्राचार्यस्य अधीनत्वे दिव्यास्त्रशस्त्रेषु मायाशास्त्रे च दीर्घं शिक्षां प्राप्तवान्। कठोरतपसा अध्ययनं च कृत्वा सः ब्रह्मास्त्रं नागास्त्रं च सम्पूर्णतः अवगतवान्। एतेन सः अजेयः इव जातः। तस्य शिक्षायां युद्धनीतिः मायाविद्या च अपि समाविष्टाः आसन्।"
+            }
+          },
+          {
+            question: "What was the significance of Meghnad’s name “Indrajit”?", //Q.12
+            answers: {
+              english: "The name “Indrajit” means “Conqueror of Indra.” Meghnad earned this title after he defeated and captured Lord Indra during battle. This act brought him immense fame and elevated his status among the Rakshasas. It also symbolized his power over celestial beings and earned him favor from his father, Ravan, who declared a grand celebration.",
+              hindi: "इंद्रजीत नाम का अर्थ है इंद्र को जीतने वाला। मेघनाद ने युद्ध में इंद्र को पराजित कर बंदी बनाया था, जिससे उसे यह उपाधि प्राप्त हुई। इस विजय से उसकी ख्याति बढ़ी और राक्षसों में उसका मान बढ़ गया। यह उसकी दिव्य शक्तियों का प्रमाण था और रावण ने इस अवसर पर भव्य उत्सव आयोजित किया।",
+              gujarati: "ઇન્દ્રજીત નામનો અર્થ છે ઇન્દ્ર પર વિજય પ્રાપ્ત કરનાર. મેઘનાદે યુદ્ધમાં દેવોના રાજા ઈન્દ્રને હરાવી કેદ કર્યો હતો, જેના કારણે તેને આ ઉપાધિ મળેલી. તેની આ જીતે તેને ખૂબ ખ્યાતિ અપાવી અને રાક્ષસોમાં તેની પ્રતિષ્ઠા વધારી. રાવણે પણ આ સફળતાને ઉજવણીપૂર્વક મનાવી હતી.",
+              sanskrit: "इन्द्रजित् इत्यस्य अर्थः इन्द्रं विजितवान् इति। मेघनादः समरे इन्द्रं पराजित्य तं बन्धनं नीतवान्, अनेन सः एषां नामप्राप्तिः अभवत्। एषा जयः तस्य कीर्तिं वर्धयत्, राक्षसानां मध्ये तस्य प्रतिष्ठां च। रावणः अपि एतस्मिन् अवसरि महोत्सवम् आयोजयत्।"
+            }
+          },
+          {
+            question: "Why did Meghnad perform a Yagna before going to battle?", //Q.13
+            answers: {
+              english: "Before his final battle, Meghnad began a powerful yagna to invoke divine protection and secure invincibility. The completion of this yagna would have granted him immense power. However, the ritual required complete concentration and disturbance would render it futile. Knowing this, Vibhishan informed Rama and Lakshman, leading to its disruption and his eventual defeat.",
+              hindi: "अपने अंतिम युद्ध से पहले मेघनाद ने एक विशेष यज्ञ प्रारंभ किया, जिससे उसे दिव्य रक्षा और अजेयता प्राप्त हो सकती थी। यह यज्ञ यदि पूर्ण हो जाता, तो वह अत्यंत शक्तिशाली हो जाता। परंतु यज्ञ की पूर्ति के लिए ध्यान आवश्यक था और उसका विघ्न उसे व्यर्थ बना देता। यह जानकर विभीषण ने राम और लक्ष्मण को सूचित किया।",
+              gujarati: "શેષ યુદ્ધ પહેલા મેઘનાદે એક શક્તિશાળી યજ્ઞ શરૂ કર્યો હતો જેનાથી તેને દૈવી રક્ષા અને અજેયતા મળી શકે. જો યજ્ઞ પૂરો થઈ જાય, તો તે અત્યંત શક્તિશાળી બની જાય. પરંતુ યજ્ઞમાં ખલેલ ઊભી થાય તો તે નિષ્ફળ થઇ જાય. આ જાણીને વિભીષણે રામ અને લક્ષ્મણને માહિતી આપી હતી.",
+              sanskrit: "स्वयम् युद्धात् पूर्वं मेघनादः एकं महायज्ञं आरब्धवान्, येन सः दिव्यरक्षणं अजेयत्वं च प्राप्नोत्। यदि एष यज्ञः सम्पूर्णः अभवत्, तर्हि सः अत्यन्तशक्तिमान् अभविष्यत्। परन्तु यज्ञे विक्षेपः स्यात् चेत् सः निष्फलः भवति। एतत् ज्ञात्वा विभीषणः रामं लक्ष्मणं च सूचितवान्।"
+            }
+          },
+          {
+            question: "What illusions did Meghnad use during his battles?", //Q.14
+            answers: {
+              english: "Meghnad was a master of maya (illusion) warfare. In battle, he used invisibility, illusions of multiple forms, and confusion tactics to disorient Rama’s army. These illusions made him seem invincible. He even created fake images of Lakshman’s death. However, divine guidance and clarity of purpose allowed the Vanar Sena to resist and eventually defeat him.",
+              hindi: "मेघनाद मायायुद्ध में पारंगत था। युद्ध में वह अदृश्य होना, अनेक रूपों की माया रचना और भ्रम फैलाना जैसे उपायों से राम की सेना को भ्रमित करता था। इन मायाओं से वह अजेय प्रतीत होता था। उसने लक्ष्मण की मृत्यु का भ्रम भी उत्पन्न किया। परंतु राम की सेना की दिव्य प्रेरणा और स्पष्ट उद्देश्य ने अंततः विजय दिलाई।",
+              gujarati: "મેઘનાદ માયા યુદ્ધમાં નિપુણ હતો. તેણે યુદ્ધ દરમિયાન અદૃશ્ય થવું, અનેક સ્વરૂપો દર્શાવવી અને ભ્રમ પેદા કરવો જેવા ઉપાયોથી રામની સેના ગુંજવાઈ ગઈ હતી. તેના 이러한 યત્નો તેને અજેય દેખાડતા. તેણે લક્ષ્મણના મૃત્યુનો ભ્રમ પણ ઊભો કર્યો હતો. છતાં વાનર સેના દૈવી માર્ગદર્શન અને સ્પષ્ટ લક્ષ્યથી તેને હરાવી શકી.",
+              sanskrit: "मेघनादः मायायुद्धे निपुणः आसीत्। सः समरे अदृश्यतां, अनेकस्वरूपाणि, भ्रमोत्पादनं च कुर्वन् रामसेनां मोहितवान्। तेन सः अजेयः इव दृश्यते स्म। लक्ष्मणस्य मरणस्य अपि भ्रान्तिं निर्मितवान्। परन्तु दिव्यमार्गदर्शनं लक्ष्यनिश्चयश्च ताम् विजयं दत्तवान्।"
+            }
+          },
+          {
+            question: "How did Lakshman finally kill Meghnad?", //Q.15
+            answers: {
+              english: "Lakshman killed Meghnad by attacking him during his yagna, following Vibhishan’s guidance. After disrupting the ritual, Lakshman fought Meghnad in a fierce duel. Using the powerful Indrastra, gifted by Lord Indra, he pierced Meghnad’s heart. This marked a major turning point in the war, as Lanka lost its greatest warrior.",
+              hindi: "विभीषण के निर्देश पर लक्ष्मण ने मेघनाद के यज्ञ को भंग कर उसे युद्ध के लिए बाध्य किया। इसके पश्चात एक भीषण द्वंद्व युद्ध हुआ। अंत में लक्ष्मण ने इंद्र द्वारा प्रदत्त इंद्रास्त्र का प्रयोग किया और मेघनाद के हृदय को भेद दिया। इस घटना ने युद्ध की दिशा को बदल दिया, क्योंकि लंका ने अपना महानतम योद्धा खो दिया।",
+              gujarati: "વિભીષણના માર્ગદર્શન અનુસાર લક્ષ્મણે મેઘનાદના યજ્ઞમાં ખલેલ પેદા કરી અને તેને યુદ્ધ માટે મજબૂર કર્યો. પછી ઘમાસાણ યુદ્ધ થયું. અંતે લક્ષ્મણે ઇન્દ્ર દ્વારા આપેલ ઇન્દ્રાસ્ત્રનો ઉપયોગ કર્યો અને મેઘનાદના હ્રદયને છેદન કર્યું. આ ઘટનાથી યુદ્ધની દિશા બદલાઈ ગઈ કારણ કે લંકાએ તેનો શ્રેષ્ઠ યોદ્ધા ગુમાવ્યો.",
+              sanskrit: "विभीषणस्य उपदेशेन लक्ष्मणः मेघनादस्य यज्ञं विघ्नितवान्, तं च युद्धाय बाधितवान्। ततः उभयोः मध्ये तीव्रं संग्रामः अभवत्। लक्ष्मणः इन्द्रेण दत्तं इन्द्रास्त्रं प्रयुज्य मेघनादस्य हृदयं विदारितवान्। अनेन घटनया युद्धस्य प्रवृत्तिः परिवर्तिता, लङ्का अपि स्वं श्रेष्ठं योद्धारं हृतवती।"
+            }
+          },
+          {
+            question: "What was Meghnad’s role in the war strategy of Lanka?", //Q.16
+            answers: {
+              english: "Meghnad was Ravan’s chief strategist and commander in the war against Rama. His deep understanding of divine weapons, illusion warfare, and guerrilla tactics made him crucial in planning surprise attacks. He led the most dangerous missions, including attacks on Lakshman and Hanuman. His presence boosted the morale of Lanka’s army and instilled fear in Rama’s forces.",
+              hindi: "मेघनाद लंका के युद्ध में रावण का मुख्य रणनीतिकार और सेनापति था। उसे दिव्य अस्त्रों, मायायुद्ध और गुप्त रणनीति का गहन ज्ञान था, जिससे वह अचानक हमलों की योजना बनाने में कुशल था। उसने लक्ष्मण और हनुमान पर भीषण आक्रमण किए। उसकी उपस्थिति लंका की सेना का मनोबल बढ़ाती थी और राम की सेना में भय उत्पन्न करती थी।",
+              gujarati: "મેઘનાદ લંકાના યુદ્ધમાં રાવણનો મુખ્ય યુદ્ધનિતિકાર અને સેનાપતિ હતો. તેને દૈવી અસ્ત્રો, માયા યુદ્ધ અને ગુપ્ત હુમલાઓનું ઊંડું જ્ઞાન હતું. તેણે લક્ષ્મણ અને હનુમાન જેવા યોદ્ધાઓ પર ઘાતકી હુમલાઓનું નેતૃત્વ કર્યું. તેની હાજરી લંકાની સેના માટે ઉત્સાહ અને રામની સેના માટે ભયનો કારણ હતી.",
+              sanskrit: "मेघनादः लङ्कायाः युद्धे रावणस्य मुख्यनीतिज्ञः सेनापतिश्च आसीत्। सः दिव्यास्त्रेषु, मायायुद्धे, गूढयुद्धकौशले च निपुणः आसीत्। लक्ष्मणं हनूमन्तं च प्रति सः घातकान् आक्रमणान् अकुरुत। तस्य उपस्थितिः लङ्कायाः सैन्यानां उत्साहं वर्धयत्, रामसेनायां च भयम् उत्पादयत्।"
+            }
+          },
+          {
+            question: "How did Meghnad injure Lakshman with the Shakti weapon?", //Q.17
+            answers: {
+              english: "During a fierce battle, Meghnad used the divine Shakti weapon, bestowed by Shakti Devi, to strike Lakshman. The weapon was so powerful that it rendered Lakshman unconscious and near death. Despite his invincibility, Lakshman lay wounded until Hanuman brought the Sanjeevani herb. This incident showcased Meghnad’s might and the critical turning points of the war.",
+              hindi: "भीषण युद्ध के दौरान मेघनाद ने शक्ति देवी द्वारा प्रदत्त दिव्य शक्ति अस्त्र से लक्ष्मण पर प्रहार किया। यह अस्त्र इतना शक्तिशाली था कि लक्ष्मण अचेत होकर मृत्यु के निकट पहुंच गए। उनकी अजेयता के बावजूद वे घायल पड़े रहे, जब तक हनुमान संजीवनी बूटी नहीं लाए। यह घटना मेघनाद की शक्ति और युद्ध की निर्णायकता को दर्शाती है।",
+              gujarati: "ઘોર યુદ્ધ દરમ્યાન મેઘનાદે શક્તિ દેવી દ્વારા અપાયેલ શક્તિ અસ્ત્રથી લક્ષ્મણ પર પ્રહાર કર્યો. તે અસ્ત્ર એટલું શક્તિશાળી હતું કે લક્ષ્મણ બેભાન થઈ ગયા અને મૃત્યુની કગાર પર પહોંચી ગયા. તેમની અજેયતા છતાં તેઓ ગંભીર રીતે ઘાયલ હતા, જ્યાં સુધી હનુમાન સંજીવની લાવ્યા નહોતા. આ ઘટનાએ મેઘનાદની શક્તિ અને યુદ્ધના વળાંકો દર્શાવ્યા.",
+              sanskrit: "भीषणे युद्धे मेघनादः शक्ति-देव्याः प्रदत्तेन दिव्येन शक्त्यस्त्रेण लक्ष्मणं प्रहृतवान्। तत् अस्त्रं अत्यन्तशक्तिमान् आसीत् येन लक्ष्मणः अचेतनः अभवत् मरणसमीपे च आगतः। यद्यपि सः अजेयः आसीत्, तथापि हनूमता संजीवनी लता नयन् पर्यन्तं सः मूर्चितः आसीत्। एषा घटना मेघनादस्य वीर्यं युद्धस्य च निर्णायकत्वं दर्शयति।"
+            }
+          },
+          {
+            question: "How did Vibhishan assist in Meghnad’s defeat?", //Q.18
+            answers: {
+              english: "Vibhishan, Meghnad’s uncle, played a key role in his defeat by revealing secrets about his invincibility. He informed Rama’s army that Meghnad would be vulnerable only during his yagna. Vibhishan also shared strategic insights into Meghnad’s powers and tactics, allowing Lakshman to target him effectively. His betrayal of Lanka helped turn the tide of war.",
+              hindi: "विभीषण ने मेघनाद की पराजय में महत्वपूर्ण भूमिका निभाई। उसने राम की सेना को बताया कि यज्ञ के समय ही मेघनाद पराजेय हो सकता है। उसने मेघनाद की शक्तियों और रणनीतियों के बारे में भी जानकारी दी, जिससे लक्ष्मण उसे प्रभावी रूप से लक्षित कर सके। विभीषण का यह लंका के विरुद्ध कदम युद्ध की दिशा बदलने वाला सिद्ध हुआ।",
+              gujarati: "વિભીષણે મેઘનાદના પરાજયમાં મહત્વની ભૂમિકા ભજવી. તેણે રામની સેના ને જણાવ્યું કે યજ્ઞ દરમિયાન જ મેઘનાદને હરાવી શકાય. તેણે મેઘનાદની શક્તિઓ અને યુદ્ધની રીતિઓ વિશે પણ વિગતો આપી. આથી લક્ષ્મણ તે પર અસરકારક રીતે પ્રહાર કરી શક્યા. લંકાની વિરુદ્ધ વિભીષણનો આ પગલું યુદ્ધની દિશા બદલી દેવાનું સાબિત થયું.",
+              sanskrit: "विभीषणः मेघनादस्य पराभवे महत्वपूर्णं योगदानं अकरोत्। सः रामसेनायै अवदत् यः यज्ञकाले एव मेघनादः विजेयः भवति। सः तस्य शक्तीनां युध्दनीतिनां च रहस्यानि अपि न्यवेदयत्, येन लक्ष्मणः सम्यक् लक्ष्यं साधितवान्। विभीषणस्य एषः लङ्काविरोधः युद्धस्य प्रवृत्तिं परिवर्तितवान्।"
+            }
+          },
+          {
+            question: "Why was Meghnad considered one of the most dangerous warriors in the Ramayana?", //Q.19
+            answers: {
+              english: "Meghnad was feared across both human and divine realms due to his unmatched skill in celestial weapons, strategic brilliance, and illusionary warfare. He defeated Indra, paralyzed Lakshman, and challenged divine forces. His ability to merge mysticism with military power made him unpredictable and terrifying. Only a warrior like Lakshman, aided by divine will, could defeat him.",
+              hindi: "मेघनाद को रामायण के सबसे खतरनाक योद्धाओं में गिना जाता है क्योंकि वह दिव्य अस्त्रों, रणनीति और माया युद्ध में निपुण था। उसने इंद्र को हराया, लक्ष्मण को मूर्छित किया और देवों को भी चुनौती दी। उसकी शक्ति रहस्यमय और घातक थी। केवल लक्ष्मण जैसे दिव्य प्रेरित योद्धा ही उसे पराजित कर सके।",
+              gujarati: "મેઘનાદને રામાયણમાં સૌથી ખતરનાક યુદ્ધવીરોમાં સ્થાન મળ્યું છે કારણ કે તે દૈવી અસ્ત્રો, યુદ્ધનિતિ અને માયા યુદ્ધમાં પારંગત હતો. તેણે ઇન્દ્રને હરાવ્યો, લક્ષ્મણને અચેતન કર્યો અને દૈવી શક્તિઓને પડકાર આપ્યો. તેની શક્તિ ભયાનક અને રહસ્યમય હતી. માત્ર લક્ષ્મણ જેવા દૈવી સહાયતા ધરાવતા યોદ્ધા તેને હરાવી શક્યા.",
+              sanskrit: "मेघनादः रामायणस्य अत्यन्तभीषणयोद्धृभ्यः गण्यते, यतः सः दिव्यास्त्रेषु, युद्धनीतौ, मायायुद्धे च प्रवीणः आसीत्। सः इन्द्रं पराजितवान्, लक्ष्मणं मूर्चितं कृतवान्, देवांश्च अपि अभ्यभवत्। तस्य शक्तिः रहस्यमयी च घोरः आसीत्। केवलं लक्ष्मणवत् दिव्यप्रेरितयोद्धा एव तं जितवान्।"
+            }
+          },
+          {
+            question: "What did Meghnad’s death symbolize in the Ramayana?", //Q.20
+            answers: {
+              english: "Meghnad’s death symbolized the fall of arrogance and misplaced pride in power. Though mighty and skilled, he fought for a cause rooted in adharma. His death marked the beginning of Lanka’s downfall and showed that even the most powerful warriors cannot stand against righteousness. It highlighted the Ramayana’s core message: dharma ultimately triumphs over adharma.",
+              hindi: "मेघनाद की मृत्यु अहंकार और अधर्म के पक्ष में खड़ी शक्ति के पतन का प्रतीक थी। यद्यपि वह अत्यंत शक्तिशाली और निपुण था, उसने अधर्म का साथ दिया। उसकी मृत्यु लंका के पतन की शुरुआत थी और यह दर्शाती है कि धर्म के विरुद्ध कोई भी शक्ति टिक नहीं सकती। यह रामायण का मूल संदेश भी दर्शाती है—धर्म की सदा विजय होती है।",
+              gujarati: "મેઘનાદનો મૃત્યુ અહંકાર અને અધર્મના પક્ષા માટે ઉભેલી શક્તિના પતનનું પ્રતિક છે. ભલે તે શક્તિશાળી અને કુશળ હતો, તેણે અધર્મનો સાથ આપ્યો. તેનું મૃત્યુ લંકાના પતનની શરૂઆત હતી અને એ દર્શાવે છે કે ધર્મ વિરુદ્ધ કોઈ પણ શક્તિ ટકી શકતી નથી. આ રામાયણનો મુખ્ય સંદેશ છે—ધર્મ હંમેશા જીતે છે.",
+              sanskrit: "मेघनादस्य निधनं गर्वस्य अधर्मपक्षीयशक्तेः च पतनं प्रतीकं आसीत्। यद्यपि सः प्रवीणः महाशक्तिमान् च आसीत्, सः अधर्मस्य पक्षं अन्वगच्छत्। तस्य मरणं लङ्कायाः विनाशस्य आरम्भः अभवत्। एषः दर्शयति यः धर्मस्य विरुद्धं काचिदपि शक्तिः स्थितुं न शक्नोति। एषः एव रामायणस्य मुख्यसन्देशः—धर्मस्य विजयः निश्चितः।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

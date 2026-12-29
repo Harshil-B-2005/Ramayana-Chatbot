@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Angad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Angad</h2>
+      <p>
+        Angad is the valiant son of Vali and a prominent Vanara warrior in the Valmiki Ramayana. Known for his bravery, wisdom, and loyalty, he plays a crucial role in Rama’s mission, especially during the Lanka peace mission and war. Despite personal loss, he upholds dharma with dignity and courage.    </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "What is the lineage of Angad and how did it influence his role in the Ramayana?", //Q.1
+        answers: {
+          english: "Angad was the son of Vali, the powerful Vanara king of Kishkindha, and his mother was Tara, known for her wisdom. Being the prince of a strong Vanara kingdom gave Angad natural leadership qualities and respect among the Vanaras. After Vali's death, though Sugriva became king, Angad remained a prominent figure because of his royal lineage. His noble birth and valor made him an important ally of Lord Rama in the war against Ravana.",
+          hindi: "अंगद वानरराज बालि और उसकी बुद्धिमान पत्नी तारा के पुत्र थे। वह किष्किंधा के राजकुमार थे, जिससे उन्हें स्वाभाविक नेतृत्व और वानरों के बीच सम्मान प्राप्त था। बालि की मृत्यु के बाद यद्यपि सुग्रीव राजा बने, अंगद का प्रभाव कम नहीं हुआ। उनकी उच्च कुल परंपरा और वीरता के कारण वे राम के प्रति निष्ठावान और युद्ध में एक महत्वपूर्ण सहयोगी बने।",
+          gujarati: "અંગદ વાનરરાજ બાલિ અને તેમની બુદ્ધિશાળી પત્ની તારાના પુત્ર હતા. તેઓ કિષ્કિંધાના રાજકુમાર હોવાથી તેમને સ્વાભાવિક નેતૃત્વ અને વાનરોમાં માન મળ્યો. બાલિના મૃત્યુ પછી સુગ્રીવ રાજા બન્યા હોવા છતાં, અંગદનો પ્રતિષ્ઠિત સ્થાન યથાવત્ રહ્યો. તેમના મહાન વંશ અને શૌર્યને લીધે તેઓ રામના વિશ્વસનીય સહયોગી બન્યા.",
+          sanskrit: "अङ्गदः वालिपुत्रः आसीत्, तस्य माता तारा नाम्ना विख्याता बुद्धिमती आसीत्। सः किष्किन्धायाः राजकुमारः सन् वानराणां मध्ये सम्मानं प्राप। वालिना मृते, सुग्रीवः राजा अभवत्, किन्तु अङ्गदस्य प्रभावः न न्यूनः अभवत्। तस्य कुलगौरवेन च वीर्येण च सः रामस्य प्रमुखः सहयोगी जातः।"
+        }
+      },
+      {
+        question: "What was Angad's reaction to his father Vali's death?", //Q.2
+        answers: {
+          english: "Angad was deeply grieved by his father Vali’s death, especially because it occurred at the hands of Lord Rama. However, under the wise guidance of his mother Tara, he accepted the political shift. Though he harbored sorrow, Angad did not allow it to interfere with his duty. His acceptance of Rama and Sugriva's leadership showcased his maturity and commitment to dharma.",
+          hindi: "अंगद अपने पिता बालि की मृत्यु से अत्यंत शोकाकुल थे, विशेषतः क्योंकि वह भगवान राम के हाथों हुई थी। किंतु उनकी माता तारा की बुद्धिमान सलाह से उन्होंने इस राजनैतिक परिवर्तन को स्वीकार किया। यद्यपि दुःख था, फिर भी अंगद ने अपने कर्तव्य में बाधा नहीं आने दी। राम और सुग्रीव की नेतृत्व को स्वीकार कर उन्होंने अपनी परिपक्वता और धर्मनिष्ठा का परिचय दिया।",
+          gujarati: "અંગદ તેમના પિતા બાલિના મૃત્યુથી અત્યંત દુઃખી થયા, ખાસ કરીને કારણ કે તે ભગવાન રામના હાથે થયું હતું. પરંતુ તેમની માતા તારાની બુદ્ધિશાળી સલાહથી તેમણે રાજકીય ફેરફાર સ્વીકારી લીધો. દુઃખ હોવા છતાં, અંગદે પોતાના કર્તવ્યમાં કદી અવરોધ ન આવવા દીધો. રામ અને સુગ્રીવના નેતૃત્વને સ્વીકારી તેમણે પોતાની પરિપક્વતા અને ધર્મપાલન બતાવ્યું.",
+          sanskrit: "अङ्गदः पितुः वालिनः मृत्युना अत्यन्तं शोकाकुलः अभवत्, विशेषतः यतः सा रामेण क्रियते स्म। तथापि मातुः तारायाः बुद्धिपूर्णेन उपदेशेन सः राज्यपरिवर्तनं स्वीकृतवान्। दुःखं विद्यमानं अपि सः कर्तव्ये न प्रमादं अकरोत्। राम-सुग्रीवयोः नेतृत्वं स्वीकृत्य सः धर्मनिष्ठां प्रदर्शितवान्।"
+        }
+      },
+      {
+        question: "Why was Angad chosen to lead the southern search party for Sita?", //Q.3
+        answers: {
+          english: "Angad was chosen to lead the southern search party due to his valor, intelligence, and royal stature. He was trusted by both Rama and Sugriva. His leadership was evident when he guided his team through dangerous terrains and inspired them in times of despair. His inclusion of Hanuman and Jambavan in the team ensured strength and wisdom, leading to the discovery of Sita in Lanka.",
+          hindi: "अंगद को दक्षिण दिशा में सीता की खोज के लिए इसलिए चुना गया क्योंकि वे वीर, बुद्धिमान और राजपरिवार से थे। राम और सुग्रीव दोनों को उन पर विश्वास था। उन्होंने अपने दल का कुशल नेतृत्व किया, उन्हें खतरनाक स्थलों से सुरक्षित निकाला और निराशा में प्रेरणा दी। हनुमान और जामवंत जैसे बलशाली और बुद्धिमान योद्धाओं को शामिल करना उनकी दूरदर्शिता को दर्शाता है।",
+          gujarati: "અંગદને દક્ષિણ દિશામાં સીતા શોધવા માટે પસંદ કરવામાં આવ્યા કેમ કે તેઓ પરાક્રમી, બુદ્ધિશાળી અને રાજકુલના હતા. રામ અને સુગ્રીવ બંને તેમને વિશ્વાસપૂર્વક નિમણૂક કર્યા હતા. તેમણે ખતરનાક વિસ્તારોમાંથી પોતાનું દળ પસાર કરાવ્યું અને નિરાશામા આશા જગાવી. હનુમાન અને જાંબવંત જેવા યુદ્ધવિદનો સમાવેશ કરવો તેમની દૃષ્ટિ અને કુશળતાનું પ્રમાણ છે.",
+          sanskrit: "अङ्गदः दक्षिणदिशायां सीतायाः अन्वेषणाय नेतृत्त्वे नियुक्तः यतः सः वीरः, बुद्धिमान् च, राजवंशीयः च। रामः सुग्रीवः च तस्मिन् विश्वासं अकुर्वन्। सः दलं संकटपूर्णेषु स्थलेषु यथासम्भवं नीतवान्, च निराशायाम् अपि उत्साहं दत्तवान्। हनुमत्-जाम्बवतः च सम्मिलनं तस्य दूरदर्शितां सूचयति।"
+        }
+      },
+      {
+        question: "How did Angad try to persuade Ravana to return Sita?", //Q.4
+        answers: {
+          english: "Angad was sent as a messenger to Ravana before the war. He tried to persuade Ravana by reminding him of the destruction his arrogance would bring. He emphasized the might of Rama and warned Ravana of the consequences of defying dharma. When Ravana insulted him, Angad boldly planted his foot in the court, challenging anyone to move it—a symbolic act of strength and defiance.",
+          hindi: "युद्ध से पूर्व अंगद को दूत बनाकर रावण के पास भेजा गया। उन्होंने रावण को समझाने का प्रयास किया कि उसका अहंकार उसके विनाश का कारण बनेगा। अंगद ने राम की शक्ति का वर्णन किया और धर्म के विरुद्ध चलने पर परिणाम की चेतावनी दी। जब रावण ने उनका अपमान किया, तब अंगद ने सभा में अपना पैर गाड़ दिया और किसी को उसे हटाने की चुनौती दी—यह उनके साहस और अपराजेयता का प्रतीक था।",
+          gujarati: "યુદ્ધ પૂર્વે અંગદને દૂત તરીકે રાવણ પાસે મોકલવામાં આવ્યા હતા. તેમણે રાવણને સમજાવવાનો પ્રયત્ન કર્યો કે તેનો અહંકાર તેને વિનાશ તરફ લઈ જશે. અંગદે રામની શક્તિનું વર્ણન કર્યું અને અધર્મનું પાલન કરવાથી થનારા પરિણામોની ચેતવણી આપી. જ્યારે રાવણએ તેમનો અપમાન કર્યો, ત્યારે અંગદે પોતાની પગ જમીનમાં પૉંઘાડી દીધો અને ચેલેન્જ આપી કે કોઈ તેને હલાવી શકે તો હલાવીને બતાવે—આ તેમનું શૌર્ય અને અભયતા દર્શાવતું હતું.",
+          sanskrit: "युद्धात् पूर्वं अङ्गदः दूतत्वेन रावणं प्रति प्रेषितः। सः रावणं चेतयामास यत् तस्य अहंकारः तं विनाशाय नेतुम् अर्हति। रामस्य बलं वर्णयित्वा सः अधर्मस्य परिणामं अपि न्यगदत्। रावणेन तिरस्कारं कृत्वा, अङ्गदः स्वं पादं सभायाम् अधः स्थापयामास, तं कोऽपि चालयतु इति आह्वानं कृतवान्—एषः तस्य वीर्यस्य प्रतीकः आसीत्।"
+        }
+      },
+      {
+        question: "What qualities made Angad a respected warrior among the Vanaras?", //Q.5
+        answers: {
+          english: "Angad was admired for his bravery, loyalty, wisdom, and humility. He maintained respect even among senior warriors like Hanuman and Jambavan. Despite his youth, he often showed leadership, patience, and strategy in critical moments. He never acted out of arrogance and always placed dharma above personal pride, making him a true hero among the Vanaras.",
+          hindi: "अंगद को उनकी वीरता, निष्ठा, बुद्धिमत्ता और विनम्रता के लिए सम्मानित किया जाता था। हनुमान और जामवंत जैसे वरिष्ठ योद्धा भी उन्हें मानते थे। युवावस्था के बावजूद उन्होंने कई बार धैर्य, नेतृत्व और रणनीति का प्रदर्शन किया। वे कभी अहंकार से प्रेरित होकर कार्य नहीं करते थे और सदैव धर्म को प्राथमिकता देते थे, जिससे वे वानरों में एक सच्चे वीर बने।",
+          gujarati: "અંગદની શૌર્ય, વફાદારી, બુદ્ધિ અને વિનમ્રતા માટે વાનરોમાં ખૂબ માનતા હતા. હનુમાન અને જાંબવંત જેવા વરિષ્ઠ યોધ્ધાઓ પણ તેમને માન આપતા. તેમનામાં યુવાની હોવા છતાં ઘણીવાર સહનશક્તિ, નેતૃત્વ અને યોજના દર્શાવેલી. તેઓ ક્યારેય અહંકારથી નથી ચલાવાતા અને સદા ધર્મને પ્રથમ સ્થાન આપતા, તેથી તેઓ વાનરોમાં સાચા યોધ્ધા ગણાતા.",
+          sanskrit: "अङ्गदः स्ववीर्ये, निष्ठायां, प्रज्ञायां च विनयेन च सम्मानं प्राप्तवान्। हनुमतः जाम्बवन्तः च अपि तं आद्रियन्त। यौवनेऽपि सः धैर्यं, नेतृत्वं, रणनीतिं च प्रदर्शितवान्। सः कदापि अहंकारेण न कार्यं अकुरुत्, धर्मं सदा अग्रे स्थापयामास, अतः वानराणां मध्ये सः खलु सच्चः वीरः अभवत्।"
+        }
+      },
+      {
+        question: "How did Angad support Hanuman during the mission to find Sita?", //Q.6
+        answers: {
+          english: "Angad played a key role in encouraging and supporting Hanuman during the mission to find Sita. When the team reached the southern seashore and lost hope, Angad motivated them to stay united. He recognized Hanuman’s potential and urged him to take the leap to Lanka. His faith in Hanuman’s strength and his supportive leadership helped the mission succeed.",
+          hindi: "सीता की खोज के अभियान में अंगद ने हनुमान का समर्थन और उत्साहवर्धन किया। जब खोज दल दक्षिण सागर तट पर पहुँचा और निराश हुआ, तब अंगद ने उन्हें एकजुट रहने के लिए प्रेरित किया। उन्होंने हनुमान की क्षमता को पहचाना और उन्हें लंका की ओर छलांग लगाने के लिए प्रेरित किया। हनुमान में उनका विश्वास और उनका नेतृत्व इस मिशन की सफलता में सहायक बना।",
+          gujarati: "સીતા શોધના મિશનમાં અંગદે હનુમાનને સહારો આપ્યો અને ઉત્સાહિત કર્યો. જ્યારે શોધદળ દક્ષિણ દરિયાકાંઠે પહોંચી હતાશ લાગ્યું, ત્યારે અંગદે તેમને એકતામાં રહેવા પ્રેરિત કર્યું. હનુમાનની ક્ષમતા ઓળખી તેઓએ લંકા સુધી કૂદવા માટે પ્રેરણા આપી. હનુમાન પર તેમનો વિશ્વાસ અને માર્ગદર્શન મિશનની સફળતાનું કારણ બન્યું.",
+          sanskrit: "सीतायाः अन्वेषणकर्मणि अङ्गदेन हनुमतः साहाय्यं च उत्साहवर्धनं च कृतम्। यदा अन्वेषणदलम् अक्षमं समुद्धृतं सागरतीरे समागतम्, तदा अङ्गदः तान् एकतायाः अर्थं प्रेरितवान्। सः हनुमतः सामर्थ्यम् अवगत्य तं लङ्कां प्रति गन्तुं प्रेरितवान्। तस्य विश्वासः च नेतृत्वं च सफलतायै कारणम् अभवत्।"
+        }
+      },
+      {
+        question: "What was the significance of Angad planting his foot in Ravana’s court?", //Q.7
+        answers: {
+          english: "When Ravana mocked and insulted Angad during peace negotiations, Angad planted his foot firmly on the ground and challenged Ravana’s courtiers to move it. None could. This act was symbolic of his unshakable resolve and Vanara might. It was also a powerful warning that Rama’s army was not to be underestimated. Angad’s act instilled fear and respect in the heart of Lanka’s assembly.",
+          hindi: "जब रावण ने अंगद का अपमान किया, तब अंगद ने अपना पैर ज़मीन में गाड़ दिया और रावण के सभासदों को उसे हटाने की चुनौती दी। कोई भी उसे हिला नहीं सका। यह उनकी अडिग इच्छा और वानर बल का प्रतीक था। यह राम की सेना को कम आंकने की चेतावनी भी थी। अंगद के इस कार्य से लंका की सभा में भय और सम्मान का संचार हुआ।",
+          gujarati: "જ્યારે રાવણે અંગદનો અપમાન કર્યો, ત્યારે અંગદે પોતાનો પગ જમીનમાં પકડી લીધો અને રાવણના દરબારીઓને તેને હલાવવાનું પડકાર્યું. કોઈ હલાવી શક્યું નહીં. આ તેમની અડગ ઇચ્છાશક્તિ અને વાનરબળનું પ્રતિક હતું. રામની સેનાને ખોટી રીતે ન અપમાની શકાય તેવો સંદેશ પણ હતો. લંકાની સભામાં ભય અને માન ભાવ ફેલાયો.",
+          sanskrit: "यदा रावणः अङ्गदं तिरस्कृतवान्, तदा अङ्गदः स्वं पादं भूमौ दृढं स्थापयामास तथा रावणस्य मन्त्रिभ्यः तं चालयितुं चुनौतीं दत्तवान्। कोऽपि न चालयितुम् अशकत्। एषः तस्य अचलसंकल्पस्य वानरबलस्य च प्रतीकः आसीत्। एषः रामसेनायाः अवहेलनायाः प्रति चेतावनी अपि आसीत्। अङ्गदस्य कर्मणा लङ्कायाः सभायाम् भयः च सम्मानं च उत्पन्नम्।"
+        }
+      },
+      {
+        question: "In what way did Angad demonstrate his loyalty to Rama during the war?", //Q.8
+        answers: {
+          english: "During the Lanka war, Angad displayed unwavering loyalty to Rama. He fought bravely on the battlefield, never retreating or hesitating. Even in the face of powerful demons like Indrajit and Atikaya, Angad remained resolute. He consistently carried out Rama’s commands with sincerity and courage. His dedication to Rama and dharma stood firm throughout the war.",
+          hindi: "लंका युद्ध में अंगद ने राम के प्रति अपनी अटूट निष्ठा दिखाई। उन्होंने युद्धभूमि में साहसपूर्वक युद्ध किया और कभी पीछे नहीं हटे। इंद्रजीत और अतिकाय जैसे राक्षसों के सामने भी वे अडिग रहे। वे सदैव राम के आदेशों का पालन ईमानदारी और साहस से करते रहे। उनका समर्पण और धर्मनिष्ठा युद्ध के अंत तक स्थिर रही।",
+          gujarati: "લંકાના યુદ્ધ દરમિયાન અંગદે રામપ્રતિ અટળ નિષ્ઠા દર્શાવી. તેમણે ધિરજપૂર્વક યુદ્ધમાં ભાગ લીધો અને ક્યારેય પાછા ન ફર્યા. ઈન્દ્રજિત અને અત્યકાય જેવા રાક્ષસોના સામનો કરવા છતાં તેઓ અડગ રહ્યા. તેમણે રામના આદેશો પ્રત્યે વિશ્વાસપૂર્વક અને શૌર્યથી અનુસરણ કર્યું. તેમના સમર્પણ અને ધર્મપ્રતિષ્ઠા યદ્ધના અંત સુધી અવિચલ રહી.",
+          sanskrit: "लङ्कायां युद्धकाले अङ्गदः रामे प्रति अचलां निष्ठां दर्शितवान्। सः रणाङ्गणे साहसं प्रदर्शयन् कदापि न प्रत्यपसर्पत्। इन्द्रजित्-अतिकाययोः सदृशान् राक्षसान् प्रति अपि अचलः आसीत्। सः रामस्य आदेशान् निष्ठया च धैर्येण च अनुशासितवान्। तस्य समर्पणं च धर्मनिष्ठा च युद्धस्य अन्तं यावत् स्थितम्।"
+        }
+      },
+      {
+        question: "What lesson can be learned from Angad’s character in the Ramayana?", //Q.9
+        answers: {
+          english: "Angad’s character teaches the value of resilience, humility, and loyalty. Despite personal loss and emotional conflict after Vali’s death, he served the greater good without selfishness. His devotion to duty, respect for elders, and ability to lead with wisdom set an example for ideal behavior. Angad's story shows how strength combined with virtue leads to true heroism.",
+          hindi: "अंगद का चरित्र धैर्य, विनम्रता और निष्ठा का मूल्य सिखाता है। अपने पिता बालि की मृत्यु के पश्चात व्यक्तिगत पीड़ा के बावजूद, उन्होंने स्वार्थ रहित होकर धर्म की सेवा की। उनके कर्तव्यनिष्ठा, बड़ों के प्रति सम्मान और बुद्धिमत्ता से नेतृत्व करने की क्षमता आदर्श व्यवहार का उदाहरण है। अंगद की कहानी यह दर्शाती है कि जब शक्ति को सद्गुणों के साथ जोड़ा जाए, तब सच्चा वीर बनता है।",
+          gujarati: "અંગદનું પાત્ર સંયમ, વિનમ્રતા અને નમ્રતાનું મહત્ત્વ શીખવે છે. પિતા બાલિના મૃત્યુ બાદ વ્યક્તિગત દુઃખ હોવા છતાં, તેમણે નિસ્વાર્થપણે ધર્મની સેવા કરી. તેમનો કર્તવ્યપરાયણ સ્વભાવ, વરિષ્ઠોના પ્રત્યે આદર અને બુદ્ધિપૂર્વક નેતૃત્વ કરવાનો ગുണ আদર્શ વ્યક્તિત્વ દર્શાવે છે. અંગદની કથા બતાવે છે કે જ્યારે શક્તિને સદગુણો સાથે જોડવામાં આવે, ત્યારે સાચો વીર બને છે.",
+          sanskrit: "अङ्गदस्य चरित्रं धैर्यं, विनयः, निष्ठा च शिक्षयति। वालिनः मृत्युपर्यन्तं स्वदुःखं अनुभवन् अपि सः निष्कामतया धर्मसेवां कृतवान्। तस्य कर्तव्यनिष्ठा, ज्येष्ठेषु सम्मानः, बुद्ध्या नेतृत्वं च आदर्शं प्रकटयन्ति। अङ्गदस्य कथा दर्शयति यत् बलं सद्गुणैः युक्तं चेत्, तदा सः खलु सच्चः वीरः भवति।"
+        }
+      },
+      {
+        question: "How did Angad react to Hanuman burning Lanka?", //Q.10
+        answers: {
+          english: "When Hanuman returned after burning Lanka, Angad welcomed him with joy and admiration. He praised Hanuman’s courage and intelligence, understanding the psychological impact it would have on Ravana’s court. Angad saw this as a turning point in the war, realizing that fear had been instilled in the enemy. His supportive and enthusiastic response boosted the morale of the entire Vanara army.",
+          hindi: "जब हनुमान लंका जलाकर लौटे, तब अंगद ने उन्हें हर्ष और प्रशंसा के साथ स्वागत किया। उन्होंने हनुमान के साहस और बुद्धि की सराहना की और समझा कि यह रावण की सभा पर मानसिक प्रभाव डालेगा। अंगद ने इसे युद्ध में एक मोड़ के रूप में देखा और जाना कि अब शत्रु भयभीत हो चुका है। उनकी प्रतिक्रिया ने वानर सेना का मनोबल बढ़ाया।",
+          gujarati: "જ્યારે હનુમાન લંકાને દહન કરીને પરત આવ્યા, ત્યારે અંગદે ખુશી અને પ્રશંસાથી તેમનું સ્વાગત કર્યું. તેમણે હનુમાનની બહાદૂરી અને બુદ્ધિની પ્રશંસા કરી અને સમજી લીધું કે રાવણના દરબારમાં આનો મનોચિકિત્સક અસર થશે. અંગદે આ ઘટનાને યુદ્ધમાં વળાંક તરીકે જોયું અને સમજૂ કે હવે શત્રુ ડરી ગયો છે. તેમની ઉત્સાહભરી પ્રતિસાદે સમગ્ર વાનર સેનાનો ઉત્સાહ વધાર્યો.",
+          sanskrit: "यदा हनुमान् लङ्कां दग्ध्वा प्रत्यागतः, तदा अङ्गदः हर्षेण च प्रशंसया च तं स्वागतवान्। सः हनुमतः साहसं च बुद्धिं च स्तुतवान्, रावणस्य सभायां मानसिकं प्रभावं भविष्यति इति ज्ञातवान्। अङ्गदः एतत् युद्धे एकं मोचनबिन्दुं इति अवगच्छत्। तस्य उत्साहपूर्णं प्रत्युत्तरं वानरसेनायाः उत्साहवर्धनं कृतवान्।"
+        }
+      },
+      {
+        question: "How did Angad contribute to building the bridge to Lanka?", //Q.11
+        answers: {
+          english: "Angad played an active role in the construction of the bridge (Setu) to Lanka by carrying massive rocks and trees under the guidance of Nala and Neela. Despite being a prince, he worked shoulder to shoulder with fellow Vanaras, showcasing humility and commitment. His physical strength and sense of unity boosted the morale of the army. Angad's involvement reflected the collective effort of the Vanara army in Rama’s mission.",
+          hindi: "अंगद ने लंका जाने के लिए सेतु निर्माण में सक्रिय योगदान दिया। नल और नील के निर्देशन में उन्होंने बड़े-बड़े पत्थर और वृक्ष उठाकर सेतु निर्माण में सहायता की। राजकुमार होते हुए भी उन्होंने वानरों के साथ मिलकर परिश्रम किया, जिससे उनका विनम्र और समर्पित स्वभाव प्रकट हुआ। उनकी शक्ति और एकता की भावना ने सेना का मनोबल बढ़ाया। अंगद का योगदान वानर सेना के सामूहिक प्रयास का प्रतीक था।",
+          gujarati: "અંગદે લંકા સુધીનો સેતુ બનાવવામાં સક્રિય ભાગ લીધો. નલ અને નીલના માર્ગદર્શન હેઠળ તેમણે મોટા પથ્થરો અને વૃક્ષો ઉઠાવી નેતૃત્વ આપ્યું. રાજપુત્ર હોવા છતાં, તેમણે અન્ય વાનરો સાથે ખભે ખભો મિલાવી મહેનત કરી, જે તેમની નમ્રતા અને સમર્પણ દર્શાવે છે. તેમની તાકાત અને એકતાની ભાવનાએ સેના નો આત્મવિશ્વાસ વધાર્યો. અંગદનો આ યોગદાન વાનર સેના ના સામૂહિક પ્રયાસને દર્શાવે છે.",
+          sanskrit: "अङ्गदः लङ्कागमनाय सेतुबन्धने सक्रियं योगदानं अकरोत्। नल-नीलयोः निर्देशनान्तर्गतः सः महाशिलाः वृक्षांश्च वहन् सेतुनिर्माणाय सहाय्यं कृतवान्। सः राजपुत्रः अपि वानरैः सह समं श्रमं कृत्वा स्वस्य नम्रता च समर्पणभावः च दर्शितवान्। तस्य बलं च ऐक्यभावः च सेनायाः उत्साहवर्धनं कृतवान्। अङ्गदस्य योगदानं वानरसैन्यस्य सामूहिकस्य प्रयत्नस्य प्रतीकम् आसीत्।"
+        }
+      },
+      {
+        question: "Why was Angad chosen as the messenger to Ravana before the war?", //Q.12
+        answers: {
+          english: "Angad was chosen as the messenger to Ravana because of his bravery, royal lineage, and sharp intellect. Rama trusted that Angad would remain composed and dignified in Ravana’s court. His presence would remind Ravana of Vali, whom he had once allied with, and warn him of the strength of Rama’s allies. Angad’s fearless message and firm stance were meant to offer one last chance for peace before war.",
+          hindi: "अंगद को रावण के पास दूत बनाकर भेजा गया क्योंकि वे साहसी, राजवंशीय और बुद्धिमान थे। राम को विश्वास था कि अंगद रावण की सभा में संयम और गरिमा बनाए रखेंगे। उनकी उपस्थिति रावण को उस बाली की याद दिलाएगी, जिससे वह पहले संलग्न था, और राम की शक्तिशाली सेना की चेतावनी देगी। अंगद का निर्भय संदेश युद्ध से पहले अंतिम शांति का प्रयास था।",
+          gujarati: "અંગદને રાવણ પાસે દૂત તરીકે મોકલવામાં આવ્યા કારણ કે તેઓ બહાદુર, રાજવી અને બુદ્ધિશાળી હતા. રામને વિશ્વાસ હતો કે અંગદ રાવણના દરબારમાં શાંતિ અને ગૌરવ જાળવી શકશે. તેમની હાજરી રાવણને વાલીની યાદ અપાવશે, જેના સાથે રાવણનો કોઈક સમય સંબંધ હતો અને રામના સાથીઓની તાકાતની ચેતવણી આપશે. અંગદનો નિર્ભય સંદેશ યુદ્ધ પહેલા શાંતિનો છેલ્લો પ્રયાસ હતો.",
+          sanskrit: "अङ्गदः रावणं प्रति दूतत्वेन प्रेषितः यतः सः वीरः, राजवंशी च, प्राज्ञश्च आसीत्। रामः विश्वस्तः आसीत् यः अङ्गदः रावणस्य सभायाम् संयमं गौरवं च धारयिष्यति। तस्य उपस्थितिः रावणं वालिनः स्मारयिष्यति यः पूर्वं तेन सह संबन्धितः आसीत्, रामस्य बलेन च चेतयिष्यति। अङ्गदस्य निःशङ्कः सन्देशः युद्धात् पूर्वं शान्त्याः अन्तिमं प्रयासः आसीत्।"
+        }
+      },
+      {
+        question: "How did Angad display strategic thinking during the war?", //Q.13
+        answers: {
+          english: "Angad showed strategic thinking by not only engaging in direct combat but also identifying key threats and adapting tactics. During battles, he assessed his opponents’ strengths and used speed, agility, and surprise to overpower them. For instance, he knew when to withdraw and when to attack, preventing unnecessary losses. His intelligence complemented his strength, making him a formidable warrior in Rama’s army.",
+          hindi: "अंगद ने युद्ध में केवल युद्ध कौशल ही नहीं, बल्कि रणनीतिक सोच भी दिखाई। उन्होंने शत्रुओं की शक्ति को समझकर अपनी चालों को उसी के अनुसार ढाला। वे गति, चपलता और आश्चर्य का उपयोग करके शत्रुओं को हराते थे। वे जानते थे कि कब पीछे हटना और कब आक्रमण करना उचित है, जिससे अनावश्यक क्षति से बचाव हुआ। उनकी बुद्धिमत्ता और बल ने उन्हें एक प्रभावशाली योद्धा बनाया।",
+          gujarati: "અંગદે યુદ્ધમાં ફક્ત લડવાની જ નહીં પણ રણનીતિક ચતુરાઈ પણ બતાવી. તેણે શત્રુની તાકાતને ઓળખી પોતાની રણનીતિ ગોઠવી. તે ઝડપ, ચાલાકી અને અચાનક હુમલાથી વિજય મેળવે છે. ક્યારે પીછેહઠ કરવી અને ક્યારે પ્રહાર કરવો તેનો સમજદાર નિર્ણય લેતો. તેમની બુદ્ધિ અને બળના સંયોજનથી તેઓ રામની સેનામાં શૂરવીર બન્યા.",
+          sanskrit: "अङ्गदेन युद्धे केवलं युद्धकौशलं न तु रणनीतिकचिन्तनं अपि दर्शितम्। सः शत्रूणां बलं अवगत्य तदनुसारं स्वनीतिं समायोजितवान्। वेगं, चपलता, आश्चर्यञ्च उपयोग्य शत्रूञ् विजित्य गतवान्। सः जानाति यदा प्रत्यागमनं करणीयं, यदा आक्रमणं। तस्य बुद्धिः शक्तिश्च मिलित्वा तम् प्रभावसम्पन्नं योद्धारं कृतवन्तः।"
+        }
+      },
+      {
+        question: "What was Angad’s relationship with Sugriva like?", //Q.14
+        answers: {
+          english: "Despite being the son of Vali, Sugriva’s rival, Angad maintained a respectful and loyal relationship with Sugriva after Vali’s death. Sugriva, on his part, accepted Angad and even appointed him as the crown prince. Angad served Sugriva faithfully and stood by him during Rama’s campaign. Their relationship reflected maturity, reconciliation, and commitment to a higher cause beyond personal enmity.",
+          hindi: "हालांकि अंगद वानरराज बाली के पुत्र थे, जो सुग्रीव के प्रतिद्वंद्वी थे, फिर भी उन्होंने बाली की मृत्यु के बाद सुग्रीव के प्रति आदर और निष्ठा बनाए रखी। सुग्रीव ने भी अंगद को स्वीकार कर लिया और उन्हें युवराज घोषित किया। अंगद ने सुग्रीव की सेवा निष्ठा से की और राम के अभियान में उनका साथ दिया। उनका संबंध परिपक्वता, मेल-मिलाप और उच्च उद्देश्य के प्रति समर्पण को दर्शाता है।",
+          gujarati: "અંગદ વાનરરાજ બાલીના પુત્ર હોવા છતાં, જેમના પિતા સુગ્રીવના વિરોધી હતા, તેમણે બાલીના મૃત્યુ બાદ સુગ્રીવ પ્રત્યે આદર અને નિષ્ઠા જાળવી. સુગ્રીવે પણ અંગદને સ્વીકારીને યુવરાજ તરીકે નિમિત કર્યા. અંગદે સુગ્રીવની નિષ્ઠાથી સેવા કરી અને રામના મિશનમાં તેમનો સાથ આપ્યો. તેમનો સંબંધ પરિપક્વતા, સંમતિ અને ઊંચા ધ્યેય પ્રત્યેની લાગણી દર્શાવે છે.",
+          sanskrit: "यद्यपि अङ्गदः वालिनः पुत्रः आसीत्, यः सुग्रीवस्य प्रतिद्वन्द्वी आसीत्, तथापि सः तस्य निधनानन्तरं सुग्रीवं प्रति आदरं निष्ठां च प्रदर्शितवान्। सुग्रीवः अपि तं स्वीकृत्य युवराजं नियुक्तवान्। अङ्गदः तं निष्ठया सेवितवान् रामस्य अभियानं च अन्वितवान्। तयोः सम्बन्धः परिपक्वतां, सन्धिं, च उच्चलक्ष्ये समर्पणं च दर्शयति।"
+        }
+      },
+      {
+        question: "What were Angad’s emotions during the final victory over Ravana?", //Q.15
+        answers: {
+          english: "After Ravana’s defeat, Angad felt a mix of triumph, relief, and remembrance. He rejoiced in Rama’s victory, knowing justice had prevailed. Yet, he also remembered the cost—his father’s death, the pain of exile, and the battles fought. He remained humble and did not boast. Angad saw the end of the war not just as a victory, but as a return of dharma and peace.",
+          hindi: "रावण की पराजय के बाद, अंगद ने विजय, राहत और स्मरण की भावनाएँ अनुभव कीं। वे राम की जीत से प्रसन्न थे, यह जानते हुए कि धर्म की विजय हुई है। परंतु उन्होंने अपने पिता की मृत्यु, वनवास का कष्ट और युद्ध की कठिनाइयों को भी याद किया। उन्होंने कभी घमंड नहीं किया। अंगद ने युद्ध की समाप्ति को केवल जीत नहीं, बल्कि धर्म और शांति की वापसी के रूप में देखा।",
+          gujarati: "રાવણના પરાજય પછી અંગદે વિજય, રાહત અને યાદોની લાગણીઓ અનુભવી. તેમણે રામના વિજયમાં આનંદ અનુભવો, કેમ કે તેમને લાગ્યું કે ધર્મની જીત થઈ છે. સાથે જ, તેમણે પિતાની મૃત્યુ, વનવાસની પીડા અને યુદ્ધના દુઃખદ સંસ્મરણો પણ યાદ કર્યા. તેઓ ક્યારેય ઘમંડથી ભરાયા ન હતા. તેમણે યુદ્ધનો અંત માત્ર વિજય નહીં, પણ ધર્મ અને શાંતિની પુનઃસ્થાપના રૂપે જોયો.",
+          sa: "रावणवधानन्तरं अङ्गदेन विजयः, विश्रान्तिः, स्मरणं च अनुभवितम्। सः रामस्य जयेन हृष्टः आसीत्, यः धर्मस्य जयः इति बोधितवान्। किन्तु तेन पितुः निधनं, वनवासः दुःखानि, युद्धानां कठिनताः च अपि स्मृताः। सः कदापि गर्वं न अकरोत्। अङ्गदः युद्धस्य समाप्तिं केवलं जयः न, अपि तु धर्मशान्त्योः पुनरागमनरूपेण अपश्यत्।"
+        }
+      },
+      {
+        question: "How did Angad respond when Ravana tried to insult him during the peace mission?", //Q.16
+        answers: {
+          english: "When Angad was sent as a messenger to Ravana, Ravana tried to insult and intimidate him. However, Angad remained calm and fearless. He asserted Rama's strength and righteousness, warning Ravana of the consequences of war. To prove his might, Angad placed his foot firmly in Ravana’s court and challenged anyone to move it. None could. This act showcased his courage and unwavering faith in Rama’s cause.",
+          hindi: "जब अंगद को रावण के पास दूत बनाकर भेजा गया, तब रावण ने उनका अपमान करने और डराने का प्रयास किया। लेकिन अंगद शांत और निर्भीक रहे। उन्होंने राम की शक्ति और धर्म का उल्लेख करते हुए रावण को युद्ध के परिणामों की चेतावनी दी। उन्होंने रावण की सभा में अपना पैर जमा कर चुनौती दी कि कोई उसे हटा कर दिखाए — पर कोई हटा न सका। यह उनकी वीरता और राम के प्रति विश्वास को दर्शाता है।",
+          gujarati: "જ્યારે અંગદને રાવણ પાસે દૂત તરીકે મોકલવામાં આવ્યા, ત્યારે રાવણે તેમને অপમાનિત કરવાનો અને ડરાવવાનો પ્રયાસ કર્યો. અંગદ શાંત અને નિર્ભય રહ્યા. તેમણે રામની શક્તિ અને ધર્મની વાત કરી અને રાવણને યુદ્ધના પરિણામોની ચેતવણી આપી. તેમણે રાવણના દરબારમાં પગ પથ્થર જેવો મૂકી પડકાર આપ્યો કે કોઈ તેને હલાવી શકે તો હલાવે — પણ કોઈ શક્યું નહીં. આ તેમને નિર્ભયતા અને રામના કાર્યમાં શ્રદ્ધા બતાવે છે.",
+          sa: "यदा अङ्गदः रावणस्य समीपं दूतः प्रेषितः अभवत्, तदा रावणः तं अपमानयितुं भयप्रदं च कर्तुं प्रयत्नं अकरोत्। किन्तु अङ्गदः शान्तः, निर्भयश्च आसीत्। सः रामस्य शक्तिं धर्मञ्च विवृण्वन् रावणं युद्धपरिणामानां विषये चेतयामास। तेन रावणसभायां स्वं पादं स्थिरीकृत्य उक्तं यः कश्चन तं चालयतु — किन्तु कोऽपि न अशक्नोत्। एषः तस्य वीरता, रामकार्ये दृढश्रद्धा च दर्शयति।"
+        }
+      },
+      {
+        question: "What lesson does Angad’s loyalty teach us?", //Q.17
+        answers: {
+          english: "Angad’s loyalty, especially after his father Vali’s death, teaches us the value of duty and integrity over personal resentment. He could have opposed Sugriva and Rama, but chose to honor dharma. His ability to serve the greater cause despite personal loss shows maturity and devotion. Angad reminds us that loyalty to righteousness is more powerful than revenge.",
+          hindi: "अंगद की निष्ठा, विशेष रूप से उनके पिता बाली की मृत्यु के बाद, हमें यह सिखाती है कि कर्तव्य और धर्म व्यक्तिगत द्वेष से अधिक महत्वपूर्ण हैं। वे चाहें तो सुग्रीव और राम के विरोध में जा सकते थे, लेकिन उन्होंने धर्म का पालन करना उचित समझा। व्यक्तिगत हानि के बावजूद बड़े उद्देश्य की सेवा करना उनकी परिपक्वता और समर्पण को दर्शाता है। अंगद हमें सिखाते हैं कि धर्म के प्रति निष्ठा प्रतिशोध से कहीं अधिक बलवान है।",
+          gujarati: "અંગદની નಿಷ್ಠા, ખાસ કરીને તેમના પિતા બાલીની મૃત્યુ પછી, આપણને શીખવે છે કે ફરજ અને ધર્મ વ્યક્તિગત વૈર કરતા વધુ મહત્વના છે. તેઓ ઇચ્છે તો સુગ્રીવ અને રામનો વિરોધ કરી શકે, પરંતુ તેમણે ધર્મને માન આપ્યું. વ્યક્તિગત નુકસાન છતાં મહાન કાર્ય માટે સમર્પિત રહેવું તેમની પરિપક્વતા અને ભક્તિ દર્શાવે છે. અંગદ આપણને શીખવે છે કે સત્ય પ્રત્યેની વફાદારી બદલો કરતા વધુ શક્તિશાળી છે.",
+          sa: "अङ्गदस्य निष्ठा, विशेषतः पितुः वालिनः निधनानन्तरं, अस्मान् शिक्षयति यत् कर्तव्यम् धर्मश्च वैरात् अधिकं महत्वपूर्णं भवतः। सः इच्छेत् चेत् सुग्रीवरामयोः विरोधं कर्तुं शक्नोति, किन्तु सः धर्मं अन्वगच्छत्। स्वस्वार्थहान्यपि सः महत् प्रयोजनं सेवन् परिपक्वतां समर्पणं च दर्शयति। अङ्गदः अस्मान् शिक्षयति यत् धर्मनिष्ठा प्रतिशोधात् बलवती भवति।"
+        }
+      },
+      {
+        question: "What qualities made Angad a trusted leader among the Vanaras?", //Q.18
+        answers: {
+          english: "Angad earned the trust of the Vanaras through his courage, wisdom, and humility. Despite being a prince, he never displayed arrogance. He listened to his peers, encouraged teamwork, and always placed Rama’s mission above personal pride. In moments of crisis, he remained calm and guided others with clarity. These qualities made him a natural and respected leader.",
+          hindi: "अंगद ने वानरों का विश्वास अपने साहस, बुद्धिमत्ता और विनम्रता से जीता। राजकुमार होते हुए भी उन्होंने कभी अहंकार नहीं दिखाया। वे अपने साथियों की बात सुनते, सहयोग की भावना बढ़ाते और राम के कार्य को सर्वोपरि रखते। संकट के समय वे शांत रहते और स्पष्ट दिशा देते। इन्हीं गुणों ने उन्हें एक स्वाभाविक और सम्मानित नेता बनाया।",
+          gujarati: "અંગદે વાનરોનો વિશ્વાસ પોતાના શૌર્ય, બુદ્ધિ અને નમ્રતાથી જીત્યો. તેઓ રાજકુમાર હોવા છતાં ક્યારેય અભિમાન ન કરતા. તેઓ પોતાના સાથીઓની વાત સાંભળતા, સહકાર વધારતા અને રામના કાર્યને પ્રથમ સ્થાન આપતા. સંકટ સમયે શાંત રહેતા અને સ્પષ્ટ માર્ગદર્શન આપતા. આ ગુણોએ તેમને એક પ્રાકૃતિક અને માન્ય નેતા બનાવ્યા.",
+          sa: "अङ्गदेन वानराणां विश्वासः धैर्येण, प्रज्ञया, नम्रतया च अर्जितः। सः राजकुमारः अपि कदापि गर्वं न कृतवान्। सः स्वसखीनां वाक्यानि शृणोति, सहयोगं वर्धयति, रामकार्यम् अग्रे स्थापयति च। संकटे सः शान्तः तिष्ठन् स्पष्टं मार्गदर्शनं करोति। एते गुणाः तं स्वाभाविकं सम्मानार्हं च नायकं कृतवन्तः।"
+        }
+      },
+      {
+        question: "How does Angad reflect the theme of reconciliation in the Ramayana?", //Q.19
+        answers: {
+          english: "Angad symbolizes reconciliation by choosing unity over revenge after his father's death. He did not allow past rivalries to divide him from Sugriva or Rama. Instead, he worked for peace, justice, and the welfare of all. His actions show that true strength lies in rising above hatred and embracing duty. Through Angad, Valmiki emphasizes harmony and moral evolution as key themes.",
+          hindi: "अंगद रामायण में मेल-मिलाप का प्रतीक हैं, क्योंकि उन्होंने अपने पिता की मृत्यु के बाद प्रतिशोध नहीं, बल्कि एकता को चुना। उन्होंने पुराने वैर को सुग्रीव और राम से अपने संबंधों के बीच नहीं आने दिया। उन्होंने शांति, न्याय और कल्याण के लिए कार्य किया। उनके कार्य यह दिखाते हैं कि सच्ची शक्ति द्वेष से ऊपर उठने और धर्म के पालन में है। वाल्मीकि उनके माध्यम से समरसता और नैतिक विकास का संदेश देते हैं।",
+          gujarati: "અંગદ રામાયણમાં સામરસ્યનો પ્રતિક છે, કારણ કે પિતાની મૃત્યુ પછી તેમણે બદલો નહીં પરંતુ એકતાને પસંદ કરી. તેમણે જૂના શત્રુતાને સુગ્રીવ અને રામ સાથેના સંબંધમાં અવરોધ બનવા દીધો નહિ. તેમણે શાંતિ, ન્યાય અને કલ્યાણ માટે કાર્ય કર્યું. તેમના ક્રિયાઓ બતાવે છે કે સાચી શક્તિ દ્વેષથી ઉપર ઉઠવામાં અને ધર્મના પાલનમાં છે. વાલ્મીકી તેમના માધ્યમથી સંમતિ અને નૈતિક વિકાસનું બોધ આપે છે.",
+          sa: "अङ्गदः रामायणे सन्द्ध्यायाः प्रतीकः अस्ति, यतः सः पितुः निधनानन्तरं प्रतिशोधं न कृत्वा ऐक्यम् अवरोधम् अकरोत्। तेन पूर्ववैरं सुग्रीवरामयोः सम्बन्धे न प्रवर्तितम्। सः शान्तिं, न्यायं, कल्याणं च समन्वितवान्। तस्य कर्माणि दर्शयन्ति यत् सत्यशक्ति द्वेषात् ऊर्ध्वे धर्मपालने च स्थितम्। वाल्मीकिना तेन सन्देशः यः समरसता नीतिवर्धनं च प्रकट्यते।"
+        }
+      },
+      {
+        question: "In what way did Angad uphold the legacy of his father Vali?", //Q.20
+        answers: {
+          english: "Though Vali was once a powerful but flawed king, Angad upheld his legacy by exhibiting strength without arrogance and courage with discipline. He did not repeat his father’s mistakes but honored his valor. Angad chose the path of righteousness and loyalty, earning the respect of Rama and Sugriva. He transformed his lineage’s history by leading with humility, thus redeeming Vali’s name with honor.",
+          hindi: "हालाँकि बाली एक शक्तिशाली परंतु त्रुटिपूर्ण राजा थे, अंगद ने उनके वीरता की परंपरा को अहंकार से दूर रहकर और अनुशासन के साथ निभाया। उन्होंने अपने पिता की गलतियों को नहीं दोहराया, बल्कि उनके साहस को सम्मान दिया। अंगद ने धर्म और निष्ठा का मार्ग अपनाया और राम तथा सुग्रीव का विश्वास प्राप्त किया। उन्होंने विनम्र नेतृत्व द्वारा अपने वंश की छवि को निखारा और बाली के नाम को सम्मान दिलाया।",
+          gujarati: "જેમ કે બાલી શક્તિશાળી છતાં ખામીભર્યો રાજા હતો, તેમ અંગદે પિતાની પરંપરાને અભિમાન વિના અને અનુશાસન સાથે પાળ્યું. તેમણે પિતાની ભૂલોને નહીં દોહરાવી, પરંતુ તેમના શૌર્યને માન આપ્યો. અંગદે ધર્મ અને વફાદારીનો માર્ગ અપનાવ્યો અને રામ તથા સુગ્રીવનો માન જીત્યો. તેઓએ નમ્રતા સાથે નેતૃત્વ કરીને વંશનું પુનઃમાન વધાર્યું અને બાલીનું નામ again સન્માનિત કર્યું.",
+          sa: "यद्यपि वालिः बलसम्पन्नः किंचित् दोषयुक्तः राजा आसीत्, अङ्गदः तस्य विरासताम् अहंकाररहितया शक्त्या, अनुशासनयुक्तया धैर्येण च पूरयामास। सः पितुः दोषान् न पुनरावृत्तवान्, किन्तु तस्य वीरतां सम्मानितवान्। अङ्गदः धर्मनिष्ठां पन्थानं गत्वा रामसुग्रीवयोः सम्मानम् अपि प्राप्तवान्। तेन नम्रतया नेतृत्वं कृत्वा पितुः नाम सम्मानितं कृतम्।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

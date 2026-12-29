@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Janak</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Janak</h2>
+      <p>
+        King Janak is portrayed as a wise, noble, and spiritually enlightened ruler of Mithila. He is the father of Sita and is renowned for his commitment to dharma, knowledge, and detachment. His character reflects the ideal of a philosopher-king.   </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "What was King Janak’s role in the discovery of Sita in the Valmiki Ramayana?", //Q.1
+            answers: {
+              english: "King Janak discovered Sita while ploughing the fields during a yajna meant to ensure fertility and prosperity in Mithila. As the plough touched a certain spot, a baby girl emerged from the earth. Amazed, Janak took the divine child as a blessing and named her Sita, which means furrow. He raised her as his own daughter. This miraculous discovery emphasized Sita’s divine origin and Janak’s righteousness as a king and father.",
+              hindi: "वाल्मीकि रामायण के अनुसार, जनक ने सीता को उस समय पाया जब वे मिथिला में उर्वरता और समृद्धि के लिए यज्ञ कर रहे थे और स्वयं हल चला रहे थे। एक विशेष स्थान पर हल की नोक लगते ही भूमि से एक कन्या प्रकट हुई। यह चमत्कार देखकर जनक ने उसे भगवान का आशीर्वाद मानकर अपनी पुत्री के रूप में स्वीकार किया और उसका नाम सीता रखा, जिसका अर्थ है हल की नोक से बनी रेखा।",
+              gujarati: "વલ્મીકિ રામાયણ મુજબ, જનકે જ્યારે મિથિલામાં યજ્ઞ દરમ્યાન ખેતર ખેડી રહ્યા હતા ત્યારે જમીનમાંથી એક બાળિકા બહાર આવી. જનક રાજાએ તેને દેવદત્ત તરીકે સ્વીકારી અને 'સીતા' નામ આપ્યું, જેનો અર્થ છે 'હલ ચાલવાથી બનેલી રેખા'. તેમણે સીતાને પોતાની પુત્રીની જેમ પાલન કર્યું. આ ઘટના સીતાની દૈવી ઉત્પત્તિ અને જનકના ધર્મબોધ દર્શાવે છે.",
+              sanskrit: "वाल्मीकि रामायणे जनकः मिथिलायां यज्ञकर्मणि भूमिं कृषन् हलस्य अग्रे एकां कन्यां पृथिवीतः प्राप्नोत्। तां दिव्यां कन्यां दृष्ट्वा सः ताम् आत्मनः पुत्रीमिव स्वीचक्रे, च नाम “सीता” इति अकारयत्। एषा घटना सीतायाः दिव्यं स्वरूपं च जनकस्य धर्मशीलतां दर्शयति।"
+            }
+          },
+    {
+            question: "What was Janak’s philosophical view as described during his conversations with sages in the Ramayana?", //Q.2
+            answers: {
+              english: "King Janak is portrayed as a wise and spiritually advanced ruler. In conversations with sages like Ashtavakra and later with Yajnavalkya (in later texts), he is shown discussing deep philosophical concepts such as detachment and dharma. Although Valmiki Ramayana focuses less on these discourses, Janak’s renunciation of ego and commitment to duty without attachment makes him an ideal Rajarshi—a king with sage-like wisdom.",
+              hindi: "जनक को रामायण में एक ज्ञानी और तत्वदर्शी राजा के रूप में वर्णित किया गया है। वे ऋषियों से गूढ़ तत्वों पर चर्चा करते हैं। यद्यपि वाल्मीकि रामायण में दर्शन पर चर्चा सीमित है, फिर भी जनक का अहंकार से रहित आचरण और अपने कर्तव्यों के प्रति निस्वार्थ भावना उन्हें एक आदर्श राजर्षि बनाती है।",
+              gujarati: "જનક રાજાને એક જ્ઞાની અને આધ્યાત્મિક રીતે ઉન્નત રાજા તરીકે દર્શાવવામાં આવે છે. તેમણે ઋષિ ઓ સાથે વિરક્તિ અને ધર્મ જેવા વિષયોએ ચર્ચા કરી હતી. ભલે વલ્મીકિ રામાયણમાં આ ચર્ચાઓનું વિસ્તૃત વર્ણન નથી, તેમ છતાં જનકનો નિર્લેપ વ્યવહાર અને કાર્યપ્રતિ નિષ્ઠા તેમને રાજર્ષિ બનાવે છે.",
+              sanskrit: "राजा जनकः रामायणे एकः ज्ञानवान् च तत्वदर्शी च नृपतिः वर्णितः। सः ऋषिभिः सह धर्म-वैराग्यादिषु विषयेषु संवादं कुर्वन् दृश्यते। यद्यपि वाल्मीकि रामायणे एषु चर्चाः सीमिताः सन्ति, तथापि तस्य अनहंकारः च निष्कामकर्मनिष्ठा च तं एकं आदर्शराजर्षिं करोति।"
+            }
+          },
+          {
+            question: "How did King Janak set the condition for Sita’s swayamvara?", //Q.3
+            answers: {
+              english: "King Janak, recognizing Sita’s divine strength, declared that only a man who could lift and string the divine bow of Shiva (Pinaka) would be eligible to marry her. This bow was incredibly heavy and sacred, gifted by Lord Shiva himself. The challenge ensured that only a worthy and divinely ordained man would win Sita’s hand. It was this condition that brought Lord Rama to Mithila, where he succeeded in breaking the bow.",
+              hindi: "राजा जनक ने सीता के स्वयंवर के लिए शर्त रखी कि जो पुरुष भगवान शिव के धनुष 'पिनाक' को उठाकर उसे प्रत्यंचा चढ़ा सके, वही सीता से विवाह करने के योग्य होगा। यह धनुष अत्यंत भारी और पवित्र था। जनक की यह शर्त केवल एक योग्य और दिव्य व्यक्ति को सीता के योग्य साबित करने के लिए थी। यही शर्त राम और जनक की भेंट का कारण बनी।",
+              gujarati: "જનક રાજાએ સીતાના સ્વયંવર માટે શરત રાખી હતી કે જે પુરૂષ ભગવાન શિવનો ધનુષ્ય ઉઠાવીને તેના પર તાણ લાવી શકે, તે જ સીતાનો પતિ બનશે. આ ધનુષ્ય ખુબ જ ભારે અને પવિત્ર હતું. આ ચેલેન્જ એ રીતે રાખવામાં આવી કે ફક્ત કોઈ ખાસ અને યોગ્ય નર જ સીતાને જીતે. રામ આ પરીક્ષામાં સફળ રહ્યા.",
+              sanskrit: "राजा जनकः सीतायाः स्वयंवरे शर्ताम् अकारयत्—यः पुरुषः शिवस्य धनुः “पिनाकम्” उन्नीय तस्मिन् प्रत्यञ्चं योजयेत्, सः एव विवाहाय अर्हः स्यात्। एषः धनुः अतीव गुरुः च पवित्रः आसीत्। अस्या शर्तया केवलं योग्यः पुरुषः एव सीतां प्राप्नुयात्। अनेनैव शर्तया रामः मिथिलां आगतः।"
+            }
+          },
+          {
+            question: "How did Janak react when Rama broke Shiva’s bow during Sita’s swayamvara?", //Q.4
+            answers: {
+              english: "When Rama effortlessly lifted and broke the bow of Shiva, King Janak was filled with awe and joy. He recognized Rama’s divine power and felt a profound sense of fulfillment, knowing that Sita had found a husband equal to her divine nature. Janak praised Rama’s valor and saw the moment as a culmination of destiny and divine will. He immediately arranged for their wedding with great celebration and reverence.",
+              hindi: "जब राम ने भगवान शिव का धनुष आसानी से उठाकर तोड़ दिया, तो राजा जनक अत्यंत आश्चर्यचकित और प्रसन्न हुए। उन्हें राम की दिव्यता का आभास हुआ और यह जानकर उन्हें संतोष मिला कि सीता को उसकी समानता का पति मिला। उन्होंने राम की वीरता की प्रशंसा की और इस घटना को ईश्वरीय इच्छा की पूर्ति माना। उन्होंने विवाह की तुरंत व्यवस्था की।",
+              gujarati: "જ્યારે રામે શિવજીનું ધનુષ્ય સહેલાઈથી તોડી નાંખ્યું, ત્યારે જનક રાજા આશ્ચર્યચકિત અને હર્ષિત થયા. રામની દૈવી શક્તિ જોઈને તેઓ ભીન્ન થયા અને માન્યું કે સીતાને યોગ્ય જીવનસાથી મળ્યો છે. તેમણે રામના પરાક્રમની પ્રશંસા કરી અને આ ઘટનાને દૈવી ઈચ્છાનું પરિણામ માન્યું. પછી લગ્નની તૈયારીઓ શરૂ કરી.",
+              sanskrit: "यदा रामः सहजेन प्रयत्नेन शिवस्य धनुः चिच्छेद, तदा जनकः विस्मयेन च हर्षेण च पूर्णः अभवत्। सः रामस्य दिव्यत्वं ज्ञात्वा आत्मनं सौभाग्यशालीं मन्यते स्म। तेन रामस्य शौर्यं प्रशंसितम्, च एषः क्षणः दिव्यस्य नियोगस्य फलमिति अवगतम्। ततः सः विवाहाय सर्वं समायोजयत्।"
+            }
+          },
+          {
+            question: "What was King Janak’s attitude toward the concept of detachment as depicted in his actions?", //Q.5
+            answers: {
+              english: "King Janak embodied the principle of detachment while fulfilling all his royal duties. He loved Sita deeply, yet when it was time for her to marry and leave, he accepted it with grace, without clinging. He ruled his kingdom wisely, without personal attachment to wealth or power. His behavior illustrated the ideal of “karma yoga”—acting without attachment to results. Even in joy, he remained balanced and composed.",
+              hindi: "राजा जनक ने अनासक्ति के सिद्धांत को अपने आचरण में अपनाया। वे सीता से अत्यधिक प्रेम करते थे, फिर भी जब समय आया तो उन्होंने उसे संयमपूर्वक विदा किया। उन्होंने अपने राज्य का संचालन निष्काम भाव से किया, धन और सत्ता के प्रति आसक्ति के बिना। उनका जीवन कर्मयोग का आदर्श उदाहरण था—फल की इच्छा के बिना कर्म करना।",
+              gujarati: "જનક રાજાએ અનાસક્તિના સિદ્ધાંતને પોતાના જીવનમાં આત્મસાત કર્યો હતો. તેમણે સીતાને ખૂબ પ્રેમ કર્યો, પણ જ્યારે વિદાયનો સમય આવ્યો ત્યારે શાંતિથી તેને વિદાય આપી. તેમણે પોતાનું રાજ્ય ધન કે સત્તા પ્રત્યે કોઈ લાલચ વિના ચલાવ્યું. તેમનું જીવન કર્મયોગનો સરસ ઉદાહરણ છે—ફળની ઇચ્છા વિના કર્મ કરવું.",
+              sanskrit: "राजा जनकः अनासक्त्याः तत्त्वं जीवनस्य आचरणे साक्षात् दर्शितवान्। सः सीतायां अत्यन्तं प्रेम आसीत्, तथापि विवाहकाले सः तां शान्त्या विससर्ज। राज्यं च सः धन-ऐश्वर्ययोः आसक्तिं विना पालयामास। तस्य जीवनं कर्मयोगस्य आदर्शरूपं यत् फलासक्तिं विना कर्म।"
+            }
+          },
+          {
+            question: "What was King Janak’s reaction upon meeting Rama for the first time?", //Q.6
+            answers: {
+              english: "When King Janak met Rama for the first time, he was deeply impressed by Rama’s composure, grace, and aura. He could sense Rama’s divine presence and noble upbringing. During their conversation, Janak admired Rama’s humility and strength. This meeting made him confident that Rama was destined to be Sita’s husband, even before the swayamvara. He welcomed Rama and Lakshmana with honor and affection, showing his noble hospitality.",
+              hindi: "जब राजा जनक ने राम को पहली बार देखा, तो वे उनकी शालीनता, तेजस्विता और दिव्यता से अत्यंत प्रभावित हुए। उन्हें राम के व्यक्तित्व में उच्च कुल और उत्तम संस्कारों की झलक मिली। जनक ने राम की विनम्रता और शक्ति की प्रशंसा की। इस भेंट के दौरान ही उन्हें आभास हो गया था कि यही सिया के योग्य वर हैं। उन्होंने राम और लक्ष्मण का सम्मानपूर्वक स्वागत किया।",
+              gujarati: "જયારે જનક રાજાએ પ્રથમ વખત રામને જોયા, ત્યારે તેઓ રામની શાંતતા, તેજ અને દિવ્ય ઉપસ્થિતિથી મંત્રમુગ્ધ થયા. તેમણે રામના સારા સંસ્કાર અને ઉદ્ગમનું અનુમાન લગાવ્યું. વાતચીત દરમ્યાન તેમણે રામની નમ્રતા અને શક્તિની પ્રશંસા કરી. સ્વયંવર પહેલાંથી જ જનકને ખાતરી થઈ ગઈ હતી કે રામ સીતાના યોગ્ય પતિ છે. તેમણે રામ અને લક્ષ્મણનું સન્માનપૂર્વક સ્વાગત કર્યું.",
+              sanskrit: "यदा जनकः रामं प्रथमं दृष्टवान्, तदा तेन रामस्य शीलं, तेजः, च दिव्यभावः दृष्टः। सः तस्य कुलीनता च संस्कारः अपि अनुभवितवान्। संवादे सः रामस्य विनयं च वीर्यं च प्रशशंस। स्वयंवरात् पूर्वमेव सः रामं सीतायाः योग्यवरं इति निश्चितवान्। सः रामलक्ष्मणयोः सत्कारं सप्रेमं अकारयत्।"
+            }
+          },
+          {
+            question: "How did Janak’s character influence the values instilled in Sita?", //Q.7
+            answers: {
+              english: "King Janak, known for his wisdom, detachment, and righteousness, greatly influenced Sita’s upbringing. Sita inherited his virtues of patience, dharma, and inner strength. His philosophical outlook, spiritual discipline, and calm demeanor were reflected in Sita’s conduct throughout her life. As her father, Janak provided a moral and dharmic foundation that shaped Sita into an ideal woman—strong yet graceful, obedient yet wise.",
+              hindi: "राजा जनक के चरित्र की छाप सीता के व्यक्तित्व में स्पष्ट रूप से दिखाई देती है। जनक की धार्मिकता, धैर्य और त्याग की भावना सीता में भी विद्यमान थी। उनका तत्वदर्शी दृष्टिकोण और संयमित आचरण सीता के जीवन में प्रतिबिंबित हुआ। जनक ने सीता को एक ऐसा संस्कार प्रदान किया जिसने उसे आदर्श स्त्री, धैर्यशील, धर्मनिष्ठ और विवेकपूर्ण बनाया।",
+              gujarati: "રાજા જનકના ધર્મમય, તટસ્થ અને દાર्शनિક સ્વભાવનો ઊંડો અસર સીતાના જીવન પર પડ્યો. સીતામાં ધૈર્ય, ધર્મ અને આંતરિક શક્તિના ગુણો તેના પિતાથી જ મળ્યા હતા. જનકનો શાંત અને આધ્યાત્મિક દૃષ્ટિકોણ સીતાના વ્યવહાર અને નિર્ણયોમાં દેખાય છે. તેમણે સીતાને એવી મજબૂત સંસ્કૃતિ આપી કે તે એક આદર્શ નારી બની.",
+              sanskrit: "राजा जनकस्य धार्मिकः च विरक्तः च स्वभावः सीतायाः जीवनं प्रभावयामास। तस्याः धैर्यम्, धर्मनिष्ठा, च आत्मबलं तस्मात् एव आगतम्। जनकस्य तत्वदर्शिनः दृष्टिः च समचित्तता सीतायाः आचरणे प्रतिफलितं दृश्यते। सः तस्यै आदर्शनार्याः रूपेण धर्माधिष्ठितं संस्कारं दत्तवान्।"
+            }
+          },
+          {
+            question: "How did King Janak view his responsibilities as a ruler in the Ramayana?", //Q.8
+            answers: {
+              english: "King Janak viewed kingship as a sacred duty rather than a means of personal power. He governed Mithila with justice, compassion, and spiritual insight. Despite his philosophical detachment, he was actively involved in the welfare of his people. He believed that a ruler must serve selflessly and uphold dharma at all costs. His rule was marked by peace, prosperity, and righteousness, making him an ideal example of a dharmic king.",
+              hindi: "राजा जनक ने राज्य को व्यक्तिगत अधिकार नहीं, बल्कि एक पवित्र कर्तव्य के रूप में देखा। उन्होंने मिथिला का शासन न्याय, करुणा और धर्म के आधार पर किया। यद्यपि वे वैराग्य से युक्त थे, फिर भी वे प्रजा की सेवा में सक्रिय रहते थे। जनक का मानना था कि राजा को स्वार्थरहित होकर धर्म की रक्षा करनी चाहिए। उनका शासन आदर्श धर्मराज्य का उदाहरण था।",
+              gujarati: "જનક રાજાએ રાજપદને વ્યક્તિગત સત્તા તરીકે નહિ, પરંતુ એક પવિત્ર ફરજ તરીકે જોયું. તેમણે મિથિલાનું શાસન ન્યાય અને કરુણાથી ભરપૂર રાખ્યું. તેમનો વૈરાગ્ય હોવા છતાં, તેઓ પ્રજાની ભલાઈમાં સક્રિય રહ્યા. તેમના મતે રાજાને નિષ્ઠાપૂર્વક અને નિર્લોભ રીતે ધર્મનું પાલન કરવું જોઈએ. તેમનું રાજ્ય ધર્મમય શાસનનું ઉદાહરણ છે.",
+              sanskrit: "जनकः राज्यं न स्वार्थाय किंतु धर्माय एव मन्यते स्म। सः मिथिलायाः शासनं न्यायेन, करुणया च अकरोत्। यद्यपि सः विरक्तः आसीत्, तथापि प्रजायाः हिताय सदैव तत्परः। तस्य विश्वासः आसीत् यः राजा धर्मपालनं स्वार्थं विना कुर्यात् सः एव योग्यः। तस्य राज्यं धर्मराज्यस्य आदर्शरूपम् आसीत्।"
+            }
+          },
+          {
+            question: "What was King Janak’s relationship with Vishwamitra and other sages?", //Q.9
+            answers: {
+              english: "King Janak held great reverence for sages like Vishwamitra. When Vishwamitra arrived in Mithila with Rama and Lakshmana, Janak welcomed him with immense respect and humility. He consulted sages on matters of state and spirituality, showing his trust in their wisdom. His relationship with them was one of student and seeker, always eager to learn and uphold dharma. This connection also highlights the harmony between spiritual and royal authority in his rule.",
+              hindi: "राजा जनक का ऋषियों के प्रति अत्यधिक सम्मान था, विशेषकर विश्वामित्र के प्रति। जब विश्वामित्र राम और लक्ष्मण को लेकर मिथिला आए, तो जनक ने उनका अत्यंत सम्मानपूर्वक स्वागत किया। वे राज्य और धर्म के विषयों में ऋषियों से मार्गदर्शन प्राप्त करते थे। उनका ऋषियों से संबंध एक जिज्ञासु और शिष्य के रूप में था, जो ज्ञान और धर्म की खोज में रहता था।",
+              gujarati: "જનક રાજાનું ઋષિઓ પ્રત્યે વિશેષ સન્માન હતું, ખાસ કરીને વિશ્વામિત્ર માટે. જ્યારે વિશ્વામિત્ર રામ અને લક્ષ્મણ સાથે મિથિલામાં આવ્યા, ત્યારે જનકે ખૂબ આદરથી તેમનું સ્વાગત કર્યું. તેઓ રાજકાજ અને ધર્મ સંબંધિત વિષયોમાં ઋષિઓનું માર્ગદર્શન લેતા. તેઓ એક શિષ્ય અને જિજ્ઞાસુ તરીકે ઋષિઓ સાથે જોડાયેલા રહેતા.",
+              sanskrit: "राजा जनकस्य मुनिषु विशेषः श्रद्धा आसीत्, विशेषतः विश्वामित्रे। यदा विश्वामित्रः रामलक्ष्मणयोः सहितः मिथिलां आगतः, तदा जनकः ससम्मानं तं स्वागतम् अकारयत्। सः राज्यधर्मयोः विषयेषु मुनीनाम् उपदेशं प्राप्नोति स्म। तस्य ऋषिभिः सम्बन्धः एकस्य जिज्ञासोः शिष्यस्य च इव आसीत्।"
+            }
+          },
+          {
+            question: "How did Janak conduct Sita and Rama’s wedding ceremonies?", //Q.10
+            answers: {
+              english: "King Janak organized the wedding of Sita and Rama with grandeur, devotion, and meticulous attention to Vedic rituals. The entire city of Mithila celebrated the divine union with great joy. He ensured that all dharmic procedures were followed. Janak also gave away his second daughter Urmila to Lakshmana, and coordinated the weddings of Mandavi and Shrutakirti to Bharata and Shatrughna respectively. It was a royal celebration grounded in deep spirituality and dharma.",
+              hindi: "राजा जनक ने सीता और राम का विवाह अत्यंत भव्यता, श्रद्धा और वैदिक विधियों के अनुसार सम्पन्न किया। मिथिला नगरी में दिव्य आनंद छा गया। जनक ने धर्म के सभी नियमों का पालन किया और साथ ही अपनी दूसरी पुत्री उर्मिला का विवाह लक्ष्मण से तथा मंदवी और श्रुतकीर्ति का विवाह क्रमशः भरत और शत्रुघ्न से कराया। यह एक धार्मिक और राजसी उत्सव था।",
+              gujarati: "જનક રાજાએ રામ અને સીતાના લગ્ન ભવ્ય રીતે, શ્રદ્ધા સાથે અને વૈદિક રીતિ-રીવાજ મુજબ કરાવ્યા. આખી મિથિલા ઉજવણીમાં મગ્ન હતી. જનકે તમામ ધાર્મિક વિધિઓનું પાલન કર્યું. તેમણે પોતાની બીજી દીકરી ઉર્મિલાનું લગ્ન લક્ષ્મણ સાથે અને મંડવી-શ્રુતકીર્તિનું લગ્ન ભરત અને શત્રુઘ્ન સાથે કરાવ્યું. આ એક રાજશાહી અને આધ્યાત્મિક પર્વ હતું.",
+              sanskrit: "राजा जनकः रामसीतयोः विवाहं महान् समारम्भेण, श्रद्धया च वैदिकविधिना च अकारयत्। सम्पूर्णा मिथिलानगरी आनन्दे मग्ना आसीत्। सः सर्वान् धर्मविधान् अनुतिष्ठत्। तेन उर्मिलां लक्ष्मणाय, मंदवीं च श्रुतकीर्तिं च भरतशत्रुघ्नाभ्यां विवाहयामास। एषः उत्सवः धार्मिकः च राजकीयः च आसीत्।"
+            }
+          },
+          {
+            question: "What philosophical teachings is King Janak known for in ancient texts?", //Q.11
+            answers: {
+              english: "In ancient texts beyond the Ramayana, like the Brihadaranyaka Upanishad and Ashtavakra Gita, King Janak is portrayed as a philosopher-king and an enlightened ruler. He is revered for his detachment from materialism while still performing his royal duties with perfection. Janak learned from sages like Yajnavalkya and engaged in profound discussions on the nature of the soul, liberation (moksha), and duty (dharma). His life is a classic example of balancing worldly life with spiritual wisdom.",
+              hindi: "रामायण के अलावा, बृहदारण्यक उपनिषद और अष्टावक्र गीता जैसे ग्रंथों में राजा जनक को एक दार्शनिक और आत्मज्ञानी शासक के रूप में प्रस्तुत किया गया है। वे सांसारिक वस्तुओं से विरक्त रहते हुए भी अपने कर्तव्यों का पालन करते थे। उन्होंने याज्ञवल्क्य जैसे ऋषियों से आत्मा, मोक्ष और धर्म पर गहन संवाद किए। उनका जीवन संसार और आध्यात्मिक ज्ञान के बीच संतुलन का आदर्श है।",
+              gujarati: "રામાયણ સિવાય બ્રિહદારણ્યક ઉપનિષદ અને અષ્ટાવક્ર ગીતા જેવા ગ્રંથોમાં જનક રાજાને દાર्शनિક અને આત્મજ્ઞાની રાજા તરીકે દર્શાવવામાં આવ્યા છે. તેઓ ભૌતિક જગતથી તટસ્થ રહીને પણ પોતાના રાજધર્મનું સંપૂર્ણ પાલન કરતા. તેમણે યાજ્ઞવલ્ક્ય જેવા ઋષિઓ પાસેથી આત્મા, મોક્ષ અને ધર્મ અંગે ઊંડા ચર્ચાઓ કરી. તેમનું જીવન દુનિયાઈ જીવન અને આધ્યાત્મિક જ્ઞાન વચ્ચેનું સમતોલ ઉદાહરણ છે.",
+              sanskrit: "रामायणात् परं बृहदारण्यकोपनिषद् अष्टावक्रगीता च इत्येतेषु ग्रन्थेषु जनकः एकः तत्वज्ञः राजर्षिः इति चित्रितः अस्ति। सः विषयेषु विरक्तः सन् अपि राजकार्यं धर्मतः अकरोत्। याज्ञवल्क्यादिभिः मुनिभिः सह आत्मा, मोक्षः, धर्मः इत्यादिषु गूढचिन्तनं कृतम्। तस्य जीवनं लौकिक-आध्यात्मिकयोः संतुलनस्य आदर्शः अस्ति।"
+            }
+          },
+          {
+            question: "Why is King Janak often called 'Videha'?", //Q.12
+            answers: {
+              english: "King Janak is often referred to as Videha not just because he ruled over the kingdom of Videha, but also because he was considered to be without body-consciousness (Vi-deha). In spiritual philosophy, this name symbolizes his detachment from the physical body and ego. His enlightened state allowed him to remain unaffected by pleasure and pain, fulfilling his kingly duties without attachment, which made him an ideal philosopher-king.",
+              hindi: "राजा जनक को 'विदेह' कहा जाता है, क्योंकि वे न केवल विदेह राज्य के शासक थे, बल्कि उन्होंने शरीराभिमान से मुक्ति पाई थी। 'विदेह' का अर्थ है 'जिसे शरीर का अभिमान न हो'। यह नाम उनके वैराग्य और आत्मज्ञान को दर्शाता है। वे सुख-दुःख में सम रहते हुए अपने कर्तव्यों का पालन करते थे, जो उन्हें एक आदर्श राजर्षि बनाता है।",
+              gujarati: "જનક રાજાને 'વિદેહ' કહેવાય છે, કારણ કે તેઓ માત્ર વિદેહ રાજ્યના શાસક જ નહોતા, પરંતુ તેમણે શરીરભાવમાંથી મુક્તિ મેળવી હતી. 'વિદેહ'નો અર્થ થાય છે જે શરીરનું ભાન રાખતો નથી. આ નામ તેમની તટસ્થતા અને આધ્યાત્મિક જ્ઞાનને દર્શાવે છે. તેઓ સુખ-દુઃખમાં સમ રહીને રાજધર્મ નિભાવતા, જેને કારણે તેઓ એક આદર્શ રાજર્ષિ હતા.",
+              sanskrit: "जनकः 'विदेह' इति कथ्यते, न केवलं तेन विदेहराज्यं शासितम्, किन्तु सः शरीराभिमानात् मुक्तः अपि आसीत्। 'विदेह' इति शब्दः तस्य वैराग्यं च आत्मज्ञानं च सूचयति। सः सुखदुःखयोः समः सन् कर्मसु आसक्तिरहितः आसीत्। अतः सः एकः आदर्शः राजर्षिः आसीत्।"
+            }
+          },
+          {
+            question: "How did King Janak respond to Sita's exile later in the Ramayana?", //Q.13
+            answers: {
+              english: "In the Valmiki Ramayana, though King Janak does not personally appear during Sita’s exile, his teachings and values are reflected in Sita’s strength and resilience. When Sita was abandoned in the forest, she carried the inner courage and patience inherited from her father. It is through Janak’s spiritual upbringing that Sita endured suffering without anger or hatred, maintaining her dignity. Janak’s influence was present in her unwavering adherence to dharma.",
+              hindi: "हालाँकि वाल्मीकि रामायण में सीता के वनवास के समय जनक प्रत्यक्ष रूप से उपस्थित नहीं होते, लेकिन सीता की सहनशीलता और आत्मबल में उनके संस्कार स्पष्ट दिखते हैं। सीता ने अपने पिता के दिए धर्मबोध और संयम से कष्टों को बिना शिकायत सहा। जनक की शिक्षा ने उन्हें मानसिक रूप से इतना सक्षम बनाया कि उन्होंने वनवास को भी गरिमा के साथ स्वीकार किया।",
+              gujarati: "યથાર્થમાં જોતા રામાયણમાં જ્યારે સીતાને વનમાં છોડવામાં આવે છે, ત્યારે જનકનો સીધો ઉલ્લેખ નથી, પરંતુ સીતાના ધૈર્ય અને આત્મબળમાં તેના પિતા દ્વારા મળેલી સંસ્કૃતિ સ્પષ્ટ દેખાય છે. સીતાએ દુઃખોમાં પણ ધૈર્ય અને શાંતિથી આ તપ સહન કર્યું. જનકના અધ્યાત્મ અને ધર્મસંસ્કારથી જ સીતામાં આવા ગુણો દેખાય છે.",
+              sanskrit: "यद्यपि वाल्मीकि रामायणे सीतायाः वनगमनकाले जनकस्य प्रत्यक्षं वर्णनं न अस्ति, तथापि तस्या धैर्ये आत्मबले च जनकस्य शिक्षाया प्रभावः दृश्यते। सीता पित्रा प्रदत्तं धर्मज्ञानं च संयमं च अपगच्छन् अपि रक्षितवती। सः प्रभावः एव तस्याः वनवासे अपि गरिमायुक्तं आचरणं कारितवान्।"
+            }
+          },
+          {
+            question: "How did Janak inspire respect among other kings and sages?", //Q.14
+            answers: {
+              english: "King Janak earned immense respect among other monarchs and sages due to his profound wisdom, impartial justice, and spiritual insight. His court was often visited by learned sages like Yajnavalkya and others, seeking discourse on deep metaphysical questions. Even kings admired him not just for his governance but for his renunciation and intellect. Janak’s balanced life of royal responsibility and spiritual inquiry made him a beacon of righteous leadership.",
+              hindi: "राजा जनक को अन्य राजाओं और ऋषियों द्वारा अत्यधिक सम्मान प्राप्त था क्योंकि वे धर्म, न्याय और ज्ञान के प्रतीक थे। याज्ञवल्क्य जैसे ऋषि उनके दरबार में दर्शन और आत्मज्ञान पर चर्चा करने आते थे। अन्य राजा भी उनकी नीति, विवेक और वैराग्य के लिए उन्हें आदर देते थे। जनक की जीवनशैली आदर्श नेतृत्व का प्रतीक मानी जाती थी।",
+              gujarati: "જનક રાજાને અન્ય રાજાઓ અને ઋષિઓ દ્વારા ખૂબ જ માન મળતું હતું, કારણ કે તેઓ ન્યાય, જ્ઞાન અને ધર્મના ધારક હતા. યાજ્ઞવલ્ક્ય જેવા ઋષિઓ તેમની સભામાં આત્મજ્ઞાન અંગે ચર્ચા કરવા આવતા. અન્ય રાજાઓ પણ તેમના તટસ્થ અને બુદ્ધિશાળી શાસન માટે તેમને આદર આપતા. જનકનું જીવન ધર્મમય નેતૃત્વનું ઉદાહરણ હતું.",
+              sanskrit: "राजा जनकः अन्यराज्ञः मुनयः च येन पूज्यः आसीत्, सः तस्य धर्मनिष्ठया न्यायेन च ज्ञानदृष्ट्या च। याज्ञवल्क्यप्रभृतयः मुनयः तस्य सभायां तत्वचिन्तनं कर्तुं आगच्छन्। अन्ये राजानः अपि तस्य बुद्ध्या, नीत्या, च वैराग्येन च तं आद्रियन्त। जनकः आदर्शराजनायकः इव पूज्यः आसीत्।"
+            }
+          },
+          {
+            question: "What made King Janak an ideal father according to the Ramayana?", //Q.15
+            answers: {
+              english: "King Janak was an ideal father because he raised Sita with a perfect blend of love, discipline, and spiritual grounding. He respected her independence and nurtured her intellect. He didn’t impose authority but led by example, teaching dharma through his own life. Even during the swayamvara, he allowed Sita to make her own choice through the bow contest, showing his progressive mindset. His fatherhood was rooted in compassion and wisdom.",
+              hindi: "राजा जनक एक आदर्श पिता थे क्योंकि उन्होंने सीता का पालन-पोषण प्रेम, अनुशासन और आध्यात्मिक संस्कारों के साथ किया। उन्होंने सीता को स्वतंत्रता और आत्मबल प्रदान किया। वे आज्ञा से नहीं, बल्कि आचरण से शिक्षा देते थे। स्वयंवर के समय उन्होंने सीता को चयन का अधिकार दिया, जिससे उनकी प्रगतिशील सोच झलकती है। उनका पितृत्व करुणा और ज्ञान पर आधारित था।",
+              gujarati: "જનક રાજા એક આદર્શ પિતા હતા કારણ કે તેમણે સીતાને પ્રેમ, શિસ્ત અને આધ્યાત્મિક સંસ્કાર સાથે ઉછેર્યા. તેમણે સીતાને આત્મવિશ્વાસ અને સ્વતંત્રતા આપી. તેમણે હુકમથી નહીં પણ પોતાના આચરણથી માર્ગદર્શન આપ્યું. સ્વયંવરમાં તેમણે સીતાને પસંદગીનો અધિકાર આપ્યો, જે તેમની પ્રગતિશીલ દૃષ્ટિ બતાવે છે. તેમનો પિતૃત્વ પ્રેમ અને જ્ઞાન પર આધારિત હતો.",
+              sanskrit: "जनकः आदर्शः पिता आसीत्, यतः तेन सीतायाः पालनं प्रेम्णा, शिष्टेन, च आध्यात्मिकसंस्कारेण सह कृतम्। सः तस्याः स्वातंत्र्यं बुद्धिमत्ता च पोषितवान्। सः आज्ञया न, किन्तु स्वचरित्रेण शिक्षां दत्तवान्। स्वयंवरे अपि तया स्वतः निर्णयः कर्तव्यः इति सः निश्चितवान्। तस्य पितृत्वं करुणायाः च ज्ञानस्य च अधिष्ठितम् आसीत्।"
+            }
+          },
+          {
+            question: "What was King Janak's reaction when Ram broke Shiva’s bow?", //Q.16
+            answers: {
+              english: "When Ram broke the divine bow of Shiva during the swayamvara, King Janak was overwhelmed with joy and amazement. He praised Ram’s valor, declaring that only a godlike man could have accomplished such a feat. He considered Ram as the perfect match for his daughter Sita. Janak immediately sent word to Ayodhya and joyfully arranged the marriage of Ram and Sita, thus fulfilling the condition he had set for the swayamvara.",
+              hindi: "जब राम ने स्वयंवर में शिव का धनुष तोड़ा, तब जनक अत्यंत हर्षित और चकित हुए। उन्होंने राम की वीरता की प्रशंसा करते हुए कहा कि केवल देवतुल्य पुरुष ही ऐसा कार्य कर सकता है। उन्होंने राम को सीता के योग्य जीवनसाथी माना। जनक ने तुरंत अयोध्या को सूचना भेजी और राम-सीता के विवाह की तैयारी प्रारंभ कर दी।",
+              gujarati: "જ્યારે રામે સ્વયંવરમાં શિવજીનું ધનુષ્ય તોડ્યું, ત્યારે જનક રાજા અત્યંત આનંદિત અને આશ્ચર્યચકિત થયા. તેમણે રામના પરાક્રમની પ્રશંસા કરી અને જણાવ્યું કે આવું કાર્ય ફક્ત દેવસદૃશ પુરૂષ જ કરી શકે. તેમણે રામને સીતાના યોગ્ય પતિ તરીકે સ્વીકાર્યા. તરત જ તેમણે અયોધ્યામાં સંદેશ મોકલ્યો અને લગ્નની તૈયારીઓ શરૂ કરી.",
+              sanskrit: "स्वयंवरे रामेण शिवधनुषः भंगं कृत्वा जनकः परमं हर्षं विस्मयं च अनुभूतवान्। तेन रामस्य वीर्यं प्रशंस्य उक्तं यत् केवलं देवतुल्यः पुरुषः एतत्कर्म कर्तुं शक्नोति। सः रामं सीतायाः योग्यं पतिं मन्यते स्म। तेन अयोध्यां प्रति दूतः प्रेषितः, विवाहस्य आयोजनं च आरब्धम्।"
+            }
+          },
+          {
+            question: "How did King Janak react to seeing Ram and Lakshman for the first time?", //Q.17
+            answers: {
+              english: "When King Janak first saw Ram and Lakshman, he was deeply impressed by their divine aura and princely demeanor. He welcomed them with great respect, recognizing their noble lineage. He was especially drawn to Ram’s humility, strength, and calm presence. Janak sensed that Ram was no ordinary prince and inwardly hoped he might fulfill the challenge of the bow, seeing in him the ideal groom for Sita.",
+              hindi: "जब जनक ने पहली बार राम और लक्ष्मण को देखा, तो वे उनके दिव्य तेज और राजसी व्यवहार से अत्यंत प्रभावित हुए। उन्होंने उनका आदरपूर्वक स्वागत किया और उनकी कुलीनता को पहचाना। विशेषकर राम की विनम्रता, बल और शांत स्वभाव ने जनक को आकृष्ट किया। उन्होंने राम में सीता के योग्य वर की झलक देखी और मन ही मन आशा की कि वही धनुष की परीक्षा पास करेंगे।",
+              gujarati: "જ્યારે જનક રાજાએ પ્રથમ વખત રામ અને લક્ષ્મણને જોયા, ત્યારે તેઓ તેમના દિવ્ય તેજ અને શિસ્તભર્યા વર્તનથી ખૂબ પ્રભાવિત થયા. તેમણે શ્રદ્ધાભાવથી તેમનું સ્વાગત કર્યું અને તેમની રાજકીય ઊત્પત્તિ ઓળખી. ખાસ કરીને રામની નમ્રતા, શક્તિ અને શાંત સ્વભાવે તેમને આકર્ષ્યા. જનકએ મનમાં આશા રાખી કે રામ ધનુષ્ય યજ્ઞમાં સફળ થશે.",
+              sanskrit: "प्रथमवारं जनकेन रामलक्ष्मणयोः दर्शनं कृतम्, तदा तयोः दिव्यतेजसा राजसव्यवहारेण च सः अतिशयं प्रभावितः अभवत्। सः स्नेहेन तयोः स्वागतं कृतवान्, तयोः कुलं च ज्ञातवान्। विशेषतः रामस्य विनयः, बलं, शमभावः च तं मोहितवान्। सः मनसि चिन्तितवान् यत् एषः एव धनुषः परिक्षां सफलं करिष्यति।"
+            }
+          },
+          {
+            question: "Why did King Janak organize a swayamvara with the condition of lifting Shiva’s bow?", //Q.18
+            answers: {
+              english: "King Janak organized Sita’s swayamvara with the challenge of stringing Shiva’s bow because of a divine event. As a child, Sita had effortlessly lifted the bow, which astonished Janak. Realizing her divine origin, he vowed that only a man of supreme strength and destiny should marry her. Thus, the swayamvara condition was set to ensure that only a hero of extraordinary power and virtue would become her husband.",
+              hindi: "जनक ने सीता के स्वयंवर में शिव के धनुष को उठाने की शर्त इसलिए रखी क्योंकि एक बार बाल्यावस्था में सीता ने सहजता से वह धनुष उठा लिया था। यह देखकर जनक चकित हो गए और उन्होंने निश्चय किया कि केवल वही पुरुष जो अपार बल और पुण्य से युक्त हो, सीता से विवाह कर सकता है। इस प्रकार यह शर्त तय की गई थी।",
+              gujarati: "જનકે સીતાના સ્વયંવરમાં શિવના ધનુષ્યને ઊંચકવાની શરત રાખી કારણ કે બાળપણમાં સીતાએ એકવાર સહેજતાથી એ ધનુષ્ય ઊંચક્યું હતું. આ જોઈને જનક આશ્ચર્યચકિત થયા અને નક્કી કર્યું કે જે પુરુષ અસાધારણ બળ અને પવિત્રતાથી ભરપૂર હશે તે જ સીતાને પાત્ર હશે. તેથી આ શરત મૂકી હતી.",
+              sanskrit: "राजा जनकेन सीतायाः स्वयंवरे शिवधनुषः उद्धारणं शर्त्तिरूपेण स्थापितम्, यतः बाल्ये एकदा सीतया सहजतया तत् धनुः उद्धृतम्। तद् दृष्ट्वा जनकः विस्मयं प्राप्य निश्चितवान् यः पुरुषः महान्बलसम्पन्नः च भविष्यति सः एव तस्याः योग्यः पति: भविष्यति। अतः एषा परीक्षा आयोजिता।"
+            }
+          },
+          {
+            question: "What relationship did King Janak have with sage Vishwamitra?", //Q.19
+            answers: {
+              english: "King Janak had great respect for Sage Vishwamitra and regarded him as a revered spiritual guide. When Vishwamitra arrived with Ram and Lakshman, Janak welcomed him with honor and gratitude. Vishwamitra had played a crucial role in bringing the princes to Mithila, knowing Ram’s destiny. Janak trusted the sage’s wisdom and followed his advice regarding the swayamvara and marriage, showing deep faith in his spiritual insight.",
+              hindi: "जनक ऋषि विश्वामित्र का अत्यंत सम्मान करते थे और उन्हें एक आध्यात्मिक मार्गदर्शक मानते थे। जब वे राम और लक्ष्मण को लेकर मिथिला आए, तो जनक ने उनका आदरपूर्वक स्वागत किया। विश्वामित्र ने राम को मिथिला लाने में महत्वपूर्ण भूमिका निभाई, क्योंकि वे राम के भाग्य से परिचित थे। जनक ने उनके परामर्श को आदर सहित स्वीकार किया।",
+              gujarati: "જનક રાજા ઋષિ વિશ્વામિત્રનો ખૂબ આદર કરતા અને તેમને આધ્યાત્મિક માર્ગદર્શક માનતા. જ્યારે તેઓ રામ અને લક્ષ્મણને લઇને મિથિલા આવ્યા, ત્યારે જનકે તેમનું આદરપૂર્વક સ્વાગત કર્યું. વિશ્વામિત્રે રામના ભવિષ્યને જાણી તેમને મિથિલા લાવ્યા હતા. જનકે તેમના પરામર્શને શ્રદ્ધાથી સ્વીકાર્યો.",
+              sanskrit: "जनकः ऋषेः विश्वामित्रस्य प्रति अतिशयं श्रद्धां वहति स्म, तं च आत्मनः आध्यात्मिकगुरुः इति मान्यते। यदा सः रामलक्ष्मणयोः सह मिथिलां आगतः, तदा जनकः तस्य सादरं स्वागतं कृतवान्। विश्वामित्रेण रामस्य भाग्यं ज्ञात्वा तं आनीतम्। जनकः तस्य उपदेशं श्रद्धया स्वीकृतवान्।"
+            }
+          },
+          {
+            question: "What was the significance of King Janak's presence during Ram and Sita’s wedding?", //Q.20
+            answers: {
+              english: "King Janak’s presence during Ram and Sita’s wedding was deeply symbolic. It represented the union of dharma (Rama) and prakriti (Sita), witnessed and blessed by a spiritually enlightened father. Janak performed the rituals with devotion and dignity, offering Sita’s hand with sacred mantras. His role emphasized the ideal balance of fatherly love, responsibility, and detachment. His actions made the wedding not only a royal event but a spiritual union.",
+              hindi: "राम और सीता के विवाह में जनक की उपस्थिति अत्यंत महत्वपूर्ण थी। यह धर्म (राम) और प्रकृति (सीता) के मिलन का प्रतीक था, जिसे एक आत्मज्ञानी पिता ने देखा और आशीर्वाद दिया। जनक ने पूरे श्रद्धा और गरिमा से विवाह संस्कार किए और सीता का कन्यादान किया। उनका आचरण पिता के प्रेम, उत्तरदायित्व और वैराग्य का संतुलन दर्शाता है।",
+              gujarati: "રામ અને સીતાના લગ્નમાં જનકની હાજરી ખૂબ જ મહત્વપૂર્ણ હતી. તે ધર્મ (રામ) અને પ્રકૃતિ (સીતા)ના મિલનનું પ્રતિનિધિત્વ કરતું હતું, જેને એક આધ્યાત્મિક પિતા દ્વારા આશીર્વાદ મળ્યો હતો. જનકે શ્રદ્ધા અને ગૌરવથી વિધિઓ કર્યું અને સીતાનું કન્યાદાન કર્યું. તેમનું વર્તન પિતૃત્વમાં પ્રેમ, જવાબદારી અને વૈરાગ્યના સમતોલ દર્શાવે છે.",
+              sanskrit: "रामसीतयोः विवाहे जनकस्य उपस्थितिः अतीव महत्वं वहति। सः धर्मस्य (रामस्य) च प्रकृतेः (सीतायाः) च ऐक्यं सूचयति, आत्मज्ञेन पित्रा दृष्टं च आशीर्वादितं च। जनकेन श्रद्धया गरिमया च समस्तविवाहविधानानि कृतानि। सः सीतायाः कन्यादानं मंत्रेण सह कृतवान्। तेन पितृत्वे प्रेम, कर्त्तव्यबुद्धिः च वैराग्यं च समन्वितम्।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

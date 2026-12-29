@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Dashrath</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Dasharath</h2>
+      <p>
+        Dashrath, the king of Ayodhya in the Ramayana, was a noble and dharmic ruler known for his valor, wisdom, and deep love for his sons—especially Rama. Bound by a promise to his queen Kaikeyi, he was heartbroken to send Rama into exile and died in grief and sorrow.    </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <script>
+    const data = [
+      {
+        question: "Why was Dashrath considered a powerful and virtuous king?", //Q.1
+        answers: {
+          english: "King Dashrath was known for his valor, wisdom, and adherence to dharma. He ruled Ayodhya with justice and compassion, ensuring peace and prosperity in his kingdom. He was a skilled warrior, especially adept in chariot warfare, and had defeated many enemies in battle. His devotion to truth and righteousness made him respected among kings and sages. Dashrath also maintained a strong relationship with his subjects and ensured that their needs were fulfilled.",
+          hindi: "राजा दशरथ को उनके पराक्रम, बुद्धिमत्ता और धर्म के पालन के लिए जाना जाता था। उन्होंने अयोध्या पर न्याय और करुणा के साथ शासन किया, जिससे राज्य में शांति और समृद्धि बनी रही। वे रथ युद्ध में अत्यंत निपुण थे और अनेक युद्धों में शत्रुओं को पराजित कर चुके थे। सत्य और धर्म के प्रति उनकी निष्ठा के कारण उन्हें ऋषि-मुनियों और अन्य राजाओं का आदर प्राप्त था। वे प्रजा के साथ सजीव संबंध बनाए रखते थे और उनकी आवश्यकताओं की पूर्ति करते थे।",
+          gujarati: "રાજા દશરથને તેમના પરાક્રમ, જ્ઞાન અને ધર્મનિષ્ઠા માટે ઓળખવામાં આવતાં હતાં. તેમણે અયોધ્યા પર ન્યાય અને કરુણાથી શાસન કર્યું, જેના કારણે રાજ્યમાં શાંતિ અને સમૃદ્ધિ હતી. તેઓ રથયુદ્ધમાં કુશળ યુદ્ધવીર હતાં અને અનેક શત્રુઓને હરાવ્યાં હતાં. તેમના સત્ય અને ધર્મ પ્રત્યેના નીષ્ઠાભાવે તેમને ઋષિ-મુનિઓ અને અન્ય રાજાઓનો માન મળ્યો હતો. તેઓ પોતાની પ્રજાની જરૂરિયાતોનું ધ્યાન રાખતા અને તેમને સંતોષતા.",
+          sanskrit: "राजा दशरथः पराक्रमे, बुद्धौ च, धर्मपालने च विश्रुतः आसीत्। सः न्यायेन करुणया च अयोध्यायाः शासनं कुर्वन् शान्तिं समृद्धिं च प्रवर्तयन् आसीत्। सः रथयुद्धे अतीव निपुणः आसीत्, अनेकान् शत्रून् विजित्य कीर्तिं प्राप्तवान्। सत्यधर्मयोः प्रति तस्य निष्ठा तं ऋषिभिः राज्ञः च पूजितं कृतवती। सः प्रजासु स्नेहं कुर्वन् तासां आवश्यकता अपूरयत्।"
+        }
+      },
+      {
+        question: "How did Dashrath come to have three wives?", //Q.2
+        answers: {
+          english: "Dashrath married Kausalya, Sumitra, and Kaikeyi due to royal customs and political alliances. Kausalya was his first and chief queen from a noble lineage. Sumitra, known for her wisdom, was chosen to strengthen alliances. Kaikeyi, the youngest and most beloved, was a princess from the Kekaya kingdom. These marriages helped Dashrath secure peace and cooperation from different kingdoms and ensured strong ties with powerful allies.",
+          hindi: "दशरथ ने कौशल्या, सुमित्रा और कैकेयी से विवाह किया, जो राजसी परंपराओं और राजनीतिक गठबंधनों के कारण हुआ। कौशल्या उनकी पहली और मुख्य रानी थीं, जो एक महान कुल से थीं। सुमित्रा, जो बुद्धिमान थीं, का विवाह राजनीतिक गठजोड़ को मजबूत करने के लिए किया गया। कैकेयी, जो सबसे छोटी और प्रिय रानी थीं, केकय देश की राजकुमारी थीं। इन विवाहों ने दशरथ को विभिन्न राज्यों से शांति और सहयोग सुनिश्चित करने में मदद की।",
+          gujarati: "દશરથે કોશલ્યા, સુમિત્રા અને કૈકેયી સાથે લગ્ન કર્યા, જે રાજવી પરંપરાઓ અને રાજકીય ગઠબંધનોને કારણે થયા હતા. કોશલ્યા તેમની પ્રથમ અને મુખ્ય રાણી હતી, જે ઉચ્ચ વર્ગની હતી. સુમિત્રા, જે બુદ્ધિશાળી હતી, તેમના જોડાણોને મજબૂત કરવા માટે પસંદ કરવામાં આવી. કૈકેયી, સૌથી નાની અને પ્રિય, કેકય દેશની રાજકન્યા હતી. આ લગ્નોએ દશરથને વિવિધ રાજ્યો સાથે શાંતિ અને સહકાર સ્થપાવવામાં મદદ કરી.",
+          sanskrit: "राजा दशरथः कौशल्यां, सुमित्रां, कैकेयीं च विवाहं कृतवान्, यः राजपरंपरया च राजकीयसन्धिभिः च प्रेरितः आसीत्। कौशल्या तस्य प्रथमा मुख्यरानी च आसीत्, या उत्तमकुले जाता आसीत्। सुमित्रा, या बुद्धिमती आसीत्, सन्धिदृढीकरणाय विवाहिताऽभवत्। कैकेयी तु कनिष्ठा प्रियतमा च आसीत्, या केकयदेशात् आगता। एतेषां विवाहानां कृते दशरथेन विविधेषु राष्ट्रेषु शान्तिः साहाय्यम् च लब्धम्।"
+        }
+      },
+      {
+        question: "What was the significance of Dashrath’s Putrakameshti Yagna?", //Q.3
+        answers: {
+          english: "Dashrath performed the Putrakameshti Yagna, a special sacrifice to beget children, as he was childless for a long time. The sage Rishyashringa conducted the yagna, and as a divine result, a celestial being appeared with a pot of divine payasam. Dashrath distributed it among his queens, leading to the birth of Rama, Lakshmana, Bharata, and Shatrughna. The yagna was crucial in fulfilling Dashrath’s desire for heirs and marked the divine incarnation of Lord Vishnu as Rama.",
+          hindi: "दशरथ ने पुत्र प्राप्ति के लिए विशेष यज्ञ – पुत्रकामेष्टि यज्ञ का आयोजन किया, क्योंकि वे लंबे समय तक निःसंतान रहे। ऋष्यशृंग मुनि ने इस यज्ञ का संचालन किया। यज्ञ के फलस्वरूप एक दिव्य पुरुष प्रकट हुए और उन्होंने अमृतपायस से भरा पात्र दिया। दशरथ ने यह पायस अपनी रानियों में बांटा, जिससे राम, लक्ष्मण, भरत और शत्रुघ्न का जन्म हुआ। यह यज्ञ न केवल उत्तराधिकारी प्राप्त करने में सहायक रहा, बल्कि भगवान विष्णु के अवतार राम के आगमन का संकेत भी बना।",
+          gujarati: "દશરથએ સંતાન પ્રાપ્ત કરવા માટે પુત્રકામેષ્ટિ યજ્ઞ કરાવ્યો, કારણ કે તેઓ લાંબા સમયથી સંતાન વિહોણા હતા. ઋષ્યશૃંગ મુનિએ આ યજ્ઞ કરાવ્યો હતો. યજ્ઞના ફળસ્વરૂપે એક દિવ્ય પુરુષ પ્રગટ્યા અને તેમણે અમૃતમય પાયસ આપ્યું. દશરથએ તે પાયસ પોતાની ત્રણેય રાણીઓને વહેંચ્યું, જેનાથી રામ, લક્ષ્મણ, ભરત અને શત્રુઘ્નનો જન્મ થયો. આ યજ્ઞ દશરથ માટે વારસદારોની પ્રાપ્તિ અને ભગવાન વિષ્ણુના અવતારના આગમનનું કારણ બન્યું.",
+          sanskrit: "राजा दशरथः पुत्रकामनया पुत्रकामेष्टियज्ञं चकार, यः चिरकालं विना पुत्रैः आसीत्। ऋष्यशृंगः मुनिः तं यज्ञं संपादितवान्। यज्ञे समाप्ते, एकः दिव्यः पुरुषः प्रादुरासीत्, यः अमृतमयं पायसं यज्ञफलरूपेण दत्तवान्। दशरथेन तत् पायसं स्वपत्नीषु विभाजितम्, यस्मात् रामः, लक्ष्मणः, भरतः, शत्रुघ्नः च जाताः। अयं यज्ञः न केवलं संतानप्राप्तये, अपि तु विष्णोः अवतारस्य संकेतः आसीत्।"
+        }
+      },
+      {
+        question: "Why did Dashrath favor Kaikeyi more than his other queens?", //Q.4
+        answers: {
+          english: "Dashrath had deep affection for Kaikeyi because she had once saved his life in battle and had been brave, loyal, and loving. During a war against the Asuras, Kaikeyi accompanied Dashrath and protected him when his chariot wheel broke. In gratitude, Dashrath granted her two boons, which she claimed later. Her beauty, youth, and bold nature also made her especially dear to Dashrath, though he respected all his queens.",
+          hindi: "दशरथ को कैकेयी से विशेष स्नेह था क्योंकि एक बार युद्ध में उसने उनकी जान बचाई थी और वह साहसी, निष्ठावान और प्रेमपूर्ण थीं। असुरों के साथ युद्ध के समय, कैकेयी दशरथ के साथ गई थीं और रथ का पहिया टूटने पर उन्होंने उनकी रक्षा की थी। इसके लिए आभार स्वरूप दशरथ ने उन्हें दो वरदान दिए थे, जिन्हें उन्होंने बाद में माँगा। उनकी सुंदरता, युवावस्था और साहसी स्वभाव के कारण दशरथ उन्हें विशेष प्रिय मानते थे, यद्यपि वे सभी रानियों का आदर करते थे।",
+          gujarati: "દશરથને કૈકેયી પ્રત્યે વિશેષ પ્રેમ હતો કારણ કે તેણે એક યુદ્ધ દરમિયાન તેમની જિંદગી બચાવી હતી અને તે બહાદુર, વફાદાર અને પ્રેમાળ હતી. જ્યારે દશરથ અસુરો સામે યુદ્ધમાં ગયા હતા ત્યારે કૈકેયી તેમની સાથે હતી અને રથનું ચકકર તૂટી જતાં તેણે તેમની રક્ષા કરી હતી. આ ઉપકાર માટે દશરથએ તેને બે વરદાન આપ્યા હતા, જે તેણે પાછળથી માંગ્યા હતા. તેના સૌંદર્ય, યુવાની અને ધીરજભર્યા સ્વભાવને કારણે દશરથ માટે તે વિશેષ પ્રિય બની હતી, યદપિ તેઓ તમામ રાણીઓનો આદર કરતા હતા.",
+          sanskrit: "राजा दशरथः कैकेयीं विशेषतः स्नेहेन पश्यति स्म, यतः सा एकदा युद्धे तस्य जीवनं रक्षितवती आसीत्। असुरैः सह युद्धे सा दशरथेन सह आसीत्, चक्रभङ्गे सति तं रक्षितवती च। कृतज्ञतया दशरथेन तस्यै द्वौ वरौ दत्तौ, यान् सा परं काले याचितवती। तस्याः सौन्दर्यम्, यौवनम्, साहसम् च तां दशरथस्य अत्यन्तप्रियां कृतवती, यद्यपि सः सर्वासां राणीनां सम्मानं अकरोत्।"
+        }
+      },
+      {
+        question: "How did Dashrath react to the news of Rama’s exile?", //Q.5
+        answers: {
+          english: "Dashrath was heartbroken and devastated upon hearing that Rama would go into exile. Bound by his promise to Kaikeyi, he felt helpless and torn between his dharma as a king and his love as a father. He tried to persuade Kaikeyi to change her decision, but she remained firm. Dashrath collapsed with sorrow and repeatedly lamented his fate. The pain of separation from Rama was unbearable for him and ultimately led to his death in grief.",
+          hindi: "राम के वनवास की बात सुनकर दशरथ का हृदय टूट गया और वे अत्यंत दुखी हो गए। कैकेयी को दिए गए वचनों के कारण वे विवश थे और एक राजा के धर्म और एक पिता के प्रेम के बीच फँस गए। उन्होंने कैकेयी को निर्णय बदलने के लिए बहुत समझाया, पर वह अडिग रही। वे शोक में गिर पड़े और बार-बार अपने भाग्य को कोसते रहे। राम से वियोग का दुःख वे सहन नहीं कर सके और अंततः उसी दुःख में उनका निधन हो गया।",
+          gujarati: "રામના વનવાસના સમાચાર સાંભળીને દશરથનો હૃદય તૂટી ગયો અને તેઓ ખૂબ જ દુઃખી થયા. કૈકેયીને આપેલા વચનોને કારણે તેઓ લાચાર થઈ ગયા અને એક રાજાના ધર્મ અને પિતાના પ્રેમ વચ્ચે ફસાઈ ગયા. તેમણે કૈકેયીને નિર્ણય બદલાવવા માટે ઘણી વિનંતી કરી, પણ તે અડગ રહી. તેઓ શોકમાં પલટી પડ્યા અને વારંવાર પોતાના નસીબને દોષ આપતા રહ્યા. રામથી વિયોગનો દુઃખ તેઓ સહન કરી શક્યા નહીં અને અંતે શોકથી તેમનું અવસાન થયું.",
+          sanskrit: "रामस्य वनवासस्य श्रुत्वा दशरथस्य हृदयं विदीर्णम् अभवत्। कैकेय्यै प्रदत्तप्रतिज्ञया बद्धः सः किंचिदपि कर्तुं अशक्तः आसीत्। सः कैकेयीं निर्णयपरिवर्तनाय प्रार्थयामास, किन्तु सा न विचलिता। शोकात् सः भूमौ पतितः, भाग्यं च शपन् विलपन् च। रामस्य वियोगदुःखं तेन न सह्यं, सः तस्मात् शोकात् निधनं प्राप्तवान्।"
+        }
+      },
+      {
+        question: "What role did Dashrath’s past karma play in his death?", //Q.6
+        answers: {
+          english: "Dashrath’s untimely death was influenced by a tragic incident from his youth. While hunting, he mistakenly killed a boy named Shravan Kumar, believing he was a deer drinking water. When Shravan’s blind parents learned of this, they cursed Dashrath that he too would die in grief caused by the separation from his beloved son. This curse came true when Rama went into exile, and Dashrath, unable to bear the pain, died in sorrow.",
+          hindi: "दशरथ की अकाल मृत्यु उनके पिछले कर्मों का फल थी। युवावस्था में उन्होंने एक बार शिकार करते समय श्रवण कुमार नामक बालक को, जिसे उन्होंने हरिण समझा, गलती से मार दिया था। जब श्रवण के अंधे माता-पिता को यह पता चला, तो उन्होंने दशरथ को शाप दिया कि उन्हें भी अपने प्रिय पुत्र से वियोग का दुःख भोगना पड़ेगा। यह शाप राम के वनवास के समय सच हुआ और दशरथ वियोग के दुख में चल बसे।",
+          gujarati: "દશરથની અકાલમૃત્યુ તેમના ભૂતકાળના કર્મોના પરિણામ રૂપે આવી. યુવાન વયમાં એક વખત શિકાર વખતે દશરથએ શ્રવણકુમાર નામના યુવકને હરણ સમજીને છોડી દીધેલો તીરો લાગતાં મૃત્યુ પામ્યો હતો. શ્રવણના અંધ માતા-પિતાએ જ્યારે આ જાણ્યું, ત્યારે તેમણે દશરથને શ્રાપ આપ્યો કે તેમને પણ પોતાનાં પ્યારાં પુત્રથી વિયોગનો દુઃખ સહન કરવો પડશે. આ શ્રાપ રામના વનગમન સમયે સાચો પડ્યો અને દશરથ દુઃખથી મરી ગયા.",
+          sanskrit: "दशरथस्य अकालमरणं तस्य पूर्वकर्मणः फलम् आसीत्। यौवने सः शिकारकाले श्रवणकुमारं हरिणं इति ज्ञात्वा बाणेन हत्वा। श्रवणस्य अन्धपितरौ शप्तवन्तौ—‘त्वं अपि पुत्रवियोगेन मृत्युम् आप्स्यसि’ इति। अयं शापः रामस्य वनगमने सत्यः जातः, यः दशरथं विषण्णं कृत्वा मृत्यवे नीतवान्।"
+        }
+      },
+      {
+        question: "How did Dashrath balance his duties as a king and a father?", //Q.7
+        answers: {
+          english: "Dashrath constantly struggled to balance his responsibilities as a king with his deep love as a father. As a ruler, he upheld truth and justice, even when it hurt him personally. This conflict was most evident when he had to send Rama into exile to honor his promise to Kaikeyi. Though his heart ached, he chose his word as a king over his affection as a father, demonstrating the intense moral dilemmas faced by dharmic kings.",
+          hindi: "दशरथ ने एक राजा और एक पिता के रूप में अपने कर्तव्यों को संतुलित करने का प्रयास किया। उन्होंने सच्चाई और न्याय को अपने शासन का आधार बनाया, भले ही उसे निभाने में उन्हें व्यक्तिगत रूप से पीड़ा हो। यह संघर्ष उस समय स्पष्ट हुआ जब उन्होंने कैकेयी को दिए गए वचन को निभाने के लिए राम को वनवास भेजा। उनका हृदय टूट गया, पर उन्होंने राजा के रूप में अपने वचन को पिता के प्रेम से ऊपर रखा, जो एक धर्मराजा की कठिन स्थिति को दर्शाता है।",
+          gujarati: "દશરથે રાજા અને પિતા તરીકે પોતાના ફરજોમાં સંતુલન રાખવાનો સતત પ્રયત્ન કર્યો. તેમણે સત્ય અને ન્યાયને પોતાના શાસનનું મૂળ બનાવી રાખ્યું, ભલે એ માટે વ્યક્તિગત રીતે તેમને દુઃખ સહન કરવું પડ્યું. આ આંતરિક સંઘર્ષ સૌથી વધુ ત્યારે દેખાયો જ્યારે તેમણે કૈકેયીને આપેલો વચન પાળવા માટે રામને વનમાં મોકલવાનો નિર્ણય લીધો. તેમનું હૃદય દુઃખથી છલકાયું, છતાં તેમણે પિતાના પ્રેમથી વધુ રાજાના ધર્મને વર્યો.",
+          sanskrit: "दशरथः राजा च पितृरूपेण च स्वकर्तव्ययोः मध्ये सन्तुलनं कर्तुम् अयत्नम् अकरोत्। सः सत्यं न्यायं च शासनस्य आधाररूपेण स्थापितवान्, स्वदुःखं सहन् अपि। अस्य संघर्षस्य उत्कृष्टं उदाहरणं तदा दृष्टं, यदा सः कैकेय्यै प्रदत्तं वचनं पालयन् रामं वनं प्रेषयामास। सः पितृस्नेहं त्यक्त्वा राजधर्मं अङ्गीकारं कृतवान्।"
+        }
+      },
+      {
+        question: "What was Dashrath’s relationship with his ministers and advisors?", //Q.8
+        answers: {
+          english: "Dashrath maintained a respectful and collaborative relationship with his ministers and royal advisors. He valued their counsel and included them in important decisions, particularly in matters of succession and state affairs. The ministers admired his fairness and devotion to dharma. Before deciding to anoint Rama as heir, Dashrath consulted the council, which wholeheartedly supported the decision, showing mutual trust and harmony in the court.",
+          hindi: "दशरथ का अपने मंत्रियों और सलाहकारों से संबंध सम्मानजनक और सहयोगपूर्ण था। वे उनके सुझावों को महत्व देते थे और विशेष रूप से राज्य के उत्तराधिकार और शासन से जुड़े मामलों में उनसे परामर्श करते थे। मंत्रीगण उनके न्यायप्रिय स्वभाव और धर्म के प्रति समर्पण की सराहना करते थे। जब उन्होंने राम को युवराज बनाने का निर्णय लिया, तो उन्होंने पहले सभी से परामर्श किया और सभी ने सहर्ष समर्थन दिया, जो दरबार में आपसी विश्वास और एकता को दर्शाता है।",
+          gujarati: "દશરથનો પોતાના મંત્રીઓ અને સલાહકારો સાથેનો સંબંધ સન્માનભર્યો અને સહકારપૂર્ણ હતો. તેઓ તેમના સૂચનોને મહત્વ આપતા અને ખાસ કરીને રાજ્યના વારસદારો અને રાજકીય નિર્ણયો માટે તેમનો પરામર્શ લેતા. મંત્રીઓ તેમના ન્યાયી સ્વભાવ અને ધર્મનિષ્ઠાને વખાણતા. જ્યારે દશરથે રામને ઉત્તરાધિકારી બનાવવાનો નિર્ણય કર્યો ત્યારે તેમણે પહેલા સભાની સલાહ લીધી અને સૌએ સહર્ષ સમર્થન આપ્યું, જે દરબારમાં પરસ્પર વિશ્વાસ અને એકતા દર્શાવે છે.",
+          sanskrit: "राजा दशरथः मन्त्रिभिः सभासद्भिः च स्नेहयुक्तं सन्मानयुक्तं च सम्बन्धं स्थापयत्। सः तेषां सुझावान् सदा आद्रियत्, विशेषतः उत्तराधिकारविषये। मन्त्रीणः तस्य न्यायप्रियता धर्मनिष्ठा च प्रशंसन्ति स्म। रामस्य युवराजत्वं निर्णीय, दशरथेन पूर्वं मन्त्रिभ्यः मन्त्रणा प्राप्ता, सर्वे च तस्मिन् सम्मत्यां दत्तवन्तः। एषा घटना राजसभा मध्ये परस्परस्नेहं विश्वसं च दर्शयति।"
+        }
+      },
+      {
+        question: "How did Dashrath prepare for Rama’s coronation as prince?", //Q.9
+        answers: {
+          english: "Dashrath, sensing his age and the kingdom's stability, decided to crown Rama as prince. He summoned ministers, sages, and regional leaders to Ayodhya and announced his intention. The preparations included sacred rituals, public celebrations, and consultations with learned Brahmins. Dashrath wanted to ensure a smooth transition of power and the people of Ayodhya joyously welcomed the news, as Rama was deeply loved and respected.",
+          hindi: "जब दशरथ ने अपनी आयु और राज्य की स्थिरता को ध्यान में रखा, तो उन्होंने राम को युवराज बनाने का निर्णय लिया। उन्होंने अपने मंत्रियों, ऋषियों और राज्य के नेताओं को बुलाकर यह घोषणा की। इसके लिए धार्मिक अनुष्ठान, सार्वजनिक उत्सव और विद्वान ब्राह्मणों से परामर्श किया गया। दशरथ चाहते थे कि सत्ता का हस्तांतरण बिना किसी विघ्न के हो, और अयोध्या की प्रजा ने इस निर्णय का उत्साहपूर्वक स्वागत किया क्योंकि राम अत्यंत प्रिय और सम्मानित थे।",
+          gujarati: "દશરથે પોતાની વય અને રાજ્યની સ્થિરતાને જોતા રામને ઉત્તરાધિકારી બનાવવાનો નિર્ણય કર્યો. તેમણે મંત્રીઓ, ઋષિઓ અને પ્રદેશના નેતાઓને અયોધ્યામાં બોલાવીને આ વાત જાહેર કરી. તેમણે ધર્મવિધિ, જાહેર ઉત્સવો અને વિદ્વાન બ્રાહ્મણોના પરામર્શથી તૈયારી શરૂ કરી. દશરથ ઈચ્છતા હતા કે સત્તાનું હસ્તાંતરણ શાંતિપૂર્ણ રીતે થાય અને અયોધ્યાની પ્રજાએ રામને અત્યંત પ્રેમ કરતો હોવાથી આ સમાચાર આનંદથી સ્વીકાર્યા.",
+          sanskrit: "दशरथः स्वस्य वृद्धिं राज्यस्य च स्थैर्यं ज्ञात्वा रामस्य युवराजत्वं निश्चितवान्। सः मन्त्रिणः, ऋषयः, जनपदाध्यक्षान् च आहूय तां योजना सूचितवान्। तदा धर्मकृत्यं, जनोत्सवः, ब्राह्मणैः मन्त्रणा च कृताः। सः इच्छति स्म यत् निर्बाधेन सत्ता परिवर्तनं भवेत्। अयोध्यायाः जनाः रामे स्नेहम् आदरं च कुर्वन्तः उत्साहेन स्वागतं कृतवन्तः।"
+        }
+      },
+      {
+        question: "How did the people of Ayodhya view King Dashrath?", //Q.10
+        answers: {
+          english: "The people of Ayodhya held Dashrath in the highest regard. He was seen as a just, wise, and compassionate ruler who governed with the well-being of his subjects in mind. His adherence to dharma and his humility made him beloved among all classes. Even sages and learned Brahmins praised his reign. His decision to crown Rama was met with joy, showing the trust and admiration people had for both the father and the son.",
+          hindi: "अयोध्या की प्रजा दशरथ को अत्यंत श्रद्धा और सम्मान से देखती थी। वे उन्हें न्यायप्रिय, बुद्धिमान और करुणामय राजा मानते थे जो सदा प्रजा की भलाई के लिए कार्य करते थे। उनके धर्मनिष्ठ और विनम्र स्वभाव के कारण वे सभी वर्गों में प्रिय थे। ऋषि-मुनि और विद्वान ब्राह्मण भी उनके राज्य की प्रशंसा करते थे। जब उन्होंने राम को युवराज घोषित किया, तो जनता में उत्साह की लहर दौड़ गई, जिससे पता चलता है कि उन्हें दशरथ और राम दोनों पर अटूट विश्वास था।",
+          gujarati: "અયોધ્યાની પ્રજાએ દશરથને અતિશય સન્માન અને શ્રદ્ધાથી જોતા. તેઓ દશરથને ન્યાયી, બુદ્ધિશાળી અને દયાળુ શાસક માનતા હતા જે સદાય પ્રજાની ભલાઈ માટે કાર્ય કરતો. તેમના ધર્મપ્રેમ અને વિનમ્ર સ્વભાવને કારણે દરેક વર્ગમાં તેઓ લોકપ્રિય હતા. ઋષિઓ અને વિદ્વાન બ્રાહ્મણો પણ તેમના રાજ્યની પ્રશંસા કરતા. રામના રાજ્યાભિષેકની ઘોષણાએ પ્રજામાં હર્ષ ફેલાવ્યો, જે બતાવે છે કે તેઓને દશરથ અને રામ બંનેમાં ઘેલો વિશ્વાસ હતો.",
+          sanskrit: "अयोध्यायाः जनाः दशरथं अत्यन्तं श्रद्धया सम्मान्यं च पश्यन्ति स्म। सः धर्मात्मा, बुद्धिमान्, दयालुः च राजा इति समस्तैः स्वीकृतः। सः सदा प्रजायाः हिताय कार्यं अकरोत्। तस्य धर्मपालनं, विनयश्च तं सर्वेषु वर्गेषु प्रियं कृतवान्। ऋषयः ब्राह्मणाश्च तस्य शासनस्य प्रशंसां अकुर्वन्। यदा सः रामं युवराजं कृतवान्, तदा सर्वे जनाः हर्षं प्रकटितवन्तः।"
+        }
+      },
+      {
+        question: "Why did Dashrath favor Rama the most among his sons?", //Q.11
+        answers: {
+          english: "Dashrath loved all his sons dearly, but Rama held a special place in his heart due to his unparalleled virtues. Rama was obedient, righteous, courageous, and deeply devoted to dharma. His conduct was exemplary, earning him the admiration of the people and sages alike. Dashrath saw in Rama a worthy successor who embodied the qualities of an ideal king. Their bond was not just of father and son, but of mutual respect and spiritual alignment.",
+          hindi: "दशरथ अपने सभी पुत्रों से प्रेम करते थे, परंतु राम उन्हें सबसे अधिक प्रिय थे क्योंकि राम के गुण अद्वितीय थे। वे आज्ञाकारी, धर्मपरायण, वीर और धर्म के प्रति समर्पित थे। उनके आचरण से सभी प्रभावित थे—प्रजा भी और ऋषि-मुनि भी। दशरथ को लगता था कि राम एक आदर्श राजा के सभी गुणों से युक्त उत्तराधिकारी हैं। उनके बीच का संबंध केवल पिता-पुत्र का नहीं, बल्कि गहरी आत्मीयता और सम्मान का था।",
+          gujarati: "દશરથ પોતાના તમામ પુત્રોને પ્રેમ કરતા હતા, પરંતુ રામ તેમનું ખાસ સ્થાન ધરાવતા હતા કારણ કે રામમાં અસાધારણ ગુણો હતા. રામ આજ્ઞાકારી, ધર્મનિષ્ઠ, વીર અને સત્યના પથ પર ચાલનારા હતા. તેમનો વર્તન દરેકને ભાળતો—પ્રજાને અને ઋષિમુનિઓને પણ. દશરથ રામમાં એક આદર્શ રાજાના ગુણો જોતા. તેમનો સંબંધ માત્ર પિતા-પુત્રનો નહોતો, પરંતુ આત્મીયતા અને પરસ્પર સન્માનથી ભરેલો હતો.",
+          sanskrit: "दशरथः सर्वेभ्यः पुत्रेभ्यः स्नेहम् अकुर्वत, किन्तु रामः तस्य हृदये विशेषं स्थानं आसादितवान्। रामः आज्ञाकारी, धर्मिष्ठः, वीरः च आसीत्। तस्य आचरणं लोके आदर्शरूपं स्म। दशरथः रामं योग्यतमं उत्तराधिकारीं मन्यते स्म। तयोः सम्बन्धः केवलं पितृपुत्रयोः न, अपि तु आत्मीयतायाः आदरस्य च।"
+        }
+      },
+      {
+        question: "How did Dashrath react when Kaikeyi demanded Rama’s exile?", //Q.12
+        answers: {
+          english: "Dashrath was utterly shattered when Kaikeyi demanded Rama’s exile. He was speechless and trembled with grief, unable to comprehend how the queen he once loved dearly could ask for such a cruel boon. He begged her repeatedly to change her mind and even offered to give up his kingdom. However, bound by the promise he had made, he was forced to agree. The emotional torment broke his spirit, foreshadowing his tragic end.",
+          hindi: "जब कैकेयी ने राम के वनवास की मांग की, तो दशरथ का हृदय टूट गया। वे स्तब्ध रह गए और शोक से कांपने लगे, यह समझ नहीं पाए कि जिसे वे इतना प्रेम करते थे, वही रानी इतना कठोर वरदान क्यों मांग रही है। उन्होंने कैकेयी से कई बार विनती की कि वह अपनी बात वापस ले ले, यहाँ तक कि अपना राज्य देने को भी तैयार हो गए। परंतु वचनबद्ध होने के कारण उन्हें सहमत होना पड़ा। यह मानसिक पीड़ा उनके दुखद अंत की भूमिका बनी।",
+          gujarati: "જ્યારે કૈકેયીએ રામના વનગમનની માગણી કરી, ત્યારે દશરથ તૂટી પડ્યા. તેઓ સ્તબ્ધ થઈ ગયા અને શોકથી થરથર કપવા લાગ્યા, તેમને વિશ્વાસ ન થયો કે જેમને તેઓ ખૂબ પ્રેમ કરતા તે રાણી તેમનો પ્રિય પુત્ર રામને જ કષ્ટ આપવા માગે છે. દશરથે વારંવાર કૈકેયીને મનાવવાનો પ્રયાસ કર્યો, અહિ સુધી કે રાજસિંહાસન પણ ત્યાગવા તૈયાર હતા. પરંતુ વચનથી બંધાયેલા હોવાથી તેમને મંજુર કરવું પડ્યું. આ પીડા તેમના દુઃખદ અંતનું આરંભ બિંદુ બન્યું.",
+          sanskrit: "यदा कैकेयी रामस्य वनवासं याचितवती, तदा दशरथस्य हृदयं विदीर्णं जातम्। सः मूकवत् अभवत्, शोकात् कम्पमानः। या रानी पूर्वं तेन स्नेहितं प्राप्तवती, सा एव कठिनं वरं याचेति इत्यस्मात् सः विस्मितः। सः कैकेयीं पुनःपुनः प्रार्थितवान्, राज्यं त्यक्तुं अपि सिद्धः। किन्तु प्रतिज्ञया बद्धः सः अनुमत्यां दत्तवान्। एषा मानसिकवेदना तस्य दुखान्तस्य कारणं जातम्।"
+        }
+      },
+      {
+        question: "What were Dashrath’s final words before his death?", //Q.13
+        answers: {
+          english: "Dashrath’s final words were filled with longing and sorrow. As he lay on his deathbed, his thoughts were entirely consumed by Rama. He repeatedly cried out Rama’s name, expressing his unbearable pain over the separation. His heart could not endure the burden of the curse from Shravan’s parents and the exile of his beloved son. His last breath was taken while uttering Rama’s name, signifying the deep bond between them.",
+          hindi: "दशरथ के अंतिम शब्द राम के नाम से भरे हुए थे। जब वे मृत्युशैया पर थे, तब उनके मन में केवल राम की छवि थी। वे बार-बार राम का नाम पुकारते रहे और अपने वियोग का दुःख प्रकट करते रहे। श्रवण कुमार के माता-पिता के शाप और राम के वनवास की पीड़ा उनके हृदय को सहन नहीं हुई। अंततः राम का नाम लेते हुए उन्होंने अपने प्राण त्याग दिए, जो उनके गहरे स्नेह को दर्शाता है।",
+          gujarati: "દશરથના અંતિમ શબ્દો રામના નામથી ભરેલા હતા. જ્યારે તેઓ મૃત્યુશૈયા પર હતા ત્યારે તેમનું મન માત્ર રામની યાદમાં વ્યસ્ત હતું. તેઓ વારંવાર રામના નામનો ઉચારો કરતા અને વિયોગનો દુઃખ વ્યક્ત કરતા. શ્રવણકુમારના માતાપિતાનું શ્રાપ અને રામના વિયોગની પીડા તેમના હ્રદયે સહન ન કરી શકી. અંતે, રામનું નામ લેતાં લેતાં તેમણે પ્રાણ ત્યાગ્યા, જે તેમના પ્રેમને દર્શાવે છે.",
+          sanskrit: "दशरथस्य अन्तिमशब्दाः रामनामैः पूरिताः आसन्। मृत्युवेले सः केवलं रामं चिन्तयन् आसीत्। पुनःपुनः राम इति नाम उच्चारयन् सः स्ववियोगवेदनां प्रकटयामास। श्रवणस्य पितृशापः च रामवियोगः च तस्य हृदयं न सहत। अन्ततः रामनामस्मरणेन एव तेन प्राणत्यागः कृतः, यः तयोः गाढस्नेहम् सूचयति।"
+        }
+      },
+      {
+        question: "How did Dashrath’s other wives react to his death?", //Q.14
+        answers: {
+          english: "Dashrath’s death plunged the entire palace into grief. Kausalya and Sumitra, his other queens, were heartbroken. Kausalya, the mother of Rama, was overwhelmed with sorrow not just for her husband's death but also for Rama’s exile. She expressed her anguish openly, lamenting the cruelty of fate. Sumitra, though composed, mourned silently and tried to support Kausalya. Their shared grief added emotional weight to the tragedy in Ayodhya.",
+          hindi: "दशरथ की मृत्यु से महल में शोक की लहर दौड़ गई। उनकी अन्य रानियाँ—कौसल्या और सुमित्रा—शोकाकुल थीं। राम की माता कौसल्या को न केवल पति की मृत्यु का दुःख था, बल्कि राम के वनवास का दुःख भी उन्हें व्यथित कर रहा था। उन्होंने अपने शोक को प्रकट किया और विधि की कठोरता पर विलाप किया। सुमित्रा ने शांत रहकर दुःख सहा और कौसल्या को सांत्वना देने का प्रयास किया। उनका साझा शोक अयोध्या के दुःख को और बढ़ा गया।",
+          gujarati: "દશરથના અવસાનથી સમગ્ર રાજમહેલ શોકમાં ડૂબી ગયું. તેમની બીજી રાણીઓ, કૌશલ્યા અને સુમિત્રા, ખૂબ શોકીભૂત બની ગઈ. રામની માતા કૌશલ્યાને પતિના અવસાન સાથે રામના વિયોગનું દુઃખ પણ ખૂબ પીડતું હતું. તેમણે પોતાના દુઃખને ખુલ્લેઆમ વ્યક્ત કર્યું અને નસીબની નિષ્ઠુરતા માટે આક્રોશ વ્યક્ત કર્યો. સુમિત્રાએ શાંતપણે દુઃખ સહન કર્યું અને કૌશલ્યાને થોડી શાંતિ આપવાનો પ્રયત્ન કર્યો. તેમનો આ સંયુક્ત શોક અયોધ્યાના શોકને વધુ ઊંડો બનાવતો હતો.",
+          sanskrit: "दशरथस्य मृत्युः समग्रं राजमहालयं शोकसागरं प्रविष्टवान्। तस्य अन्ये रानीयः कौसल्या च सुमित्रा च दुःखार्णवे निमग्ने। कौसल्या, रामस्य माता, केवलं पत्युः मृत्युनः न, अपि तु रामवियोगस्य अपि दुःखेन पीडिता। सा शोकं प्रकट्य विधेः क्रूरतां विलप्य भाषमाणा आसीत्। सुमित्रा शान्तभावेन दुःखं सहमाना, कौसल्यां सान्त्वयामास। तयोः संयुक्तं शोकं अयोध्यायाः दुःखम् अतिवर्धितम्।"
+        }
+      },
+      {
+        question: "What is Dashrath’s legacy in the Ramayana?", //Q.15
+        answers: {
+          english: "Dashrath’s legacy is one of complex humanity and dharmic struggle. Though a noble king and loving father, he was bound by promises that led to personal tragedy. His story reflects the moral dilemmas faced by rulers upholding dharma. Dashrath is remembered for his righteousness, devotion to truth, and the emotional depth of his love for Rama. His life and death leave a powerful lesson on duty, sacrifice, and the cost of honor.",
+          hindi: "रामायण में दशरथ की विरासत एक जटिल मानवता और धर्म-संघर्ष की कहानी है। वे एक धर्मनिष्ठ राजा और प्रेमपूर्ण पिता थे, परंतु वचनों के बंधन ने उन्हें व्यक्तिगत त्रासदी में डाल दिया। उनका जीवन दर्शाता है कि धर्म निभाते समय राजा को कितनी कठिन परिस्थितियों से गुजरना पड़ता है। दशरथ को सत्यनिष्ठा, धर्मप्रेम और राम के प्रति असीम प्रेम के लिए याद किया जाता है। उनका जीवन और मृत्यु कर्तव्य, बलिदान और सम्मान की कीमत की गहरी सीख देता है।",
+          gujarati: "દશરથની વારસત તરીકે રામાયણમાં એક માનવતાભર્યું અને ધર્મસંઘર્ષથી ભરેલું જીવન દર્શાવવામાં આવ્યું છે. તેઓ એક ન્યાયી રાજા અને પ્રેમાળ પિતા હતા, પરંતુ પોતાના વચનોને લીધે તેમને અંગત દુઃખ ભોગવવું પડ્યું. તેમનું જીવન બતાવે છે કે ધર્મ નિભાવતા શાસકો કેટલી વાર મર્યાદામાં તકલીફે પડે છે. દશરથને તેમના ધર્મનિષ્ઠા, સત્યપ્રેમ અને રામ માટેના પ્રેમ માટે યાદ કરવામાં આવે છે. તેમનું જીવન અને મૃત્યુ કર્તવ્ય, ત્યાગ અને મર્યાદાની કિંમત શિખવે છે.",
+          sanskrit: "रामायणे दशरथस्य विरासत् मानवीयता धर्मसंघर्षश्च अपूर्वरूपेण प्रदर्श्यते। सः धर्मिष्ठः राजा, स्नेहपूर्णः पितरपि, प्रतिज्ञया बद्धः इति निजदुःखं प्राप्तवान्। तस्य जीवनं दर्शयति यत् धर्मपालकः राजा किम्प्रकारं दारुणस्थितीं प्राप्नोति। दशरथः सत्यप्रियता, धर्मनिष्ठा, रामे अपारस्नेहश्च इत्येतैः स्मृत्यर्थः। तस्य जीवनं मृत्युः च कर्तव्यम्, त्यागः, मानस्य मूल्यं शिक्षयति।"
+        }
+      },
+      {
+        question: "How did Dashrath’s relationship with Kaikeyi change over time?", //Q.16
+        answers: {
+          english: "Initially, Dashrath deeply loved Kaikeyi and even promised her two boons during a past battle when she saved his life. He trusted her immensely and treated her as his favorite queen. However, after she demanded Rama’s exile and Bharat’s coronation, his love turned into sorrow and disbelief. Dashrath couldn’t recognize the woman he once cherished. Her actions broke his spirit, and he died heartbroken, unable to bear the betrayal from someone he once held dear.",
+          hindi: "प्रारंभ में दशरथ कैकेयी से अत्यंत प्रेम करते थे और एक युद्ध के दौरान जब उसने उनकी प्राण रक्षा की थी, तब उन्होंने दो वर देने का वचन दिया था। वे कैकेयी पर अटूट विश्वास करते थे और उसे प्रिय रानी मानते थे। परंतु जब कैकेयी ने राम के वनवास और भरत के राज्याभिषेक की मांग की, तो दशरथ का प्रेम दुःख और अविश्वास में बदल गया। वे अपनी प्रिय रानी को पहचान नहीं पाए। कैकेयी के इस व्यवहार से उनका हृदय टूट गया और वे दुःख में प्राण त्याग बैठे।",
+          gujarati: "શરૂઆતમાં દશરથ કૈકેયીથી ખૂબ પ્રેમ કરતા હતા અને એક યુદ્ધ દરમિયાન જ્યારે તેણે તેમનો જીવ બચાવ્યો હતો ત્યારે તેમને બે વરદાન આપવાનું વચન આપ્યું હતું. તેઓ કૈકેયી પર ખૂબ વિશ્વાસ રાખતા અને તેને પોતાની પ્રિય રાણી માનતા. પરંતુ જ્યારે કૈકેયીએ રામના વનગમન અને ભરતના રાજ્યાભિષેકની માગ કરી, ત્યારે દશરથનું પ્રેમ દુઃખ અને નવાઈમાં ફેરવાઈ ગયું. તેઓ પોતાની પ્રેમભરેલી રાણીને ઓળખી ન શક્યા. તેના આ વર્તનથી તેમનું હ્રદય તૂટી ગયું અને તેઓ દુઃખમાં અવસાન પામ્યા.",
+          sanskrit: "आद्ये काले दशरथः कैकेयीं अतिव प्रियं मन्यते स्म। यदा युद्धे सा तस्य प्राणान् रक्षिता, तदा सः द्वौ वरौ दत्तवान्। सः ताम् अत्यन्तं विश्वसनीयां मन्यते स्म। किन्तु यदा सा रामस्य वनवासं भरतस्य राज्याभिषेकं च याचितवती, तदा तस्य स्नेहः दुःखरूपेण परिवर्तितः। सः ताम् जानितुं न शशाक। तस्याः आचरणेन तस्य हृदयं विदीर्णं जातं, सः दुःखेन प्राणान् त्यक्तवान्।"
+        }
+      },
+      {
+        question: "What role did Dashrath play in Rama’s education and upbringing?", //Q.17
+        answers: {
+          english: "Dashrath ensured Rama received the best education in scriptures, warfare, and royal duties. He entrusted Rama and his brothers to sage Vashishta, who taught them Vedas, dharma, and princely conduct. Dashrath also involved Rama in court matters and royal assemblies from a young age to prepare him as heir. He encouraged Rama’s virtues and discipline, shaping him into a noble, dharmic prince. Dashrath’s guidance laid the foundation of Rama’s righteous character.",
+          hindi: "दशरथ ने यह सुनिश्चित किया कि राम को वेद, शास्त्र, युद्ध-कला और राज-काज की सर्वोत्तम शिक्षा मिले। उन्होंने राम और उनके भाइयों को ऋषि वशिष्ठ के संरक्षण में भेजा, जहाँ उन्हें धर्म, वेद और राजकुलीन आचरण सिखाया गया। साथ ही, दशरथ ने राम को बचपन से ही दरबार के कार्यों में सम्मिलित किया ताकि वह एक योग्य उत्तराधिकारी बन सके। उन्होंने राम के सद्गुणों और अनुशासन को प्रोत्साहित किया, जिससे राम एक धर्मपरायण राजकुमार बन सके।",
+          gujarati: "દશરથએ સુનિશ્ચિત કર્યું કે રામને શાસ્ત્રો, યુદ્ધવિદ્યા અને રાજકાર્યની શ્રેષ્ઠ શિક્ષા મળે. રામ અને તેમના ભાઈઓને તેમણે ઋષિ વશિષ્ઠના આશ્રમમાં મોકલ્યા, જ્યાં તેમણે ધર્મ, વેદો અને રાજકુલીન વર્તન શીખ્યું. દશરથએ બાળપણથી જ રામને દરબારી કાર્યોમાં સામેલ કર્યો જેથી તેઓ યોગ્ય ઉત્તરાધિકારી બની શકે. તેમણે રામના સદ્ગુણો અને શિસ્તને પ્રોત્સાહન આપ્યું, જેના કારણે રામ ધર્મનિષ્ઠ રાજકુમાર બની શક્યા.",
+          sanskrit: "दशरथः रामस्य शिक्षा उत्तमा भवति इति सुनिश्चितवान्। सः रामं च भ्रातृन् च वसिष्ठस्य आश्रमे प्रेषितवान्, यत्र ते वेदान्, धर्मं, राजधर्मं च शिक्षितवन्तः। बाल्ये एव दशरथः रामं राजसभा कार्येषु सम्मिलितवान्। सः तस्य सद्गुणान् अनुशासनं च प्रेरितवान्। दशरथस्य मार्गदर्शनं रामस्य धर्मिष्ठस्वभावस्य आधारम् अभवत्।"
+        }
+      },
+      {
+        question: "Why did Dashrath feel cursed by his past action with Shravan Kumar?", //Q.18
+        answers: {
+          english: "In his youth, Dashrath mistakenly killed Shravan Kumar, a devoted son, thinking he was a deer while hunting. Upon learning the truth, he was devastated and sought forgiveness from Shravan’s blind parents. They cursed him that he would die in grief from separation from his beloved son. Dashrath always carried the burden of that sin. When Rama was exiled, he realized the curse was coming true, intensifying his sorrow and hastening his death.",
+          hindi: "युवावस्था में दशरथ ने श्रवण कुमार को मृग समझकर गलती से बाण मार दिया। जब उन्हें सत्य का ज्ञान हुआ, तो वे अत्यंत दुखी हुए और श्रवण के अंधे माता-पिता से क्षमा मांगी। उन्होंने दशरथ को शाप दिया कि वह भी अपने पुत्र के वियोग में प्राण त्यागेगा। दशरथ जीवनभर उस पाप का बोझ उठाते रहे। जब राम वन गए, तब उन्हें शाप की स्मृति आई और वह दुःख उनके जीवन का अंत लेकर आया।",
+          gujarati: "યૌવનમાં દશરથએ શ્રવણકુમારને હરણ સમજીને ભુલથી તીરો મારી દીધો. સાચું જાણવા પર તેઓ ખૂબ દુઃખી થયા અને શ્રવણના અંધ માતાપિતાને ક્ષમા માંગી. તેઓએ દશરથને શ્રાપ આપ્યો કે તું પણ પુત્રના વિયોગમાં મૃત્યુ પામશે. દશરથે જીવનભર એ પાપનો બોજ ઉઠાવ્યો. જ્યારે રામ વનમાં ગયા, ત્યારે તેમને શ્રાપની યાદ આવી અને એ દુઃખ તેમના અવસાનનું કારણ બન્યું.",
+          sanskrit: "यौवने दशरथः श्रवणकुमारं मृगं मन्यन् विहायसि बाणं सन्दत्तवान्। सत्यम् ज्ञात्वा सः दुःखितः सन् तस्य अन्धयोः मातरं पितरं च क्षमां याचितवान्। ताभ्यां दशरथः शप्तः यः पुत्रवियोगेन म्रियते। सः तं पापभारं सदा वहन् आसीत्। यदा रामः वनं गतः, तदा सः शापं स्मृत्वा दुःखेन मृत्युम् आपतितः।"
+        }
+      },
+      {
+        question: "How is Dashrath’s character portrayed as a tragic figure in the Ramayana?", //Q.19
+        answers: {
+          english: "Dashrath’s life is a profound tragedy. Despite being a righteous king and loving father, he is trapped by fate and promises. His decision to uphold a long-forgotten vow leads to the exile of his beloved son, which he deeply regrets. His sorrow consumes him, and he dies unable to reunite with Rama. The contrast between his noble intentions and painful end makes him one of the most tragic figures in the Ramayana.",
+          hindi: "दशरथ का जीवन एक गहन त्रासदी है। वह एक धर्मनिष्ठ राजा और स्नेही पिता थे, परंतु भाग्य और वचन ने उन्हें बंधन में डाल दिया। एक पुराने वचन को निभाने के प्रयास में उन्हें अपने प्रिय पुत्र राम को वन भेजना पड़ा, जिसका उन्हें अत्यंत पश्चाताप हुआ। इस दुःख में वे धीरे-धीरे टूट गए और राम से पुनः मिल नहीं सके। उनके उच्च उद्देश्य और करुण अंत के बीच का विरोधाभास उन्हें रामायण का एक अत्यंत दुखद पात्र बनाता है।",
+          gujarati: "દશરથનું જીવન એક ઊંડી ટ્રેજેડી છે. તેઓ એક ધર્મનિષ્ઠ રાજા અને પ્રેમાળ પિતા હતા, પરંતુ ભવિષ્ય અને વચનોએ તેમને બંધનમાં નાંખી દીધા. જૂના વચનને નિભાવવાનો પ્રયાસ કરતાં તેમને પોતાના પ્રેમભરેલા પુત્ર રામને વનમાં મોકલવો પડ્યો, જેને લઈને તેમને ભારે પસ્તાવ થયો. દુઃખમાં તેઓ ધીમે ધીમે તૂટી પડ્યા અને રામને ફરીથી મળી ન શક્યા. તેમના ઉદ્દાત આશય અને દુઃખદ અંત વચ્ચેનો તફાવત તેમને રામાયણનો એક ટ્રેજેડી ભરેલો પાત્ર બનાવે છે.",
+          sanskrit: "दशरथस्य जीवनं महाक्लेशपूर्णं त्रासदायकं च आसीत्। धर्मपरायणः राजा, पुत्रप्रेमी च सन् अपि सः भाग्यवशात् प्रतिज्ञावश्यत्वेन च बद्धः जातः। पुरातनं वचः पालनीयं इति मन्यन् सः रामस्य वनगमनं स्वीकरोत्, यः तस्मै महान् खेदः अभवत्। सः शोकात् क्लिष्टः, रामं पुनः न प्राप्तवान्। तस्य सद्भावः च दारुणमरणं च रामायणे सः अत्यन्तं करुणापात्रम् इति दर्शयति।"
+        }
+      },
+      {
+        question: "What spiritual lessons does Dashrath’s story teach us?", //Q.20
+        answers: {
+          english: "Dashrath’s story offers deep spiritual insights on karma, duty, and the consequences of choices. It teaches that even righteous individuals face suffering due to past actions and binding promises. His devotion to truth and dharma, despite personal loss, exemplifies ideal kingship. Yet, his human frailty—emotion, attachment, grief—makes him relatable. The story reminds us that spiritual strength lies in accepting fate with dignity and fulfilling one’s responsibilities with integrity.",
+          hindi: "दशरथ की कथा हमें कर्म, कर्तव्य और निर्णयों के परिणामों की गहरी आध्यात्मिक शिक्षा देती है। यह दर्शाती है कि धर्मनिष्ठ व्यक्ति भी अपने पूर्व कर्मों और वचनों के कारण दुःख भोग सकते हैं। दशरथ ने सत्य और धर्म का पालन किया, भले ही उन्हें व्यक्तिगत क्षति हुई। उनका भावुक और मानवीय पक्ष उन्हें और अधिक संवेदनशील बनाता है। यह कथा सिखाती है कि आत्मबल का अर्थ है—भाग्य को गरिमा के साथ स्वीकारना और अपने कर्तव्यों को पूर्ण निष्ठा से निभाना।",
+          gujarati: "દશરથની વાર્તા કર્મ, કર્તવ્ય અને પસંદગીઓના પરિણામ વિશે ઊંડી આધ્યાત્મિક શિખામણ આપે છે. તે બતાવે છે કે ધર્મનિષ્ઠ વ્યક્તિઓ પણ પોતાના અગાઉના કર્મો અને વચનોને કારણે દુઃખ સહન કરે છે. દશરથએ સત્ય અને ધર્મનિષ્ઠા સાથે જીવન જીવ્યું, ભલે તેને વ્યક્તિગત નુકશાન થયું. તેમનું માનવીય સ્વભાવ તેમને વધુ સહાનુભૂતિસભર બનાવે છે. વાર્તા આપણને શિખવે છે કે સચ્ચાઈથી પોતાનું ભાગ્ય સ્વીકારવું અને ફરજ નિભાવવી એ જ સાચું આધ્યાત્મિક બળ છે.",
+          sanskrit: "दशरथस्य कथा कर्म, धर्मः, विकल्पस्य फलम् च विषये गम्भीरं आध्यात्मिकं शिक्षां ददाति। धर्मनिष्ठः अपि जनः पूर्वकृतकर्मणां वचनेन च दुःखम् अनुभवन्ति। दशरथः सत्ये धर्मे च स्थितः, स्वहानिं सन्दृश्य अपि। तस्य मानवीयता—शोकः, मोहः, करुणा—सर्वान् स्पृशति। अस्याः कथायाः पाठः अस्ति—भाग्यं गरिमायुक्तं स्वीकुर्वन्, कर्तव्यानि श्रद्धया पूरयितव्यानि इति।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

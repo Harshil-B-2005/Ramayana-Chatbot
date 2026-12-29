@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Sampati</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Sampati</h2>
+      <p>
+        Sampati was the elder brother of Jatayu in the Ramayana, a divine vulture who once saved his brother by sacrificing his own wings. Later, he played a crucial role in Rama's mission by revealing Sita’s location in Lanka to the Vanaras. </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Sampati and what was his relationship with Jatayu?", //Q.1
+            answers: {
+              english: "Sampati was a mighty vulture and the elder brother of Jatayu. Both were sons of Aruṇa, the charioteer of the sun god Surya. Sampati and Jatayu shared a deep bond, and in their youth, they would soar into the skies together. During one such flight, Jatayu flew too close to the sun. To protect his younger brother, Sampati spread his wings to shield him and got severely burnt. This act of sacrifice left him wingless and grounded for many years.",
+              hindi: "संपाती एक शक्तिशाली गिद्ध था और जटायु का बड़ा भाई था। दोनों सूर्यदेव के सारथी अरुण के पुत्र थे। बचपन में वे दोनों एक साथ आकाश में उड़ान भरते थे। एक बार उड़ते समय जटायु सूर्य के बहुत पास चला गया। तब संपाती ने अपने पंख फैलाकर अपने छोटे भाई की रक्षा की और स्वयं जल गया। इस बलिदान के कारण उसके पंख झुलस गए और वह वर्षों तक उड़ नहीं सका।",
+              gujarati: "સંપાતી એક શક્તિશાળી ગિધ્ધ હતો અને જટાયુનો મોટો ભાઈ હતો. તેઓ બંને અરુણના પુત્ર હતા, જે સૂર્યદેવના સાથીરથ હતા. બાળપણમાં બંને ભાઈઓ આકાશમાં ઊંચે ઊડતા. એક વખત જટાયુ સૂર્યની નજીક ઊડી ગયો, ત્યારે સંપાતીએ પોતાનાં પાંખો વિસારીને તેની રક્ષા કરી અને પોતે ભસ્મ થઇ ગયો. આ ત્યાગના કારણે તેના પાંખો બળી ગયા અને તે વર્ષો સુધી જમીન પર રહ્યો.",
+              sanskrit: "संपातिः एकः बलवान् गृध्रः आसीत् यः जटायोः ज्येष्ठभ्राता आसीत्। तौ उभौ अरुणस्य पुत्रौ आस्ताम्, यः सूर्यस्य सारथिः आसीत्। बाल्ये तौ सह आकाशे उड्डयतः। एकदा जटायुः सूर्यसमीपं गतः। तदा संपातिः स्वपक्षौ प्रसार्य भ्रातरं रक्षितवान्, किन्तु सः स्वयम् दग्धः जातः। तेन तस्य पक्षौ नष्टौ अभवताम् च सः भूमौ स्थितः आसीत्।"
+            }
+          },
+    {
+            question: "Why could Sampati not fly for many years?", //Q.2
+            answers: {
+              english: "Sampati lost his wings while saving his brother Jatayu from the scorching heat of the sun. His wings were burnt so severely that he could no longer fly. After this incident, he fell to the ground and remained there, living in the Vindhya mountains. The pain of his wounds and the curse of destiny kept him grounded until his fated encounter with the Vanaras searching for Sita.",
+              hindi: "संपाती अपने भाई जटायु को सूर्य की तपन से बचाने में अपने पंख खो बैठा। उसके पंख इतनी बुरी तरह जल गए थे कि वह फिर उड़ नहीं सका। इसके बाद वह विंध्याचल पर्वत पर गिर पड़ा और वहीं वर्षों तक रहा। उसके घावों का दर्द और नियति का प्रभाव उसे उड़ने से रोकता रहा जब तक कि वह सीता की खोज में निकले वानरों से नहीं मिला।",
+              gujarati: "સંપાતીએ પોતાના ભાઈ જટાયુને સૂર્યની તાપથી બચાવવા માટે પોતાના પાંખ ગુમાવ્યા. તેના પાંખ એટલા બળી ગયા કે તે ફરીથી ઉડી ન શક્યો. પછી તે વિંધ્ય પર્વતોમાં પડી ગયો અને વર્ષો સુધી ત્યાં જ રહ્યો. તેના ઘાવનું દુઃખ અને قسمتનો પ્રભાવ તેને ઊડવાથી રોકતો રહ્યો ત્યાં સુધી કે તેની મુલાકાત વાનરો સાથે ન થઈ ગઈ.",
+              sanskrit: "संपातिः स्वभ्रातरं जटायुम् सूर्यतापात् रक्षितुं स्वपक्षौ नष्टवान्। तस्य पक्षौ तीव्रतया दग्धौ जातौ, येन सः पुनरपि न उड्डयितुं शक्नोति। ततः सः विंध्यपर्वते पतित्वा तत्रैव वर्षाणि बहूनि स्थितवान्। तस्य दुःखम् च दैवेन बाध्यमानः सः न खगः इव उड्डयितुं शक्नोति स्म यावत् वानरैः न सन्दृष्टः।"
+            }
+          },
+          {
+            question: "What role did Sampati play in the search for Sita?", //Q.3
+            answers: {
+              english: "Sampati played a crucial role in the search for Sita. When the Vanaras led by Angad reached the southern coast but could not locate Sita, they were disheartened. Sampati, overhearing their conversation, informed them that he had seen Ravana taking Sita southward toward Lanka. His sharp vulture vision enabled him to see Lanka from afar, and he confirmed her presence there. This revelation reignited hope and directed Hanuman’s leap across the ocean.",
+              hindi: "सीता की खोज में संपाती ने महत्वपूर्ण भूमिका निभाई। जब अंगद के नेतृत्व में वानर दल दक्षिण तट पर पहुंचा लेकिन सीता का पता नहीं लगा सका, तब वे निराश हो गए। तभी संपाती ने उनकी बातें सुनीं और बताया कि उसने रावण को सीता को दक्षिण दिशा में लंका की ओर ले जाते देखा था। उसकी तीव्र दृष्टि से उसने दूर से लंका को देखा और पुष्टि की कि सीता वहां है। इस जानकारी से वानरों में आशा जागृत हुई और हनुमान ने समुद्र लांघने का निश्चय किया।",
+              gujarati: "સીતા શોધમાં સંપાતીએ મહત્વપૂર્ણ ભૂમિકા ભજવી. જ્યારે અંગદના નેતૃત્વમાં વાનર દળ દક્ષિણ તટે પહોંચ્યું પણ સીતા મળી ન શકી, ત્યારે તેઓ નિરાશ થયા. એ સમયે સંપાતીએ તેમની વાતો સાંભળી અને કહ્યું કે તેણે રાવણને સીતાને દક્ષિણ તરફ લંકા તરફ લઈ જતાં જોયો છે. તેની તીવ્ર દ્રષ્ટિએ લંકાને દૂરથી જોઈ હતી અને તેણે પુષ્ટિ કરી કે સીતા ત્યાં છે. આ જાણકારીથી વાનરોમાં આશા જગી અને હનુમાને સમુદ્ર લાંઘવાનો સંકલ્પ કર્યો.",
+              sanskrit: "सीतायाः अन्वेषणे संपातिः अत्यन्तं महत्वपूर्णं योगदानं दत्तवान्। यदा अंगदप्रमुखाः वानराः दक्षिणतटं प्राप्तवन्तः किन्तु सीतां न दृष्टवन्तः, तदा ते निराशाः अभवन्। संपातिः तेषां संवादं श्रुत्वा उक्तवान् यः रावणः सीतां दक्षिणदिशं लङ्कां प्रति नेतुं दृष्टः। तस्य तीव्रदृष्ट्या सः दूरात् लङ्कां दृष्टवान् आसीत्। एषा सूचना वानराणां मनसि आशां पुनः उद्पादितवती च हनुमतः समुद्रलङ्घनं आरब्धम्।"
+            }
+          },
+          {
+            question: "How did Sampati regain his strength and wings?", //Q.4
+            answers: {
+              english: "Sampati regained his strength and wings through divine grace. After revealing Sita’s location, he felt a sudden surge of energy and renewal in his body. The burning of his wings had been destined until he fulfilled his purpose. Once he aided in Rama's mission by guiding the Vanaras, the curse lifted, and his wings regrew. This moment symbolizes the reward for selfless service and devotion to dharma.",
+              hindi: "संपाती को अपने पंख और शक्ति पुनः ईश्वर की कृपा से प्राप्त हुई। जब उसने सीता की स्थिति बताई, तो उसके शरीर में एक नई ऊर्जा और परिवर्तन का अनुभव हुआ। उसके पंखों का जल जाना एक नियति थी जो तब तक बना रहा जब तक वह अपने उद्देश्य को पूरा नहीं कर लेता। जब उसने राम के कार्य में सहायता की, तब वह शाप समाप्त हो गया और उसके पंख पुनः उत्पन्न हो गए। यह क्षण निष्काम सेवा और धर्म के प्रति निष्ठा का प्रतीक है।",
+              gujarati: "સંપાતીને દેવકૃપાથી પુનઃ પાંખો અને શક્તિ મળી. જ્યારે તેણે સીતાનું સ્થાન જણાવ્યું, ત્યારે તેને શરીરમાં નવી ઊર્જા અને નવી સ્ફૂર્તિ અનુભવાઈ. તેના પાંખોનું બળી જવું એ નસીબમાં હતું, જે તે પોતાનું ધ્યેય પૂર્ણ ન કરે ત્યાં સુધી રહ્યો. જ્યારે તેણે રામના કાર્યમાં મદદ કરી, ત્યારે શાપ દૂર થયો અને તેના પાંખો ફરી ઉગ્યા. આ ક્ષણ નિસ્વાર્થ સેવા અને ધર્મ માટેની ભક્તિનું પ્રતીક છે.",
+              sanskrit: "संपातिः ईश्वरकृपया स्वबलं च पक्षौ च पुनः प्राप्तवान्। यदा सः सीतायाः स्थानं प्रकटितवान्, तदा तस्य शरीरे नवः उत्साहः अनुभवितः। तस्य पक्षयोः दाहः नियतिः आसीत् यावत् सः स्वकर्तव्यं न पूर्णं करोति। यदा सः रामस्य कार्ये सहाय्यं अकरोत्, तदा शापः समाप्तः जातः च पक्षौ नवः उत्पन्नौ। एषः क्षणः निष्कामसेवायाः च धर्मे निष्ठायाः प्रतीकः अस्ति।"
+            }
+          },
+          {
+            question: "What qualities of Sampati made him an important character despite limited appearance?", //Q.5
+            answers: {
+              english: "Though Sampati appears briefly in the Ramayana, his character is powerful due to his sacrifice, wisdom, and sense of duty. His act of protecting Jatayu shows deep fraternal love. His knowledge and sharp vision guide the Vanaras at a critical moment. Moreover, his transformation from a wounded, hopeless creature to a redeemed soul reflects the spiritual power of dharma and devotion.",
+              hindi: "हालाँकि संपाती का रामायण में संक्षिप्त वर्णन है, फिर भी उनका चरित्र उनके त्याग, ज्ञान और कर्तव्यभावना के कारण महत्वपूर्ण बनता है। जटायु की रक्षा करने का उनका कार्य भाईचारे के गहरे प्रेम को दर्शाता है। उनकी दृष्टि और ज्ञान वानरों का मार्गदर्शन करते हैं। साथ ही, उनका एक घायल और निराश प्राणी से एक पुनर्जीवित आत्मा में परिवर्तन धर्म और भक्ति की शक्ति को दर्शाता है।",
+              gujarati: "સંપાતી ભલે ઓછા સમય માટે રામાયણમાં આવે છે, તેમ છતાં તેનો પાત્ર અત્યંત મહત્વપૂર્ણ છે કેમ કે તેમાં ત્યાગ, જ્ઞાન અને કર્તવ્યની ભાવના છે. જટાયુને બચાવવાનો તેમનો કાર્ય ભાઈપ્રેમ દર્શાવે છે. તેમનો જ્ઞાન અને દ્રષ્ટિ વાનરોને યોગ્ય માર્ગ આપે છે. સાથે સાથે, ઘાયલ અને આશાવિહીન જીવનમાંથી પુનર્જીવિત આત્મા સુધીની તેમની યાત્રા ધર્મ અને ભક્તિની શક્તિ દર્શાવે છે.",
+              sanskrit: "यद्यपि संपातेः वर्णनं रामायणे लघु अस्ति, तथापि सः त्यागः, ज्ञानं, कर्तव्यबुद्धिः च इत्येतैः गुणैः महत्त्वपूर्णः पात्रम् अस्ति। तेन भ्रातरं रक्षितुं कृतं कर्म भ्रातृप्रेमस्य प्रतीकम्। तस्य दृष्टिः च ज्ञानं च वानराणां मार्गदर्शकं जातम्। अपि च, तस्य पीडितजीवात् उद्धृतात्मा रूपेण परिवर्तनं धर्मस्य भक्तेश्च शक्तिम् दर्शयति।"
+            }
+          },
+          {
+            question: "What was Sampati’s emotional reaction upon hearing of Jatayu’s death?", //Q.6
+            answers: {
+              english: "When Sampati learned of Jatayu’s heroic death while defending Sita from Ravana, he was overwhelmed with grief. He deeply mourned his brother, recalling their childhood and the bond they shared. Despite his sadness, Sampati felt proud that Jatayu upheld righteousness and gave his life in service to Rama. This pride and sorrow merged, giving him the strength to fulfill his part in the divine mission.",
+              hindi: "जब संपाती को ज्ञात हुआ कि जटायु ने सीता की रक्षा करते हुए वीरगति प्राप्त की, तो वह अत्यंत दुःखी हुआ। उसने अपने भाई के साथ बिताए बचपन की यादें ताज़ा कीं और उसकी अनुपस्थिति से व्यथित हुआ। हालांकि वह दुखी था, फिर भी उसे गर्व था कि जटायु ने धर्म का पालन किया और राम की सेवा में जीवन समर्पित किया। यह गर्व और दुःख मिलकर उसे अपने कर्तव्य को निभाने की शक्ति देते हैं।",
+              gujarati: "જ્યારે સંપાતીને ખબર પડી કે જટાયુએ સીતાની રક્ષા કરતા રાવણ સામે લડીને વીરગતિ પામ્યા, ત્યારે તે અત્યંત શોકિત થયો. તેણે પોતાના ભાઈ સાથેના બાળપણ અને સંબંધોને યાદ કર્યા. તેમ છતાં, સંપાતીને ગર્વ હતો કે જટાયુએ ધર્મનું પાલન કર્યું અને રામની સેવામાં પોતાનું જીવન અર્પણ કર્યું. આ શોક અને ગર્વે મળીને તેને પોતાની ભૂમિકા નિભાવવા માટે શક્તિ આપી.",
+              sanskrit: "यदा संपातिः जटायोः रावणात् सीतां रक्षितुं वीरमरणं प्राप्तं श्रुतवान्, तदा सः महान् शोकः प्राप्तवान्। सः स्वभ्रातरं स्मरन् तयोः बाल्यकालं च अनुभवितवान्। यद्यपि दुःखितः आसीत्, तथापि तेन गर्वः अपि अनुभवितः यः जटायुः धर्मपालनं कृत्वा रामसेवायां जीवितं त्यक्तवान्। एतत् शोकगर्वयुग्मं तस्मै शक्तिं दत्तवन्।"
+            }
+          },
+          {
+            question: "How did Sampati recognize the Vanaras and decide to help them?", //Q.7
+            answers: {
+              english: "Sampati was living in the Vindhya mountains when he heard the conversation of Angad and the Vanaras, who were sorrowful over the failed search for Sita. His innate divine insight and sharp memory allowed him to connect their mission with the prophecy he had heard long ago—that he would be redeemed by aiding Rama's cause. This realization prompted him to approach the Vanaras and reveal Sita’s location.",
+              hindi: "संपाती विंध्याचल पर्वत पर निवास कर रहा था जब उसने अंगद और वानरों की सीता की खोज में विफलता पर चर्चा सुनी। उसकी दिव्य दृष्टि और स्मृति ने उसे उस भविष्यवाणी की याद दिलाई कि वह राम के कार्य में सहायता करके मुक्त होगा। यह समझ उसे वानरों की ओर खींच लाई और उसने उन्हें सीता का स्थान बताया।",
+              gujarati: "સંપાતી વિંધ્ય પર્વત પર વસતો હતો ત્યારે તેણે અંગદ અને વાનરોની ચર્ચા સાંભળી કે તેઓ સીતા શોધવામાં નિષ્ફળ રહ્યા છે. તેની દિવ્ય દ્રષ્ટિ અને યાદશક્તિએ તેને જૂની આગાહી યાદ અપાવી કે તે રામના કાર્યમાં સહાય કરીને મુક્તિ પામશે. આ સમજવાથી તે વાનરો પાસે ગયો અને તેમને સીતા અંગે માહિતી આપી.",
+              sanskrit: "संपातिः विंध्यपर्वते निवसन् आसीत् यदा तेन अंगदस्य वानराणां च संवादः श्रुतः, यत्र ते सीतायाः अन्वेषणे विफलतां चर्चितवन्तः। तस्य दिव्यदृष्टिः च स्मरणशक्तिः तं पूर्वं श्रुतं भविष्यवचनं स्मारितवती—यत् सः रामकार्ये सहाय्यं कृत्वा मोक्षमवाप्स्यति। एषा बोधना तं वानराणां समीपं नीतवती, यत्र सः सीतायाः स्थानं प्रकाशितवान्।"
+            }
+          },
+          {
+            question: "How does Sampati’s story reflect the theme of destiny and redemption in the Ramayana?", //Q.8
+            answers: {
+              english: "Sampati’s tale is a profound representation of destiny and redemption. After losing his wings while saving Jatayu, Sampati lived in obscurity and suffering for years. However, his destiny was not mere punishment—it awaited a greater purpose. When he helped in Sita’s search, his body was restored, symbolizing the redemption earned through fulfilling dharma. His life shows how suffering can be meaningful when aligned with divine purpose.",
+              hindi: "संपाती की कथा रामायण में भाग्य और मोक्ष की गहन प्रतीक है। अपने भाई जटायु को बचाते समय पंख जलने के बाद वह वर्षों तक कष्ट में रहा। लेकिन उसका भाग्य केवल पीड़ा नहीं था, बल्कि एक उच्च उद्देश्य की प्रतीक्षा कर रहा था। जब उसने सीता की खोज में सहायता की, तब उसका शरीर पुनः स्वस्थ हुआ—यह धर्म पालन द्वारा प्राप्त मोक्ष का प्रतीक है। उसकी जीवन यात्रा दर्शाती है कि पीड़ा भी दिव्य उद्देश्य से जुड़ी हो तो सार्थक हो सकती है।",
+              gujarati: "સંપાતીની વાર્તા રામાયણમાં ભાગ્ય અને મુક્તિનું ઊંડું પ્રતિબિંબ છે. જટાયુને બચાવતાં તેના પાંખો સળી ગયા પછી તે વર્ષો સુધી પીડામાં રહ્યો. પરંતુ તેનું ભાગ્ય ફક્ત દુઃખ માટે ન હતું—તે ઊંચા હેતુ માટે રાહ જોઈ રહ્યું હતું. જ્યારે તેણે સીતા શોધવામાં સહાય કરી, ત્યારે તેનો શરીર ફરી સ્વસ્થ થયું—જેમકે ધર્મપૂર્ણ કાર્ય દ્વારા મેળવેલી મુક્તિ. તેની જીવનયાત્રા બતાવે છે કે દુઃખ પણ દિવ્ય હેતુથી જોડાય તો અર્થપૂર્ણ બને છે.",
+              sanskrit: "संपातेः कथा रामायणे भाग्यस्य मोक्षस्य च गम्भीरं प्रतीकं अस्ति। भ्रातरं जटायुम् रक्षितुं पक्षयोः दग्धे सः वर्षाणि बहूनि दुःखेन जीवितवान्। किन्तु तस्य भाग्यं केवलं ताण्डवं न आसीत्, अपि तु उच्चकर्तव्यानां प्रतीक्षां कुर्वन् आसीत्। यदा सः सीतायाः अन्वेषणे सहाय्यं अकरोत्, तदा तस्य शरीरे पुनः जीवनं प्राप्तं—धर्मपालनस्य द्वारा लब्धं मोक्षणं सूचयति। तस्य जीवितकथा दर्शयति यत् दुःखं अपि दिव्ये प्रयोजने संयुक्तं चेत् सार्थकं भवति।"
+            }
+          },
+          {
+            question: "What does Sampati reveal about Ravana’s journey with Sita?", //Q.9
+            answers: {
+              english: "Sampati revealed that with his keen vision, he had seen Ravana flying southward carrying Sita. He noted her sorrowful expression and Ravana’s forceful demeanor. From his perch in the mountains, he observed them heading toward the island of Lanka. This information was vital to confirm Sita’s whereabouts, helping the Vanaras to chart the correct path across the ocean.",
+              hindi: "संपाती ने बताया कि उसने अपनी तीव्र दृष्टि से रावण को सीता को लेकर दक्षिण दिशा में उड़ते हुए देखा था। उसने सीता के दुःखी मुखमंडल और रावण की कठोर मुद्रा का उल्लेख किया। पहाड़ियों से उसने देखा कि वे लंका द्वीप की ओर बढ़ रहे थे। यह जानकारी वानरों के लिए अत्यंत महत्वपूर्ण थी क्योंकि इससे सीता की स्थिति की पुष्टि हुई।",
+              gujarati: "સંપાતીએ કહ્યું કે તેણે પોતાની તીક્ષ્ણ દ્રષ્ટિથી રાવણને સીતાને લઈ દક્ષિણ તરફ જતાં જોયો હતો. તેણે સીતાના દુઃખભર્યા ચહેરા અને રાવણની નિર્લજ્જતાનું વર્ણન કર્યું. પર્વતો પરથી તેણે જોયું કે તેઓ લંકા દ્વીપ તરફ જઈ રહ્યાં છે. આ માહિતી વાનરોએ સીતા શોધવા માટે યોગ્ય દિશા નક્કી કરવામાં ખૂબ ઉપયોગી બની.",
+              sanskrit: "संपातिः अवदत् यत् सः स्वेन तीव्रदृष्ट्या रावणं सीतां गृहीत्वा दक्षिणदिशं गच्छन्तं दृष्टवान्। सः सीतायाः दुःखपूर्णं मुखं रावणस्य च उग्रस्वरूपं दृष्टवान्। गिरिशिखरात् सः दृष्टवान् यत् ते लङ्काद्वीपं प्रति प्रयान्ति। एषा सूचना वानराणां कृते अतीव उपयोगिनी आसीत् यतः सा सीतायाः स्थितिं स्पष्टयति।"
+            }
+          },
+          {
+            question: "How is Sampati’s life interconnected with Jatayu’s fate?", //Q.10
+            answers: {
+              english: "Sampati’s life is deeply intertwined with Jatayu’s fate. They were born together, trained together, and shared a bond of deep brotherhood. Sampati's sacrifice as a youth to protect Jatayu shaped his future. After Jatayu’s martyrdom in service of Rama, Sampati’s role became spiritually significant as he continued his brother’s legacy. Their lives reflect sacrifice, loyalty, and the divine plan operating beyond individual destinies.",
+              hindi: "संपाती का जीवन जटायु के भाग्य से गहराई से जुड़ा है। दोनों एक साथ जन्मे, एक साथ प्रशिक्षण पाया और गहरे भाईचारे का संबंध साझा किया। युवावस्था में जटायु की रक्षा के लिए संपाती का त्याग उसके भविष्य को निर्धारित करता है। जटायु के राम के लिए बलिदान के बाद संपाती ने उसकी विरासत को आगे बढ़ाया। इन दोनों के जीवन त्याग, निष्ठा और एक दिव्य योजना को दर्शाते हैं।",
+              gujarati: "સંપાતીનું જીવન જટાયુના નસીબ સાથે ઊંડે જોડાયેલું છે. બંને ભાઈઓનો જન્મ અને તાલીમ સાથે થયો હતો અને તેમણે ઘનિષ્ઠ ભાઈપણું વહેંચ્યું હતું. યુવાન ઉમરે જટાયુને બચાવવાનો સંપાતીનો ત્યાગ તેના ભવિષ્ય માટે નિર્ણાયક બન્યો. રામ માટે જટાયુના બલિદાન પછી, સંપાતીએ તેનો વારસો આગળ વધાર્યો. બંનેના જીવન ત્યાગ, નિષ્ઠા અને દૈવી યોજના દર્શાવે છે.",
+              sanskrit: "संपातेः जीवितं जटायोः भाग्येन गाढं सम्बद्धं अस्ति। तौ सहजातौ, सह शिक्षितौ च, भ्रातृस्नेहम् अतीवं वितरतः। युवावस्थायां जटायोः रक्षणाय कृतं संपातेः त्यागः तस्य भविष्यं विन्यस्यति। जटायोः रामसेवायां बलिदानात् अनन्तरं संपातिः तस्य धरोहरां वहति। तयोः जीवने त्यागः, निष्ठा च, दिव्ययोजना च परिलक्षिते।"
+            }
+          },
+          {
+            question: "Why did Sampati live in seclusion after losing his wings?", //Q.11
+            answers: {
+              english: "After losing his wings while saving Jatayu, Sampati became physically and emotionally broken. Ashamed and hopeless, he withdrew from the world and lived in seclusion in the Vindhya mountains. His condition mirrored his inner pain and perceived purposelessness. Yet, he retained spiritual awareness, waiting unknowingly for the moment when he would serve a divine cause and find meaning again.",
+              hindi: "जब संपाती ने जटायु की रक्षा करते हुए अपने पंख खो दिए, तो वह शारीरिक और मानसिक रूप से टूट गया। लज्जित और निराश होकर उसने समाज से दूरी बना ली और विंध्याचल में एकांतवास में रहने लगा। उसका बाहरी रूप उसकी आंतरिक पीड़ा और उद्देश्यहीनता को दर्शाता था। फिर भी, उसके भीतर एक आध्यात्मिक जागरूकता बची रही जो एक दिव्य उद्देश्य की प्रतीक्षा कर रही थी।",
+              gujarati: "જટાયુને બચાવતા પાંખો ગુમાવ્યા પછી સંપાતી શારીરિક અને માનસિક રીતે તૂટી ગયો. શરમ અને નિરાશાથી તે વિશ્વથી વિમુખ બની ગયો અને વિંધ્ય પર્વતોમાં એકલવાયુ જીવન જીવવા લાગ્યો. તેની હાલત તેના આંતરિક દુઃખ અને ખાલીપાને દર્શાવે છે. છતાં, તેની અંદર એક આધ્યાત્મિક જાગૃતિ બચી રહી હતી, જે કોઈ દૈવી હેતુ માટે રાહ જોઈ રહી હતી.",
+              sanskrit: "यदा संपातिः जटायोः रक्षणाय पक्षयोः हानिं प्राप्तवान्, तदा सः शरीरेण च मनसा च क्लिष्टः जातः। लज्जया च निराशया च सः लोकात् निवृत्तः विंध्यपर्वते एकान्ते वासं कृतवान्। तस्य बहिः स्वरूपं तस्य अन्तर्बन्धनं च निरर्थकत्वं च सूचयति। तथापि, तस्य अन्तः चेतसि दिव्यकर्तव्यस्य प्रतीक्षा विद्यमाना आसीत्।"
+            }
+          },
+          {
+            question: "What lessons can be learned from Sampati’s character in the Ramayana?", //Q.12
+            answers: {
+              english: "Sampati’s life teaches the value of sacrifice, patience, and the unseen workings of destiny. His early sacrifice seemed tragic but later became pivotal for Rama’s cause. His patience in isolation and unwavering inner strength led to eventual redemption. Sampati shows that even the seemingly forgotten or broken can become instruments of divine purpose when the time is right.",
+              hindi: "संपाती का जीवन त्याग, धैर्य और अदृश्य भाग्य की महत्ता का पाठ सिखाता है। उसका प्रारंभिक बलिदान दुःखद प्रतीत होता है, पर बाद में वह राम के कार्य में महत्वपूर्ण साबित होता है। एकांत में उसका धैर्य और आंतरिक शक्ति अंततः उसे मोक्ष दिलाती है। वह दर्शाता है कि जो टूटे हुए या भुला दिए गए हैं, वे भी समय आने पर दिव्य उद्देश्य के साधन बन सकते हैं।",
+              gujarati: "સંપાતીનું જીવન ત્યાગ, ધીરજ અને અજાણી ભાગ્યવ્યવસ્થાનો પાઠ આપે છે. તેનું પ્રારંભિક બલિદાન ભલે દુઃખદ લાગ્યું હોય, પણ પછી તે રામના કાર્ય માટે મહત્વપૂર્ણ સાબિત થયું. એકાંતમાં તેની ધીરજ અને આંતરિક શક્તિએ તેને અંતે મુક્તિ સુધી પહોંચાડ્યો. તે બતાવે છે કે ભલે આપણે ભૂલાઈ જઈએ કે તૂટી જઈએ, છતાં યોગ્ય સમયે આપણે દૈવી હેતુ માટે ઉપયોગી બની શકીએ છીએ.",
+              sanskrit: "संपातेः चरितं त्यागस्य, धैर्यस्य, च अदृष्टभाग्यस्य पाठं प्रदत्ते। तस्य आरम्भिकं बलिदानं दुःखदं इव प्रतीतं, किन्तु पश्चात् रामकार्याय अत्यावश्यकं जातम्। एकान्तवासे धैर्यं च स्थैर्यं च तं मोक्षाय नीतवन्तौ। सः दर्शयति यत् विस्मृताः अपि वा भग्नाः अपि, सम्यक् काले दिव्यकार्यार्थं साधनं भूत्वा शक्नुवन्ति।"
+            }
+          },
+          {
+            question: "How does Sampati guide the Vanaras in their mission to find Sita?", //Q.13
+            answers: {
+              english: "Sampati not only confirms Sita’s location but also gives the Vanaras a direction. From his high perch, he tells them Sita is being held captive in Lanka by Ravana. He motivates them to act quickly, reminding them of their duty to Rama. His knowledge and clarity help re-ignite their determination, especially when they were on the verge of giving up in despair.",
+              hindi: "संपाती न केवल सीता की स्थिति की पुष्टि करता है, बल्कि वानरों को दिशा भी देता है। अपनी ऊँचाई से वह बताता है कि सीता लंका में रावण के बंदीगृह में है। वह उन्हें शीघ्र कार्य करने के लिए प्रेरित करता है और राम के प्रति उनके कर्तव्य की याद दिलाता है। उसकी जानकारी और स्पष्टता वानरों के उत्साह को पुनः जाग्रत करती है, विशेषतः जब वे निराशा में हार मानने वाले थे।",
+              gujarati: "સંપાતી ફક્ત સીતાના સ્થાનની પુષ્ટિ કરતો નથી પરંતુ વાનરોને દિશા પણ આપે છે. પોતાની ઊંચી જગ્યા પરથી તે કહે છે કે સીતાને રાવણે લંકામાં કેદ કરી રાખી છે. તે તેમને ઝડપથી પગલાં લેવા પ્રેરિત કરે છે અને રામ માટેના તેમની ફરજની યાદ અપાવે છે. તેની માહિતીએ અને સ્પષ્ટતાએ વાનરોમાં નવો ઉર્જાવાંત સર્જ્યો, ખાસ કરીને ત્યારે જ્યારે તેઓ આશા ગુમાવી રહ્યાં હતાં.",
+              sanskrit: "संपातिः केवलं सीतायाः स्थितिं न निर्दिशति, अपितु वानराणां दिशां अपि प्रदत्ते। गिरिशिखरात् सः कथयति यत् सीता लङ्कायां रावणेन बन्धनस्थिता अस्ति। सः तान् शीघ्रं कर्तव्यम् इति प्रेरयति, रामस्य कृते स्वकर्तव्यम् अपि स्मारयति। तस्य ज्ञानं च स्पष्टता च वानराणां उत्साहं पुनः जागरयति, विशेषतः यदा ते निराशाः आसन्।"
+            }
+          },
+          {
+            question: "What role does Sampati play in Hanuman discovering his true potential?", //Q.14
+            answers: {
+              english: "Sampati's revelation about Sita’s location renews the Vanaras' hope and leads to a pivotal moment where Jambavan reminds Hanuman of his forgotten powers. Without Sampati’s information, this realization wouldn’t have occurred. Thus, Sampati indirectly initiates the moment when Hanuman realizes his immense strength and leaps across the ocean—a turning point in the Ramayana.",
+              hindi: "संपाती द्वारा सीता के स्थान का उद्घाटन वानरों में आशा को पुनः जागृत करता है। इसके पश्चात जांबवान हनुमान को उनकी भूली हुई शक्तियों की याद दिलाते हैं। यदि संपाती यह जानकारी नहीं देता, तो यह क्षण नहीं आता। इस प्रकार संपाती अप्रत्यक्ष रूप से उस क्षण की शुरुआत करता है जब हनुमान अपनी शक्ति को पहचानते हैं और समुद्र लांघते हैं।",
+              gujarati: "સંપાતી દ્વારા સીતાના સ્થાનનો ખુલાસો વાનરોમાં નવી આશા જગાવે છે. ત્યારબાદ જાંબવાન હનુમાનને તેમની ભૂલાઈ ગયેલી શક્તિઓની યાદ અપાવે છે. જો સંપાતી આ માહિતી આપી ન હોત, તો આ ક્ષણ આવી ન હોત. આમ, સંપાતી પરોક્ષ રીતે તે મહત્વપૂર્ણ ક્ષણની શરૂઆત કરે છે જ્યારે હનુમાન પોતાની શક્તિ ઓળખી સમુદ્ર પાર કરે છે.",
+              sanskrit: "संपातिना सीतायाः स्थानस्य प्रकाशनं वानराणां मध्ये आशां पुनः जागरयति। ततः अनन्तरं जाम्बवान् हनूमन्तं तस्य विस्मृतशक्तिं स्मारयति। यदि संपातिः एतां सूचना न दत्तवान् स्यात्, तर्हि एषः क्षणः न आगच्छेत्। एवं सः परोक्षतः तं क्षणं आरभते यत्र हनूमान् स्वशक्तिं ज्ञात्वा समुद्रं लङ्घयति।"
+            }
+          },
+          {
+            question: "How does Sampati’s experience exemplify the fruits of patience?", //Q.15
+            answers: {
+              english: "Sampati lived in obscurity and pain for many years, seemingly forgotten by the world. Yet he waited patiently, and when the time came, his role proved vital to Rama’s mission. His long years of silence bore fruit in a single moment of service. This teaches that patience, even in suffering, can yield immense rewards when aligned with a higher purpose.",
+              hindi: "संपाती ने वर्षों तक गुमनामी और पीड़ा में जीवन बिताया, मानो संसार उसे भूल चुका था। परंतु उसने धैर्य नहीं खोया, और समय आने पर उसकी भूमिका राम के कार्य में अत्यंत महत्वपूर्ण सिद्ध हुई। उसकी वर्षों की चुप्पी एक क्षण की सेवा में सार्थक हो गई। यह दर्शाता है कि धैर्य, चाहे कष्ट में हो, उच्च उद्देश्य से जुड़कर महान फल दे सकता है।",
+              gujarati: "સંપાતીએ વર્ષો સુધી અજાણ્યાંમાં અને દુઃખમાં જીવ્યું, જાણે દુનિયાએ તેને ભૂલી દીધી હોય. છતાં તેણે ધીરજ ન ગુમાવી અને યોગ્ય સમયે તેની ભૂમિકા રામના કાર્યમાં અતિમહત્વપૂર્ણ બની. વર્ષોની મૌનતા એક ક્ષણની સેવા દ્વારા ફળદાયી બની. આ શીખવે છે કે ધીરજ—even in pain—ઉચ્ચ હેતુ સાથે જોડાય તો વિશાળ પરિણામ આપે છે.",
+              sanskrit: "संपातिः वर्षाणि अनेकानि अविदितत्वे दुःखेन च जीवितवान्, इव लोकेन विस्मृतः। तथापि, सः धैर्यं न त्यक्तवान्, च यदा समयः प्राप्तः, तदा तस्य भूमिका रामकार्ये अत्यन्तं महत्वपूर्णा जात। तस्य दीर्घकालीनं मौनं एका सेवायाः क्षणे फलदं जातम्। एतत् दर्शयति यत् धैर्यं दुःखे अपि चेत् उच्चकर्तव्या सम्बद्धं स्यात्, महान् फलानि ददाति।"
+            }
+          },
+          {
+            question: "What divine qualities are seen in Sampati’s character?", //Q.16
+            answers: {
+              english: "Sampati exhibits qualities like sacrifice, foresight, patience, humility, and devotion to dharma. He protected his brother at great personal cost, lived in seclusion without bitterness, and rose when his help was needed. His insight and guidance reflect wisdom. These qualities elevate him from being just a giant bird to a spiritually significant character in the epic.",
+              hindi: "संपाती में त्याग, दूरदर्शिता, धैर्य, विनम्रता और धर्मनिष्ठा जैसे दिव्य गुण दिखाई देते हैं। उसने अपने भाई की रक्षा के लिए स्वयं को समर्पित किया, एकांत में बिना कटुता के रहा, और आवश्यकता पड़ने पर उठ खड़ा हुआ। उसकी अंतर्दृष्टि और मार्गदर्शन उसके ज्ञान को दर्शाते हैं। ये गुण उसे एक सामान्य पक्षी से एक आध्यात्मिक पात्र बना देते हैं।",
+              gujarati: "સંપાતીમાં ત્યાગ, દૂરદર્શિતા, ધીરજ, વિનમ્રતા અને ધર્મનિષ્ઠા જેવા દિવ્ય ગુણો જોવા મળે છે. તેણે પોતાના ભાઈની રક્ષા માટે પોતાનું બધું સમર્પિત કર્યું, એકલવાયુ જીવન વિના કડવાહટથી જીવ્યું અને જરૂર પડતાં સહાય માટે ઊભો રહ્યો. તેની અંદર રહેલી દૃષ્ટિ અને માર્ગદર્શન તેને ઘણાં ઊંડાણ આપે છે. આ ગુણો તેને એક સામાન્ય પક્ષી નહિ, પણ આધ્યાત્મિક પાત્ર બનાવે છે.",
+              sanskrit: "संपातेः चरित्रे त्यागः, दूरदर्शिता, धैर्यम्, विनयः, धर्मनिष्ठा च इत्येवं दिव्यगुणाः दृश्यन्ते। सः स्वभ्रातुः रक्षणाय आत्मानं समर्पितवान्, एकान्ते किञ्चिदपि कटुतया विना वासं कृतवान्, आवश्यकता आगते सः जागृतः जातः। तस्य दृष्टिः च मार्गदर्शनं च तस्य ज्ञानं प्रदर्शयतः। एते गुणाः तं सामान्यं पक्षिं न, किन्तु एकं आध्यात्मिकं पात्रं कुर्वन्ति।"
+            }
+          },
+          {
+            question: "What was the significance of Sampati's age in the story?", //Q.17
+            answers: {
+              english: "Sampati was extremely old when he encountered the Vanaras. His age symbolized wisdom, experience, and a long wait for destiny to unfold. Despite his physical frailty, his mental clarity and memory were sharp. His age contrasts with the youthful energy of the Vanaras, highlighting the blend of experience and action that leads to success in epic quests.",
+              hindi: "संपाती बहुत वृद्ध था जब उसने वानरों से भेंट की। उसकी आयु प्रतीक थी बुद्धिमत्ता, अनुभव और भाग्य के प्रकट होने की प्रतीक्षा का। यद्यपि उसका शरीर दुर्बल था, परंतु उसका मन स्पष्ट और स्मृति तीव्र थी। उसकी वृद्धावस्था वानरों की युवा शक्ति के साथ एक सुंदर संतुलन बनाती है, जो दर्शाता है कि अनुभव और कर्म का संगम ही विजय की कुंजी है।",
+              gujarati: "સંપાતી વાનરો સાથે મળ્યો ત્યારે ખૂબ જ વૃદ્ધ હતો. તેની ઉમર એ જ્ઞાન, અનુભવ અને નસીબના ખુલાસાની રાહ જોવાનો પ્રતિક છે. ભલે તેનું શરીર નબળું હતું, તેનું મન ત્રાટક અને સ્મૃતિ તેજસ્વી હતી. તેની વૃદ્ધાવસ્થા અને વાનરોની યુવાન ઉર્જા સાથેનું સંયોજન દર્શાવે છે કે અનુભવો અને કર્મના સમન્વયથી જ સફળતા પ્રાપ્ત થાય છે.",
+              sanskrit: "यदा संपातिः वानरैः सह संगतम्, तदा सः अतीव वृद्धः आसीत्। तस्य वृद्धत्वं बुद्धेः, अनुभवस्य, भाग्यस्य च प्रतीक्षायाः प्रतीकं आसीत्। यद्यपि तस्य शरीरं दुर्बलम्, तु चित्तं स्पष्टं स्मृतिश्च तीव्रं आसीत्। तस्य वृद्धता वानराणां युवा ऊर्जया सह सम्यक् समन्वयं कुर्वती, दर्शयति यत् अनुभवः कर्म च मिलित्वा सफलतां जनयतः।"
+            }
+          },
+          {
+            question: "How does Sampati fulfill his dharma despite his physical limitations?", //Q.18
+            answers: {
+              english: "Though wingless and weak, Sampati fulfilled his dharma by guiding the Vanaras with truth and wisdom. He could not fly or fight, but his contribution was equally powerful. In the Ramayana, dharma isn't always about physical deeds—it's about using one's capacity to serve righteousness. Sampati's fulfillment came through words and knowledge, proving dharma lies in intent and action.",
+              hindi: "यद्यपि संपाती के पास पंख नहीं थे और वह दुर्बल था, फिर भी उसने वानरों का मार्गदर्शन कर अपने धर्म का पालन किया। वह उड़ नहीं सकता था या युद्ध नहीं कर सकता था, परंतु उसका योगदान अत्यंत प्रभावशाली था। रामायण में धर्म केवल शारीरिक कर्म नहीं, बल्कि अपनी योग्यता से धर्म की सेवा करना है। संपाती ने ज्ञान और वाणी से धर्म का पालन किया।",
+              gujarati: "જેમ કે સંપાતી પાંખવિહોણો અને નબળો હતો, તેમ છતાં તેણે વાનરોને સાચું માર્ગદર્શન આપીને પોતાનો ધર્મ પાળ્યો. તે ઉડી શકતો ન હતો કે લડી શકતો ન હતો, છતાં તેની ભુમિકા અત્યંત અસરકારક હતી. રામાયણમાં ધર્મ ફક્ત શારીરિક કાર્ય નહિ, પણ પોતાની ક્ષમતા મુજબ ધર્મસેવાનુ નામ છે. સંપાતીએ જ્ઞાન અને વાણી દ્વારા પોતાનું ધર્મ પાળ્યું.",
+              sanskrit: "यद्यपि संपातिः अनीशः आसीत् पक्षपतने च दुर्बलः, तथापि सः सत्येन च ज्ञानena वानराणां मार्गदर्शनं कृत्वा स्वधर्मं पालितवान्। सः न खगः न च योद्धा आसीत्, किन्तु तस्य योगदानं शक्तिशालिनं आसीत्। रामायणे धर्मः केवलं शरीरिककर्म न, अपि तु यथाशक्ति धर्मसेवा इति। संपातिः ज्ञानवाक्ययोः द्वारा धर्मं पालितवान्।"
+            }
+          },
+          {
+            question: "What emotions did Sampati express after hearing about Jatayu’s death?", //Q.19
+            answers: {
+              english: "Upon hearing of Jatayu’s death, Sampati was filled with grief and pride. He mourned his beloved brother's sacrifice but was also proud that Jatayu died protecting Sita and serving Rama. His sorrow was deep, but it turned into spiritual fulfillment, knowing his brother died a martyr. This emotional blend of love, pride, and loss added depth to his character.",
+              hindi: "जटायु की मृत्यु का समाचार सुनकर संपाती शोक और गर्व से भर गया। उसने अपने प्रिय भाई के बलिदान पर शोक किया, पर यह जानकर गर्वित भी हुआ कि जटायु ने सीता की रक्षा और राम की सेवा में प्राण त्यागे। उसका दुख गहरा था, पर वह आध्यात्मिक तृप्ति में बदल गया क्योंकि उसका भाई वीरगति को प्राप्त हुआ।",
+              gujarati: "જટાયુના મૃત્યુના સમાચાર સાંભળી સંપાતી દુઃખ અને ગૌરવથી ભરાઈ ગયો. તેણે પોતાના પ્રેમભર્યા ભાઈના બલિદાન પર શોક વ્યક્ત કર્યો, પણ આ વાત જાણી ગર્વ પણ અનુભવ્યો કે જટાયુએ સીતાની રક્ષા અને રામસેવામાં જીવ ગુમાવ્યો. તેનું દુઃખ ઊંડું હતું, પરંતુ તે આધ્યાત્મિક તૃપ્તિમાં પરિવર્તિત થઈ ગયું.",
+              sanskrit: "यदा संपातिः जटायोः निधनस्य वार्तां श्रुतवान्, तदा सः शोकस्य च गौरवस्य च मिश्रं अनुभूतवान्। सः प्रियस्य भ्रातुः बलिदाने दुःखितः आसीत्, किन्तु तं गर्वितोऽपि यत् सः सीतायाः रक्षणे रामसेवायां च प्राणान् त्यक्तवान्। तस्य शोकः गम्भीरः आसीत्, किन्तु सः आध्यात्मिकं संतोषं प्राप्तवान्।"
+            }
+          },
+          {
+            question: "How does Sampati’s story inspire faith in divine timing?", //Q.20
+            answers: {
+              english: "Sampati’s journey—from loss and isolation to spiritual redemption—shows that divine timing governs all events. Though forgotten and weakened, he found his purpose at the perfect moment. His story teaches that every soul has a destined moment of relevance, and faith must endure until that time arrives. Divine timing is patient, purposeful, and always perfect.",
+              hindi: "संपाती की यात्रा—हानि और एकांत से लेकर आध्यात्मिक मोक्ष तक—दर्शाती है कि ईश्वर की समयसज्जा हर घटना को नियंत्रित करती है। भले वह भुला दिया गया और दुर्बल था, पर उसका उद्देश्य समय आने पर प्रकट हुआ। उसकी कथा सिखाती है कि हर आत्मा का एक नियत समय होता है, और विश्वास को तब तक टिके रहना चाहिए।",
+              gujarati: "સંપાતીની યાત્રા—નુકસાન અને એકલતાથી આધ્યાત્મિક મુક્તિ સુધી—દેખાડે છે કે દિવ્ય સમય દરેક ઘટનાને નિયંત્રિત કરે છે. ભલે તે ભૂલાઈ ગયો હતો અને નબળો હતો, પણ યોગ્ય સમયે તેનો હેતુ પૂરું થયો. તેની વાર્તા શીખવે છે કે દરેક આત્માનું પોતાનું સમર્પિત સમય હોય છે, અને શ્રદ્ધા સુધી અડગ રહેવી જોઈએ.",
+              sanskrit: "संपातेः यात्रा—हानिः एकान्तवासः च मोक्षपर्यन्तम्—दर्शयति यत् दिव्यकालः सर्वं नियच्छति। यद्यपि सः विस्मृतः दुर्बलः च आसीत्, तथापि सम्यक् समये तस्य प्रयोजनं स्फुरितम्। तस्य कथा दर्शयति यत् प्रत्येकस्य आत्मनः विशेषः समयः अस्ति, श्रद्धा च यावत् तं समयं आगच्छति, तावत् स्थिरा भवतु।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

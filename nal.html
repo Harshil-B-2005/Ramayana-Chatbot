@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Nal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Nal</h2>
+      <p>
+        Nal, a skilled vanara engineer and the son of the divine architect Vishwakarma, played a crucial role in the Valmiki Ramayana by constructing the Rama Setu bridge across the ocean to Lanka. Known for his technical brilliance and humility, he enabled Rama and his army to cross the sea and reach Lanka to rescue Sita.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Nal in the Ramayana and what was his lineage?", //Q.1
+            answers: {
+              english: "Nal was a vanara (monkey) warrior in the Ramayana and the son of the divine architect Vishwakarma. Because of his lineage, he inherited exceptional engineering skills. He played a significant role in the construction of the bridge (Setu) to Lanka. His divine heritage made him crucial in executing one of the most vital tasks of the war – enabling Ram’s army to cross the ocean.",
+              hindi: "नल रामायण में एक वानर योद्धा थे और देव शिल्पकार विश्वकर्मा के पुत्र थे। अपने वंश के कारण, उन्होंने अद्वितीय निर्माण कौशल प्राप्त किया। उन्होंने लंका तक सेतु निर्माण में महत्वपूर्ण भूमिका निभाई। उनकी दिव्य उत्पत्ति उन्हें युद्ध के एक अत्यंत महत्वपूर्ण कार्य — समुद्र पार करने के सेतु निर्माण — में प्रमुख बनाती है।",
+              gujarati: "નળ રામાયણમાં એક વાનર યોધ્ધા હતા અને તેઓ દૈવી શિલ્પકાર વિશ્વકર્માના પુત્ર હતા. પિતાથી તેમને અદ્વિતીય નિર્માણ કૌશલ્ય મળ્યું હતું. તેમણે લંકા સુધીનો પુલ (સેતુ) બનાવવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. તેમના દિવ્ય વંશને કારણે તેઓ રામની સેના માટે મહત્વપૂર્ણ બની ગયા હતા.",
+              sanskrit: "नलः रामायणे वानरयोद्धा आसीत्, स च देवशिल्पिन् विश्वकर्मणः पुत्रः आसीत्। तस्य पितुः कृपया तस्मै विशेषं स्थापत्यकौशलं प्राप्तम्। सः सेतुनिर्माणे लङ्कां प्रति महान् योगदानं दत्तवान्। तस्य दिव्यं वंशं तम् सेतुकार्ये अत्यावश्यकं कृतवान्।"
+            }
+          },
+          {
+            question: "What unique skill did Nal possess and how did it help Rama’s mission?", //Q.2
+            answers: {
+              english: "Nal possessed unparalleled knowledge in architecture and engineering, inherited from his father Vishwakarma. This rare skill enabled him to design and lead the construction of the stone bridge across the ocean to Lanka. His understanding of buoyancy and structure ensured that even stones floated, defying nature. His expertise was crucial in ensuring Rama’s army could march to Lanka.",
+              hindi: "नल के पास वास्तुकला और अभियंत्रण में अद्वितीय ज्ञान था, जो उन्हें उनके पिता विश्वकर्मा से प्राप्त हुआ था। इस दुर्लभ कौशल से उन्होंने समुद्र पर पत्थरों का पुल बनवाया। उनके ज्ञान से पत्थर भी जल में तैरने लगे। यह कौशल राम की सेना को लंका पहुँचाने में अत्यंत सहायक सिद्ध हुआ।",
+              gujarati: "નળ પાસે શિલ્પશાસ્ત્ર અને ઈજનેરીમાં અદ્વિતીય જ્ઞાન હતું, જે તેમને તેમના પિતા વિશ્વકર્માથી મળ્યું હતું. આ અનન્ય કૌશલ્યથી તેમણે સમુદ્ર પર પથ્થરોનો પુલ બનાવ્યો. તેમની યુક્તિથી પથ્થરો પાણીમાં તરવા લાગ્યા. આ કૌશલ્ય રામની સેના માટે લંકા પહોંચવામાં અતિઉપયોગી સાબિત થયું.",
+              sanskrit: "नलस्य पितुः विश्वकर्मणः कृपया स्थापत्ये अभियन्त्रणे च अतुलं ज्ञानं आसीत्। तेन सः समुद्रे शिलानां सेतुनिर्माणं कृतवान्। तस्य कौशलात् शिलाः अपि सलिले अपात्तन्। एषः तस्य विद्या रामसेनायाः लङ्कां प्रति गमनाय अत्यावश्यकम् आसीत्।"
+            }
+          },
+          {
+            question: "How did Nal make the stones float while building the bridge to Lanka?", //Q.3
+            answers: {
+              english: "Nal’s divine lineage granted him mystical knowledge of construction, allowing him to use specific architectural techniques that enabled stones to float. Additionally, it is believed that the name “Ram” was written on each stone, which, combined with Nal’s design, caused them to defy gravity and float. This fusion of devotion and science made the bridge a miracle of both engineering and faith.",
+              hindi: "नल की दिव्य उत्पत्ति ने उन्हें अद्भुत निर्माण तकनीकों का ज्ञान दिया, जिससे वे ऐसे पत्थरों का प्रयोग कर सके जो पानी में तैर सकें। यह भी मान्यता है कि हर पत्थर पर राम का नाम लिखा गया था, जिससे वे तैरने लगे। यह श्रद्धा और विज्ञान का अद्भुत संगम था।",
+              gujarati: "નળની દિવ્ય વંશાવળીએ તેમને એવા શિલ્પકૌશલ્યનું જ્ઞાન આપ્યું હતું, જેને કારણે તેઓ પથ્થરોને પાણી પર તરતું બનાવી શક્યા. માન્યતા અનુસાર દરેક પથ્થર પર રામ લખેલું હતું, જેના કારણે પથ્થરો તર્યા. આ શ્રદ્ધા અને વિજ્ઞાનનો અદભુત સમન્વય હતો.",
+              sanskrit: "नलस्य दिव्यवंशेन तं विशेषं स्थापत्यज्ञानं लब्धम्, येन सः तादृशाः शिलाः योजयत् ये सलिले अपात्तन्। किं च, प्रतिशिलायां “राम” इति नाम लेखितम् इत्यपि प्रसिद्धम्। एषः श्रद्धाया विज्ञानस्य च अद्भुतं मेलकः आसीत्।"
+            }
+          },
+          {
+            question: "How long did it take for Nal and the vanaras to build the bridge, and how was the work organized?", //Q.4
+            answers: {
+              english: "It took five days to build the bridge across the ocean to Lanka. Nal, with his architectural acumen, organized the vanaras into groups and assigned tasks. Some fetched stones, others carried them, and others arranged them under his supervision. The coordinated effort, strategic planning, and divine blessing led to the miraculous construction of the Setu, known today as Rama Setu or Adam's Bridge.",
+              hindi: "लंका तक समुद्र पर पुल बनाने में पाँच दिन लगे। नल ने अपने निर्माण ज्ञान से वानरों को समूहों में बाँटकर काम सौंपा। कुछ पत्थर लाते, कुछ उन्हें उठाते और कुछ उन्हें व्यवस्थित करते। इस सुव्यवस्थित प्रयास और दिव्य अनुग्रह से राम सेतु का निर्माण संभव हुआ।",
+              gujarati: "લંકા સુધી સમુદ્ર પર પુલ બનાવવા માટે પાંચ દિવસ લાગ્યા. નળે તેના શિલ્પકૌશલ્યથી વાનરોને જૂથમાં વહેંચી ને કામ આપ્યું. કેટલાક પથ્થરો લાવતા, કેટલાક ઉઠાવતા અને કેટલાક તેમને ગોઠવતા. આ સુવ્યવસ્થિત પ્રયત્ન અને દિવ્ય આશીર્વાદથી રામ સેતુ બન્યો.",
+              sanskrit: "लंकां प्रति समुद्रसेतुनिर्माणे पञ्च दिनानि व्यतीतानि। नलेन तस्य स्थापत्यज्ञानात् वानराः समूहेषु विभक्ताः सन्तः कार्याणि अङ्गीकृतवन्तः। केचित् शिलाः आनयन्ति, केचित् ताः वहन्ति, अन्ये ताः स्थापयन्ति। अस्य समन्वितस्य प्रयत्नस्य कृपया रामसेतु निर्माणं जातम्।"
+            }
+          },
+          {
+            question: "What was the significance of Nal’s contribution in the overall success of Rama’s mission?", //Q.5
+            answers: {
+              english: "Nal's engineering feat directly enabled Rama's army to reach Lanka, which was otherwise inaccessible due to the vast ocean. Without the bridge, the mission to rescue Sita and defeat Ravan would have faced insurmountable obstacles. Nal’s contribution wasn't just technical—it symbolized divine collaboration, strategic planning, and the power of dharma-driven teamwork in achieving righteous goals.",
+              hindi: "नल की निर्माण क्षमता ने राम की सेना को लंका पहुँचने में सीधा योगदान दिया, जो समुद्र के कारण असंभव था। यदि सेतु न बनता, तो सीता की मुक्ति और रावण का वध कठिन हो जाता। उनका योगदान केवल तकनीकी नहीं था, बल्कि धर्म आधारित सहयोग और रणनीति का प्रतीक भी था।",
+              gujarati: "નળની ઈજનેરી શક્તિએ રામની સેને લંકા પહોંચવા માટે સીધો માર્ગ આપ્યો, જે વિસ્તૃત સમુદ્રના કારણે શક્ય ન હતો. જો પુલ ન બન્યો હોત, તો સીતાની મુક્તિ અને રાવણનો વિનાશ અઘરો થયો હોત. નળનું યોગદાન માત્ર તકનિકી નહોતું, પરંતુ તે ધર્મ આધારિત ટીમવર્કનું પ્રતિનિધિત્વ કરતું હતું.",
+              sanskrit: "नलस्य स्थापत्यकर्मणा रामसेनायाः लङ्कागमनं सम्भवम् अभवत्, यः समुद्रेण बाधितः आसीत्। यदि सेतुः न स्यात् तर्हि सीतायाः उद्धारः रावणवधः च कठिनं स्यात्। तस्य योगदानं केवलं तान्त्रिकं न, अपितु धर्मयुक्तसहकारस्य प्रतीकं अपि आसीत्।"
+            }
+          },
+          {
+            question: "Did Nal build the bridge to Lanka alone, or did he have help?", //Q.6
+            answers: {
+              english: "Nal did not build the bridge alone; he was assisted by another vanara named Nila, who also had great architectural knowledge. While Nal was the chief architect, Nila played a vital role in organizing labor and managing logistics. Countless other vanaras helped by carrying stones and materials. This collective effort under Nal’s guidance shows the power of unity and teamwork in achieving great feats.",
+              hindi: "नल ने सेतु का निर्माण अकेले नहीं किया; उन्हें नील नामक एक अन्य वानर की सहायता मिली, जिसे भी वास्तुशास्त्र का ज्ञान था। नल प्रमुख शिल्पकार थे, लेकिन नील ने श्रमिकों को संगठित करने और सामग्री का प्रबंधन करने में महत्वपूर्ण भूमिका निभाई। अनेकों वानरों ने पत्थर और अन्य सामग्री लाने में सहायता की। यह एकता और सहयोग की शक्ति का प्रतीक है।",
+              gujarati: "નળે પુલનું નિર્માણ એકલા કર્યો ન હતો; તેમને નીલ નામના બીજા વાનરએ સહાય આપી હતી, જેને પણ શિલ્પકલા નું જ્ઞાન હતું. નળ મુખ્ય શિલ્પકાર હતા, પરંતુ નીલે કામદારોનું સંચાલન અને સામગ્રી વ્યવસ્થા જેવી કામગીરીમાં મહત્વપૂર્ણ ભૂમિકા ભજવી. અસંખ્ય વાનરો પથ્થરો અને સામગ્રી લાવવામાં સહાયક બન્યા. આ સહકાર અને એકતાની તાકાત દર્શાવે છે.",
+              sanskrit: "नलः सेतुं न केवलं स्वयमेव निर्मितवान्, अपितु नीलनामकवानरेण सह सहायं लब्धवान्। नलः मुख्यः स्थापत्यकर्ता आसीत्, किन्तु नीलः श्रमिकव्यवस्थायां व्यवस्थापनं च अतीव योगदानं दत्तवान्। अनेकैः वानरैः शिलाः अन्यानि च द्रव्याणि वहनं कृतम्। एषः सहकार्यस्य एकतायाः च प्रभावः दर्श्यते।"
+            }
+          },
+          {
+            question: "What challenges did Nal face during the construction of the bridge?", //Q.7
+            answers: {
+              english: "Nal faced several challenges while building the bridge. The ocean’s vastness, the instability of the stones, and the unpredictable tides posed major obstacles. Furthermore, he had to ensure the bridge was strong enough to support an entire army. Despite these difficulties, Nal's divine knowledge and leadership helped him overcome all hurdles and complete the task with precision and devotion.",
+              hindi: "सेतु निर्माण के दौरान नल को कई चुनौतियों का सामना करना पड़ा। समुद्र की विशालता, पत्थरों की अस्थिरता, और लहरों की अनिश्चितता मुख्य बाधाएँ थीं। साथ ही पुल को सेना का भार सहन करने योग्य भी बनाना था। इन सबके बावजूद, अपने दिव्य ज्ञान और नेतृत्व क्षमता से नल ने सभी कठिनाइयों को पार किया।",
+              gujarati: "પુલના નિર્માણ દરમ્યાન નળે અનેક પડકારોનો સામનો કર્યો. વિશાળ સમુદ્ર, પથ્થરોની અસ્થિરતા અને અજાણ તળેરવાવોય જેવી મુશ્કેલીઓ હતી. ઉપરાંત પુલ એટલો મજબૂત હોવો જોઈએ કે સમગ્ર સેના પસાર થઈ શકે. છતાં પણ, નળે તેના દૈવી જ્ઞાન અને નેતૃત્વથી આ બધાં અવરોધોને પાર કર્યા.",
+              sanskrit: "सेतुनिर्माणे नलः अनेकेषां समस्याः समक्षं प्राप्तवान्। समुद्रस्य व्यापकता, शिलानां चञ्चलता, तरङ्गाणां च अनिश्चितता तस्य प्रमुखाः विघ्नाः आसन्। तेन पुलं सम्पूर्णसेनायाः भारं वहनक्षमं कर्तव्यम् आसीत्। तस्य दिव्यज्ञानं नेतृत्वं चैव सर्वविघ्नविजयाय कारणं जातम्।"
+            }
+          },
+          {
+            question: "How did the vanaras respond to Nal's leadership during the bridge construction?", //Q.8
+            answers: {
+              english: "The vanaras showed great respect and trust toward Nal’s leadership. Despite being warriors, they accepted his authority as an architect. They worked tirelessly, following his instructions, carrying stones, clearing pathways, and aligning the structure. Their discipline and enthusiasm under Nal’s command exemplified their faith in his abilities and their devotion to Rama’s cause.",
+              hindi: "वानरों ने नल के नेतृत्व को अत्यंत सम्मान और विश्वास के साथ स्वीकार किया। यद्यपि वे योद्धा थे, उन्होंने उन्हें एक वास्तुशिल्पी के रूप में मान्यता दी। उन्होंने नल के निर्देशों का पालन करते हुए कठिन परिश्रम किया। यह उनके अनुशासन, उत्साह और राम के प्रति समर्पण का प्रतीक था।",
+              gujarati: "વાનરોએ નળના નેતૃત્વને ખૂબ માન આપ્યો અને વિશ્વાસથી અનુસર્યું. તેઓ યોધ્ધા હોવા છતાં પણ તેમણે નળને શિલ્પકાર તરીકે સ્વીકાર્યા. નળના સૂચનો અનુસાર તેમણે પરિશ્રમપૂર્વક પથ્થરો વહન કર્યા અને પુલ બનાવવામાં ભાગ લીધો. આ તેમનો શિસ્તભર્યો ભાવ અને રામપ્રતિની ભક્તિ દર્શાવે છે.",
+              sanskrit: "वानरैः नलस्य नेतृत्वं सादरं विश्वसनीयं च अङ्गीकृतम्। ते यद्यपि योधाः आसन्, तथापि स्थापत्यविशारदं तम् मान्यं चक्रुः। तेन प्रदत्तनिर्देशानुसारं श्रमेण कार्यं कृतम्। एषः तेषां अनुशासनं, श्रद्धा च, रामे समर्पणं च दर्शयति।"
+            }
+          },
+          {
+            question: "Was Nal present during the war in Lanka, and what was his role?", //Q.9
+            answers: {
+              english: "Yes, Nal was present during the war in Lanka. Though he was primarily known for his engineering abilities, he also participated in combat. Like other vanaras, he fought bravely against the rakshasas. His dual role as a warrior and engineer demonstrated his versatility and unwavering support for Rama’s mission, showing that every contribution—whether strategic or martial—was vital to the cause.",
+              hindi: "हाँ, नल लंका के युद्ध में उपस्थित थे। यद्यपि वे निर्माण विशेषज्ञ के रूप में प्रसिद्ध थे, उन्होंने युद्ध में भी भाग लिया। अन्य वानरों की तरह, उन्होंने राक्षसों के विरुद्ध वीरता से युद्ध किया। उनका यह दोहरा योगदान राम के कार्य में उनकी प्रतिबद्धता का प्रतीक था।",
+              gujarati: "હા, નળ લંકાના યુદ્ધ દરમિયાન હાજર હતા. તેઓ ઈજનેર તરીકે પ્રસિદ્ધ હતા, પણ તેઓએ યુદ્ધમાં પણ ભાગ લીધો. અન્ય વાનરોની જેમ તેમણે રાક્ષસો સામે સાહસપૂર્વક યુદ્ધ કર્યું. તેમનું યુદ્ધ અને નિર્માણ બંનેમાં યોગદાન તેમના રામ પ્રત્યેના સમર્પણને દર્શાવે છે.",
+              sanskrit: "आम्, नलः लङ्कायां युद्धे सन्निहितः आसीत्। स यद्यपि स्थापत्यविशारदः प्रसिद्धः आसीत्, तथापि सः युध्य अपि कृतवान्। अन्यवानराणां सदृशं तेन राक्षसैः सह युद्धं वीर्येण कृतम्। तस्य द्वैधकार्यं रामस्य कर्मणि अचलं समर्पणं दर्शयति।"
+            }
+          },
+          {
+            question: "What happened to Nal after the completion of Rama’s mission?", //Q.10
+            answers: {
+              english: "The Ramayana does not provide elaborate details about Nal's life after the war. However, it is believed that he returned to Kishkindha with the other vanaras and continued to serve Sugriv loyally. His legacy lived on through the Rama Setu, a marvel that symbolized his devotion, skill, and contribution to dharma. Nal’s name remains immortalized in the memory of the great epic.",
+              hindi: "रामायण में युद्ध के बाद नल के जीवन के बारे में अधिक विवरण नहीं मिलता। परंतु माना जाता है कि वे अन्य वानरों के साथ किष्किंधा लौट गए और सुग्रीव की सेवा में लगे रहे। उनका स्मरण राम सेतु के रूप में बना रहा, जो उनकी भक्ति, कौशल और धर्म के प्रति योगदान का प्रतीक है।",
+              gujarati: "યુદ્ધ બાદ નળના જીવન વિશે રામાયણમાં વધુ વિગતો નથી. માનવામાં આવે છે કે તેઓ અન્ય વાનરો સાથે કિષ્કિંધા પાછા ગયા અને સુગ્રીવની સેવા કરતા રહ્યા. તેમનું નામ રામસેતુ દ્વારા અમર રહ્યું છે, જે તેમની ભક્તિ, કૌશલ્ય અને ધર્મપ્રતિના યોગદાનનું પ્રતીક છે.",
+              sanskrit: "रामायणे युद्धानन्तरं नलस्य जीवनस्य विशेषविवरणं न लभ्यते। तथापि, सः अन्यैः वानरैः सह किष्किन्धां प्रतिनिवृत्तः इति विश्वास्यते, यः सुग्रीवस्य सेवा अकुर्वत्। तस्य नाम रामसेतुना अमरं जातम्, यः तस्य भक्ति-कौशल-धर्मसमर्पणस्य प्रतीकः अस्ति।"
+            }
+          },
+          {
+            question: "Why was Nal specifically chosen to construct the bridge across the ocean?", //Q.11
+            answers: {
+              english: "Nal was chosen to construct the bridge because he was the son of the divine architect Vishwakarma. As a result, he had inherited exceptional architectural skills and deep knowledge of construction techniques. When the need arose to cross the ocean, Nal stepped forward and assured Rama of his capabilities. His divine lineage, technical expertise, and devotion to Rama made him the ideal choice for this monumental task.",
+              hindi: "नल का चयन सेतु निर्माण के लिए इसलिए किया गया क्योंकि वे दिव्य शिल्पकार विश्वकर्मा के पुत्र थे। उन्होंने अपने पिता से अद्भुत शिल्प कौशल और निर्माण विद्या प्राप्त की थी। जब समुद्र पार करने की आवश्यकता पड़ी, तब नल ने राम को अपने सामर्थ्य का आश्वासन दिया। उनका दिव्य वंश, तकनीकी ज्ञान और राम के प्रति भक्ति उन्हें इस कार्य के लिए उपयुक्त बनाते हैं।",
+              gujarati: "નળની પસંદગી પુલ બનાવવાની જવાબદારી માટે થઈ હતી કારણ કે તેઓ દેવશિલ્પી વિશ્વકર્માના પુત્ર હતા. તેમને પોતાના પિતાથી અદભૂત શિલ્પકૌશલ્ય અને નિર્માણની કળા વારસામાં મળી હતી. જ્યારે સમુદ્ર પાર કરવાની જરૂર પડી, ત્યારે નળે પોતાનું સાહસ રામને જણાવ્યું. તેમનો દૈવી વંશ, તકનીકી જ્ઞાન અને રામ માટેની ભક્તિ તેમને આ કાર્ય માટે યોગ્ય બનાવે છે.",
+              sanskrit: "नलः सेतुनिर्माणाय चयनितः अभवत् यतः सः दिव्यः शिल्पकारः विश्वकर्मा तस्य पितरः आसीत्। तेन पित्रा सह वासात् अद्भुतं स्थापत्यकौशलं प्राप्नोत्। यदा समुद्रस्य पारं गन्तव्यम् आसीत्, तदा नलः स्वं सामर्थ्यं रामाय प्रदर्शितवान्। तस्य दिव्यवंशः, तकनीकज्ञानं, रामे भक्ति च तं उचितं पात्रं चक्रुः।"
+            }
+          },
+          {
+            question: "What techniques did Nal use to make the stones float on water?", //Q.12
+            answers: {
+              english: "Nal employed his divine architectural knowledge, granted by Vishwakarma, to ensure the stones floated on water. According to the Ramayana, he chose specific types of stones and arranged them in a precise manner. Some versions suggest that the vanaras wrote Rama's name on the stones, enhancing their buoyancy through divine power. Nal’s engineering precision and spiritual alignment made the miracle possible.",
+              hindi: "नल ने अपने पिता विश्वकर्मा से प्राप्त दिव्य स्थापत्य ज्ञान का उपयोग कर पत्थरों को पानी पर तैरने योग्य बनाया। रामायण के अनुसार, उन्होंने विशेष प्रकार के पत्थरों का चयन कर उन्हें विशेष क्रम में रखा। कुछ संस्करणों में वानरों द्वारा पत्थरों पर राम का नाम लिखना भी वर्णित है, जिससे दिव्य प्रभाव से वे तैरने लगे। नल की तकनीकी और आध्यात्मिक योग्यता से यह संभव हुआ।",
+              gujarati: "નળે પથ્થરોને પાણી પર તરણાર બનાવવા માટે વિશ્વકર્માથી પ્રાપ્ત દૈવી શિલ્પજ્ઞાનનો ઉપયોગ કર્યો. રામાયણ અનુસાર, તેણે વિશિષ્ટ પ્રકારના પથ્થરો પસંદ કર્યા અને યોગ્ય રીતે ગોઠવ્યા. કેટલીક કથાઓ અનુસાર વાનરોએ પથ્થરો પર રામ નામ લખ્યું હતું, જેના લીધે તે દૈવી શક્તિથી તતું રહેતું હતું. નળની ઈજનેરી કળા અને ભક્તિએ આ કારસો શક્ય બનાવ્યો.",
+              sanskrit: "नलः तेन पित्रा विश्वकर्मणा प्रदत्तं दिव्यं स्थापत्यज्ञानं प्रयुक्तवान्, येन शिलाः जले अपि निमज्जन्ति न। रामायणे विशेषशिलानां चयनं, तेषां विशेषक्रमेण व्यवस्थापनं च उल्लिखितम्। किञ्चित्सु संस्करणेषु वानरैः रामनाम लेखनं अपि सूचितम्, यतः दिव्यशक्त्या ते तर्तुं शक्ताः। नलस्य स्थापत्यनिपुणता च भक्तिश्च अस्य चमत्कारे कारणं जातम्।"
+            }
+          },
+          {
+            question: "How does Nal’s character represent a blend of devotion and skill in the Ramayana?", //Q.13
+            answers: {
+              english: "Nal’s character perfectly embodies the balance of devotion and skill. As a son of Vishwakarma, he had immense technical knowledge, but it was his humility and devotion to Rama that truly defined him. He did not seek fame for his architectural feat; rather, he dedicated it entirely to Rama’s mission. His work on the Rama Setu symbolizes how divine service is not just through combat, but also through one's talents and dedication.",
+              hindi: "नल का चरित्र भक्ति और कौशल का अद्भुत संगम प्रस्तुत करता है। यद्यपि वे विश्वकर्मा के पुत्र होने के कारण तकनीकी ज्ञान से संपन्न थे, परंतु उनकी नम्रता और राम के प्रति भक्ति ही उन्हें विशेष बनाती है। उन्होंने अपनी कला को प्रसिद्धि के लिए नहीं, बल्कि राम की सेवा में समर्पित किया। उनका कार्य यह दर्शाता है कि युद्ध के अतिरिक्त भी सेवा संभव है।",
+              gujarati: "નળનું પાત્ર ભક્તિ અને કૌશલ્યનું સંતુલિત સ્વરૂપ છે. તે વિશ્વકર્માના પુત્ર હોવાથી તેમને શ્રેષ્ઠ તકનીકી જ્ઞાન પ્રાપ્ત હતું, પણ તેમનો દાંપત્ય અને રામપ્રતિની ભક્તિ તેમને ખાસ બનાવે છે. તેણે પોતાની કળા ખ્યાતિ માટે નહીં, પણ રામની સેવા માટે સમર્પિત કરી. તેમનું કાર્ય બતાવે છે કે માત્ર યુદ્ધ નહિ, પણ પોતાની કળા દ્વારા પણ સેવા કરી શકાય છે.",
+              sanskrit: "नलस्य व्यक्तिमत्त्वं भक्तेः कौशलस्य च सम्यक् सम्मिश्रणं दर्शयति। विश्वकर्मणः पुत्रत्वात् तस्य स्थापत्यकौशलं महान् आसीत्, किन्तु सः विनययुक्तः रामे भक्तिपरः च आसीत्। तेन कदापि कीर्त्यर्थं न कार्यं कृतम्, अपि तु सम्पूर्णं श्रमं रामस्य सेवायै समर्पितम्। तस्य सेतुकार्यं दर्शयति यत् शौर्येण न केवलं, अपितु प्रतिभया अपि धर्मसेवा सम्भवति।"
+            }
+          },
+          {
+            question: "What does the construction of Rama Setu by Nal signify in the larger narrative of the Ramayana?", //Q.14
+            answers: {
+              english: "The construction of the Rama Setu by Nal signifies the triumph of devotion, teamwork, and divine guidance over natural obstacles. It showcases how a seemingly impossible task can be achieved with faith, cooperation, and righteous leadership. Nal’s role symbolizes the importance of every individual’s contribution to dharma. The bridge itself becomes a metaphor for crossing over ignorance and reaching the realm of righteousness.",
+              hindi: "नल द्वारा रामसेतु का निर्माण भक्ति, सहयोग और दिव्य प्रेरणा की विजय को दर्शाता है। यह दिखाता है कि विश्वास, एकता और धर्मपूर्ण नेतृत्व से असंभव कार्य भी संभव हो सकते हैं। नल की भूमिका यह दर्शाती है कि धर्म के कार्य में हर व्यक्ति का योगदान महत्वपूर्ण होता है। सेतु अज्ञान से ज्ञान की ओर जाने का प्रतीक बनता है।",
+              gujarati: "નળ દ્વારા બનાવાયેલ રામસેતુ ભક્તિ, સહકાર અને દૈવી માર્ગદર્શન દ્વારા અપાર મુશ્કેલીઓ પર વિજયનું પ્રતિક છે. તે બતાવે છે કે શ્રદ્ધા, એકતા અને સચ્ચાઈભર્યા નેતૃત્વથી અશક્ય કાર્ય પણ શક્ય બને છે. નળનું યોગદાન દર્શાવે છે કે દરેક વ્યક્તિનું પોતાનું સ્થાન છે ધર્મના માર્ગમાં. પુલ અજ્ઞાનમાંથી જ્ઞાન તરફના માર્ગનું પ્રતીક બને છે.",
+              sanskrit: "नलः द्वारा निर्मितं रामसेतुं भक्तेः, सहकार्यस्य, दिव्यनिर्देशनस्य च विजयः इति प्रदर्शयति। आस्थया, एकतया, धर्मनायकेन च असम्भवम् अपि कार्यं साध्यते इति अस्य सन्देशः। नलस्य भूमिका दर्शयति यत् धर्मकर्मणि प्रत्येकस्य व्यक्तेः महत्वं अस्ति। अयं सेतु अज्ञानतः ज्ञानगमनस्य प्रतीकं वर्तते।"
+            }
+          },
+          {
+            question: "How is Nal’s contribution remembered in Indian tradition today?", //Q.15
+            answers: {
+              english: "Nal’s contribution is remembered with deep reverence in Indian tradition, especially in the context of the Rama Setu. In many regional versions of the Ramayana and local folklore, Nal is honored as the divine engineer who enabled Rama’s army to reach Lanka. Temples, devotional songs, and even geographical references in southern India commemorate his legacy. His name is a symbol of selfless service and technical excellence.",
+              hindi: "भारतीय परंपरा में नल के योगदान को अत्यंत श्रद्धा से याद किया जाता है, विशेषकर रामसेतु के संदर्भ में। विभिन्न प्रांतीय रामायणों और लोककथाओं में नल को एक दिव्य शिल्पकार के रूप में सम्मानित किया गया है। दक्षिण भारत में कई स्थान, मंदिर और भजन उनके नाम से जुड़े हैं। उनका नाम निःस्वार्थ सेवा और उत्कृष्टता का प्रतीक बन गया है।",
+              gujarati: "ભારતીય પરંપરામાં નળના યોગદાનને શ્રદ્ધાથી યાદ કરવામાં આવે છે, ખાસ કરીને રામસેતુના સંદર્ભમાં. અનેક પ્રદેશિક રામાયણો અને લોકકથાઓમાં તેમને દૈવી ઈજનેર તરીકે માન આપવામાં આવ્યું છે. દક્ષિણ ભારતમાં ઘણા ભૌગોલિક સ્થળો, મંદિરો અને ભજનો તેમના નામ સાથે જોડાયેલા છે. તેમનું નામ નિઃસ્વાર્થ સેવા અને નિષ્ણાત કળાનું પ્રતીક છે.",
+              sanskrit: "भारत्यां परम्परायां नलस्य योगदानं श्रद्धया स्मर्यते, विशेषतः रामसेतुकार्यार्थं। नानाप्रादेशिकरामायणेषु लोककथासु च सः दिव्यशिल्पिकारूपेण सम्मानं लभते। दक्षिणभारतप्रदेशे बहूनि स्थानेषु, देवालयेषु, गीतप्रस्तावेषु च तस्य स्मरणं क्रियते। तस्य नाम सेवायाः उत्कृष्टकौशलस्य च प्रतीकं जातम्।"
+            }
+          },
+          {
+            question: "Did Nal show any leadership qualities during the construction of the Rama Setu?", //Q.16
+            answers: {
+              english: "Yes, Nal demonstrated exceptional leadership during the construction of the Rama Setu. He managed thousands of vanaras, coordinated the transportation of materials, and ensured the work progressed smoothly and efficiently. His calm demeanor, technical knowledge, and ability to motivate others reflected his leadership qualities. Despite the enormity of the task, he remained humble and focused on Rama’s mission without seeking personal recognition.",
+              hindi: "हाँ, नल ने रामसेतु निर्माण के समय उत्कृष्ट नेतृत्व क्षमता का परिचय दिया। उन्होंने हजारों वानरों का संचालन किया, सामग्री के परिवहन को संगठित किया, और कार्य को कुशलता से आगे बढ़ाया। उनका शांत स्वभाव, तकनीकी ज्ञान और दूसरों को प्रेरित करने की क्षमता उनके नेतृत्व को दर्शाता है। इतने बड़े कार्य के बावजूद, उन्होंने कभी व्यक्तिगत श्रेय की इच्छा नहीं की और केवल राम के कार्य पर केंद्रित रहे।",
+              gujarati: "હા, નળે રામસેતુના નિર્માણ દરમિયાન ઉત્તમ નેતૃત્વ દર્શાવ્યું હતું. તેમણે હજારો વાનરોનું સંચાલન કર્યું, સામગ્રીના પરિવહનનું આયોજન કર્યું અને કાર્યને સફળતાપૂર્વક આગળ વધાર્યું. તેમનું શાંત સ્વભાવ, તકનીકી જ્ઞાન અને અન્યને પ્રેરણા આપવાની ક્ષમતા તેમની આગવી આગેવાની દર્શાવે છે. તેમણે ક્યારેય પોતાનું યશ માગ્યું નહિ અને રામના કાર્ય માટે નિષ્ઠાથી કાર્ય કર્યું.",
+              sanskrit: "आम्, नलः रामसेतु-निर्माणकाले अद्भुतं नेतृत्वं प्रदर्शितवान्। सः सहस्रशः वानरान् संचाल्य, निर्माणसामग्रीणां परिवहनं सुव्यवस्थितं कृतवान्। तस्य शान्तस्वभावः, स्थापत्यज्ञानं च, अन्यान् प्रेरयितुं सामर्थ्यं च नेतृत्वगुणान् दर्शयन्ति। एवम् विशालकर्मणि अपि, सः कदापि स्वकीयं यशः न याचत्, केवलं रामस्य कार्ये एकचित्तः अभवत्।"
+            }
+          },
+          {
+            question: "How did Nal’s contribution impact the success of Rama’s mission to rescue Sita?", //Q.17
+            answers: {
+              english: "Nal’s construction of the bridge was pivotal to Rama’s success in rescuing Sita. Without the bridge, Rama’s army would not have reached Lanka. The swift and stable bridge allowed Rama and his vanara sena to cross the ocean, launch the battle against Ravan, and ultimately defeat him. Nal’s efforts ensured that the journey was made possible, making him a key figure in the successful outcome of Rama’s mission.",
+              hindi: "नल का योगदान राम के सीता उद्धार मिशन में अत्यंत महत्वपूर्ण था। यदि सेतु न बना होता, तो राम की सेना लंका नहीं पहुँच पाती। नल द्वारा निर्मित तेज़ और स्थिर सेतु ने समुद्र पार करना संभव किया, जिससे युद्ध हुआ और रावण पर विजय प्राप्त हुई। नल के प्रयासों ने इस यात्रा को संभव बनाया और उन्हें राम के मिशन में एक केंद्रीय पात्र बना दिया।",
+              gujarati: "નળનું યોગદાન રામના સીતા બચાવ મિશનમાં ખૂબ જ મહત્વપૂર્ણ હતું. જો પુલ ન બનાવાયો હોત, તો રામની સેના લંકા પહોંચી શકત નહીં. નળે બનાવેલો મજબૂત અને ઝડપી પુલ સમુદ્ર પાર કરવાની ચાવી બની, જેના કારણે યુદ્ધ શક્ય થયું અને રાવણને પરાજય થયો. નળના પ્રયાસોથી રામનું ધ્યેય સાકાર થયું અને તેઓ મુખ્ય યોદ્ધા તરીકે ઓળખાયા.",
+              sanskrit: "नलस्य योगदानं रामस्य सीतारक्षणमिशने अत्यन्तं महत्वपूर्णं आसीत्। यदि सः सेतुः न स्यात्, तर्हि रामस्य सेना लङ्कां न गच्छेत्। नलः निर्मितः द्रुतः स्थिरः च सेतुः सागरं अतीत्य युद्धाय मार्गं योजितवान्। तेनैव रावणस्य पराजयः संभवः जातः। नलस्य प्रयत्नैः एषा यात्रा सिद्धा जाताऽस्मात् सः रामस्य विजयाय मुख्यः पात्रम् अभवत्।"
+            }
+          },
+          {
+            question: "Are there any symbolic meanings associated with Nal’s bridge-building in the Ramayana?", //Q.18
+            answers: {
+              english: "Yes, Nal’s bridge-building holds symbolic significance. It represents overcoming obstacles through faith, effort, and collaboration. The ocean symbolizes life's difficulties, and the bridge signifies the path built by determination and divine aid. Nal’s role symbolizes how one’s skills, when used selflessly, become a divine tool. The bridge is also a metaphor for spiritual crossing—from ignorance to wisdom, and from bondage to liberation.",
+              hindi: "हाँ, रामायण में नल द्वारा बनाए गए पुल का प्रतीकात्मक महत्व है। यह आस्था, प्रयास और सहयोग द्वारा बाधाओं पर विजय का प्रतीक है। समुद्र जीवन की कठिनाइयों को दर्शाता है, और सेतु संकल्प और दिव्य सहायता से बना मार्ग है। नल की भूमिका यह दर्शाती है कि जब कौशल का उपयोग निष्काम भाव से होता है, तो वह दिव्य साधन बन जाता है। यह पुल अज्ञान से ज्ञान और बंधन से मुक्ति का प्रतीक भी है।",
+              gujarati: "હા, રામાયણમાં નળે બનાવેલા પુલનો પ્રતિકાત્મક અર્થ પણ છે. તે શ્રદ્ધા, પ્રયત્ન અને સહયોગ દ્વારા મુશ્કેલીઓ પાર કરવાની વાત કહે છે. સમુદ્ર જીવનની અડચણોનો પ્રતીક છે, અને પુલ એ સંકલ્પ અને દૈવી સહાયથી બનેલો માર્ગ છે. નળના પાત્રથી જણાય છે કે જ્યારે કોઈની કળાનો ઉપયોગ નિષ્કામ ભાવે થાય છે, ત્યારે તે દૈવી સાધન બની જાય છે. પુલ એ અજ્ઞાનથી જ્ઞાન અને બંધનથી મુક્તિ તરફના માર્ગનું પણ પ્રતીક છે.",
+              sanskrit: "आम्, रामायणे नलः द्वारा निर्मितस्य सेतुनः प्रतीकात्मकं महत्त्वं अस्ति। एषः श्रद्धया, प्रयत्नेन च, सहकारेण च विघ्नानां अतिक्रमणस्य प्रतीकः अस्ति। सागरः जीवने क्लेशानां प्रतीकः, सेतुः च दृढसंकल्पेन दिव्यसहाय्येन च निर्मितः पन्थाः। नलस्य भूमिः दर्शयति यत् निष्कामेन प्रयुक्तं कौशलं दिव्यं साधनं भवति। अयं सेतुः अज्ञानतः ज्ञानं, बन्धनात् मोक्षं च सूचयति।"
+            }
+          },
+          {
+            question: "Did Nal ever express pride or ego over his divine abilities in the Ramayana?", //Q.19
+            answers: {
+              english: "No, Nal never expressed pride or ego over his divine heritage or skills. Despite being the son of Vishwakarma and accomplishing a miraculous feat, he remained humble and fully devoted to Rama’s cause. His selflessness and modesty are often highlighted in the Ramayana as traits of an ideal servant of dharma. Nal performed his duties without seeking personal glory, embodying the essence of humility.",
+              hindi: "नहीं, नल ने कभी भी अपनी दिव्य क्षमताओं या वंश पर गर्व या अहंकार प्रकट नहीं किया। वे विश्वकर्मा के पुत्र थे और चमत्कारी कार्य किए, फिर भी वे सदैव विनम्र और राम के कार्य के प्रति समर्पित रहे। रामायण में उनकी निःस्वार्थता और विनम्रता को एक आदर्श धर्मसेवक के गुणों के रूप में प्रस्तुत किया गया है। उन्होंने कभी भी व्यक्तिगत यश की इच्छा नहीं की।",
+              gujarati: "ના, નળે ક્યારેય પોતાની દૈવી ક્ષમતા કે વંશ પર ઘમંડ નહોતો કર્યો. તેઓ વિશ્વકર્માના પુત્ર હતાં અને અદ્ભુત કાર્યો કર્યા છતાં, તેઓ રામના કાર્ય માટે હંમેશાં વિનમ્ર અને નિષ્ઠાવાન રહ્યાં. રામાયણમાં તેમની નિઃસ્વાર્થતા અને નમ્રતાને એક આદર્શ ધર્મસેવકના ગુણ તરીકે બતાવવામાં આવ્યા છે. તેમણે ક્યારેય પોતાનું ખ્યાતિ શોધી નહોતું.",
+              sanskrit: "न, नलः कदापि स्वस्य दिव्यशक्तेः वा वंशस्य वा गर्वं न प्रकटितवान्। यद्यपि सः विश्वकर्मणः पुत्रः आसीत्, चमत्कारमयं कार्यं च कृतवान्, तथापि सः विनीतः एव रामस्य कार्ये समर्पितः च आसीत्। रामायणे तस्य निष्कामता, विनयश्च आदर्शधर्मसेवकस्य लक्षणानि इति वर्णितानि। सः कदापि स्वकीयं यशः न इच्छत्।"
+            }
+          },
+          {
+            question: "What lesson can modern readers learn from the life and work of Nal in the Ramayana?", //Q.20
+            answers: {
+              english: "Nal’s story teaches the importance of using one's talents for a noble cause. His humility, technical excellence, and dedication to a larger mission serve as inspiration for individuals to contribute selflessly to society. It shows that not only warriors but also engineers, planners, and workers play crucial roles in the success of any mission. Nal reminds us that true greatness lies in service without ego.",
+              hindi: "नल की कथा हमें सिखाती है कि अपनी क्षमताओं का उपयोग किसी महान उद्देश्य के लिए करना चाहिए। उनकी विनम्रता, तकनीकी श्रेष्ठता और समर्पण हमें प्रेरित करती है कि हम समाज के लिए निष्काम सेवा करें। यह दिखाता है कि केवल योद्धा नहीं, बल्कि योजनाकार, अभियंता और श्रमिक भी किसी मिशन की सफलता में महत्वपूर्ण भूमिका निभाते हैं। नल यह सिखाते हैं कि सच्ची महानता अहंकाररहित सेवा में है।",
+              gujarati: "નળની કહાણી શીખવે છે કે આપણી કળા અને ક્ષમતા ઉચ્ચ હિત માટે વાપરવી જોઈએ. તેમની વિનમ્રતા, તકનીકી પ્રતિભા અને સમર્પણ આપણને નિઃસ્વાર્થ સેવાના પ્રેરણાદાયક પાત્ર બનાવે છે. તે દર્શાવે છે કે યોધ્ધાઓ ઉપરાંત ઈજનેરો, યોજના બનાવનારા અને કામદારો પણ સફળતા માટે અનિવાર્ય હોય છે. નળ જણાવે છે કે સાચી મહાનતા અહંકાર વિના સેવા કરવાનું નામ છે.",
+              sanskrit: "नलस्य कथा दर्शयति यत् आत्मनः कौशलं पुण्यकर्माय उपयोगनीयम् अस्ति। तस्य विनयः, तकनीकीनैपुण्यं, च समर्पणं च मानवसमाजाय प्रेरणास्रोतः इति दृश्यते। न केवलं योधाः, किन्तु योजनाकाराः, स्थापत्यविशारदाः, कर्मकराश्च अपि कार्यसिद्धौ महत्वं वहन्ति। नलः अस्मान् शिक्षयति यत् सच्चं माहात्म्यं अहंकारवर्जिते सेवायामेव विद्यते।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

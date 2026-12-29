@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Manthara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Manthara</h2>
+      <p>
+        Manthara is a hunchbacked maidservant of Queen Kaikeyi in the Valmiki Ramayana. She plays a pivotal role in the exile of Rama by cunningly manipulating Kaikeyi to demand the two boons granted by King Dasharatha. Her character symbolizes deceit, jealousy, and the destructive power of ill advice.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "What was Manthara's role in Kaikeyi’s decision to send Rama into exile?", //Q.1
+            answers: {
+              english: "Manthara played a pivotal role in manipulating Kaikeyi’s thoughts. Upon hearing the news of Rama’s coronation, she instigated Kaikeyi by invoking jealousy and fear of losing power. She reminded Kaikeyi of the two boons Dasharatha owed her and convinced her to demand Rama’s exile and Bharata’s coronation. Her cunning advice planted the seed of conflict that led to the central crisis of the Ramayana.",
+              hindi: "मंथरा ने कैकयी के विचारों को भड़काने में महत्वपूर्ण भूमिका निभाई। जब उसे राम के राजतिलक का समाचार मिला, तो उसने कैकयी को ईर्ष्या और सत्ता खोने के डर से उकसाया। उसने कैकयी को दशरथ द्वारा दिए गए दो वचनों की याद दिलाई और राम को वनवास भेजने व भरत को राजा बनाने की सलाह दी। उसकी चालाकी भरी सलाह ने रामायण की मुख्य घटना को जन्म दिया।",
+              gujarati: "મંથરાએ કૈકેયીનું મન બદલવામાં અગત્યની ભૂમિકા ભજવી હતી. જ્યારે તેણે રામના રાજ્યાભિષેકની વાત જાણી, ત્યારે તેણે કૈકેયીમાં ઈર્ષ્યા અને સત્તા ગુમાવવાની ભીતિ જગાવી. તેણે કૈકેયીને દશરથના બે વચનો યાદ અપાવ્યાં અને રામને વનવાસે મોકલવા તથા ભરતને રાજા બનાવવાની સલાહ આપી. તેની આ ચાલાકીથી રામાયણમાં મુખ્ય સંકટ ઊભું થયું.",
+              sanskrit: "मन्थरा कैकय्याः चिन्तायाः परिवर्तने मुख्यं पात्रं आसीत्। सा रामस्य अभिषेकवृत्तं श्रुत्वा कैकयीं स्पर्धया च भयेन च प्रेरयामास। तया कैकय्यै दशरथेन दत्तयोः वरयोः स्मरणं कृतम्। रामस्य वनवासं च भरतस्य राज्याभिषेकं च याचितुं तां प्रोत्साहयत्। एषा मन्त्रायाः कुटिलयुक्तिः रामायणस्य मुख्यं सङ्कटं जनयति।"
+            }
+          },
+    {
+            question: "What motivated Manthara to poison Kaikeyi’s mind against Rama?", //Q.2
+            answers: {
+              english: "Manthara’s motivations were rooted in fear and self-interest. She feared that with Rama as king, her influence and comforts in the palace would diminish. She also perceived that Kaikeyi would lose prominence. Therefore, to maintain her status and manipulate the court’s dynamics, she played on Kaikeyi’s insecurities, guiding her into opposing Rama’s succession.",
+              hindi: "मंथरा की प्रेरणा भय और स्वार्थ में निहित थी। उसे डर था कि राम के राजा बनने पर उसका प्रभाव और महल में सुख-सुविधाएँ कम हो जाएँगी। उसे यह भी लगा कि कैकयी का महत्व घट जाएगा। इसलिए अपने स्थान को सुरक्षित रखने और दरबार की स्थिति को प्रभावित करने हेतु उसने कैकयी की असुरक्षाओं को बढ़ाया और राम का विरोध करने को प्रेरित किया।",
+              gujarati: "મંથરાની પ્રેરણા ભય અને સ્વાર્થમાંથી આવી હતી. તેને લાગ્યું કે રામ રાજા બનશે તો તેની મહેલની સુવિધાઓ અને પ્રભાવ ઘટી જશે. તેને એવું પણ લાગ્યું કે કૈકેયીનું મહત્વ ઘટી જશે. તેથી પોતાનું સ્થાન જાળવી રાખવા માટે અને દરબારની સ્થિતિને અસર કરવી માટે તેણે કૈકેયીની અસુરક્ષાને બઢાવા આપી અને રામના વારસ તરીકે વિરોધ માટે દોર્યા.",
+              sanskrit: "मन्थरायाः प्रेरणा भयेन स्वार्थेन च प्रेरिता आसीत्। सा चिन्तयामास यदि रामो राजा स्यात्, तर्हि स्वस्य प्रभावः सुखानि च क्षीयेरन्। कैकय्याः महत्त्वं च न्यूनं स्यात् इति सा मन्यते। अतः स्वं स्थानं रक्षितुं राजवृत्तान्तं च परिवर्तयितुं सा कैकय्याः अस्मिन विषये मनो भ्रमयति।"
+            }
+          },
+          {
+            question: "How did Manthara emotionally manipulate Kaikeyi to act against Rama?", //Q.3
+            answers: {
+              english: "Manthara emotionally manipulated Kaikeyi by appealing to her love for Bharata and her sense of pride. She exaggerated Rama’s rise as a threat and portrayed Kaikeyi as a victim of neglect. By constantly emphasizing how Kausalya would dominate the palace and how Bharata would become a servant, she instilled fear and resentment in Kaikeyi, turning her against Rama.",
+              hindi: "मंथरा ने कैकयी के भरत के प्रति प्रेम और गौरव की भावना को भड़काकर उसे भावनात्मक रूप से प्रभावित किया। उसने राम के राज्याभिषेक को एक संकट के रूप में प्रस्तुत किया और कैकयी को उपेक्षित बताकर सहानुभूति जगाई। बार-बार यह कहकर कि कौसल्या रानी बन जाएगी और भरत सेवक बन जाएगा, उसने कैकयी के मन में भय और क्रोध उत्पन्न किया।",
+              gujarati: "મંથરાએ કૈકેયીનું ભાવનાત્મક રીતે શોષણ કર્યું, ખાસ કરીને ભરત પ્રત્યેના પ્રેમ અને ગૌરવને લઈને. તેણે રામના રાજ્યાભિષેકને એક ધમકી તરીકે રજૂ કર્યું અને કૈકેયીને અવગણેલી રાણી તરીકે બતાવી. વારંવાર કહેતી રહી કે કૌસલ્યા રાજમાતા બની જશે અને ભરત દાસ બની જશે, જેથી કૈકેયીના મનમાં ભય અને ક્રોધ ઊભો થયો.",
+              sanskrit: "मन्थरा कैकय्याः भावनां बाधयामास, विशेषतः भरतस्नेहं गौरवं च उद्दिश्य। सा रामस्य राज्याभिषेकं संकटरूपेण दर्शयति स्म। कैकयीं तु तिरस्कृतां रजनीं इव वर्णयित्वा सहानुभूतिं सञ्जनयति स्म। कौसल्यायाः महाराज्ञीं भवितुं भरतः च दासः स्यात् इति वारंवारं उक्त्वा सा भयक्रोधौ उत्पादयति स्म।"
+            }
+          },
+          {
+            question: "What was Kaikeyi’s initial reaction to Manthara’s suggestion?", //Q.4
+            answers: {
+              english: "Kaikeyi initially dismissed Manthara’s words with joy upon hearing about Rama’s coronation. She was happy for Rama and saw no threat in his ascension. However, Manthara persisted and gradually sowed doubts and fear. Through emotional manipulation and repeated negative framing, Manthara transformed Kaikeyi’s joy into suspicion and eventual hostility toward Rama.",
+              hindi: "कैकयी ने प्रारंभ में मंथरा की बातों को हँसी और प्रसन्नता के साथ टाल दिया, क्योंकि वह राम के राज्याभिषेक से प्रसन्न थी। उसे राम से कोई खतरा नहीं लगा। परंतु मंथरा ने धीरे-धीरे उसके मन में शंका और भय उत्पन्न किया। भावनात्मक चालाकी और नकारात्मक दृष्टिकोण से मंथरा ने कैकयी की प्रसन्नता को संदेह और शत्रुता में बदल दिया।",
+              gujarati: "કૈકેયીએ શરુઆતમાં મંથરાની વાતોનો આનંદથી અને હસતાં-હસતાં ઇનકાર કર્યો કારણ કે તે રામના રાજ્યાભિષેકથી ખુશ હતી. તેને રામમાં કોઈ ખતરો લાગતો નહોતો. પણ મંથરાએ ધીમે ધીમે શંકા અને ભય ઊભો કર્યો. ભાવનાત્મક ચતુરાઈથી અને નકારાત્મક દ્રષ્ટિકોણથી, મંથરાએ કૈકેયીની ખુશી શંકા અને વિરોધમાં ફેરવી નાખી.",
+              sanskrit: "कैकयी आरम्भे मन्थरायाः वाक्यानि हर्षेण उपहसितवती। सा रामस्य राज्याभिषेकस्य वार्ता श्रुत्वा सन्तुष्टा आसीत्। किन्तु मन्थरा शनैः शनैः संशयं भयञ्च कैकय्याः हृदये आरोपयामास। भावनात्मकं छलेन च नित्यं निन्दनदृष्ट्या च सा तां कैकयीं संशययुक्तां शत्रुत्वयुक्तां च कृतवती।"
+            }
+          },
+          {
+            question: "What strategies did Manthara use to convince Kaikeyi to use her boons?", //Q.5
+            answers: {
+              english: "Manthara skillfully invoked Kaikeyi’s pride and sense of injustice. She reminded her of the battle where Kaikeyi had saved Dasharatha’s life and had earned two boons, which she never used. Manthara emphasized that now was the time to claim them for Bharata’s benefit. By creating urgency and fear, she guided Kaikeyi into making a drastic political demand to alter Rama’s fate.",
+              hindi: "मंथरा ने कैकयी के अहंकार और अन्याय की भावना को उकसाया। उसने उसे याद दिलाया कि युद्ध में कैकयी ने दशरथ की रक्षा की थी और दो वर प्राप्त किए थे, जिन्हें उसने कभी माँगा नहीं। मंथरा ने कहा कि अब समय है उन्हें भरत के हित के लिए माँगने का। डर और तात्कालिकता का वातावरण बनाकर उसने कैकयी को राम के भाग्य को बदलने हेतु प्रेरित किया।",
+              gujarati: "મંથરાએ કૈકેયીના અહંકાર અને અણ્યાયની લાગણીને ઉશ્કેર્યા. તેણે યાદ અપાવ્યું કે કૈકેયીએ એક યુદ્ધમાં દશરથનું રક્ષણ કર્યું હતું અને તેને બે વચનો મળ્યા હતા જે તેણે ક્યારેય માગ્યા નહોતા. મંથરાએ જણાવ્યું કે હવે એ વચનો ભરતના હિત માટે માગવાનો સમય છે. તે ડર અને તત્કાળતા ઊભી કરીને કૈકેયીને રામનું ભવિષ્ય બદલવા માટે દોરે છે.",
+              sanskrit: "मन्थरा कैकय्याः गर्वं अन्यायबोधं च उद्दीपयति स्म। सा स्मारयामास यत् कैकय्या युद्धे दशरथं रक्षितवती च, तस्मात् द्वौ वरौ प्राप्तौ तया यः न कदापि याचितः। मन्थरा उक्तवती यत् इदानीं समयः अस्ति तयोः वरयोः प्रयोगाय भरतस्य हिताय। भयस्य च त्वरायाः च वातावरणं निर्माय तया कैकयी रामस्य भाग्यं परिवर्तयितुं प्रेरिता।"
+            }
+          },
+          {
+            question: "How did Manthara describe Kausalya and her future status to manipulate Kaikeyi?", //Q.6
+            answers: {
+              english: "Manthara portrayed Kausalya as a future queen mother who would dominate the royal household if Rama became king. She warned Kaikeyi that Kausalya, once submissive, would now become authoritative, and Kaikeyi would be reduced to a neglected consort. This reversal of power, Manthara insisted, would humiliate Kaikeyi and make her insignificant in the royal affairs.",
+              hindi: "मंथरा ने कौसल्या को भावी महारानी माता के रूप में चित्रित किया, जो राम के राजा बनने पर राजमहल पर अधिकार कर लेगी। उसने कैकयी को चेताया कि जो कौसल्या अब तक विनम्र थी, वह अब अधिकारपूर्ण हो जाएगी, और कैकयी एक उपेक्षित रानी बनकर रह जाएगी। मंथरा ने इस शक्ति परिवर्तन को कैकयी के लिए अपमानजनक बताया।",
+              gujarati: "મંથરાએ કૌસલ્યાને એક ભાવિ રાજમાતા તરીકે રજૂ કરી, જે રામના રાજા બનતા રાજમહેલમાં સામર્થ્ય ધરાવશે. તેણીએ કૈકેયીને ચેતવણી આપી કે હમણાં સુધી વિનમ્ર રહેલી કૌસલ્યા હવે સત્તાશાળી બની જશે અને કૈકેયી અવગણાયેલી પત્ની બની રહેશે. મંથરાએ આ સત્તા બદલાવને કૈકેયી માટે અપમાનજનક ગણાવ્યો.",
+              sanskrit: "मन्थरा कौसल्यां भावी राजमातृरूपेण चित्रयति स्म, या रामे राजा सति सर्वं राजगृहं अधिपतिं भविष्यति। सा कैकयीं चेतयामास यत् या कौसल्या यावत् शान्ता आसीत्, सा अधुना स्वाधिकारिणी भविष्यति। कैकयी तु निराकृता पत्नीरूपेण स्थित्वा तिरस्कृता भविष्यति इति मन्थरा व्यजिज्ञपत्।"
+            }
+          },
+          {
+            question: "Did Manthara act alone or under someone’s influence in plotting against Rama?", //Q.7
+            answers: {
+              english: "In the Valmiki Ramayana, Manthara acted on her own, driven by jealousy, insecurity, and selfishness. There is no mention of any external influence or instruction directing her actions. Her long-standing resentment against Rama’s rise and her desire to maintain Kaikeyi’s dominance pushed her to initiate the conspiracy independently.",
+              hindi: "वाल्मीकि रामायण में मंथरा ने अकेले ही यह षड्यंत्र रचा। उसकी प्रेरणा ईर्ष्या, असुरक्षा और स्वार्थ से थी। उसके कार्यों के पीछे किसी बाहरी प्रभाव या आदेश का उल्लेख नहीं मिलता। राम के प्रति उसकी पुरानी जलन और कैकयी के प्रभुत्व को बनाए रखने की लालसा ने उसे स्वयं यह षड्यंत्र रचने को प्रेरित किया।",
+              gujarati: "વાલ્મીકી રામાયણમાં મંથરાએ પોતે જ આ ષડયંત્ર રચ્યું હતું. તેની પ્રેરણા ઈર્ષ્યા, અસુરક્ષા અને સ્વાર્થ હતી. તેના પર કોઈપણ બાહ્ય અસર કે આદેશનો ઉલ્લેખ નથી. રામના ઉદય વિરુદ્ધ તેનું જૂનું વિખૂટું અને કૈકેયીના પ્રભુત્વ માટેની લાલસા તેને આ самостоятельно ષડયંત્ર રચવામાં દોરી ગઈ.",
+              sanskrit: "वाल्मीकि-रामायणे मन्थरा स्वयमेव कार्यं कृतवती इति दृश्यते। तस्या प्रेरणा असूया, असुरक्षा, स्वार्थश्च आसन्। तस्याः कर्मणां पृष्ठे कश्चन बाह्यः प्रभावः वा आज्ञा न दृष्टा। रामस्य उत्कर्षे द्वेषः च कैकय्याः प्रभुत्वस्य रक्षणे स्पृहया सा स्वयं षड्यन्त्रं आरब्धवती।"
+            }
+          },
+          {
+            question: "How did Manthara justify Bharata’s claim to the throne over Rama?", //Q.8
+            answers: {
+              english: "Manthara argued that Bharata, being the son of Dasharatha and Kaikeyi, had an equal claim to the throne. She questioned why Kaikeyi’s son should serve Kausalya’s. She framed the succession as unjust and urged Kaikeyi to assert Bharata’s right. By doing so, she fed Kaikeyi’s maternal pride and made the claim seem both logical and urgent.",
+              hindi: "मंथरा ने कहा कि भरत भी दशरथ और कैकयी का पुत्र होने के कारण सिंहासन का समान अधिकारी है। उसने पूछा कि कैकयी का पुत्र कौसल्या के पुत्र की सेवा क्यों करे। उसने उत्तराधिकार को अन्यायपूर्ण बताया और कैकयी से भरत के अधिकार को स्थापित करने की बात की। इस प्रकार उसने कैकयी के मातृत्व अभिमान को भड़काया और उसे उचित तथा आवश्यक ठहराया।",
+              gujarati: "મંથરાએ દલીલ આપી કે ભરત પણ દશરથ અને કૈકેયીનો પુત્ર છે અને રાજ્યનો સમાન દાવેદાર છે. તેણીએ પૂછ્યું કે કૈકેયીનો પુત્ર કૌસલ્યાના પુત્રની સેવા કેમ કરે? તેણીએ વારસદારોના ક્રમને અન્યાયપૂર્ણ ગણાવ્યો અને કૈકેયીને ભરતના હક્ક માટે લડવા પ્રેરણા આપી. આ રીતે તેણે કૈકેયીના માતૃત્વના ગૌરવને વધાર્યું.",
+              sanskrit: "मन्थरा उक्तवती यत् भरतः अपि दशरथकैकय्योः पुत्रः सन् राज्ये समं अधिकारं धारयति। सा पृष्टवती — कथं कैकय्याः पुत्रः कौसल्यायाः पुत्रस्य सेवकः भविष्यति? सा उत्तराधिकारं अन्यायपूर्णं दृष्ट्वा कैकयीं भरतस्य अधिकारं स्थापितुं प्रेरयामास। एवं कैकय्याः मातृगौरवं उद्दीपयामास।"
+            }
+          },
+          {
+            question: "What physical gift did Manthara receive from Kaikeyi for her advice?", //Q.9
+            answers: {
+              english: "Pleased with Manthara’s counsel, Kaikeyi initially rewarded her with expensive ornaments and garments. She adorned her with a necklace and gave her fine clothing, praising her foresight. However, this reward was short-lived, as the eventual fallout of the conspiracy brought suffering and regret for both Kaikeyi and Manthara.",
+              hindi: "कैकयी ने मंथरा की सलाह से प्रसन्न होकर उसे मूल्यवान आभूषण और वस्त्र दिए। उसने मंथरा को हार पहनाया और उत्तम वस्त्र भेंट किए, और उसकी दूरदर्शिता की प्रशंसा की। लेकिन यह पुरस्कार अल्पकालिक था, क्योंकि षड्यंत्र के परिणामस्वरूप दोनों को दुःख और पश्चाताप का सामना करना पड़ा।",
+              gujarati: "કૈકેયીએ મંથરાની સલાહથી ખુશ થઈને તેને કિંમતી આભૂષણો અને કપડા ભેટ આપ્યા. તેણે મંતરાને હાર પહેરાવ્યો અને સારા કપડાં આપ્યાં તથા તેની દૂરદર્શન શક્તિની પ્રશંસા કરી. જોકે, આ ઈનામ ટકી શક્યું નહીં, કારણ કે ષડયંત્રના પરિણામે બંનેને દુઃખ અને પસ્તાવાનો સામનો કરવો પડ્યો.",
+              sanskrit: "कैकयी मन्थरायाः उपदेशेन सन्तुष्टा भूत्वा तां मूल्यवस्त्राभरणैः सम्मानयामास। सा तस्यै हारं दत्वा उत्तमानि वस्त्राणि च यच्छति स्म। तस्याः दूरदर्शिन्याः प्रशंसा अपि कृतवती। किन्तु एषः पुरस्कारः दीर्घकालं न स्थितः, यतः षड्यन्त्रस्य परिणामे दुःखं च खेदः च उत्पन्नौ।"
+            }
+          },
+          {
+            question: "How was Manthara treated after Rama went into exile?", //Q.10
+            answers: {
+              english: "After Rama’s exile, Manthara’s role in the conspiracy became known. She faced severe scorn from the people of Ayodhya and was blamed for sowing discord. Even Kaikeyi’s image deteriorated due to her association with Manthara. Though the palace didn’t punish her officially, she lived in fear and guilt, isolated and disliked by all.",
+              hindi: "राम के वनवास के बाद मंथरा की साजिश उजागर हो गई। अयोध्या के लोगों ने उसे घृणा और निंदा की दृष्टि से देखा। कैकयी की छवि भी मंथरा के साथ जुड़ाव के कारण धूमिल हो गई। यद्यपि उसे राजमहल से दंड नहीं मिला, फिर भी वह भय और अपराधबोध में जीती रही और सभी से उपेक्षित रही।",
+              gujarati: "રામના વનવાસ પછી મંથરાનું ષડયંત્ર બહાર આવ્યું. અયોધ્યાના લોકોએ તેના પર તિરસ્કાર અને દુઃખ વ્યક્ત કર્યું. કૈકેયીનું માન પણ મંથરાના કારણે ઘટ્યું. ભલે તે મહેલમાંથી સત્તાવાર રીતે દંડિત ન થઈ હોય, પણ તે ડર અને પસ્તાવામાં જીવી હતી અને બધાએ તેને અવગણ્યા.",
+              sanskrit: "रामस्य वनगमनात् अनन्तरं मन्थरायाः षड्यन्त्रं प्रसिद्धं जातम्। अयोध्यायाः जनाः तां निन्दया द्वेषेण च पश्यामासुः। कैकय्याः यशः अपि मन्थरायाः संगात् नष्टं जातम्। यद्यपि तस्या राजमहलेन दण्डः न दत्तः, तथापि सा भयेन अपराधबुद्ध्या च जीवंती, सर्वैः परित्यक्ता आसीत्।"
+            }
+          },
+          {
+            question: "How did Kaikeyi emotionally react to Manthara’s suggestions?", //Q.11
+            answers: {
+              english: "Initially, Kaikeyi was shocked and confused by Manthara’s manipulative words. She could not comprehend how Rama’s coronation would harm her. But as Manthara persistently fueled her fears and ego, Kaikeyi’s emotions changed. She transitioned from doubt to anger, and eventually accepted the idea of demanding Rama’s exile and Bharata’s coronation.",
+              hindi: "प्रारंभ में कैकयी मंथरा की बातों से चकित और भ्रमित हो गई। वह समझ नहीं सकी कि राम का राज्याभिषेक उसके लिए कैसे हानिकर हो सकता है। लेकिन मंथरा ने लगातार उसके भय और अहंकार को उकसाया, जिससे कैकयी की भावनाओं में परिवर्तन हुआ। संदेह से वह क्रोध तक पहुँची और अंततः राम के वनवास और भरत के राज्याभिषेक की माँग स्वीकार कर ली।",
+              gujarati: "શરૂઆતમાં કૈકેયી મંતરાની વાતો સાંભળીને આશ્ચર્યચકિત અને ગૂંચવાઈ ગઈ હતી. તેને સમજાતું ન હતું કે રામનો રાજાભિષેક તેની માટે કેમ હાનિકારક બની શકે. પણ મંતરાએ સતત તેના ભય અને ઘમંડને ભડકાવતાં કૈકેયીની લાગણીઓમાં પરિવર્તન આવ્યું. શંકાથી શરૂ કરી ક્રોધ સુધી પહોંચી અને અંતે રામના વનવાસ તથા ભરતના રાજાભિષેકની માંગ સ્વીકારી.",
+              sanskrit: "प्रारम्भे कैकयी मन्थरायाः वचनेन विस्मिता च सन्दिग्धा च अभवत्। सा न अवगच्छत् यत् रामस्य राज्याभिषेकः कथं तस्या हानिकारकः स्यात्। किन्तु यदा मन्थरा तस्याः भीतिं मानं च संवर्धयामास, तदा कैकय्याः भावनाः परिवर्तिताः। सा सन्देहात् क्रोधं प्राप्तवती, अन्ते रामस्य वनवासं भरतस्य राज्यं च याचितवती।"
+            }
+          },
+          {
+            question: "What past incident might have contributed to Manthara's hatred toward Rama?", //Q.12
+            answers: {
+              english: "Though Valmiki Ramayana does not explicitly narrate a specific event, some interpretations suggest that Manthara harbored an old grudge against Rama, possibly from childhood. It is believed that Rama once broke her hunchback or mocked her, which deeply insulted her. This incident, though minor, fueled a long-standing resentment within her.",
+              hindi: "यद्यपि वाल्मीकि रामायण में स्पष्ट रूप से कोई घटना नहीं बताई गई है, कुछ व्याख्याओं में कहा गया है कि मंथरा राम के प्रति पुराने द्वेष से ग्रसित थी। ऐसा माना जाता है कि बचपन में राम ने कभी उसकी कूबड़ पर चोट की थी या उसका उपहास किया था। यह घटना भले ही छोटी रही हो, परंतु मंथरा के मन में गहरे अपमान की भावना भर गई थी।",
+              gujarati: "જ્યારે કે વાલ્મીકી રામાયણમાં કોઈ ખાસ ઘટનાનો ઉલ્લેખ નથી, કેટલીક વ્યવાખ્યાઓ મુજબ મંથરાને રામ પ્રત્યે બાળપણથી વેરભાવ હતો. કહેવાય છે કે એકવાર રામે તેનું કૂબડ તોડી નાંખ્યું હતું અથવા તેનો ઉપહાસ કર્યો હતો. આ ઘટના નાની હતી છતાં મંથરાના મનમાં ઊંડો અપમાન ઊભું થઈ ગયું હતું.",
+              sanskrit: "यद्यपि वाल्मीकिरामायणे विशिष्टा घटना न उल्लिख्यते, केचित् भाष्यकाराः वदन्ति यत् मन्थरायाः रामे विषादः बाल्यकालात् आसीत्। किंचित् समये रामः तस्या कुब्जतां विघटितवान् वा तां उपहसित्वा अपमानितवान् इति श्रूयते। सा लघुघटना अपि मन्थरायाः चित्ते दीर्घकालीनं वैरं जनयामास।"
+            }
+          },
+          {
+            question: "What was King Dasharatha’s reaction to Kaikeyi’s demand influenced by Manthara?", //Q.13
+            answers: {
+              english: "King Dasharatha was devastated and heartbroken when Kaikeyi, influenced by Manthara, demanded Rama’s exile and Bharata’s coronation. He was stunned, calling her demand cruel and unjust. Bound by the promises he made to Kaikeyi earlier, he was forced to agree, but his sorrow was so immense that it eventually led to his death.",
+              hindi: "जब मंथरा के प्रभाव में आकर कैकयी ने राम के वनवास और भरत के राज्याभिषेक की माँग की, तो दशरथ अत्यंत आहत और स्तब्ध हो गए। उन्होंने इस माँग को निर्दयी और अन्यायपूर्ण बताया। यद्यपि उन्होंने पहले कैकयी से वचन दिया था, लेकिन उस वचन को निभाते हुए वह अत्यंत दुःखी हुए, और यही दुःख अंततः उनकी मृत्यु का कारण बना।",
+              gujarati: "મંતરાના પ્રભાવ હેઠળ કૈકેયીએ રામના વનવાસ અને ભરતના રાજ્યાભિષેકની માંગ કરતા રાજા દશરથ ખૂબ દુઃખી અને હચમચી ગયા. તેમણે આ માંગને નિર્દય અને અન્યાય ગણાવી. તેમ છતાં, કૈકેયીને આપેલા વચનને લીધે તેમણે તાત્કાલિક રાજકીય નિર્ણય લીધો, પણ આ દુઃખ એટલું ભારે હતું કે તે તેમનાં મૃત્યુનું કારણ બની ગયું.",
+              sanskrit: "यदा मन्थराया प्रभावेण कैकयी रामस्य वनवासं भरतस्य राज्यं च याचितवती, तदा राजा दशरथः अत्यन्तं दुःखितः च विमूढः च जातः। सः ताम् याचनां निर्दयाम् अन्याय्यां च इति निरूपितवान्। यद्यपि सः पूर्वं प्रतिज्ञां कृतवान्, तथापि तस्य पालनं कुर्वन् महद्भिः शोकैः पीडितः, तेन सः शीघ्रमेव मृत्युम् उपगतः।"
+            }
+          },
+          {
+            question: "How did Bharata react when he learned of Manthara’s role in Rama’s exile?", //Q.14
+            answers: {
+              english: "When Bharata returned and learned of Rama’s exile and Manthara’s involvement, he was furious. He rebuked Manthara harshly, calling her a wicked and sinful woman. He vowed never to accept the throne gained through such treachery and decided to bring Rama back from exile. His moral stance showed his purity and devotion to dharma.",
+              hindi: "भरत जब अयोध्या लौटे और उन्हें राम के वनवास व मंथरा की भूमिका का पता चला, तो वह क्रोधित हो उठे। उन्होंने मंथरा को दुष्टा और पापिनी कहकर फटकार लगाई। उन्होंने कहा कि वह ऐसा सिंहासन कभी स्वीकार नहीं करेंगे जो छल से मिला हो, और राम को वापस लाने का निश्चय किया। यह उनके धर्मनिष्ठ स्वभाव को दर्शाता है।",
+              gujarati: "જ્યારે ભરત અયોધ્યામાં પાછા આવ્યા અને તેમને રામના વનવાસ અને મંથરાની ભૂમિકા વિશે જાણકારી મળી, ત્યારે તે ગુસ્સે થઈ ગયા. તેમણે મંથરાને દોષી અને પાપિણી કહીને વખોડી. તેમણે કહ્યું કે તેઓ ક્યારેય એવી ગાદી સ્વીકારી નહીં જે ધોખાથી મળી હોય અને રામને પાછા લાવવાનો સંકલ્પ કર્યો. આ તેમના ધર્મપ્રેમ અને નિર્દોષ સ્વભાવને દર્શાવે છે.",
+              sanskrit: "यदा भरतः अयोध्यां प्रत्यागच्छत् च रामस्य वनगमनं मन्थरायाः षड्यन्त्रं च श्रुत्वा, तदा सः कोपेन दग्धः। सः मन्थरां पापिनीं दुर्जनं च इति निर्दिश्य तीव्रं तिरस्कारं कृतवान्। सः उक्तवान् यत् सः तादृशं सिंहासनं न स्वीकरिष्यति, यत् कपटेन लब्धं। रामं पुनरागन्तुं सः दृढं संकल्पं कृतवान्। एष धर्मे तस्य स्थितिं दर्शयति।"
+            }
+          },
+          {
+            question: "How did the citizens of Ayodhya view Manthara after Rama’s departure?", //Q.15
+            answers: {
+              english: "The citizens of Ayodhya were filled with grief and anger after Rama’s departure. Manthara became a symbol of betrayal in their eyes. People cursed her for destroying their beloved prince’s future. Her presence evoked disgust, and she was socially ostracized. Though unharmed physically, she was emotionally punished by society.",
+              hindi: "राम के वन जाने के बाद अयोध्यावासियों के मन में शोक और क्रोध भर गया। मंथरा उनके लिए विश्वासघात की प्रतीक बन गई। लोगों ने उसके ऊपर राम के उज्ज्वल भविष्य को नष्ट करने का आरोप लगाया। उसकी उपस्थिति घृणा उत्पन्न करती थी और वह सामाजिक रूप से बहिष्कृत हो गई। भले ही उसे शारीरिक दंड नहीं मिला, लेकिन समाज ने उसे मानसिक रूप से दंडित किया।",
+              gujarati: "રામના વનવાસ પછી અયોધ્યાવાસીઓ દુઃખ અને ગુસ્સાથી ભરાઈ ગયા. મંથરા તેમની નજરે દ્રોહની મૂર્તિ બની ગઈ. લોકોએ તેને રામના ઉજ્જ્વળ ભવિષ્યનો નાશ કરનારી તરીકે શાપ આપ્યો. તેની હાજરી જ ઘૃણાસ્પદ બની ગઈ હતી અને તેને સમાજથી તિરસ્કાર મળ્યો. શારીરિક રીતે તેનો ત્રાસ ન થયો, પણ માનસિક રીતે તેને ભારી દંડ મળ્યો.",
+              sanskrit: "रामस्य गमनानन्तरं अयोध्यानिवासिनः शोकेन क्रोधेन च पूर्णाः अभवन्। मन्थरा तेषां दृष्टौ विश्वासघातस्य प्रतीका अभवत्। जनाः तां श्रापयन्ति स्म यतः सा रामस्य शोभनं भविष्यं नष्टवती। तस्या उपस्थितिरेव घृणां जनयति स्म, सा सामाजिकतः बहिष्कृता अभवत्। शारीरिकदण्डं न लब्धा अपि सा सामाजिकदण्डं प्राप।"
+            }
+          },
+          {
+            question: "Did Manthara show any remorse after the consequences of her actions?", //Q.16
+            answers: {
+              english: "In the Valmiki Ramayana, there is no detailed account of Manthara expressing remorse for her deeds. While her manipulation led to Rama’s exile and public outrage, the text does not highlight any moment of her repentance. Her character remains portrayed as firm in her conviction, with no emotional regret recorded in the narrative.",
+              hindi: "वाल्मीकि रामायण में यह वर्णन नहीं मिलता कि मंथरा ने अपने कार्यों पर कोई पश्चाताप प्रकट किया हो। यद्यपि उसके षड्यंत्र से राम का वनवास हुआ और जनता में आक्रोश फैला, फिर भी ग्रंथ में कहीं यह नहीं दर्शाया गया कि उसने पछतावा किया हो। उसकी भूमिका दृढ़ और निर्दयी रूप में ही चित्रित की गई है।",
+              gujarati: "વાલ્મીકી રામાયણમાં મંતરાએ તેના કાર્યો માટે કોઈ પસ્તાવો વ્યક્ત કર્યો હોય એવો સ્પષ્ટ ઉલ્લેખ નથી. જો કે તેના ષડયંત્રથી રામનો વનવાસ થયો અને પ્રજામાં ગુસ્સો ફાટ્યો, તેમ છતાં તેણે પસ્તાવો વ્યક્ત કર્યો હોય એવી કોઈ ઘટનાનું વર્ણન મળતું નથી. તેની છબી સતત હઠી અને નિર્દય સ્ત્રી તરીકે રહે છે.",
+              sanskrit: "वाल्मीकिरामायणे मन्थरायाः कृते पश्चात्तापस्य वर्णनं न दृश्यते। यद्यपि तस्या षड्यन्त्रेण रामस्य वनवासः जातः, जनाः च कुपिताः अभवन्, तथापि सा कदाचित् खेदं न दर्शयति। सा स्वे अभिप्राये दृढा निर्दयश्च चित्रिता अस्ति।"
+            }
+          },
+          {
+            question: "What influence did Manthara have on the royal succession of Ayodhya?", //Q.17
+            answers: {
+              english: "Manthara significantly altered the course of Ayodhya’s royal succession. Through her manipulation of Kaikeyi, she delayed Rama’s rightful coronation and installed Bharata, albeit unwillingly, as the heir. This change, though temporary, had a profound impact on the kingdom and paved the way for Rama’s future rise after years of exile.",
+              hindi: "मंथरा ने अयोध्या की राजगद्दी के उत्तराधिकार को गहराई से प्रभावित किया। उसने कैकयी को भड़काकर राम के राज्याभिषेक को टाल दिया और भरत को, भले ही अनिच्छा से, उत्तराधिकारी बनवाया। यह परिवर्तन अस्थायी था, परंतु इसका राज्य पर गहरा प्रभाव पड़ा और आगे चलकर राम के महान उदय की भूमिका बनी।",
+              gujarati: "મંતરાએ અયોધ્યાની રાજગાદીનો ઉત્તરાધિકાર ગંભીર રીતે બદલી નાખ્યો. કૈકેયીને ભડકાવીને તેણે રામનો રાજાભિષેક અટકાવ્યો અને ભરતને અનિચ્છાથી રાજગાદી અપાવી. આ પરિવર્તન તાત્કાલિક હતું પણ એ રાજય અને રામના ભાવિ ઊત્કર્ષ માટે એક મોટો વળાંક સાબિત થયો.",
+              sanskrit: "मन्थरया अयोध्यायाः राजसिंहासनस्य परम्परा अत्यन्तं प्रभावितं कृतम्। सा कैकयीं प्रलोभ्य रामस्य राज्याभिषेकं निवार्य भरतः अनिच्छया अपि उत्तराधिकारी अभवत्। एष परिवर्तनं क्षणिकं आसीत्, किन्तु राज्ये दीर्घकालीनं प्रभावं न्यवहत्, रामस्य भविष्ये उत्थानस्य पन्थानं निर्मितम्।"
+            }
+          },
+          {
+            question: "How did Manthara's manipulation showcase the theme of dharma and adharma in Ramayana?", //Q.18
+            answers: {
+              english: "Manthara’s cunning actions highlight the constant tension between dharma (righteousness) and adharma (unrighteousness) in the Ramayana. Her deceit contrasts with Rama’s unwavering adherence to dharma, even when wronged. It serves as a reminder that adharma may temporarily succeed, but dharma ultimately prevails through patience, virtue, and truth.",
+              hindi: "रामायण में मंथरा की चतुर चालें धर्म और अधर्म के संघर्ष को उजागर करती हैं। उसकी कपटपूर्ण चालें उस समय के अधर्म को दर्शाती हैं, जबकि राम का सत्य और धर्म के प्रति अटल समर्पण धर्म की शक्ति को प्रकट करता है। यह कहानी यह सिखाती है कि अधर्म भले ही क्षणिक विजय पा ले, लेकिन अंततः धर्म ही विजयी होता है।",
+              gujarati: "રામાયણમાં મંતરાની ચાલાકી ધર્મ અને અધર્મ વચ્ચેના સંઘર્ષને દર્શાવે છે. મંતરાનો કપટ અધર્મનું પ્રતિનિધિત્વ કરે છે, જ્યારે રામનું સત્ય અને ધર્મ પ્રત્યેનું નિષ્ઠાવાન વર્તન સાચા ધર્મની મહાનતા દર્શાવે છે. આ દર્શાવે છે કે અધર્મ ટૂંકા ગાળે જીતે, પણ અંતે ધર્મ જ વિજયી થાય છે.",
+              sanskrit: "रामायणे मन्थरायाः मायाचतुरता धर्माधर्मयोः संग्रामं प्रकाशयति। तस्या छलेन अधर्मः दृष्टः, किन्तु रामस्य सत्ये स्थितिः धर्मस्य प्रभावं दर्शयति। एषा कथा दर्शयति यत् अधर्मः क्षणिकं विजयं प्राप्नोति, किन्तु धर्मः अन्ततः जयति।"
+            }
+          },
+          {
+            question: "How did Rama respond to the consequences caused by Manthara’s plot?", //Q.19
+            answers: {
+              english: "Rama displayed extraordinary calmness and acceptance when told about his exile. Rather than blaming Manthara or Kaikeyi, he upheld his father’s word as supreme. His response reflected deep respect for dharma, family duty, and renunciation. Rama’s dignified reaction became one of the most admired virtues in the epic.",
+              hindi: "राम ने वनवास की सूचना पाकर अद्भुत शांति और सहिष्णुता का प्रदर्शन किया। उन्होंने न तो मंथरा को दोषी ठहराया, न ही कैकयी को। उन्होंने पिता के वचन को सर्वोपरि माना। उनका उत्तरदायित्व, त्याग और धर्म के प्रति समर्पण इस घटना से स्पष्ट झलकता है। यह उनका अत्यंत सराहनीय गुण माना गया है।",
+              gujarati: "રામે જ્યારે પોતાને વનવાસ મળવાનો સંદેશ મળ્યો, ત્યારે તેમણે શાંતિ અને સમર્પણપૂર્વક તેને સ્વીકારી લીધો. તેમણે મંતરા કે કૈકેયીને દોષ ન આપ્યો. તેમના માટે પિતાનું વચન સર્વોચ્ચ હતું. આ પ્રત્યાઘાત સામે તેમના ધૈર્ય અને ધર્મનિષ્ઠા રામના ઊંચા મૂલ્ય દર્શાવે છે.",
+              sanskrit: "रामः वनवासस्य श्रवणे शान्तिं सहिष्णुतां च प्रदर्शितवान्। सः न मन्थरां न कैकयीं दोषयामास। तेन पितुः वचनं प्रमुखं मन्यते स्म। तस्य उत्तरदायित्वं, त्यागः, धर्मनिष्ठा च अस्य प्रतिक्रियायाम् प्रकटिताः। एष गुणः मह्यं अतीव प्रशंसनीयः।"
+            }
+          },
+          {
+            question: "What lesson can be learned from Manthara’s role in the Ramayana?", //Q.20
+            answers: {
+              english: "Manthara’s actions teach the profound impact a single manipulative voice can have on a kingdom’s destiny. Her role reminds us to guard against selfish counsel and to assess advice wisely. The Ramayana warns that unchecked negativity can lead to great sorrow, but also that truth and righteousness can overcome even the darkest schemes.",
+              hindi: "रामायण में मंथरा की भूमिका यह सिखाती है कि एक कपटी व्यक्ति भी पूरे राज्य का भाग्य बदल सकता है। यह कहानी हमें यह सिखाती है कि हमें स्वार्थपूर्ण सलाहों से सतर्क रहना चाहिए और विवेकपूर्वक निर्णय लेना चाहिए। यह भी स्पष्ट होता है कि नकारात्मकता चाहे जितनी भी गहरी हो, सत्य और धर्म अंततः विजय प्राप्त करते हैं।",
+              gujarati: "રામાયણમાં મંતરાની ભૂમિકા બતાવે છે કે એક હથિયારવાળી વ્યક્તિ આખા રાજ્યના ભાગ્યને બદલી શકે છે. આ આપણને શીખવે છે કે સ્વાર્થભર્યા સલાહકારોથી સાવધાન રહેવું જોઈએ અને દરેક નિર્ણય બુદ્ધિપૂર્વક લેવો જોઈએ. સત્ય અને ધર્મ, જો કે મોડાં આવે, પણ અંતે અંધકાર ઉપર જીત મેળવતા હોય છે.",
+              sanskrit: "रामायणे मन्थरायाः पात्रं दर्शयति यत् एका कपटी स्त्री अपि राष्ट्रस्य भाग्यं परिवर्तयितुं शक्नोति। एषा कथा अस्मान् शिक्षयति यत् स्वार्थयुक्तं उपदेशं विवेकतः परीक्षितव्यम्। यद्यपि अधर्मः गाढः स्यात्, तथापि धर्मः सत्यं च सदा विजयं लभेते।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Vishwamitra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Vishwamitra</h2>
+      <p>
+        Vishwamitra in the Ramayana is a powerful sage and former king who becomes Ram’s spiritual guide and mentor. He plays a crucial role in shaping Ram’s destiny by introducing him to divine knowledge, celestial weapons, and dharmic responsibilities.</p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+    <script>
+    const data = [
+        {
+            question: "Why did Vishwamitra approach King Dasharatha to take Ram with him?", //Q.1
+            answers: {
+            english: "Vishwamitra approached King Dasharatha to request that Ram accompany him to protect his yajnas from the demons Maricha and Subahu. Despite Ram’s young age, Vishwamitra recognized his divine strength and knew only Ram could defeat the demons disrupting sacred rituals. Initially hesitant, Dasharatha agreed upon Vashistha’s counsel, highlighting Vishwamitra’s divine mission and trust in Ram’s destiny.",
+            hindi: "विश्वामित्र राजा दशरथ के पास इसलिए गए क्योंकि वे राम को अपने यज्ञों की रक्षा के लिए साथ ले जाना चाहते थे। मारीच और सुभाहु जैसे राक्षस यज्ञों को विघ्न डालते थे। राम की अल्पायु के बावजूद, विश्वामित्र ने उनकी दिव्यता और शक्ति को पहचाना। दशरथ पहले तो संकोच में थे, पर वशिष्ठ की सलाह पर उन्होंने राम को भेजने का निर्णय लिया।",
+            gujarati: "વિશ્વામિત્ર રાજા દશરથ પાસે ગયા કારણ કે તેઓ રામને યજ્ઞોની રક્ષા માટે સાથે લઈ જવા માંગતા હતા. મારીચ અને સુબાહુ જેવા રાક્ષસ યજ્ઞ વિઘ્નિત કરતા હતા. રામ નાની ઉંમરના હોવા છતાં, વિશ્વામિત્રે તેમની દિવ્ય શક્તિને ઓળખી હતી. દશરથ પહેલા હિચકાતા હતા, પણ વશિષ્ઠની સલાહથી તેમણે રામને મોકલવાનો નિર્ણય કર્યો.",
+            sanskrit: "विश्वामित्रः राजा दशरथं यः प्रार्थयत, यतः सः रामं स्वेन सह यज्ञरक्षणाय नेतुम् इच्छत्। मारीचसुभाह्वोः राक्षसयोः यज्ञविघ्नहेतुत्वम् आसीत्। रामस्य किशोरत्वेऽपि, विश्वामित्रः तस्य दिव्यबलं जानाति स्म। दशरथः आरम्भे संकोचं कृतवान्, परं वसिष्ठस्य उपदेशेन सः अनुमतिं दत्तवान्।"
+        }
+        },
+        {
+            question: "What significance does Vishwamitra hold in the transformation of Ram into a warrior?", //Q.2
+            answers: {
+            english: "Vishwamitra played a crucial role in Ram's transformation from a prince to a divine warrior. He taught Ram powerful mantras and celestial weapons like Bala and Atibala. These weapons not only enhanced Ram’s martial skills but also prepared him for the battles ahead. Vishwamitra's mentorship was a divine arrangement to awaken Ram's cosmic purpose as Vishnu’s avatar.",
+            hindi: "विश्वामित्र ने राम को एक राजकुमार से दिव्य योद्धा में बदलने में महत्वपूर्ण भूमिका निभाई। उन्होंने राम को बल और अतिबल जैसे दिव्यास्त्र और मंत्र सिखाए। इनसे राम की युद्ध कला और आध्यात्मिक शक्ति दोनों में वृद्धि हुई। विश्वामित्र की दीक्षा राम को उनके विष्णु अवतार रूप में जागृत करने की ईश्वरीय व्यवस्था थी।",
+            gujarati: "વિશ્વામિત્રે રામને રાજકુમારથી દિવ્ય યુદ્ધામાં પરિવર્તિત કરવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી. તેમણે રામને બલ અને અતિબલ જેવા દૈવી अस्त્રો અને મંત્રો શીખવ્યા. આ શસ્ત્રોએ રામની યુદ્ધ કળા અને આધ્યાત્મિક શક્તિમાં વધારો કર્યો. વિશ્વામિત્રની શિક્ષણ રામના વિષ્ણુ અવતાર રૂપને જાગૃત કરવાનું દૈવી આયોજન હતું.",
+            sanskrit: "विश्वामित्रः रामस्य राजपुत्रात् दिव्ययोधाय रूपान्तरे अत्यन्तं महत्वपूर्णं पात्रं वहति। सः बल, अतिबलादि दिव्यास्त्राणि तथा मन्त्रान् रामं शिक्षितवान्। एषां शक्तीनां प्रयोगेन रामस्य युद्धकला च आध्यात्मिकबलं च वृद्धिं प्राप्तवन्तौ। एषा दीक्षा विष्णोः अवताररूपे रामस्य जागरणाय आयोजितम्।"
+            }
+        },
+        {
+            question: "How did Vishwamitra test Ram and Lakshman’s courage during their journey?", //Q.3
+            answers: {
+            english: "During their journey to the forest, Vishwamitra led Ram and Lakshman into dangerous territories to test their valor. The encounter with the demoness Tataka was a major trial. Vishwamitra urged Ram to kill her, even though Ram hesitated due to her being a woman. This test helped instill dharma-based decisiveness in Ram, showing he must act for the greater good.",
+            hindi: "वन यात्रा के दौरान, विश्वामित्र राम और लक्ष्मण को खतरनाक क्षेत्रों में ले गए ताकि उनकी वीरता की परीक्षा ले सकें। ताड़का राक्षसी से मुठभेड़ इस परीक्षा का प्रमुख हिस्सा थी। राम पहले संकोच में थे क्योंकि वह एक स्त्री थी, पर विश्वामित्र ने उन्हें धर्म के अनुसार निर्णय लेने की प्रेरणा दी। यह राम की मानसिक दृढ़ता का विकास था।",
+            gujarati: "વિશ્વામિત્ર રામ અને લક્ષ્મણને વનમાં જોખમી વિસ્તારોમાં લઈ ગયા જેથી તેઓની પરાક્રમની કસોટી કરી શકે. તાડકા રાક્ષસી સાથેની અથડામણ મુખ્ય પરીક્ષા હતી. રામ પહેલાં સંકોચમાં હતા કારણ કે તે સ્ત્રી હતી, પણ વિશ્વામિત્રે ધર્મ માટે કડક નિર્ણય લેવાની પ્રેરણા આપી. આથી રામની નૈતિક દૃઢતા વિકસિત થઈ.",
+            sanskrit: "वनमार्गे, विश्वामित्रः रामलक्ष्मणयोः साहसं परीक्षितुम् तान् संकटपूर्णप्रदेशेषु नीतवान्। ताटका राक्षसीसंग्रामः प्रमुखपरीक्षारूपेण आसीत्। रामः स्त्रीत्वात् तस्यां हन्तुम् संकोचं कृतवान्, किन्तु विश्वामित्रस्य प्रेरणया सः धर्माधारितं निर्णयं कृतवान्। एषा परीक्षा रामस्य मानसिकदृढतायाः विकासाय आसीत्।"
+            }
+        },
+        {
+            question: "What celestial weapons did Vishwamitra grant to Ram and what was their significance?", //Q.4
+            answers: {
+            english: "Vishwamitra bestowed upon Ram a vast array of celestial weapons—divine astras and shastras like Agneyastra, Vayavyastra, and Brahmastra. These weapons symbolized not only martial power but divine authority. By granting these, Vishwamitra was acknowledging Ram’s destiny and preparing him for the cosmic battles ahead, especially against Ravana’s forces.",
+            hindi: "विश्वामित्र ने राम को अग्नेयास्त्र, वायव्यास्त्र, ब्रह्मास्त्र आदि अनेक दिव्य अस्त्र-शस्त्र प्रदान किए। ये केवल युद्ध के साधन नहीं, बल्कि दिव्य अधिकार के प्रतीक थे। इन अस्त्रों को देकर विश्वामित्र ने राम के भविष्य के युद्धों की तैयारी की, और उनके दिव्य उद्देश्य को मान्यता दी।",
+            gujarati: "વિશ્વામિત્રે રામને અગ્નેયાસ્ત્ર, વાયવ્યાસ્ત્ર, બ્રહ્માસ્ત્ર વગેરે અનેક દૈવી શસ્ત્રો આપ્યા. આ શસ્ત્રો ફક્ત યુદ્ધ માટે નહીં, પણ દૈવી અધિકારના પ્રતીક હતા. આ શસ્ત્રો આપીને વિશ્વામિત્રે રામના ભવિષ્યના યુદ્ધોની તૈયારી કરી અને તેમના દિવ્ય ધ્યેયને માન્યતા આપી.",
+            sanskrit: "विश्वामित्रः रामं प्रति अग्नेयास्त्रं, वायव्यास्त्रं, ब्रह्मास्त्रं चान्ये च बहूनि दिव्यास्त्राणि दत्तवान्। एतानि केवलं युद्धसाधनानि न, किन्तु दिव्याधिकारस्य च प्रतीकानि आसन्। एतेषां प्रदानेन विश्वामित्रः रामस्य लौकिकयुद्धे भग्नि एवम् दैविककार्यार्थं तं सिद्धं कृतवान्।"
+            }
+        },
+        {
+            question: "What is the significance of Vishwamitra taking Ram and Lakshman to Mithila?", //Q.5
+            answers: {
+            english: "Vishwamitra brought Ram and Lakshman to Mithila not only to witness King Janaka's yajna but also to fulfill the divine plan of uniting Ram with Sita. He knew Ram was destined to break Shiva’s bow, a feat that would lead to his marriage. Vishwamitra’s guidance ensured that Ram's path aligned with the cosmic narrative of dharma and destiny.",
+            hindi: "विश्वामित्र राम और लक्ष्मण को मिथिला केवल जनक के यज्ञ का दर्शन कराने नहीं, बल्कि राम और सीता के मिलन की ईश्वरीय योजना को पूर्ण करने ले गए। उन्होंने शिव धनुष भंग की घटना को पहले से जाना था। इस यात्रा ने राम को उनके नियति के मार्ग पर अग्रसर किया।",
+            gujarati: "વિશ્વામિત્ર રામ અને લક્ષ્મણને મિથિલા માત્ર જનકના યજ્ઞના દર્શન માટે નહીં, પણ રામ અને સીતાના મિલનના દૈવી યોજનાને પૂર્ણ કરવા લઈ ગયા. તેમને શિવ ધનુષ્યભંગની ઘટનાની જાણ હતી. આ યાત્રાએ રામને તેમના ધર્મ અને ભાગ્યના માર્ગે આગળ ધપાવ્યા.",
+            sanskrit: "विश्वामित्रः रामलक्ष्मणौ मिथिलां न केवलं जनकयज्ञदर्शनाय, अपि तु रामसीतयोः दैविकसंयोगाय नीतवान्। सः पूर्वमेव जानाति स्म यत् रामः शिवधनुः भङ्गं करिष्यति। एषा यात्रा रामस्य धर्ममार्गे प्रवृत्तये कारणभूता आसीत्।"
+            }
+        },
+        {
+            question: "How did Vishwamitra react to Ram breaking Shiva’s bow in Mithila?", //Q.6
+            answers: {
+            english: "Vishwamitra was deeply pleased and spiritually satisfied when Ram broke Shiva’s bow. He had foreseen this event and knew it was a divine sign of Ram and Sita’s destined union. Vishwamitra praised Ram’s strength and composure and stood as a silent witness to this sacred turning point. His role was that of a divine facilitator, ensuring dharma was fulfilled.",
+            hindi: "जब राम ने शिव का धनुष तोड़ा, तब विश्वामित्र अत्यंत प्रसन्न और संतुष्ट हुए। उन्होंने इस घटना की पूर्व अनुभूति की थी और जानते थे कि यह राम और सीता के मिलन का दिव्य संकेत है। उन्होंने राम की शक्ति और शांत स्वभाव की प्रशंसा की और इस महत्वपूर्ण क्षण में मूक साक्षी बने रहे। उनका कार्य धर्म की पूर्ति का मार्ग प्रशस्त करना था।",
+            gujarati: "જ્યારે રામે શિવનું ધનુષ તોડ્યું ત્યારે વિશ્વામિત્ર ખૂબ આનંદિત અને સંતોષ અનુભવી રહ્યા હતા. તેમણે આ ઘટનાને પૂર્વથી જાણતું કર્યું હતું અને જાણતા હતા કે આ રામ અને સીતાના મિલનનું દૈવી સંકેત છે. તેમણે રામની શક્તિ અને શાંતિભર્યા સ્વભાવની પ્રશંસા કરી અને મૌન સાક્ષી તરીકે ઉભા રહ્યા. તેમનું કાર્ય ધર્મની સિદ્ધિ માટે માર્ગ બનાવવા નું હતું.",
+            sanskrit: "यदा रामः शिवधनुः अचूर्णयत्, तदा विश्वामित्रः अतीव हृष्टः सन्तुष्टश्च आसीत्। सः पूर्वमेव ज्ञातवान् यत् एषः घटना रामसीतयोः दिव्यसंयोगं सूचयति। सः रामस्य वीर्यं धैर्यं च प्रशशंस, तथा मौनसाक्षीवत् तिष्ठन् धर्मस्य पूर्त्यर्थं साधकः आसीत्।"
+            }
+        },
+        {
+            question: "What was Vishwamitra’s origin before he became a sage?", //Q.7
+            answers: {
+            english: "Before becoming a sage, Vishwamitra was a powerful king named Kaushika, belonging to the Kshatriya caste. He once attempted to seize Sage Vashistha’s divine cow, which led to his humiliation. This event triggered a deep transformation within him, inspiring him to renounce his throne and pursue intense tapasya to attain Brahmarshi status, which he later achieved.",
+            hindi: "ऋषि बनने से पहले विश्वामित्र कौशिक नामक एक शक्तिशाली क्षत्रिय राजा थे। उन्होंने एक बार वशिष्ठ ऋषि की कामधेनु गाय को प्राप्त करने का प्रयास किया, जिससे उन्हें पराजय और अपमान का सामना करना पड़ा। इस घटना ने उनके भीतर गहन परिवर्तन लाया और उन्होंने राजपाठ त्याग कर ब्रह्मर्षि बनने की तपस्या शुरू की।",
+            gujarati: "વિશ્વામિત્ર પહેલા ઋષિ બન્યા તે પહેલાં કૌશિક નામના શક્તિશાળી ક્ષત્રિય રાજા હતા. એક વખતે તેમણે વશિષ્ઠ ઋષીની કામધેનુ ગાય મેળવવાનો પ્રયાસ કર્યો, જે કારણે તેમને અપમાન સહન કરવું પડ્યું. આ ઘટનાએ તેમને આંતરિક રીતે બદલ્યા અને તેમણે રાજ્ય ત્યાગી બ્રહ્મર્ષિ બનવા માટે તપસ્યા શરૂ કરી.",
+            sanskrit: "ऋषिरूपेण प्रतिष्ठात् पूर्वं विश्वामित्रः कौशिकनामा बलवान् क्षत्रियः राजा आसीत्। सः एकदा वसिष्ठमहर्षेः कामधेनुं हर्तुम् अयत्नं कृतवान्, येन तं पराजयः तथा अपमानं प्राप्तम्। एषा घटना तं अन्तरतः परिवर्तितवती, सः राज्यं परित्यज्य ब्रह्मर्षित्वसिद्धये तपः आरब्धवान्।"
+            }
+        },
+        {
+            question: "Why did Vishwamitra engage in intense tapasya and what challenges did he face?", //Q.8
+            answers: {
+            english: "Vishwamitra undertook intense penance to transcend his royal ego and become a Brahmarshi. His journey was filled with challenges, including temptations like Menaka, sent by Indra to disturb his focus. Though momentarily distracted, he regained control and continued his tapasya. His unwavering resolve ultimately led to his transformation and recognition as a Brahmarshi by even Vashistha.",
+            hindi: "विश्वामित्र ने अपने राजसी अहंकार को त्यागने और ब्रह्मर्षि बनने के लिए कठिन तपस्या की। उनके मार्ग में मेनका जैसी अनेक बाधाएँ आईं, जिन्हें इंद्र ने भेजा था। मेनका ने उन्हें विचलित किया, लेकिन वे फिर से संयमित हुए और तप में लगे रहे। अंततः उनकी दृढ़ता ने उन्हें ब्रह्मर्षि का स्थान दिलाया, जिसे वशिष्ठ ने भी स्वीकार किया।",
+            gujarati: "વિશ્વામિત્રે રાજસી અહંકારને છોડી બ્રહ્મર્ષિ બનવા માટે કઠોર તપસ્યા કરી. તેમની માર્ગમાં મેનકા જેવી પ્રલોભનાઓ આવી, જેને ઇન્દ્રે મોકલેલી હતી. મેનકાથી તેઓ થોડાક સમય માટે ભટકી ગયા, પણ પછી ફરી ધ્યાન કેન્દ્રિત કર્યું. અંતે તેમની દૃઢતા અને તપસ્યાએ તેમને બ્રહ્મર્ષિ બનવાની સિદ્ધિ આપી, જેને વશિષ્ઠે પણ માન્યતા આપી.",
+            sanskrit: "विश्वामित्रः आत्मराज्याभिमानत्यागाय ब्रह्मर्षित्वप्राप्त्यर्थं तीव्रं तपः आचरितवान्। तस्य पन्थाने मेनकादेवीवद् अनेकाः विघ्नाः आगच्छन्, याः इन्द्रेण प्रेषिताः। मेनकया सः क्षणमात्रं विचलितः, किन्तु शीघ्रं संयमं प्राप्य पुनः तपः आरब्धवान्। अन्ते तस्य निष्ठया सः ब्रह्मर्षिरूपे प्रतिष्ठां प्राप्तवान्, वसिष्ठेन अपि स्वीकृतः।"
+            }
+        },
+        {
+            question: "What is the importance of Vishwamitra’s relationship with Sage Vashistha in the Ramayana?", //Q.9
+            answers: {
+            english: "The dynamic between Vishwamitra and Vashistha represents the conflict and eventual harmony between kshatriya power and brahmin wisdom. Initially rivals due to ego and ideology, their story illustrates Vishwamitra’s evolution from a warrior to a sage. Their eventual mutual respect highlights the Ramayana’s emphasis on spiritual growth and the unity of diverse paths to truth.",
+            hindi: "रामायण में विश्वामित्र और वशिष्ठ का संबंध क्षत्रिय शक्ति और ब्राह्मण ज्ञान के संघर्ष और संतुलन का प्रतीक है। प्रारंभ में दोनों में प्रतिस्पर्धा थी, पर समय के साथ विश्वामित्र का आंतरिक रूपांतरण हुआ। अंततः दोनों के बीच आपसी सम्मान स्थापित हुआ, जो दर्शाता है कि सत्य तक पहुँचने के लिए अनेक मार्ग होते हैं।",
+            gujarati: "રામાયણમાં વિશ્વામિત્ર અને વશિષ્ઠનું સંબંધ ક્ષત્રિય શક્તિ અને બ્રાહ્મણ જ્ઞાન વચ્ચેના સંઘર્ષ અને સંતુલનનું પ્રતિનિધિત્વ કરે છે. શરૂઆતમાં બંને વચ્ચે સ્પર્ધા હતી, પણ સમય સાથે વિશ્વામિત્રમાં આધ્યાત્મિક પરિવર્તન આવ્યું. અંતે બંને વચ્ચે પરસ્પર સન્માન વિકસ્યું, જે બતાવે છે કે સાચું જ્ઞાન અનેક માર્ગોથી પ્રાપ્ત થઈ શકે છે.",
+            sanskrit: "रामायणे विश्वामित्रवसिष्ठयोः सम्बन्धः क्षात्रशक्तेः च ब्राह्मज्ञानस्य च संघर्षस्य समत्वस्य च प्रतीकम् अस्ति। प्रारम्भे तयोः प्रतिस्पर्धा आसीत्, किन्तु कालान्तरे विश्वामित्रस्य अन्तरंगपरिवर्तनं जातम्। अन्ततः उभयोः मध्ये पारस्परिकसम्मानः स्थाप्यते, यः दर्शयति यत् सत्यमार्गे अनेके पन्थानः भवन्ति।"
+            }
+        },
+        {
+            question: "How did Vishwamitra demonstrate forgiveness and humility in his later life?", //Q.10
+            answers: {
+            english: "After attaining Brahmarshi status, Vishwamitra exhibited great humility and forgiveness. Despite past rivalries and insults, he bore no grudge against Vashistha or others. He became a protector of dharma and a guide to future generations, including Ram. His spiritual maturity allowed him to become an instrument of divine will, focusing on service rather than ego.",
+            hindi: "ब्रह्मर्षि बनने के बाद विश्वामित्र ने गहन विनम्रता और क्षमा का प्रदर्शन किया। वशिष्ठ या अन्य विरोधियों के प्रति उनके मन में कोई द्वेष नहीं रहा। वे धर्म के रक्षक और राम जैसे भावी पीढ़ियों के मार्गदर्शक बने। उनका आत्मिक विकास उन्हें अहंकार से मुक्त कर सेवा-भाव में लीन कर चुका था।",
+            gujarati: "બ્રહ્મર્ષિ બન્યા પછી વિશ્વામિત્રે ખૂબ નમ્રતા અને ક્ષમાશીલતાનું પ્રદર્શન કર્યું. વશિષ્ઠ કે અન્ય વિવાદીઓ માટે તેમના દિલમાં કોઈ રોષ રહ્યો નહોતો. તેઓ ધર્મના રક્ષક અને રામ જેવી ભવિષ્યની પેઢી માટે માર્ગદર્શક બન્યા. તેમની આધ્યાત્મિક વૃદ્ધિને કારણે તેઓ પોતાનાં અહંકારને ત્યજી દૈવી સેવામાં લાગ્યા.",
+            sanskrit: "ब्रह्मर्षित्वं प्राप्त्वा विश्वामित्रः महतीं विनम्रतां क्षमां च प्रदर्शितवान्। वसिष्ठादीनां विरोधिभ्यः अपि सः द्वेषं न कृतवान्। सः धर्मस्य रक्षकः च रामादीनां मार्गदर्शकश्च जातः। तस्य आत्मविकासः तं अहंकारात् विमुक्तं कृत्वा दैवीकार्ये समर्पितवान्।"
+            }
+        },
+        {
+            question: "How did Vishwamitra test Ram’s valor during their journey?", //Q.11
+            answers: {
+            english: "During their journey through the forest, Vishwamitra tested Ram’s valor by making him confront powerful demons like Tataka and Subahu. These demons had long terrorized the sages during their rituals. By commanding Ram to destroy them, Vishwamitra not only trained him in combat but also revealed Ram’s divine strength and sense of duty, preparing him for greater responsibilities.",
+            hindi: "वन यात्रा के दौरान विश्वामित्र ने राम की वीरता की परीक्षा ली। उन्होंने राम को ताड़का और सुबाहु जैसे राक्षसों का सामना करने को कहा, जो ऋषियों के यज्ञों को विघ्नित करते थे। इन राक्षसों को मारकर राम ने न केवल अपनी शक्ति दिखाई, बल्कि कर्तव्यबोध और साहस का भी परिचय दिया, जो आगे के कार्यों के लिए आवश्यक था।",
+            gujarati: "જંગલની મુસાફરી દરમિયાન વિશ્વામિત્રે રામની પરાક્રમની કસોટી લીધી. તેમણે રામને તાડકા અને સુબાહુ જેવા દાનવો સામે લડાવ્યા, જે ઋષિઓના યજ્ઞમાં વિઘ્ન ઊભું કરતા. રામે તેમને સંહાર કર્યો, જેનાથી તેની દૈવી શક્તિ અને કર્તવ્ય પરાયણતા ખુલ્લી પડી, અને તે તેને આગામી જવાબદારીઓ માટે તૈયાર કરવાની પ્રક્રિયા હતી.",
+            sanskrit: "वनयात्रायाम् विश्वामित्रः रामस्य पराक्रमं परीक्षितवान्। तेन रामं ताटका, सुबाहु च नामकान् राक्षसान् निवारयितुं आज्ञापितवान्, ये ऋषीणां यज्ञान् विघ्नयन्ति स्म। राक्षसान् विनाश्य रामः स्ववीर्यं धर्मबुद्धिं च प्रदर्शितवान्, यः तं महद्भिः कर्तव्यम् कार्याणि कर्तुं सज्जं कृतवान्।"
+            }
+        },
+        {
+            question: "Why did Vishwamitra accompany Ram and Lakshman to Mithila?", //Q.12
+            answers: {
+            english: "Vishwamitra took Ram and Lakshman to Mithila to witness the swayamvar of Sita, where kings attempted to string Shiva’s bow. Vishwamitra foresaw that Ram was destined to lift and break the divine bow, thus earning Sita’s hand. He acted not only as a mentor but as a divine guide, orchestrating events that fulfilled cosmic destiny and dharma.",
+            hindi: "विश्वामित्र राम और लक्ष्मण को मिथिला इसलिए ले गए ताकि वे सीता के स्वयंवर में भाग ले सकें। वहां राजाओं को शिव का धनुष उठाने की चुनौती दी गई थी। विश्वामित्र जानते थे कि केवल राम ही उस धनुष को उठा सकते हैं। उन्होंने मार्गदर्शक की भूमिका निभाई और ईश्वरीय योजना के अनुसार घटनाओं को संयोजित किया।",
+            gujarati: "વિશ્વામિત્ર રામ અને લક્ષ્મણને મિથિલા લઈને ગયા જેથી તેઓ સીતાના સ્વયંવરમાં ભાગ લઈ શકે. ત્યાં રાજાઓને શિવનું ધનુષ ઊંચકવાની પડકાર અપાઈ હતી. વિશ્વામિત્રને ખબર હતી કે માત્ર રામ જ એ ધનુષને તોડવા માટે સક્ષમ છે. તેમણે દૈવી માર્ગદર્શકની ભૂમિકા નિભાવી અને ધર્મસિદ્ધિ માટેની ઘટનાઓને આગળ વધારવા માર્ગદર્શિકા આપી.",
+            sanskrit: "विश्वामित्रः रामं लक्ष्मणं च मिथिलां निनाय, यत्र सीताया स्वयंवरे राजानः शिवधनुः तोलयितुं यत्नं कुर्वन्ति स्म। सः जानाति स्म यः केवलं रामः एव तत् धनुः उद्धर्तुं शक्नोति। सः गुरोः रूपेण दैवीयप्रेरकः सन् घटनानां सम्यग्विन्यासं कृतवान् यः धर्मस्य स्थापनाय।"
+            }
+        },
+        {
+            question: "What role did Vishwamitra play in connecting Ram and Sita?", //Q.13
+            answers: {
+            english: "Vishwamitra was instrumental in bringing Ram and Sita together. By leading Ram to Mithila and encouraging him to participate in the swayamvar, he ensured the divine union took place. He recognized the cosmic importance of their marriage in the larger narrative of dharma. Thus, Vishwamitra played the role of a seer and divine facilitator of destiny.",
+            hindi: "राम और सीता के मिलन में विश्वामित्र की महत्वपूर्ण भूमिका रही। उन्होंने राम को मिथिला लाकर स्वयंवर में भाग लेने के लिए प्रेरित किया, जिससे यह दिव्य मिलन संभव हो सका। वह जानते थे कि यह विवाह धर्म की स्थापना के लिए आवश्यक है। इस प्रकार, उन्होंने एक ऋषि और नियति के साधक की भूमिका निभाई।",
+            gujarati: "રામ અને સીતાના મિલનમાં વિશ્વામિત્રે મહત્વપૂર્ણ ભૂમિકા ભજવી. તેમણે રામને મિથિલા લઈ જઈ સ્વયંવરમાં ભાગ લેવા પ્રેર્યા, જેના કારણે આ દૈવી મિલન શક્ય બન્યું. તેમને ખબર હતી કે આ લગ્ન ધર્મસ્થાપનામાં મહત્વનું છે. તેથી તેમણે દૈવી દ્રષ્ટા અને નિયતિના સાધક તરીકે કાર્ય કર્યું.",
+            sanskrit: "रामसीतयोः मिलने विश्वामित्रस्य भूमिः अतीव महत्वपूर्णा आसीत्। सः रामं मिथिलां नीतवान् तथा तं स्वयंवरे भागग्रहणाय प्रेरितवान्, येन एषः दिव्यसंयोगः सिद्धः। सः जानाति स्म यत् एषः विवाहः धर्मस्थापनाय आवश्यकः। अतः सः दृष्टा च नियतिसाधकः च आसीत्।"
+            }
+        },
+        {
+            question: "How does Vishwamitra represent transformation in the Ramayana?", //Q.14
+            answers: {
+            english: "Vishwamitra embodies the theme of transformation through perseverance. From a proud king to a revered Brahmarshi, his journey reflects the possibility of inner change through discipline and devotion. Despite facing failures and temptations, he did not give up. His life stands as a testament that spiritual greatness can be achieved regardless of one’s origin.",
+            hindi: "रामायण में विश्वामित्र परिवर्तन का प्रतीक हैं। एक गर्वीले राजा से ब्रह्मर्षि बनने तक का उनका सफर तप, त्याग और साधना का उदाहरण है। असफलताओं और प्रलोभनों के बावजूद उन्होंने हार नहीं मानी। उनका जीवन यह सिखाता है कि आत्मिक ऊँचाई किसी भी पृष्ठभूमि से प्राप्त की जा सकती है।",
+            gujarati: "રામાયણમાં વિશ્વામિત્ર પરિવર્તનનું પ્રતીક છે. ગર્વીલા રાજાથી બ્રહ્મર્ષિ બનવાની તેમની યાત્રા તપ, સમર્પણ અને સંયમનું દૃષ્ટાંત છે. અનેક અવરોધો છતાં તેઓ પછાત નથી ગયા. તેમનું જીવન દર્શાવે છે કે આધ્યાત્મિક ઊંચાઈ કોઈપણથી પ્રાપ્ત થઈ શકે છે.",
+            sanskrit: "रामायणे विश्वामित्रः परिवर्तनस्य प्रतीकः अस्ति। गर्वयुक्तराज्ये स्थित्वा ब्रह्मर्षित्वं प्राप्तवान्, तस्य यात्रा तपस्यया, संयमेन च सिद्धा। विघ्नानां मध्यं गत्वा अपि न कदाचित् निवृत्तः। तस्य जीवनं दर्शयति यत् आध्यात्मिकसिद्धिः जातिविशेषं नावलम्बते।"
+            }
+        },
+        {
+            question: "What is the legacy of Vishwamitra in the Ramayana?", //Q.15
+            answers: {
+            english: "Vishwamitra’s legacy in the Ramayana lies in his pivotal role as a teacher, protector of dharma, and spiritual guide. He groomed Ram and Lakshman into noble warriors, ensured their divine path, and upheld the sanctity of sages. His transformation from a king to Brahmarshi inspired future generations about the power of will, penance, and divine faith.",
+            hindi: "रामायण में विश्वामित्र की विरासत एक शिक्षक, धर्मरक्षक और आध्यात्मिक मार्गदर्शक के रूप में देखी जाती है। उन्होंने राम और लक्ष्मण को धर्म और शौर्य का मार्ग दिखाया। उनका जीवन यह सिखाता है कि आत्मबल, तप और विश्वास से कोई भी ब्रह्मर्षि बन सकता है और समाज को दिशा दे सकता है।",
+            gujarati: "રામાયણમાં વિશ્વામિત્રની વારસાતત્વ તેમના ગુરુત્વ, ધર્મની રક્ષા અને આધ્યાત્મિક માર્ગદર્શક રૂપે છે. તેમણે રામ અને લક્ષ્મણને ધર્મ અને વીરતાનો પાઠ શિખવ્યો. તેમનું જીવન બતાવે છે કે તપ, શ્રદ્ધા અને ઇચ્છાશક્તિથી કોઈ પણ મહાન બની શકે છે અને સમાજને માર્ગદર્શિત કરી શકે છે.",
+            sanskrit: "रामायणे विश्वामित्रस्य उत्तराधिकारः तस्य गुरोः, धर्मसंरक्षकस्य, आध्यात्मिकमार्गदर्शकस्य च रूपेण वर्तते। सः रामं लक्ष्मणं च धर्मपरायणयोः वीरयोः च रूपेण प्रशिक्षितवान्। तस्य जीवनं दर्शयति यत् इच्छाशक्त्या, तपसा, श्रद्धया च महत्तमं स्थानं प्राप्य समाजस्य पथदर्शिता शक्या।"
+            }
+        },
+        {
+            question: "What was the significance of Vishwamitra teaching divine weapons (astras) to Ram?", //Q.16
+            answers: {
+            english: "Vishwamitra bestowed upon Ram a collection of powerful celestial weapons, including Brahmastra, to prepare him for future battles. This moment marked Ram's initiation into divine warfare, symbolizing his role as a protector of dharma. By doing so, Vishwamitra also transferred sacred knowledge to someone worthy, showing his trust in Ram's character and destiny.",
+            hindi: "विश्वामित्र ने राम को ब्रह्मास्त्र सहित कई दिव्य अस्त्र प्रदान किए ताकि वे भविष्य के युद्धों के लिए तैयार हो सकें। यह क्षण राम के लिए दिव्य युद्धकला की दीक्षा का प्रतीक था। यह न केवल प्रशिक्षण था, बल्कि यह दिखाता है कि विश्वामित्र ने राम के धर्मरक्षक स्वरूप और उसके भाग्य पर विश्वास किया।",
+            gujarati: "વિશ્વામિત્રે રામને બ્રહ્માસ્ત્ર સહિતના અનેક દૈવી અસ્રો ભેટ આપ્યા, જેથી તેઓ ભવિષ્યના યુદ્ધો માટે તૈયાર બની શકે. આ ક્ષણ રામ માટે દૈવી યુદ્ધ કલા પ્રવેશ જેવી હતી. આ માત્ર તાલીમ નહોતું, પણ વિશ્વામિત્રનો રામની નૈતિકતા અને ભાગ્યમાં વિશ્વાસ દર્શાવતો કાર્ય હતો.",
+            sanskrit: "विश्वामित्रः रामाय ब्रह्मास्त्रं सहितानि अनेकानि दिव्यानि अस्त्राणि प्रदत्तवान्, येन सः भाविष्ये युद्धाय सज्जः भवेत्। एषः क्षणः रामस्य दिव्ययुद्धविद्यायाः दीक्षां च चिह्नयति। एषः केवलं शिक्षानप्रदानम् न, अपि तु रामे धर्मसंरक्षकतां तथा तस्य भाग्ये विश्वासं अपि दर्शयति।"
+            }
+        },
+        {
+            question: "How did Vishwamitra’s austerities affect the celestial realms?", //Q.17
+            answers: {
+            english: "Vishwamitra’s intense austerities and penance disturbed the balance of the celestial realms. His spiritual power became so strong that even Indra and other gods grew concerned. They sent Menaka and other apsaras to distract him. This shows how a determined human can influence divine forces through sheer willpower and tapas.",
+            hindi: "विश्वामित्र की कठोर तपस्या ने स्वर्गलोक को भी विचलित कर दिया। उनकी शक्ति इतनी बढ़ गई थी कि इंद्र और अन्य देवता चिंतित हो उठे। उन्होंने मेनका और अन्य अप्सराओं को भेजकर उनका ध्यान भंग करने का प्रयास किया। यह दर्शाता है कि मनुष्य की तप और संकल्प से देवताओं को भी प्रभावित किया जा सकता है।",
+            gujarati: "વિશ્વામિત્રની કઠોર તપસ્યાએ સ્વર્ગલોકમાં કંપન પેદા કર્યું. તેમની શક્તિ એટલી વધી ગઈ કે ઈન્દ્ર સહિતના દેવતાઓ ચિંતિત થઈ ગયા. તેમણે વિશ્વામિત્રને ભટકાવવા માટે મેણકા અને બીજી અપ્સરાઓને મોકલ્યા. આ બતાવે છે કે માનવીનું તપ અને સંકલ્પ દૈવી તત્ત્વોને પણ હલાવી શકે છે.",
+            sanskrit: "विश्वामित्रस्य घोरतपसा स्वर्गलोकः अपि विकम्पितः अभवत्। तस्य तपः इत्थं महाशक्तिमान् जातं यत् इन्द्रः अन्ये च देवाः भयभीताः अभवन्। ते मेनकां च अन्याः अप्सराः च तस्य ध्यानभङ्गाय प्रेषितवन्तः। एषः दर्शयति यः मानुषः स्वबलतपसा देवांश् अपि प्रभावितुं शक्नोति।"
+            }
+        },
+        {
+            question: "How did Vishwamitra’s journey from a king to Brahmarshi reflect inner struggle?", //Q.18
+            answers: {
+            english: "Vishwamitra's journey from a powerful king to a Brahmarshi was filled with pride, anger, temptation, and ultimately, self-realization. He initially sought to surpass Vashistha through power, but later understood that true greatness comes from humility and inner peace. His transformation reflects the internal battles one must overcome to attain spiritual wisdom.",
+            hindi: "विश्वामित्र का राजा से ब्रह्मर्षि बनने का मार्ग संघर्षों से भरा था — अहंकार, क्रोध, और मोह से लेकर आत्मबोध तक। पहले वे वशिष्ठ को पराजित करना चाहते थे, पर अंत में उन्हें समझ आया कि सच्ची महानता विनम्रता और आत्मशांति में है। यह उनके आत्मिक संघर्ष की कहानी है।",
+            gujarati: "વિશ્વામિત્રની રાજાથી બ્રહ્મર્ષિ બનવાની યાત્રા ખૂબ જ આંતરિક સંઘર્ષભરેલી હતી — અહંકાર, ક્રોધ અને લાલચમાંથી આત્મસાક્ષાત્કાર સુધી. શરૂઆતમાં તેઓ વસિષ્ઠને પરાજિત કરવા ઈચ્છતા હતા, પણ પછી સમજ્યું કે સચ્ચી મહાનતા વિનમ્રતા અને આંતરિક શાંતિમાં છે. આ તેમની આત્મિક યાત્રાની ગાથા છે.",
+            sanskrit: "राज्याद् आरभ्य ब्रह्मर्षिपदं प्रति विश्वामित्रस्य यात्रा अहंकार, क्रोध, मोह, आत्मबोध च इत्येतेन संघर्षेण युक्ता आसीत्। सः प्रारम्भे वसिष्ठं पराजेतुं इच्छति स्म, किन्तु अन्ते तस्य बोधः जातः यत् सत्या महत्ता विनयेन शान्त्या च प्राप्तव्या। एषा आत्मसंग्रामस्य कथा अस्ति।"
+            }
+        },
+        {
+            question: "What is the importance of Vishwamitra in Ram’s early life and spiritual shaping?", //Q.19
+            answers: {
+            english: "Vishwamitra served as Ram’s first guru and shaped his early understanding of dharma, courage, and divine duty. By exposing him to real threats and guiding him through spiritual knowledge, Vishwamitra laid the foundation of Ram’s character as a righteous and heroic figure. His mentorship was pivotal in transforming the young prince into an avatar of righteousness.",
+            hindi: "विश्वामित्र राम के पहले गुरु बने और उन्होंने उनके धर्म, साहस और दिव्य कर्तव्य की समझ विकसित की। उन्होंने राम को वास्तविक खतरों से परिचित कराया और उन्हें आध्यात्मिक ज्ञान भी दिया। विश्वामित्र के मार्गदर्शन ने राम को एक धर्मनिष्ठ और वीर अवतार के रूप में गढ़ा।",
+            gujarati: "વિશ્વામિત્ર રામના પ્રથમ ગુરુ બન્યા અને ધર્મ, હિંમત અને દૈવી ફરજની સમજ આપી. તેમણે રામને સાચા ખતરો બતાવ્યા અને આત્મિક જ્ઞાન પણ આપ્યું. તેમના માર્ગદર્શન હેઠળ રામે ધર્મપૂર્ણ અને વીર સ્વરૂપ ધારણ કર્યું.",
+            sanskrit: "विश्वामित्रः रामस्य प्रथमः गुरुः आसीत्, यः तस्य धर्मस्य, धैर्यस्य, दिव्यकर्तव्यस्य च ज्ञानं प्रदत्तवान्। सः रामं यथार्थविपत्तिषु स्थापयामास, आत्मज्ञानं च प्रदत्तवान्। तेन रामस्य धर्मावताररूपेण निर्माणं जातम्।"
+            }
+        },
+        {
+            question: "What lessons can modern readers learn from Vishwamitra’s life?", //Q.20
+            answers: {
+            english: "Vishwamitra’s life teaches that greatness is not determined by birth but by effort, perseverance, and humility. His evolution from a jealous king to an enlightened sage shows the power of transformation through discipline. Modern readers can draw inspiration from his resilience, dedication, and the belief that one can overcome ego to reach higher truths.",
+            hindi: "विश्वामित्र का जीवन सिखाता है कि महानता जन्म से नहीं, बल्कि परिश्रम, तप और विनम्रता से मिलती है। एक ईर्ष्यालु राजा से एक ब्रह्मर्षि बनने की उनकी यात्रा अनुशासन द्वारा परिवर्तन की शक्ति को दर्शाती है। आज के पाठक उनकी दृढ़ता और आत्मविकास से प्रेरणा ले सकते हैं।",
+            gujarati: "વિશ્વામિત્રનું જીવન બતાવે છે કે મહાનતા જન્મથી નહીં, પણ મહેનત, તપસ્યા અને વિનમ્રતાથી મળે છે. ઈર્ષાળુ રાજાથી જ્ઞાનસિદ્ધ બ્રહ્મર્ષિ બનવાની તેમની યાત્રા અનુશાસનથી પરિવર્તનની શક્તિ દર્શાવે છે. આધુનિક વાચકો તેમના આત્મવિશ્વાસ અને પરિવર્તનથી પ્રેરણા લઈ શકે છે.",
+            sanskrit: "विश्वामित्रस्य जीवनं दर्शयति यत् महत्त्वं जन्मेन न, किन्तु प्रयत्नेन, तपसा, विनयेन च प्राप्तं भवति। ईर्ष्यालु-राज्ञः ब्रह्मर्षेः रूपेण परिवर्तनं तस्य अनुशासनशक्तेः प्रमाणम् अस्ति। आधुनिकपाठकाः तस्य धैर्येण आत्मविकासेन च प्रेरिताः स्युः।"
+            }
+        },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+
+

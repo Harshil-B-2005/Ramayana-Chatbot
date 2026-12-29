@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Kausalya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Kausalya</h2>
+      <p>
+        Kaushalya, the eldest queen of King Dasharatha and the mother of Lord Rama, is portrayed in the Valmiki Ramayana as a noble, virtuous, and deeply compassionate woman. She embodies maternal grace, devotion, and quiet strength, standing as a symbol of dharma and resilience throughout Rama's journey.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+    <script>
+        const data = [
+            {
+                question: "What is Kaushalya’s role in the birth of Lord Rama according to the Valmiki Ramayana?", //Q.1
+                answers: {
+                english: "Kaushalya was the chief queen of King Dasharatha and the mother of Lord Rama. She gave birth to Rama after the Putrakameshti Yagna was conducted by Sage Rishyashringa. The divine payasam (sacred pudding) from the Yagna was distributed among Dasharatha's queens, and Kaushalya received the largest portion. Her devotion, righteousness, and noble character made her worthy of being the mother of Vishnu's incarnation. Her role was significant as she nurtured Rama with values of dharma and virtue from the very beginning.",
+                hindi: "कौशल्या महाराज दशरथ की मुख्य रानी और भगवान राम की माता थीं। ऋष्यश्रृंग द्वारा पुत्रकामेष्टि यज्ञ सम्पन्न कराने के बाद उन्हें राम की प्राप्ति हुई। यज्ञ से प्राप्त दिव्य पायस को दशरथ की रानियों में बाँटा गया था, जिसमें सबसे बड़ा भाग कौशल्या को मिला। उनकी भक्ति, धर्मपरायणता और पुण्यशील स्वभाव ने उन्हें विष्णु के अवतार की माता बनने योग्य बनाया। उन्होंने राम को धर्म और सद्गुणों से पालित-पोषित किया।",
+                gujarati: "કૌશલ્યા રાજા દશરથની મુખ્ય રાણી અને ભગવાન રામની માતા હતી. ઋષિ ઋષ્યશ્રુંગ દ્વારા પુત્રકામેષ્ટિ યજ્ઞ કરાવવામાં આવ્યો હતો, જેના પાયસમાંથી સૌથી મોટો ભાગ કૌશલ્યાને મળ્યો. તેમના ધર્મનિષ્ઠ અને પવિત્ર સ્વભાવને કારણે તેઓ ભગવાન વિષ્ણુના અવતારના માતા બન્યા. તેમણે રામને ધર્મ અને નૈતિક મૂલ્યોના સંસ્કારોથી પોષ્યા.",
+                sanskrit: "कौशल्या दशरथस्य मुख्यपत्नी च श्रीरामस्य माता आसीत्। ऋष्यश्रृङ्गेन कृतं पुत्रकामेष्टि यज्ञं पश्चात् दिव्यं पायसं लब्धं, यत् तस्याः प्रमुखं भागं प्राप्तम्। सा धर्मनिष्ठा, भक्तिशीलता च कारणेन विष्णोः अवतारस्य योग्यं मातृत्वं लब्धवती। तया रामः धर्मशीलतया सुसंस्कारितः पालितः च।"
+                }
+            },
+            {
+                question: "How did Kaushalya react to Rama's exile to the forest?", //Q.2
+                answers: {
+                english: "Kaushalya was heartbroken when she heard that Rama was to be exiled for fourteen years. Though she was bound by dharma, she was overcome with maternal sorrow and pain. She lamented the injustice and expressed her grief to Dasharatha. Despite her anguish, she did not curse Kaikeyi or oppose Rama’s decision, showing her strength and forbearance. Her suffering highlighted the emotional depth and righteousness of a mother devoted to dharma.",
+                hindi: "जब कौशल्या ने राम के वनवास की बात सुनी, तो उनका हृदय टूट गया। धर्म का पालन करते हुए भी वे माँ की पीड़ा में डूबी हुई थीं। उन्होंने इस अन्याय पर दुख प्रकट किया और दशरथ से अपने दुःख को साझा किया। फिर भी उन्होंने कैकेयी को शाप नहीं दिया और न ही राम के निर्णय का विरोध किया, जिससे उनके धैर्य और सहनशीलता का परिचय मिला। यह उनके मातृत्व की धर्मनिष्ठता को दर्शाता है।",
+                gujarati: "રામના વનમાં જવાના સમાચાર સાંભળતા કૌશલ્યાનું હ્રદય તૂટી પડ્યું. તેઓ ધર્મનિષ્ઠ હોવા છતાં માતૃત્વના દુઃખમાં ડૂબી ગઈ હતી. તેમણે દશરથ સમક્ષ પોતાના દુઃખની વ્યથા વ્યક્ત કરી. તેમ છતાં તેમણે ન તો કૈકેયીને શાપ આપ્યો અને ન જ રામના નિર્ણયનો વિરોધ કર્યો. આથી તેમનો ધૈર્ય અને ધર્મપ્રેમ સ્પષ્ટ થાય છે.",
+                sanskrit: "यदा कौशल्या रामस्य वनगमनं श्रुतवती, तदा सा दुःखेन विदीर्णहृदया जाता। धर्मे स्थिता अपि, मातृदुःखेन आकुला आसीत्। सा दशरथं प्रति दुःखं निवेदयत्, किन्तु कैकेयीं न शशाप। न च रामस्य निर्णयं विरुद्धवती। एतत् तस्याः धैर्यं धर्मनिष्ठा च प्रकाशयति।"
+                }
+            },
+            {
+                question: "What qualities of Kaushalya are emphasized in the Ramayana?", //Q.3
+                answers: {
+                english: "In the Ramayana, Kaushalya is portrayed as a righteous, compassionate, and devoted mother. She is respectful toward her husband and loving toward all. Her piety and self-restraint are repeatedly praised. Even in moments of extreme sorrow, she maintains dignity and never allows hatred or anger to control her. Her adherence to dharma and her maternal strength make her an exemplar of ideal womanhood and motherhood in the epic.",
+                hindi: "रामायण में कौशल्या को धर्मनिष्ठ, करुणामयी और समर्पित माता के रूप में चित्रित किया गया है। वे अपने पति के प्रति आदरभाव और सभी के प्रति प्रेमभाव रखती हैं। उनकी भक्ति और संयम की सराहना की गई है। अत्यंत दुःख के क्षणों में भी वे गरिमा बनाए रखती हैं और क्रोध या द्वेष को हावी नहीं होने देतीं। उनका धर्म पालन और मातृत्व उन्हें आदर्श नारी का स्वरूप बनाते हैं।",
+                gujarati: "રામાયણમાં કૌશલ્યાને ધર્મનિષ્ઠા, કરુણા અને સમર્પિત માતા તરીકે દર્શાવવામાં આવી છે. તેઓ પતિ પ્રત્યે શ્રદ્ધાળુ અને સર્વેના પ્રત્યે પ્રેમાળ છે. તેમનું ઉપવાસ, ભક્તિ અને સંયમ પ્રશંસનીય છે. દુઃખદ પ્રસંગોમાં પણ તેઓ શાંતિ જાળવે છે. તેમનો ધર્મપ્રેમ અને માતૃત્વ તેમને આદર્શ સ્ત્રી બનાવી દે છે.",
+                sanskrit: "रामायणे कौशल्या धर्मनिष्ठा, करुणामयी, समर्पितमाता च इत्येव वर्ण्यते। सा स्वपत्युः प्रति श्रद्धावती, सर्वेषां प्रति स्नेहवती च। तस्याः संयमः, भक्तिः च प्रशंसनीया। दुःखसमीपे अपि, सा धैर्यं न त्यजति। एषा धर्मनिष्ठा च मातृत्वं तां आदर्शनारीं करोति।"
+                }
+            },
+            {
+                question: "What was Kaushalya’s relationship with Kaikeyi and Sumitra?", //Q.4
+                answers: {
+                english: "Kaushalya shared a complex but dignified relationship with Kaikeyi and Sumitra. While Sumitra was gentle and supportive, Kaikeyi's ambition created tension. Despite the differences, Kaushalya always maintained her dignity and never acted with jealousy or hatred. She respected the palace norms and fulfilled her duties as the senior queen. Her restraint and humility in dealing with co-wives reflect her noble character.",
+                hindi: "कौशल्या का कैकेयी और सुमित्रा से संबंध संयमित और गरिमापूर्ण था। सुमित्रा सहयोगी और शांत स्वभाव की थीं, जबकि कैकेयी की महत्वाकांक्षा से तनाव उत्पन्न हुआ। फिर भी कौशल्या ने कभी ईर्ष्या या द्वेष नहीं दिखाया। उन्होंने वरिष्ठ रानी के रूप में अपने कर्तव्यों का पालन किया और राजकाज की मर्यादा को बनाए रखा। उनके संयम और विनम्रता से उनके महान चरित्र का परिचय मिलता है।",
+                gujarati: "કૌશલ્યાનું કૈકેયી અને સુમિત્રા સાથેનું સંબંધ ગૌરવપૂર્ણ અને સંયમભર્યું હતું. સુમિત્રા શાંત અને સહયોગી હતી, જ્યારે કૈકેયીની મહત્ત્વાકાંક્ષા તણાવ ઊભો કરતી. છતાં કૌશલ્યાએ કદી ઈર્ષા કે દ્વેષ નથી દર્શાવ્યો. મોટી રાણી તરીકે તેમણે રાજદર્દીમાં યોગ્ય વ્યવહાર કર્યો. તેમના સંયમ અને નમ્રતાથી તેમના ઊંચા ચરિત્રની છાપ પડે છે.",
+                sanskrit: "कौशल्याया कैकेय्या च सुमित्रया च सम्बन्धः संयतः, मर्यादितः च आसीत्। सुमित्रा सौम्या सहृदया च आसीत्, किन्तु कैकेय्याः अभिलाषः तत्र तनावं जनयामास। तथापि, कौशल्या न कदापि ईर्ष्या द्वेषं च अयोजयत्। सा वरिष्ठपत्नीभूतया धर्मे स्थितवती। तस्याः संयमः च सौजन्यं च ताम् आदर्शनारीं दर्शयति।"
+                }
+            },
+            {
+                question: "How did Kaushalya influence Rama’s character during his childhood?", //Q.5
+                answers: {
+                english: "Kaushalya played a crucial role in shaping Rama’s early character. She taught him compassion, respect, and devotion to dharma. Her gentle discipline and love ensured that Rama grew up with humility and deep moral values. As a mother, she instilled in him the ability to remain calm in adversity and uphold righteousness in all situations. Her spiritual influence deeply molded Rama into the ideal man, as portrayed in the Ramayana.",
+                hindi: "कौशल्या ने राम के बाल्यकाल में उनके चरित्र को आकार देने में महत्वपूर्ण भूमिका निभाई। उन्होंने उन्हें करुणा, आदर और धर्म के प्रति समर्पण सिखाया। उनकी ममता और अनुशासन ने राम को विनम्र और नैतिकता से भरपूर बनाया। कठिनाइयों में शांत रहना और धर्म का पालन करना उन्हें कौशल्या से ही प्राप्त हुआ। उनकी आध्यात्मिक छाया ने राम को मर्यादा पुरुषोत्तम बनाया।",
+                gujarati: "કૌશલ્યાએ રામના બાળપણમાં તેમના સ્વભાવના ઘડતર માટે મહત્વપૂર્ણ ભૂમિકા ભજવી. તેમણે તેમને દયા, આદર અને ધર્મપ્રેમ શીખવ્યો. તેમની માબાપસરખી લાગણી અને શિસ્ત રામને નમ્ર અને નૈતિક મૂલ્યોથી પરિપૂર્ણ બનાવે છે. મુશ્કેલીમાં શાંતિ જાળવવી અને ધર્મ પાળવો તે કૌશલ્યાની ભેટ હતી. તેમણે રામને 'મર્યાદા પુરુષોત્તમ' બનાવી દીધા.",
+                sanskrit: "कौशल्यया बाल्ये रामस्य चरित्रे महत्त्वपूर्णं प्रभावं कृतम्। सा तं करुणां, आदरं च, धर्मे प्रति निष्ठां च शिक्षयामास। मातृस्नेहेन अनुशासनेन च रामः नम्रः धर्मशीलश्च जातः। क्लेशकाले अपि शान्तः भवितुम्, धर्मे स्थितं च, एषः तस्या उपदेशः। तस्याः आध्यात्मिकं प्रभावं रामं पुरुषोत्तमं कृतवती।"
+                }
+            },
+            {
+                question: "How did Kaushalya support Rama emotionally before his departure to the forest?", //Q.6
+                answers: {
+                english: "Before Rama departed for the forest, Kaushalya tried to remain strong despite her inner turmoil. She blessed him with a heavy heart and gave him her motherly counsel. Her words were filled with sorrow, but also wisdom—reminding him of his duty and urging him to stay righteous and devoted to dharma. Her emotional restraint and dignified farewell were a testimony to her inner strength and unwavering support for Rama’s decision.",
+                hindi: "वनगमन से पहले कौशल्या ने भीतर से टूटने के बावजूद राम को साहसपूर्वक विदा किया। उन्होंने राम को आशीर्वाद दिया और मातृत्व से परिपूर्ण उपदेश भी। उनकी बातें दुःख से भरी थीं पर साथ ही धर्म और कर्तव्य की प्रेरणा देती थीं। उन्होंने राम को धर्म के पथ पर अडिग रहने की सलाह दी। उनका संयमित विदा-संवाद उनके दृढ़ आत्मबल और राम के निर्णय के प्रति समर्थन का प्रमाण है।",
+                gujarati: "વનમાં જવા પહેલા કૌશલ્યાએ આંતરિક દુઃખ હોવા છતાં રામને હિંમતભેર વિદાય આપી. તેમણે રામને આશીર્વાદ આપ્યા અને માતૃત્વભર્યા સંદેશ આપ્યા. તેમના શબ્દોમાં દુઃખ હતો પણ સાથે ધર્મનિષ્ઠાની પ્રેરણામાં ઘણો બળ હતો. તેમણે રામને પોતાનું ધર્મમાર્ગ ન છોડવા કહેલું. તેમનો શાંત વિદાય સંવાદ તેમની આંતરિક શક્તિ અને રામના નિર્ણય માટેનો આધાર દર્શાવે છે.",
+                sanskrit: "रामस्य वनगमनात् पूर्वं कौशल्या आन्तरिकदुःखेन अपि धैर्यं दर्शयन्ती तं स्नेहेन अनुगम्य आशीर्वादं दत्तवती। सा धर्मयुक्तं उपदेशं च दत्तवती। दुःखपूर्णाः तस्याः वाचः अपि धर्मनिष्ठां स्मारयन्ति। सा रामं धर्मे स्थितिं स्मारयामास। तस्याः संयमः, धैर्यं च, तस्य निर्णयस्य समर्थनं सूचयति।"
+                }
+            },
+            {
+                question: "What was Kaushalya’s reaction to King Dasharatha’s death?", //Q.7
+                answers: {
+                english: "Kaushalya was devastated by Dasharatha’s death, which occurred shortly after Rama’s exile. She mourned deeply, expressing sorrow not just as a wife but also as a mother who saw her husband die of grief for their son. Her pain was intensified by the loneliness she felt in the palace without Rama. Despite her suffering, she performed her duties in the royal rites and showed resilience, highlighting her noble spirit.",
+                hindi: "राम के वन जाने के बाद जब दशरथ का निधन हुआ, तो कौशल्या अत्यंत शोक में डूब गईं। उन्होंने एक पत्नी के साथ-साथ एक माँ के रूप में अपने पति के दुःखद अंत का शोक मनाया। उन्हें राम के बिना महल में अकेलापन महसूस हुआ, जिससे उनका दुःख और भी बढ़ गया। फिर भी उन्होंने राजकीय कर्तव्यों का पालन किया और अपने संयम से अपनी उच्च आत्मा को दर्शाया।",
+                gujarati: "રામના વનગમન બાદ જ્યારે દશરથનું અવસાન થયું, ત્યારે કૌશલ્યા ઘેરો શોક અનુભવ્યો. તેમણે પત્ની તરીકે તો શોક વ્યક્ત કર્યો જ, પરંતુ એક માતા તરીકે પતિનો રામવિયોગમાં મૃત્યુ જોઈ દુઃખી થઈ. રામ વગરનું મહેલ ખાલી લાગતું હતું. છતાં તેમણે રાજકર્તવ્યો નમ્રતાથી નિભાવ્યા અને પોતાના ઉચિત ચરિત્રનું દૃઢતાથી પ્રદર્શન કર્યું.",
+                sanskrit: "रामस्य वनगमनानन्तरं यदा दशरथः दिवंगतः, तदा कौशल्या अतिदुःखिता जाता। सा पत्नी रूपेण च मातृभावेन च शोकार्तम् अनुभवत। रामविना सा राजगृहं रिक्तमिव अनुभवत। तथापि, सा राजकृत्यानि सम्यक् निर्वह्य धैर्यम् अदर्शयत्, यत् तस्या उदात्तं स्वभावं सूचयति।"
+                }
+            },
+            {
+                question: "What does the Ramayana reveal about Kaushalya’s spiritual practices?", //Q.8
+                answers: {
+                english: "The Ramayana mentions Kaushalya as a woman deeply immersed in spiritual practices. She regularly performed worship, fasted, and maintained purity in her daily conduct. She was devoted to Lord Vishnu and often prayed for the well-being of her family. Her tapasya and inner strength were instrumental in invoking divine grace, which ultimately led to the birth of Rama. Her spirituality is portrayed as gentle yet powerful.",
+                hindi: "रामायण में कौशल्या को एक आध्यात्मिक और धार्मिक नारी के रूप में वर्णित किया गया है। वे नियमित रूप से पूजा-पाठ करती थीं, व्रत रखती थीं और अपने आचरण में पवित्रता बनाए रखती थीं। वे भगवान विष्णु की उपासक थीं और अपने परिवार की मंगलकामना के लिए प्रार्थना करती थीं। उनकी तपस्या और भक्ति से ही ईश्वर की कृपा प्राप्त हुई और राम का जन्म हुआ।",
+                gujarati: "રામાયણમાં કૌશલ્યાને ખૂબ ધાર્મિક અને આધ્યાત્મિક સ્ત્રી તરીકે વર્ણવવામાં આવી છે. તેઓ નિયમિત રીતે પૂજા કરે, વ્રત કરે અને પોતાના વર્તનમાં પવિત્રતા રાખે. તેઓ ભગવાન વિષ્ણુની ભક્ત હતી અને પરિવારની કલ્યાણ માટે ઉપવાસ અને પ્રાર્થના કરતી. તેમના તપ અને ભક્તિથીજ રામનો જન્મ થયો.",
+                sanskrit: "रामायणे कौशल्या आध्यात्मिकतायुक्ता धर्मनिष्ठा च स्त्री इत्येव वर्णिता। सा प्रतिदिनं पूजनं, व्रतं च आचरति स्म। सा विष्णोः उपासिका आसीत्, स्वपरिवारस्य कल्याणाय सदा प्रार्थयति स्म। तस्याः तपसा च भक्त्या च रामस्य जन्म सञ्जातम्।"
+                }
+            },
+            {
+                question: "How does Kaushalya demonstrate her understanding of dharma during crises?", //Q.9
+                answers: {
+                english: "Kaushalya demonstrates a profound understanding of dharma, especially during times of crisis. When Rama is exiled, she neither blames fate nor lashes out in anger. Instead, she shows calm acceptance and encourages Rama to follow his father’s command. Even after Dasharatha’s death, she participates in the royal duties with poise. Her ability to put duty above personal sorrow reflects her deep alignment with the principles of dharma.",
+                hindi: "संकट के समय कौशल्या ने धर्म की गहरी समझ का परिचय दिया। राम के वनवास पर उन्होंने न तो भाग्य को दोष दिया, न ही क्रोध किया। उन्होंने संयम रखते हुए राम को पिता की आज्ञा मानने को प्रेरित किया। दशरथ की मृत्यु के बाद भी उन्होंने राजकार्य में भाग लिया। उनका व्यक्तिगत दुःख से ऊपर उठकर धर्म का पालन करना उनकी महानता दर्शाता है।",
+                gujarati: "સંકટની ઘડીમાં કૌશલ્યાએ ધર્મની ઊંડી સમજ દર્શાવી. રામના વનમાં જતાં તેમણે ભાગ્ય કે કૈકેયીને કદી દોષ ન આપ્યો. તેમણે શાંતિથી રામને પિતાનું વચન પાળવા કહ્યું. દશરથના મૃત્યુ પછી પણ તેઓ રાજદિવસમાં ભાગ લેશે. પોતાનાં દુઃખથી ઉપર રહી ધર્મને સર્વોપરી માનવું તેમની મહાનતા છે.",
+                sanskrit: "कौशल्या संकटे धर्मस्य गम्भीरबोधं प्रदर्शयति। रामस्य वनगमनकाले न सा भाग्यं निन्दति, न क्रुद्धा भवति। अपि तु, सायं तं पितुः वचने स्थितुं प्रेरयति। दशरथस्य मरणानन्तरं अपि, सा राजकृत्येषु भागं गृह्णाति। तस्या आत्मदुःखात् परं धर्मपालनं तस्याः महानतां दर्शयति।"
+                }
+            },
+            {
+                question: "What is the significance of Kaushalya in Rama’s coronation later in the Ramayana?", //Q.10
+                answers: {
+                english: "In the latter part of the Ramayana, after Rama returns to Ayodhya, Kaushalya plays a prominent role during his coronation. Her joy is immeasurable as she finally sees her son take his rightful place as king. She blesses Sita and Rama with a heart full of maternal pride and love. Her presence at the coronation signifies the fulfillment of dharma, justice, and a mother’s lifelong yearning. It is a moment of restoration, not just for Rama, but for Kaushalya’s own soul.",
+                hindi: "रामायण के उत्तर भाग में जब राम अयोध्या लौटते हैं और उनका राज्याभिषेक होता है, तो कौशल्या का स्थान अत्यंत महत्वपूर्ण होता है। वे राम को राजा बनते देख अत्यधिक हर्षित होती हैं। उन्होंने राम और सीता को आशीर्वाद दिया, जिसमें गर्व और ममता झलकती थी। उनका राज्याभिषेक में उपस्थित रहना धर्म की पुनःस्थापना और एक माँ के तप का फल था।",
+                gujarati: "રામના અયોધ્યા પરત ફિર્યા પછી તેમના રાજ્યાભિષેકમાં કૌશલ્યાનું મહત્વપૂર્ણ સ્થાન હતું. પોતાનું દીકરો રાજા બનતો જોઈ તેઓ અતિપ્રસન્ન થઈ. તેમણે રામ અને સીતા બંનેને માતૃત્વભર્યા આશીર્વાદ આપ્યા. તેમના માટે આ ક્ષણ માત્ર રામ માટે નહિ, પણ પોતાના જીવનધર્મના પુનઃસ્થાપન સમાન હતી.",
+                sanskrit: "रामस्य अयोध्यां प्रतिनिवृत्तेः अनन्तरं राज्याभिषेके कौशल्यायाः महत्त्वं वर्धते। पुत्रं राज्यम् आरोहन्तं दृष्ट्वा सा परमं हृष्टा अभवत्। सा रामं सीतां च सस्नेहम् आशीर्वचनेन पूजयामास। राज्याभिषेके तस्याः उपस्थितिः धर्मस्य पुनर्निर्माणं च मातृसन्तोषस्य पूर्णतां च सूचयति।"
+                }
+            },
+            {
+                question: "How did Kaushalya handle her relationship with Kaikeyi after Rama’s exile?", //Q.11
+                answers: {
+                english: "After Rama’s exile, Kaushalya experienced immense emotional pain, especially toward Kaikeyi, who demanded the exile. Though heartbroken, Kaushalya chose restraint over confrontation. She expressed her grief but did not indulge in hatred. Her maturity allowed her to rise above personal enmity for the sake of the kingdom’s peace. This showed her as a woman of wisdom and deep inner strength.",
+                hindi: "राम के वनवास के बाद कौशल्या को अत्यधिक दुःख हुआ, विशेषकर कैकेयी के प्रति, जिन्होंने यह वनवास माँगा था। फिर भी उन्होंने कैकेयी से द्वेष नहीं किया। उन्होंने अपने दुःख को व्यक्त किया परंतु शांति और मर्यादा बनाए रखी। उनका संयम और क्षमा भाव उनके उच्च चरित्र और आत्मबल को दर्शाता है।",
+                gujarati: "રામના વનમાં જતાં કૌશલ્યાને ખૂબ દુઃખ થયું, ખાસ કરીને કૈકેયી પ્રતિ. જોકે કૈકેયી પર રોષ રાખવા બદલે તેમણે શાંતિ જાળવી. પોતાની વેદના વ્યક્ત કરી, પણ વિવાદ ટાળ્યો. કૌશલ્યાનો સંયમ અને ક્ષમાભાવ એ તેમના ઊંડા ચરિત્ર અને ધૈર્યનો પરિચય આપે છે.",
+                sanskrit: "रामस्य वनगमनानन्तरं कौशल्यायाः हृदयम् अतीव शोकपूर्णं जातम्, विशेषतः कैकेय्याः कृते। तथापि, सा द्वेषं न कुर्वन्, संयमेन युक्ता अभवत्। सा दुःखं व्यक्तवती, परन्तु शान्तिं च मर्यादां च रक्षयामास। एषा तस्या बुद्धिमत्ता च आत्मबलं च प्रदर्शयति।"
+                }
+            },
+            {
+                question: "What did Kaushalya pray for during Rama’s exile?", //Q.12
+                answers: {
+                english: "During Rama’s exile, Kaushalya constantly prayed for his safety, success, and return. She performed religious rites, offered sacrifices, and recited hymns to protect him from dangers in the forest. Her prayers were filled with maternal love and spiritual strength, reflecting her unwavering faith in divine justice. Her devotion became a silent but powerful force supporting Rama from afar.",
+                hindi: "राम के वनवास के दौरान कौशल्या निरंतर उनकी सुरक्षा और शीघ्र वापसी के लिए प्रार्थना करती रहीं। उन्होंने धार्मिक अनुष्ठान किए, हवन और मंत्रों का जाप किया। उनकी प्रार्थनाओं में माँ का स्नेह और आस्था की शक्ति झलकती थी। यह भक्ति राम के लिए दूर से एक शक्तिशाली आशिर्वाद बन गई।",
+                gujarati: "રામના વનગમન દરમિયાન કૌશલ્યાએ તેમની સલામતી અને પરત આવવા માટે સતત પ્રાર્થનાઓ કરી. તેમણે પુજા-પાઠ, હવન અને મંત્રોચ્ચાર કર્યાં. તેમની ભક્તિમાં માતૃસ્નેહ અને દિવ્ય શ્રદ્ધાની ઝાંખી દેખાય છે. દૂર રહીને પણ તેમના આશીર્વાદે રામને સંરક્ષણ આપ્યું.",
+                sanskrit: "रामस्य वनवासे कालस्य मध्ये कौशल्या तस्य रक्षणाय शीघ्रं प्रत्यागमनाय च सततं प्रार्थयामास। सा यज्ञान्, जपांश्च अकरोत्। तस्या प्रार्थनासु मातृस्नेहः धर्मनिष्ठा च प्रतिबिम्बितौ। सा भक्तिः रामाय दूरस्थं संरक्षणं दत्तवती।"
+                }
+            },
+            {
+                question: "How did Kaushalya influence Rama’s character and values?", //Q.13
+                answers: {
+                english: "Kaushalya deeply influenced Rama’s values through her example of virtue, compassion, and devotion. From childhood, Rama witnessed her patience, piety, and humility, which shaped his sense of dharma and respect for elders. Her serene and disciplined lifestyle left a lasting impact on Rama, contributing to his identity as the Maryada Purushottam. She was his first teacher in righteousness.",
+                hindi: "कौशल्या ने अपने सद्गुणों, करुणा और धार्मिक आचरण से राम के व्यक्तित्व को गहराई से प्रभावित किया। बचपन से ही राम ने उनकी सहनशीलता, भक्ति और नम्रता देखी। यही गुण राम के चरित्र में धर्म, बड़ों के प्रति सम्मान और मर्यादा के रूप में विकसित हुए। वे राम की धर्म की प्रथम शिक्षिका थीं।",
+                gujarati: "કૌશલ્યાએ પોતાના સદગુણો, દયા અને ભક્તિથી રામના સ્વભાવને ઘણું ઘડ્યું. બાળપણથી જ રામે તેમનું શાંતિમય વર્તન અને નમ્રતા જોઈ. તેમના આદર્શોથી રામમાં ધર્મનિષ્ઠા અને વડીલો પ્રત્યે આદર વિકસિત થયો. ધર્મમાર્ગે કૌશલ્યા રામની પ્રથમ શિક્ષિકા રહી.",
+                sanskrit: "कौशल्या सद्गुणेन, करुणया, भक्त्या च रामस्य स्वभावं प्रभावितवती। बाल्ये एव रामः तस्या धैर्यं, नम्रता च दृष्टवान्। तस्याः आचरणात् रामे धर्मनिष्ठा, वृद्धसम्मानः च विकसितः। धर्मे सा तस्य प्रथमशिक्षिका आसीत्।"
+                }
+            },
+            {
+                question: "How did Kaushalya react to Rama’s return from exile?", //Q.14
+                answers: {
+                english: "Kaushalya was overwhelmed with joy and relief when Rama returned from exile. Her tears, this time, were of happiness rather than sorrow. She embraced him with deep affection, her heart brimming with pride and devotion. The reunion symbolized not only the end of her maternal suffering but also the triumph of righteousness and divine will. It was a moment of spiritual and emotional fulfillment.",
+                hindi: "राम के वनवास से लौटने पर कौशल्या अत्यंत प्रसन्न और भावुक हो गईं। इस बार उनकी आँखों के आँसू हर्ष के थे। उन्होंने राम को हृदय से लगाया, उनके लिए गर्व और भक्ति से भर उठीं। यह मिलन केवल एक माँ के दुःख का अंत नहीं था, बल्कि धर्म और ईश्वरीय इच्छा की विजय का प्रतीक भी था।",
+                gujarati: "રામ વનમાંથી પરત ફર્યા ત્યારે કૌશલ્યા અત્યંત આનંદિત અને ભાવુક થઈ ગઈ. આ વખતે તેમની આંખોમાંથી ખુશીના આંસૂ વહ્યાં. રામને પ્રેમથી ભેટી, ગૌરવ અને ભક્તિથી હૃદય ભરાયું. આ મેળાપ માત્ર માતાના દુઃખનો અંત નહોતો, પણ ધર્મની જીતનો પાવન પળ હતો.",
+                sanskrit: "रामस्य वनवासात् प्रत्यागते कौशल्या हर्षेण भावुकत्वेन च पूर्णा जाता। अस्मिन समये तस्या नेत्रयोः अश्रवः हर्षपूर्णाः आसन्। सा रामं स्नेहेन आलिङ्ग्य गौरवेण भक्त्या च पूर्णा अभवत्। एषः मिलनः न केवलं मातृशोकस्य अन्तः, किन्तु धर्मस्य विजयः अपि आसीत्।"
+                }
+            },
+            {
+                question: "In what way did Kaushalya embody the ideal of a royal mother in the Ramayana?", //Q.15
+                answers: {
+                english: "Kaushalya epitomized the ideal royal mother through her unwavering dignity, devotion to dharma, and deep affection for her son. She never allowed personal grief to overshadow her responsibilities. Her graceful composure, even in moments of suffering, set a powerful example for queens and mothers alike. Through sacrifice, patience, and wisdom, she became a guiding light in the royal household and a moral anchor in the epic.",
+                hindi: "कौशल्या ने धर्म, मर्यादा और पुत्र के प्रति प्रेम के माध्यम से एक आदर्श राजमाता की छवि प्रस्तुत की। उन्होंने कभी भी अपने निजी दुःख को कर्तव्यों पर हावी नहीं होने दिया। दुःख की घड़ी में भी उनका संयम और गरिमा प्रेरणादायक रहे। उनका बलिदान, धैर्य और विवेक रामायण में एक नैतिक आदर्श बन गया।",
+                gujarati: "કૌશલ્યાએ ધર્મ, શિસ્ત અને પુત્રસ્નેહ દ્વારા એક આદર્શ રાજમાતા તરીકે પોતાનું સ્થાન પ્રાપ્ત કર્યું. પોતાના દુઃખને કદી જવાબદારી પર હાવી થવા દીધું નહી. તેમના ધૈર્ય અને શાંતિભર્યા વર્તનથી તેમણે રાણી અને માતા બંને માટે આદર્શ રચ્યો. તેમના ત્યાગ અને બુદ્ધિ રામાયણના નૈતિક આધારસ્થંભ છે.",
+                sanskrit: "कौशल्या धर्मे, मर्यादायां च, पुत्रस्नेहेन च आदर्शराजमातुः स्वरूपं प्रकटयति। सा स्वदुःखं कदापि कर्तव्यानि न अतिव्याप्नोत्। दुःखकाले अपि तस्या धैर्यं, शान्तिः च प्रेरणास्वरूपे स्तः। तस्या त्यागः, धैर्यम्, च विवेकः रामायणे नैतिकं स्तम्भत्वेन दृश्यते।"
+                }
+            },
+            {
+                question: "How did Kaushalya express her grief during Rama’s exile?", //Q.16
+                answers: {
+                english: "Kaushalya’s grief during Rama’s exile was profound and heartfelt. She spent her days in prayer, fasting, and lamenting her son’s absence. Often she would weep silently or speak to Sumitra about her sorrow. Despite the pain, she maintained her dignity and did not rebel against the king’s decision. Her grief was dignified, showcasing her inner strength and maternal love.",
+                hindi: "राम के वनवास के समय कौशल्या का दुःख अत्यंत गहरा था। वह प्रार्थना, व्रत और अपने पुत्र की याद में समय बिताती थीं। वह अक्सर सुमित्रा से अपने दुःख को साझा करतीं और चुपचाप आँसू बहातीं। परन्तु उन्होंने कभी भी राजाज्ञा के विरुद्ध विद्रोह नहीं किया। उनका दुःख संयम और मातृस्नेह से युक्त था।",
+                gujarati: "રામના વનવાસ દરમિયાન કૌશલ્યાનું દુઃખ ખૂબ ઊંડું હતું. તેઓ પ્રાર્થના, ઉપવાસ અને પુત્રની યાદમાં દિવસો વિતાવતાં. સુમિત્રાને પોતાના દુઃખ વિશે કહ્યાનું અને શાંતિથી રડવાનું ઘણી વાર થતું. તેમ છતાં તેમણે ક્યારેય રાજાના આદેશ સામે બળવો કર્યો નહિ. તેમના શોકમાં પણ શાંતિ અને માતૃસ્નેહ હતો.",
+                sanskrit: "रामस्य वनवासे कौशल्यायाः शोकः अतीव गम्भीरः आसीत्। सा प्रार्थनया, उपवासेन च पुत्रस्मरणेन कालं यापयति स्म। सुमित्रायै दुःखं कथयति स्म, च शान्त्या अश्रूणि वहति स्म। तथापि सा न कदापि राजाज्ञां विरुध्य आसीत्। तस्या शोकः संयमेन च मातृस्नेहेन च युक्तः आसीत्।"
+                }
+            },
+            {
+                question: "How did Kaushalya support Sita after Rama’s exile?", //Q.17
+                answers: {
+                english: "Kaushalya treated Sita with great affection and understanding after Rama’s departure. She consoled her, offered emotional support, and shared in her sorrow like a true mother. Kaushalya admired Sita’s decision to accompany Rama into exile and blessed her with heartfelt prayers. This bond showed the depth of their relationship, where Kaushalya accepted Sita not just as a daughter-in-law but as a daughter.",
+                hindi: "राम के वनवास के पश्चात कौशल्या ने सीता को अत्यंत स्नेह और सहानुभूति से देखा। उन्होंने सीता को ढांढस बंधाया, भावनात्मक सहारा दिया और उसका दुःख बाँटा। सीता के साथ वन जाने के निर्णय पर कौशल्या ने उसे आशीर्वाद दिए। उन्होंने सीता को केवल बहू नहीं, बल्कि बेटी की तरह अपनाया।",
+                gujarati: "રામના વનમાં જતા પછી કૌશલ્યાએ સીતા પ્રત્યે ઘણો પ્રેમ અને સહાનુભૂતિ બતાવી. તેમણે તેને આશ્વાસન આપ્યું અને લાગણીઓથી સાથ આપ્યો. કૌશલ્યાએ રામ સાથે વનમાં જવાની સિતાની તૈયારીની પ્રશંસા કરી અને આશીર્વાદ આપ્યા. તેમણે સીતાને માત્ર વહુ નહીં, પણ પુત્રી સમાન સ્વીકારી.",
+                sanskrit: "रामस्य वनगमने अनन्तरं कौशल्या सीतां स्नेहेन सहानुभूत्याः च दृष्टवती। सा ताम् सान्त्वयामास, भावनात्मकं समर्थनं दत्तवती, च तस्या दुःखं अपि अनुभूतवती। सीताया वनगमननिर्णयः कौशल्यया प्रशंसितः, च तया आशीर्वादः दत्तः। सा सीतां केवलं स्नुषां न, अपि तु आत्मजामिव स्वीकृतवती।"
+                }
+            },
+            {
+                question: "What role did Kaushalya play during Rama’s coronation?", //Q.18
+                answers: {
+                english: "Though Rama’s initial coronation was halted, Kaushalya had a significant role during his final crowning after returning from exile. She performed auspicious rites and blessed him with heartfelt joy. Her presence symbolized maternal grace and fulfillment. As the mother of the king, her patience and sacrifices bore fruit, and her pride in Rama’s righteousness shone clearly during the coronation rituals.",
+                hindi: "राम के वनवास के कारण उनका प्रारंभिक राज्याभिषेक रुक गया था, लेकिन जब वे लौटे और उनका राज्याभिषेक हुआ, तब कौशल्या की भूमिका अत्यंत महत्वपूर्ण रही। उन्होंने धार्मिक अनुष्ठान किए और आशीर्वाद दिए। उनकी उपस्थिति मातृत्व और संतोष का प्रतीक बनी। उनके त्याग और धैर्य का प्रतिफल इस शुभ अवसर पर स्पष्ट रूप से दिखा।",
+                gujarati: "રામના પ્રારંભિક રાજ્યાભિષેકને વનમાં જવાને કારણે રોકવામાં આવ્યો હતો, પરંતુ વનમાંથી પાછા આવ્યા પછી તેમના રાજ્યાભિષેકમાં કૌશલ્યાની ભૂમિકા મહત્વપૂર્ણ રહી. તેમણે ધાર્મિક વિધિઓ કરાવી અને આશીર્વાદ આપ્યા. તેમની હાજરી માતૃત્વ અને સંતોષનું પ્રતિક બની. ત્યાગ અને ધૈર્યનો નમ્ર વિજય સ્પષ્ટપણે દેખાયો.",
+                sanskrit: "रामस्य पूर्वराज्याभिषेकः वनगमनेन निरस्तः जातः। परं प्रत्यागते तस्मिन् तस्य अन्तिमराज्याभिषेके कौशल्यायाः महत्त्वपूर्णं स्थानं आसीत्। सा शुभकर्माणि अकुरोत्, च हर्षेण आशीर्वादं दत्तवती। तस्या उपस्थिति मातृत्वस्य परिपूर्णतां दर्शयति। तस्या धैर्यस्य च त्यागस्य च फलम् अभवत्।"
+                }
+            },
+            {
+                question: "How did Kaushalya’s devotion influence the atmosphere of the palace?", //Q.19
+                answers: {
+                english: "Kaushalya’s unwavering devotion to dharma and her serene demeanor had a calming influence on the palace. Her conduct inspired respect and reverence among all, including servants and queens. She upheld sacred rituals and maintained spiritual harmony even in turbulent times. Her presence became a source of stability, and her prayers and discipline upheld righteousness within the royal household.",
+                hindi: "कौशल्या की धर्मनिष्ठा और शांत स्वभाव ने महल के वातावरण को संतुलित बनाए रखा। उनके आचरण से सभी — दास-दासी से लेकर रानियों तक — प्रभावित होते थे। उन्होंने धार्मिक विधियों का पालन कर आध्यात्मिक संतुलन बनाए रखा। उनके अस्तित्व से राजमहल में स्थिरता और धर्म की भावना बनी रही।",
+                gujarati: "કૌશલ્યાની ધર્મનિષ્ઠા અને શાંત સ્વભાવે મહેલના વાતાવરણમાં શાંતિ જાળવી. તેમના આચરણથી દાસીઓથી લઈ રાણીઓ સુધી બધા પ્રભાવિત થતા. તેમણે ધાર્મિક રીતિ-રિવાજો પાળીને આધ્યાત્મિક સમતુલન જાળવ્યું. તેમની હાજરી મહેલમાં ધર્મ અને શાંતિનો આધાર બની.",
+                sanskrit: "कौशल्यायाः धर्मनिष्ठा च शान्तस्वभावः च राजमहलस्य वातावरणे सौम्यता वर्धयति स्म। तस्या आचरणेन सर्वे, सेवकाः अपि, राण्यः अपि, प्रभाविताः। सा धार्मिककर्माणि निरन्तरं कुर्वती आध्यात्मिकसन्तुलनं स्थापयति स्म। तस्या उपस्थिति स्थैर्यस्य च धर्मस्य च प्रतीकः अभवत्।"
+                }
+            },
+            {
+                question: "How is Kaushalya remembered in the legacy of the Ramayana?", //Q.20
+                answers: {
+                english: "Kaushalya is remembered as the epitome of a virtuous, loving, and dignified mother in the Ramayana. Her strength, devotion, and patience amidst pain became symbols of maternal sacrifice. She not only gave birth to Rama but also nurtured his values with her grace. Through her conduct, she contributed silently yet powerfully to the preservation of dharma. Her legacy is one of resilience, compassion, and sacred motherhood.",
+                hindi: "रामायण में कौशल्या को एक सद्गुणी, प्रेममयी और मर्यादित माता के रूप में याद किया जाता है। दुःख के समय उनकी शक्ति, भक्ति और धैर्य मातृत्व के आदर्श बन गए। उन्होंने केवल राम को जन्म ही नहीं दिया, बल्कि उनके मूल्यों को भी संवारने में महत्वपूर्ण भूमिका निभाई। उनका जीवन धर्म की रक्षा में मौन किंतु प्रभावशाली योगदान रहा।",
+                gujarati: "રામાયણમાં કૌશલ્યાને એક સદ્ગુણવાળી, પ્રેમાળ અને સન્માનપાત્ર માતા તરીકે યાદ કરવામાં આવે છે. દુઃખમાં તેમનો ધૈર્ય અને ભક્તિ માતૃત્વનો આધાર બની ગયો. તેમણે રામને જન્મ આપ્યો અને તેમના ધર્મમૂલ્યો ઘડવામાં પણ ભાગ લીધો. તેમનું જીવન શાંત પણ શક્તિશાળી ધર્મસેવા માટે ઓળખાય છે.",
+                sanskrit: "रामायणे कौशल्या सद्गुणयुता, प्रेमपूर्णा, मर्यादायुक्ता च मातृत्वस्वरूपे स्मर्यते। दुःखे अपि तस्या धैर्यं, भक्तिः च मातृत्यागस्य प्रतीकत्वं प्राप्तवन्तः। सा केवलं रामं न जन्मयामास, किं तु तस्य धर्मगुणान् अपि पोषयामास। सा धर्मरक्षणे मौनं किन्तु प्रभावशाली योगदानं दत्तवती।"
+                }
+            },
+        ];
+
+        let availableQuestions = [...data];
+        let currentQuestions = [];
+    
+        const questionButtonsDiv = document.getElementById("question-buttons");
+        const answerBox = document.getElementById("answer-box");
+        const languageSelect = document.getElementById("language-select");
+
+        let activeQuestion = null;
+
+
+        function renderSelectedAnswer() {
+
+          if (!activeQuestion) return;
+
+
+          const lang = languageSelect.value.toLowerCase();
+
+          const answer = activeQuestion.answers[lang] || "Answer not available.";
+
+          answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+
+        }
+
+
+        // Update the displayed answer immediately when the language changes.
+
+        languageSelect.addEventListener("change", renderSelectedAnswer);
+    
+        function getRandomQuestion() {
+          if (availableQuestions.length === 0) return null;
+          const index = Math.floor(Math.random() * availableQuestions.length);
+          return availableQuestions.splice(index, 1)[0];
+        }
+    
+        function showInitialQuestions() {
+          for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+            const q = getRandomQuestion();
+            if (q) currentQuestions.push(q);
+          }
+          renderQuestions();
+        }
+    
+        function renderQuestions() {
+          questionButtonsDiv.innerHTML = "";
+          currentQuestions.forEach((q, index) => {
+            const btn = document.createElement("button");
+            btn.className = "question-btn";
+            btn.textContent = q.question;
+            btn.onclick = () => {
+
+              activeQuestion = q;
+
+              renderSelectedAnswer();
+    
+              const newQ = getRandomQuestion();
+              if (newQ) {
+                currentQuestions[index] = newQ;
+              }
+              renderQuestions();
+            };
+            questionButtonsDiv.appendChild(btn);
+          });
+        }
+    
+        showInitialQuestions();
+      </script>
+    </body>
+    </html>
+    
+    

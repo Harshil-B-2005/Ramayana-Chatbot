@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Shabari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Shabari</h2>
+      <p>
+        Shabri is a devoted ascetic and an embodiment of pure, selfless devotion in the Valmiki Ramayana. Despite her humble origins, her unwavering love and faith in Lord Ram earned her his divine grace, and she ultimately attained moksha after serving him. </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Shabri and what was her background in the Valmiki Ramayana?", //Q.1
+            answers: {
+              english: "Shabri was a tribal woman and a devoted disciple of Sage Matanga. Despite her low social status, she attained great spiritual merit through her unwavering devotion and humility. She lived in the forest of Panchavati and waited patiently for years for Lord Ram, as instructed by her guru.",
+              hindi: "शबरी एक भीलनी थी और महर्षि मातंग की भक्त थीं। सामाजिक दृष्टि से निम्न जाति की होने के बावजूद, उन्होंने अपनी अपार भक्ति और विनम्रता से महान आध्यात्मिक स्थान प्राप्त किया। वे पंचवटी के वन में रहती थीं और अपने गुरु की आज्ञा पर वर्षों तक प्रभु राम की प्रतीक्षा करती रहीं।",
+              gujarati: "શબરી એક આદિવાસી સ્ત્રી હતી અને મતંગ ઋષિની ભક્ત હતી. તેમનું સામાજિક સ્થાન નમ્ર હોવા છતાં, તેમની નિષ્ઠા અને વિનમ્રતા દ્વારા તેમણે આત્મિક મહાનતા હાંસલ કરી. તેઓ પંચવટીના જંગલમાં વસતા અને તેમના ગુરુના આદેશથી વર્ષો સુધી ભગવાન રામની રાહ જોઈ.",
+              sanskrit: "शबरी एका भीलजातिः स्त्री आसीत् या मत्तङ्गमुनेः भक्त्या समर्पिता आसीत्। सा स्वजात्या हीना अपि, अनन्यभक्त्या च नम्रतया च आध्यात्मिकं पुण्यं प्राप। सा पंचवट्याः वने निवसन्ती रामस्य आगमनं गुरोः आदेशेन वर्षाणि प्रतीक्षते स्म।"
+            }
+          },
+    {
+            question: "What was the relationship between Shabri and Sage Matanga?", //Q.2
+            answers: {
+              english: "Shabri was a devoted disciple of Sage Matanga. Though initially hesitant to enter his hermitage due to her low caste, Sage Matanga accepted her with compassion. Under his guidance, she engaged in devotional service and spiritual learning.",
+              hindi: "शबरी महर्षि मातंग की परम भक्त और शिष्या थीं। पहले वे अपनी जाति के कारण आश्रम में जाने से झिझकती थीं, पर महर्षि मातंग ने करुणा पूर्वक उन्हें स्वीकार किया। उनके सान्निध्य में शबरी ने भक्ति और साधना में जीवन व्यतीत किया।",
+              gujarati: "શબરી ઋષિ મતંગની પરમ ભક્ત અને શિષ્યા હતી. શરૂઆતમાં તેણી પોતાનું જાતિનામને કારણે આશ્રમમાં પ્રવેશ કરવા સંકોચતી હતી, પણ મતંગ ઋષિએ તેમને દયાથી સ્વીકારી. તેમના માર્ગદર્શન હેઠળ તેમણે ભક્તિ અને સાધનાનું જીવન પસાર કર્યું.",
+              sanskrit: "शबरी मत्तङ्गमुनेः शिष्या आसीत्। सा स्वकुलजातिं ज्ञात्वा प्रथमं मुन्याश्रमं प्रवेशं न इच्छति स्म। मुनिः तु करुणया तां स्वीकृतवान्। तस्य मार्गदर्शनेन सा भक्ति-पथं समाचरत्।"
+            }
+          },
+          {
+            question: "Why did Sage Matanga promise Shabri that Lord Ram would visit her?", //Q.3
+            answers: {
+              english: "Before leaving his body, Sage Matanga, recognizing Shabri’s pure devotion, promised her that Lord Ram would one day visit her. This was both a blessing and a test of her unwavering faith. He assured her that Ram would accept her offerings with love.",
+              hindi: "महर्षि मातंग ने अपनी मृत्यु से पूर्व शबरी की निष्कलंक भक्ति को देखकर यह वचन दिया कि एक दिन स्वयं भगवान राम उनसे मिलने आएंगे। यह उनका आशीर्वाद था और शबरी की निष्ठा की परीक्षा भी। उन्होंने कहा कि भगवान राम उनके प्रेमपूर्ण अर्पण को स्वीकार करेंगे।",
+              gujarati: "મૃત્યુ પહેલાં મતંગ ઋષિએ શબરીની નિર્દોષ ભક્તિ જોઈને વચન આપ્યું કે ભગવાન રામ સ્વયં એક દિવસ તની મુલાકાત લેશે. આ આશીર્વાદ અને તેની શ્રદ્ધાની કસોટી હતી. તેમણે ખાતરી આપી હતી કે રામ તેમના પ્રેમપૂર્વકના અર્પણને સ્વીકારશે.",
+              sanskrit: "मरणात्पूर्वं मत्तङ्गमुनिः शबऱ्या निष्कलङ्कभक्तिं दृष्ट्वा उक्तवान् यत् श्रीरामः स्वयं एकदा तां द्रष्टुम् आगमिष्यति। एष आशीर्वादश्च आसीत् तथा भक्तेः परीक्षा अपि। सः अवदत् यत् श्रीरामः तस्याः प्रेमपूर्वकं नैवेद्यं स्वीकुर्यात्।"
+            }
+          },
+          {
+            question: "How did Shabri maintain her hope while waiting for Ram for many years?", //Q.4
+            answers: {
+              english: "Shabri lived a simple and disciplined life in the forest, picking fruits daily and setting them aside for Ram. Her unwavering faith and remembrance of her guru’s words kept her spiritually strong. She never doubted that Ram would one day arrive.",
+              hindi: "शबरी ने वर्षों तक जंगल में एक साधारण और अनुशासित जीवन व्यतीत किया। वे प्रतिदिन फल चुनतीं और राम के लिए अलग रखतीं। अपने गुरु की बातों पर अटूट विश्वास और उनकी स्मृति ने उन्हें बल दिया। उन्होंने कभी संदेह नहीं किया कि राम आएंगे।",
+              gujarati: "શબરીએ વર્ષો સુધી જંગલમાં એક સરળ અને અનુકૂળ જીવન વિતાવ્યું. તે રોજે રોજ ફળો એકઠા કરીને રામ માટે અલગ રાખતી. ગુરુના વચનો અને વિશ્વાસે તેને આધ્યાત્મિક બળ આપ્યું. તેણે ક્યારેય શંકા ન કરી કે રામ નહીં આવે.",
+              sanskrit: "शबरी वने बहूनि वर्षाणि सरलं विनीतं च जीवनं यापयत्। सा प्रति दिनं फलानि समाचिनोति स्म, तानि रामाय सन्दधाति स्म। गुरोः वचने स्थिरश्रद्धा तां आत्मबलं ददाति स्म। सा कदापि न सन्देहं कृतवती यत् रामः न आगमिष्यति।"
+            }
+          },
+          {
+            question: "What was the significance of the fruits that Shabri offered to Lord Ram?", //Q.5
+            answers: {
+              english: "The fruits Shabri offered to Ram were a symbol of her pure love and devotion. She tasted each fruit first to ensure it was sweet and suitable for the Lord. Though this act might seem improper, Ram accepted them joyfully because they were offered with utmost sincerity and bhakti.",
+              hindi: "शबरी द्वारा राम को अर्पित फल उनकी शुद्ध भक्ति और प्रेम का प्रतीक थे। वे हर फल को पहले चखती थीं कि वह मीठा हो और भगवान के योग्य हो। यद्यपि यह कृत्य अनुचित माना जा सकता था, राम ने उन्हें आनंदपूर्वक स्वीकार किया क्योंकि वे प्रेम और श्रद्धा से अर्पित थे।",
+              gujarati: "શબરીએ રામને અર્પણ કરેલા ફળો તેમના શુદ્ધ પ્રેમ અને ભક્તિનો પ્રતીક હતા. તે દરેક ફળ પહેલા ચાખતી કે તે મીઠું અને ભગવાન માટે યોગ્ય છે કે નહીં. ભલે આ કૃત્ય અસંભવ લાગતું હોય, રામે તે આનંદથી સ્વીકાર્યા કારણ કે તે ભક્તિપૂર્વક આપવામાં આવ્યા હતા.",
+              sanskrit: "शबऱ्या रामाय अर्पितानि फलानि तस्याः विशुद्धभक्तेः प्रेम्णश्च प्रतीकानि आसन्। सा प्रतिफलं पूर्वं आस्वादयति स्म, यत् तत् मधुरं रामाय योग्यं च भवेत्। एष कर्म अयुक्तं इति मन्येत, तथापि रामः तानि प्रेम्णा समर्पितानि सन्ति इति समादत्तवान्।"
+            }
+          },
+          {
+            question: "How did Lord Ram respond to Shabri’s offering of tasted fruits?", //Q.6
+            answers: {
+              english: "Lord Ram accepted Shabri’s tasted fruits with immense joy and praised her devotion. He explained to Lakshman that pure love and bhakti are more important than rules. This moment is a powerful example of how sincere devotion can transcend ritualistic boundaries.",
+              hindi: "प्रभु राम ने शबरी द्वारा चखे हुए फलों को अत्यंत प्रसन्नता से स्वीकार किया और उनकी भक्ति की सराहना की। उन्होंने लक्ष्मण से कहा कि शुद्ध प्रेम और भक्ति नियमों से अधिक मूल्यवान हैं। यह प्रसंग दिखाता है कि सच्ची भक्ति सभी विधियों से श्रेष्ठ होती है।",
+              gujarati: "ભગવાન રામે શબરીના ચાખેલા ફળો ખૂબ આનંદથી સ્વીકાર્યા અને તેની ભક્તિની પ્રશંસા કરી. તેમણે લક્ષ્મણને જણાવ્યું કે શુદ્ધ પ્રેમ અને ભક્તિ નિયમોથી વધારે મૂલ્યવાન છે. આ પ્રસંગ બતાવે છે કે ખંતપૂર્વકની ભક્તિ તમામ વિધિઓથી શ્રેષ્ઠ છે.",
+              sanskrit: "भगवान् रामः शबऱ्या आस्वादितानि फलानि अत्यन्तं हर्षेण स्वीकृतवान्। सः लक्ष्मणं प्रति उक्तवान् यत् शुद्धं प्रेम भक्तिश्च नियमात् अत्युत्तमा। एष प्रसङ्गः दर्शयति यत् निष्ठा-भक्तिः सम्पूर्णानि विधीनि अतिक्रामति।"
+            }
+          },
+          {
+            question: "What teachings did Ram give to Shabri during their meeting?", //Q.7
+            answers: {
+              english: "Ram explained the nine forms of devotion (Navadha Bhakti) to Shabri. He emphasized that true devotion lies not in rituals but in unwavering love for the Lord. He also acknowledged her lifelong devotion and assured her spiritual liberation (moksha).",
+              hindi: "राम ने शबरी को भक्ति के नौ प्रकार (नवधा भक्ति) बताए। उन्होंने कहा कि सच्ची भक्ति बाहरी अनुष्ठानों में नहीं, बल्कि भगवान के प्रति अटूट प्रेम में होती है। उन्होंने शबरी की आजीवन भक्ति को स्वीकार कर उन्हें मोक्ष का आश्वासन दिया।",
+              gujarati: "રામે શબરીને નવધા ભક્તિ વિશે સમજાવ્યું. તેમણે કહ્યું કે સાચી ભક્તિ ઔપચારિક વિધિઓમાં નહીં, પણ ભગવાન પ્રત્યેની નિષ્ઠા અને પ્રેમમાં છે. તેમણે શબરીની જીવનભરની ભક્તિ સ્વીકારી અને તેમને મોક્ષની ખાતરી આપી.",
+              sanskrit: "रामः शबऱ्यै नवधा-भक्तेः उपदेशं दत्तवान्। सः उक्तवान् यत् सच्चा भक्ति क्रियायाम् नास्ति, किन्तु भगवति अनन्य-प्रेमे अस्ति। तस्याः दीर्घकालीनं भक्तिं स्वीकृत्य मोक्षं प्रदातुम् आश्वासितवान्।"
+            }
+          },
+          {
+            question: "What is the importance of the Shabri episode in the context of the Ramayana’s message?", //Q.8
+            answers: {
+              english: "The Shabri episode reflects Ramayana’s core message: that devotion transcends caste, gender, and social status. It shows that sincere love for God is the true path to spiritual liberation, regardless of one's background. It affirms that God sees only the purity of heart.",
+              hindi: "शबरी का प्रसंग रामायण के मूल संदेश को दर्शाता है कि भक्ति जाति, लिंग और सामाजिक स्थिति से परे होती है। यह दिखाता है कि ईश्वर की सच्ची भक्ति ही मोक्ष का मार्ग है, चाहे व्यक्ति किसी भी पृष्ठभूमि से हो। ईश्वर केवल हृदय की पवित्रता को देखते हैं।",
+              gujarati: "શબરીનો પ્રસંગ રામાયણનો મુખ્ય સંદેશ પ્રગટ કરે છે કે ભક્તિ જાતિ, લિંગ અને સામાજિક સ્થિતિથી પર છે. તે બતાવે છે કે ભગવાન માટે સાચો પ્રેમ જ મોક્ષનો માર્ગ છે. ભગવાન ફક્ત હ્રદયની પવિત્રતાને જ જુએ છે.",
+              sanskrit: "शबऱ्या प्रसङ्गः रामायणस्य मुख्यं सन्देशं प्रकाशयति—यत् भक्ति जाति-लिङ्ग-समाजस्थितिं अतिक्रामति। सः दर्शयति यत् भगवतः कृते सच्चा भक्ति एव मोक्षमार्गः। भगवतः दृष्टिः केवलं शुद्धहृदये अस्ति।"
+            }
+          },
+          {
+            question: "What happened to Shabri after her meeting with Lord Ram?", //Q.9
+            answers: {
+              english: "After serving Lord Ram and hearing his words, Shabri attained moksha. Her soul, purified by lifelong devotion and the divine presence of Ram, merged into the Supreme. Her life became an eternal symbol of simple yet profound devotion.",
+              hindi: "प्रभु राम की सेवा और उनके उपदेशों को सुनने के बाद, शबरी को मोक्ष की प्राप्ति हुई। उनकी आत्मा, जो भक्ति और राम की उपस्थिति से पवित्र हो चुकी थी, परमात्मा में लीन हो गई। उनका जीवन सादगीपूर्ण लेकिन गहन भक्ति का प्रतीक बन गया।",
+              gujarati: "રામની સેવા અને તેમના વચનો સાંભળી શબરીએ મોક્ષ પ્રાપ્ત કર્યો. તેમની આત્મા ભક્તિ અને રામના સ્નેહથી શુદ્ધ થઈને પરમાત્મામાં લિન થઈ. તેમનું જીવન સરળ પણ ઊંડા ભક્તિના ચિહ્નરૂપ બન્યું.",
+              sanskrit: "रामस्य सेवा कृत्वा, तस्य वचनानि शृण्वन्ती च, शबरी मोक्षं प्राप्तवती। तस्याः आत्मा दीर्घभक्त्या च रामस्य सान्निध्येन च विशुद्धा, परमात्मनि लीनाभूत्। तस्या जीवितं सरलं परं गाढभक्तेः प्रतीकम् अभवत्।"
+            }
+          },
+          {
+            question: "How did Shabri's devotion influence Lord Ram’s journey?", //Q.10
+            answers: {
+              english: "Shabri’s unwavering devotion gave Ram spiritual strength and reaffirmed his purpose. Her faith and purity of heart reminded Ram of the love people had for him despite his exile. This encounter served as a divine encouragement as he journeyed toward Lanka to rescue Sita.",
+              hindi: "शबरी की अटूट भक्ति ने राम को आत्मिक शक्ति प्रदान की और उनके उद्देश्य को पुनः दृढ़ किया। उनका विश्वास और पवित्र हृदय राम को यह याद दिलाता है कि वनवास के बावजूद लोग उनसे कितना प्रेम करते हैं। यह मिलन राम के लिए एक दिव्य प्रेरणा बन गया।",
+              gujarati: "શબરીની અતૂટ ભક્તિએ રામને આધ્યાત્મિક શક્તિ આપી અને તેમના ધ્યેયને પુનઃ દ્રઢ કર્યો. તેમનો વિશ્વાસ અને પવિત્ર હ્રદય રામને યાદ અપાવતો કે લોકો તેમ છતાં પણ તેમને કેટલો પ્રેમ કરે છે. આ મુલાકાત રામ માટે એક દૈવી પ્રેરણા બની.",
+              sanskrit: "शबऱ्याः अनन्यभक्तिः रामं आत्मिकशक्त्या पूरयति स्म, तस्य ध्येयं पुनः पुष्टमभवत्। तस्या विश्वासः शुद्धहृदयं च रामं स्मारयति स्म यत् प्रजाः वनवासेऽपि तं कथं प्रेम कुर्वन्ति। एषा भेंट रामस्य कृते दिव्यप्रेरणा अभवत्।"
+            }
+          },
+          {
+            question: "What does the story of Shabri teach about social equality in the Ramayana?", //Q.11
+            answers: {
+              english: "Shabri’s story powerfully conveys that divine grace is not limited by caste or status. A tribal woman receiving Ram’s blessings and moksha highlights that spiritual merit lies in devotion, not social background. The Ramayana uses her story to break societal hierarchies.",
+              hindi: "शबरी की कथा दर्शाती है कि ईश्वरीय कृपा जाति या सामाजिक स्थिति से नहीं बंधी होती। एक वनवासी महिला को राम का आशीर्वाद और मोक्ष मिलना सिद्ध करता है कि सच्चा पुण्य भक्ति में है, न कि सामाजिक पहचान में। रामायण इस कथा से भेदभाव को तोड़ता है।",
+              gujarati: "શબરીની વાર્તા દર્શાવે છે કે દૈવી કૃપા જાતિ કે સામાજિક દરજ્જાથી મર્યાદિત નથી. એક આદિવાસી સ્ત્રી રામનો આશીર્વાદ અને મોક્ષ પામે છે એ દર્શાવે છે કે સાચું ધર્મ ફક્ત ભક્તિમાં છે, ન કે સામાજિક પછાતપણામાં. રામાયણ આ વાર્તાથી સમાજની ભેદભાવની ભાવનાઓ દૂર કરે છે.",
+              sanskrit: "शबऱ्याः कथा दर्शयति यत् दैवीकृपा जातिस्थित्या न बध्न्यते। एका वनवासी स्त्री रामस्य आशीर्वादं मोक्षं च लभते इति स्फुटयति यत् भक्तिः एव पुण्यस्य स्रोतः। रामायणं अस्य कथया समाजस्य भेदभावं विदलयति।"
+            }
+          },
+          {
+            question: "Why is Shabri considered an ideal devotee in Hindu tradition?", //Q.12
+            answers: {
+              english: "Shabri is revered as an ideal devotee because of her pure, unwavering, and humble love for Lord Ram. She waited patiently for years with complete faith, never seeking reward. Her life reflects the essence of bhakti — surrender, simplicity, and selflessness.",
+              hindi: "शबरी को एक आदर्श भक्त माना जाता है क्योंकि उनका प्रेम राम के प्रति शुद्ध, अटूट और विनम्र था। वे वर्षों तक धैर्यपूर्वक प्रतीक्षा करती रहीं, कभी किसी फल की आशा नहीं की। उनका जीवन भक्ति का सार — समर्पण, सरलता और निष्कामता — दर्शाता है।",
+              gujarati: "શબરીને આદર્શ ભક્ત માનવામાં આવે છે કારણ કે તેનો રામ માટેનો પ્રેમ શુદ્ધ, અતૂટ અને નમ્ર હતો. તેણે વર્ષો સુધી ધીરજથી રાહ જોઈ, ક્યારેય ફળની ઈચ્છા રાખી નહીં. તેમું જીવન ભક્તિના તત્વો — સમર્પણ, સાદગી અને નિસ્વાર્થતા — નું પ્રતિબિંબ છે.",
+              sanskrit: "शबरी आदर्शभक्ता मुनिभिः गण्यते, यतः तस्या रामे प्रेम शुद्धं, अविचलितं, नम्रं च। सा वर्षाणि प्रतीक्षां कृत्वा कदापि फलं न अपेक्षितवती। तस्या जीवितं भक्तेः सारं — समर्पणं, सौलभ्यं, निष्कामता — दर्शयति।"
+            }
+          },
+          {
+            question: "How did Shabri maintain hope for Lord Ram’s arrival?", //Q.13
+            answers: {
+              english: "Shabri kept faith in her guru’s prophecy that Ram would come to her hut. Every day, she cleaned her path, prepared fruits, and waited eagerly. Her patience and unwavering hope became legendary, illustrating the strength of belief born from devotion.",
+              hindi: "शबरी ने अपने गुरु की भविष्यवाणी पर विश्वास बनाए रखा कि राम एक दिन उनके कुटिया आएंगे। वह प्रतिदिन रास्ता साफ करतीं, फल सजातीं और प्रतीक्षा करतीं। उनका धैर्य और आशा भक्ति से जन्मे विश्वास की शक्ति का प्रतीक बन गया।",
+              gujarati: "શબરીએ તેના ગુરુની ભવિષ્યવાણીમાં વિશ્વાસ જાળવી રાખ્યો કે રામ એક દિવસ તેના ઝૂંપડા આવશે. તે દરરોજ માર્ગ સાફ કરતી, ફળો તૈયાર કરતી અને આતુરતાપૂર્વક રાહ જોઈ રહેતી. તેનો ધીરજ અને આશા ભક્તિમાંથી જન્મેલા વિશ્વાસની શક્તિ દર્શાવે છે.",
+              sanskrit: "शबरी स्वगुरोः उक्त्यां विश्वासं कृत्वा प्रतीक्षां अकरोत् यत् रामः एका दिवसे तस्याः कुटीम् आगमिष्यति। सा प्रतिदिनं मार्गं स्वच्छं कृत्वा फलानि सज्जीकृत्य प्रतीक्षां च अकरोत्। तस्या धैर्यं, आशा च भक्तेः उद्भूतविश्वासस्य प्रतीकत्वेन प्रसिद्धम्।"
+            }
+          },
+          {
+            question: "What role did Matanga Rishi play in Shabri’s life?", //Q.14
+            answers: {
+              english: "Matanga Rishi was Shabri’s spiritual guide and mentor. He accepted her despite her tribal background and taught her the path of devotion. His final instruction to her was to await Lord Ram, and this faith sustained her until her divine meeting with the Lord.",
+              hindi: "मातंग ऋषि शबरी के आध्यात्मिक गुरु और मार्गदर्शक थे। उन्होंने उनकी वनवासी पृष्ठभूमि के बावजूद उन्हें शिष्य रूप में स्वीकार किया और भक्ति का मार्ग सिखाया। अपने अंतिम उपदेश में उन्होंने शबरी से कहा कि राम की प्रतीक्षा करना, और इसी विश्वास ने उन्हें संबल दिया।",
+              gujarati: "માતંગ ઋષિ શબરીના આધ્યાત્મિક ગુરુ હતા. તેમણે તેના આદિવાસી પૃષ્ઠભૂમિ હોવા છતાં તેને શિષ્યા તરીકે સ્વીકારી અને ભક્તિનો માર્ગ શીખવ્યો. પોતાના અંતિમ સંદેશમાં તેમણે શબરીને રામની રાહ જોવા કહ્યુ અને એ જ વિશ્વાસે તેને જીવિત રાખી.",
+              sanskrit: "मातङ्गऋषिः शबऱ्याः आध्यात्मिकगुरुः आसीत्। सः ताम् वनवासीपृष्ठभूमिः अपि शिष्यत्वेन अङ्गीक्रिय्य भक्तिमार्गं शिक्षितवान्। अन्तिमोपदेशे तस्यै उक्तवान् यत् रामस्य प्रतीक्षा कुरु। एषा श्रद्धा ताम् यावत् रामसन्दर्शनम् जीवयति स्म।"
+            }
+          },
+          {
+            question: "How is Shabri’s devotion different from other characters in Ramayana?", //Q.15
+            answers: {
+              english: "Unlike royal devotees like Bharat or warriors like Hanuman, Shabri’s devotion was quiet, patient, and deeply personal. She had no grand actions or speeches but showed that silent, lifelong love is just as powerful in gaining divine grace.",
+              hindi: "जहाँ भरत या हनुमान जैसे भक्तों की भक्ति में वीरता या त्याग दिखाई देता है, वहीं शबरी की भक्ति शांत, धैर्यपूर्ण और अत्यंत निजी थी। उन्होंने कोई बड़े कार्य नहीं किए, पर उनका मौन और निरंतर प्रेम भी ईश्वर की कृपा पाने में समर्थ रहा।",
+              gujarati: "જ્યાં ભરત કે હનુમાન જેવી ભક્તિમાં શૌર્ય કે ત્યાગ છે, ત્યાં શબરીની ભક્તિ શાંત, ધીરજભરેલી અને અંગત હતી. તેણે કોઈ મોટા કાર્ય કર્યા ન હતા, પણ તેનો શાંત અને સતત પ્રેમ પણ ભગવાનની કૃપા મેળવવામાં સમર્થ રહ્યો.",
+              sanskrit: "यत्र भरतः हनुमान् च वीरतां त्यागं च प्रकटयन्ति, तत्र शबऱ्याः भक्ति शान्ता, धैर्ययुक्ता, अत्यन्तं व्यक्तिगत् च आसीत्। सा न किंचित् महत् कर्म अकरोत्, तथापि तस्याः मौनं चिरकालीनं प्रेम च भगवद्ग्रहे शक्तम्।"
+            }
+          },
+          {
+            question: "What is the significance of Shabri’s act of offering tasted berries to Ram?", //Q.16
+            answers: {
+              english: "Shabri offered berries after tasting each to ensure only the sweetest reached Lord Ram. Though this might seem improper, it symbolized her pure love and childlike innocence. Ram accepted them gladly, as her heartfelt intention outweighed societal norms and ritual purity.",
+              hindi: "शबरी ने प्रत्येक फल चखकर राम को केवल मीठे फल ही अर्पित किए। यह व्यवहार सामान्यतः अनुचित माना जाता है, परन्तु इसमें उनकी निष्कलंक भक्ति और बालसुलभ प्रेम झलकता है। राम ने उन्हें सहर्ष स्वीकार किया क्योंकि उनकी भावना सामाजिक नियमों से अधिक महत्वपूर्ण थी।",
+              gujarati: "શબરીએ દરેક ફળને ચાખીને પછી રામને મીઠા ફળ જ અર્પણ કર્યા. આ વર્તન સામાન્ય રીતે અયોગ્ય માનવામાં આવે છે, પરંતુ તેમાં તેની નિષ્કપટ ભક્તિ અને બાળક જેવા પ્રેમનો અહેસાસ થાય છે. રામે તે ફળો સહર્ષ સ્વીકાર્યા કારણ કે ભાવનાની શુદ્ધતા ઔપચારિકતાથી ઊંચી છે.",
+              sanskrit: "शबरी स्वकण्ठेन फलं आस्वाद्य ततः मधुरं फलं रामाय अर्पयत्। एषः व्यवहारः सामान्यतः अनुचितः इति मन्यते, परन्तु तस्याः शुद्धभक्तिः बालवत्प्रेम च स्फुटमस्ति। रामः तानि फलानि सस्नेहम् अङ्गीकृतवान् यतः भावना सामाजिकनियमात् श्रेष्ठा।"
+            }
+          },
+          {
+            question: "What was the atmosphere in Shabri’s hermitage when Ram arrived?", //Q.17
+            answers: {
+              english: "When Ram arrived at Shabri’s hermitage, it was serene, pure, and charged with spiritual energy. Nature responded with calmness and joy, and the hut, though humble, was filled with divine presence. Ram’s arrival transformed the entire space into a sacred abode.",
+              hindi: "जब राम शबरी के आश्रम पहुंचे, तब वहाँ का वातावरण अत्यंत शांत, पवित्र और आध्यात्मिक ऊर्जा से भरा हुआ था। प्रकृति ने भी प्रसन्नता से स्वागत किया। वह साधारण सी कुटिया राम के आगमन से एक पावन स्थान में परिवर्तित हो गई।",
+              gujarati: "જ્યારે રામ શબરીના આશ્રમમાં પહોંચ્યા, ત્યારે ત્યાંનું વાતાવરણ શાંત, પવિત્ર અને આધ્યાત્મિક ઊર્જાથી ભરેલું હતું. પ્રકૃતિએ આનંદપૂર્વક સ્વાગત કર્યું. સામાન્ય દેખાતી ઝૂંપડી રામના આગમનથી પવિત્ર ધામ બની ગઈ.",
+              sanskrit: "यदा रामः शबऱ्याः आश्रमं आगतः, तदा तत्र वातावरणं शान्तं, पवित्रं, आध्यात्मिकशक्तिसम्पन्नं च आसीत्। प्रकृतिः अपि प्रमुदिता अभवत्। सा कुटी रामस्य आगमनेन पुण्यक्षेत्ररूपा जाता।"
+            }
+          },
+          {
+            question: "Did Shabri have any desire when she met Lord Ram?", //Q.18
+            answers: {
+              english: "Shabri had no worldly desires; her only wish was to see and serve Lord Ram. Her devotion was so selfless that she asked for nothing in return. Upon seeing Ram, she felt fulfilled, considering it the ultimate purpose of her life and spiritual journey.",
+              hindi: "शबरी को कोई सांसारिक इच्छा नहीं थी; उनका एकमात्र लक्ष्य राम के दर्शन और सेवा था। उनकी भक्ति इतनी निष्काम थी कि उन्होंने कभी कोई वरदान नहीं माँगा। राम को देखकर उन्हें परम संतोष हुआ और उन्होंने उसे ही अपने जीवन का उद्देश्य माना।",
+              gujarati: "શબરીને કોઈ ભૌતિક ઈચ્છા ન હતી; તેમું માત્ર એક જ ધ્યેય રામના દર્શન અને સેવા કરવાનો હતો. તેમી ભક્તિ એટલી નિસ્વાર્થ હતી કે ક્યારેય કંઈ માગ્યું નહીં. રામને જોઈને તેમે પરમ તૃપ્તિ અનુભવી અને તેને જીવનનું પરમ લક્ષ્ય માન્યું.",
+              sanskrit: "शबरी न कापि सांसारिककामना आसीत्; तस्याः एकमेव लक्ष्यं रामदर्शनं तस्य सेवा च। तस्या निष्कामभक्तिः अतिगम्भीरा आसीत् यतः सा न कदापि वरं याचितवती। रामं दृष्ट्वा सा परं संतोषं प्राप्य तदेव जीवनस्य परमं लक्ष्यं अज्ञासीत्।"
+            }
+          },
+          {
+            question: "What was Shabri’s fate after meeting Lord Ram?", //Q.19
+            answers: {
+              english: "After serving Ram and fulfilling her life’s purpose, Shabri attained moksha (liberation). She merged with the divine, symbolizing how true devotion transcends death. Ram himself blessed her with liberation, honoring her years of selfless spiritual dedication.",
+              hindi: "राम के दर्शन और सेवा के बाद, शबरी ने अपने जीवन का उद्देश्य पूरा कर मोक्ष प्राप्त किया। वह ईश्वर में लीन हो गईं, जो यह दर्शाता है कि सच्ची भक्ति मृत्यु के बंधनों को पार कर सकती है। स्वयं राम ने उन्हें मोक्ष का वरदान दिया।",
+              gujarati: "રામના દર્શન અને સેવા પછી, શબરીએ પોતાનું જીવનલક્ષ્ય પૂર્ણ કર્યું અને મોક્ષ પ્રાપ્ત કર્યો. તે ભગવાનમાં લીન થઈ ગઈ, જે દર્શાવે છે કે સાચી ભક્તિ મૃત્યુના બંધનથી પાર લઈ જઈ શકે છે. રામે જાતે તેને મોક્ષનો આશીર્વાદ આપ્યો.",
+              sanskrit: "रामस्य दर्शनं सेवा च कृत्वा शबरी जीवनस्य लक्ष्यं पूर्णीकृत्य मोक्षं प्राप। सा भगवति लीनाभवत्, यत् दर्शयति यत् सत्भक्तिः मृत्योरपि परं गच्छति। स्वयं रामः तां मोक्षेन आशीर्वदितवान्।"
+            }
+          },
+          {
+            question: "How is Shabri remembered in modern Hindu worship and culture?", //Q.20
+            answers: {
+              english: "Shabri is remembered as the epitome of pure devotion in temples, stories, and bhajans. Her love for Ram inspires devotees to seek God with humility and patience. In modern times, she symbolizes that the divine is accessible to all, regardless of caste or status.",
+              hindi: "शबरी को आज भी मंदिरों, कथाओं और भजनों में शुद्ध भक्ति की प्रतीक रूप में याद किया जाता है। उनका राम के प्रति प्रेम भक्तों को विनम्रता और धैर्य के साथ भगवान की खोज की प्रेरणा देता है। आज के समय में वह इस बात की मिसाल हैं कि ईश्वर सभी के लिए सुलभ हैं।",
+              gujarati: "આજના સમયમાં શબરીને મંદિરો, વાર્તાઓ અને ભજનોમાં શુદ્ધ ભક્તિની પ્રતીક તરીકે યાદ કરવામાં આવે છે. તેમું રામ માટેનું પ્રેમ ભક્તોને વિનમ્રતા અને ધીરજથી ભગવાનને શોધવાની પ્રેરણા આપે છે. આજે શબરી એ સાબિતી છે કે ભગવાન દરેક માટે ઉપલબ્ધ છે.",
+              sanskrit: "अद्यापि शबरी मंदिरेषु, कथासु, भजनेषु च शुद्धभक्तेः प्रतीकारूपेण स्मर्यते। तस्या रामे प्रेम भक्तान् विनयेन धैर्येण च ईश्वरस्य अन्वेषणाय प्रेरयति। अधुना सा दर्शयति यत् भगवान् सर्वेभ्यः उपलब्धः अस्ति, जातिनिर्विशेषतः।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

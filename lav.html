@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Lav</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Lav</h2>
+      <p>
+        Lav, the son of Lord Rama and Sita, was born and raised in Sage Valmiki’s ashram. Brave, virtuous, and wise, he played a key role in reciting the Ramayana during Rama’s Ashwamedha Yagna. Alongside his twin brother Kush, Lav embodied the ideals of courage, devotion, and righteousness.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Lav, and what was his significance in the Ramayana?", //Q.1
+            answers: {
+              english: "Lav was the elder son of Lord Ram and Sita, born in the hermitage of sage Valmiki. He, along with his twin brother Kush, was raised with deep knowledge of scriptures, warfare, and morality. Lav’s significance lies in being a key figure in the continuation of the Ikshvaku lineage and playing an important role in reuniting Sita with Ram through the recitation of the Ramayana.",
+              hindi: "लव भगवान राम और सीता के ज्येष्ठ पुत्र थे, जिनका जन्म महर्षि वाल्मीकि के आश्रम में हुआ था। वे अपने जुड़वां भाई कुश के साथ धर्म, शास्त्र और युद्ध-कला में पारंगत हुए। लव का महत्व इक्ष्वाकु वंश को आगे बढ़ाने और रामायण के गायन के माध्यम से सीता और राम को पुनर्मिलन कराने में है।",
+              gujarati: "લવ ભગવાન શ્રીરામ અને સીતાના મોટા પુત્ર હતા, જેમનો જન્મ મહર્ષિ વાલ્મીકીના આશ્રમમાં થયો હતો. તેઓએ તેમના જમેલા ભાઈ કુશ સાથે ધર્મ, શાસ્ત્રો અને યુદ્ધકલા શીખી. લવનું મહત્વ ઈક્ષ્વાકુ વંશને આગળ વધારવામાં અને રામાયણના પાઠ દ્વારા સીતાને શ્રીરામ સાથે પુનઃમેળવવામાં છે.",
+              sanskrit: "लवः श्रीरामस्य सीतायाश्च ज्येष्ठः पुत्रः आसीत्, यः वाल्मीकिमुनेः आश्रमे जातः। सः कुशेन सह धर्मे, शस्त्रविद्यायां च निपुणः अभवत्। लवस्य महत्वं इक्ष्वाकुवंशस्य संवर्धने, रामायणगायनद्वारा सीताया रामेण सह पुनर्मिलने च अस्ति।"
+            }
+          },
+    {
+            question: "Where was Lav born, and who raised him?", //Q.2
+            answers: {
+              english: "Lav was born in sage Valmiki’s hermitage after Sita was exiled by Ram. Valmiki took Sita under his care and raised Lav and Kush with great devotion. Though Lav never knew his royal lineage in childhood, he received the best education and values under Valmiki’s guidance.",
+              hindi: "लव का जन्म महर्षि वाल्मीकि के आश्रम में तब हुआ जब सीता को राम ने वनवास दिया। वाल्मीकि ने सीता को अपने संरक्षण में रखा और लव व कुश का पालन-पोषण किया। यद्यपि लव को बचपन में अपने राजसी वंश का ज्ञान नहीं था, फिर भी उन्हें उत्तम शिक्षा और संस्कार मिले।",
+              gujarati: "લવનો જન્મ ત્યારે થયો જ્યારે સીતાને રામે વનમાં મોકલી દીધી હતી અને તે વાલ્મીકીના આશ્રમમાં રહ્યો. વાલ્મીકીએ સીતાને આશ્રય આપ્યો અને લવ તથા કુશનું પાલન-પોષણ કર્યું. ભલે લવને બાળપણમાં પોતાના રાજવી વંશ વિશે ખબર ન હતી, તેને શ્રેષ્ઠ શિક્ષણ અને સંસ્કાર મળ્યા.",
+              sanskrit: "लवस्य जन्म वाल्मीकिमुनेः आश्रमे अभवत् यदा सीता रामेण वनं प्रेषिता आसीत्। वाल्मीकिना सीता आश्रिताभूत्, तेन च लवकुशयोः पालनं कृतम्। बाल्ये लवः स्वस्य राजवंशं न जानाति स्म, परंतु तेन उत्तमा शिक्षा संस्कारश्च प्राप्तौ।"
+            }
+          },
+          {
+            question: "What training did Lav receive under sage Valmiki?", //Q.3
+            answers: {
+              english: "Under sage Valmiki, Lav was trained in Vedic knowledge, morals, royal duties, and warfare. He was also taught music and poetry, especially the verses of the Ramayana composed by Valmiki. This well-rounded education made him wise, courageous, and an excellent orator.",
+              hindi: "महर्षि वाल्मीकि के संरक्षण में लव ने वेद, धर्म, राजधर्म और युद्धकला की शिक्षा प्राप्त की। उन्हें संगीत और काव्य, विशेष रूप से वाल्मीकि द्वारा रचित रामायण के श्लोक भी सिखाए गए। यह समग्र शिक्षा उन्हें विद्वान, साहसी और कुशल वक्ता बनाती है।",
+              gujarati: "મહર્ષિ વાલ્મીકિના માર્ગદર્શન હેઠળ લવે વેદો, ધર્મ, રાજધર્મ અને યુદ્ધકલા શીખી. તેને સંગીત અને કાવ્ય પણ શીખવાયું, ખાસ કરીને વાલ્મીકિ દ્વારા રચાયેલ રામાયણના શ્લોકો. આ સંપૂર્ણ શિક્ષણ લવને વિદ્વાન, શૂરવીર અને ઉત્તમ વક્તા બનાવે છે.",
+              sanskrit: "वाल्मीकिमुनेः अधीने लवः वेदाध्ययनं, धर्मज्ञानं, राजधर्मं, युद्धकला च प्राप्तवान्। तेन संगीतं च काव्यं च विशेषतः वाल्मीकिना रचितं रामायणं अपि अधीतम्। एषा समग्रः शिक्षा तं विद्वांसं, वीरं, सुबोधकं च अकरोत्।"
+            }
+          },
+          {
+            question: "How did Lav and Kush come to know about the Ramayana?", //Q.4
+            answers: {
+              english: "Sage Valmiki, being the author of the Ramayana, taught Lav and Kush to sing the entire epic. They memorized and practiced it with devotion. Eventually, they were chosen to recite it in Ayodhya during the Ashwamedha Yagna, which led to the emotional reunion of Ram with his sons.",
+              hindi: "वाल्मीकि, जो रामायण के रचयिता थे, उन्होंने लव और कुश को यह महाकाव्य गाना सिखाया। दोनों भाइयों ने श्रद्धा से इसका अभ्यास किया। अंततः उन्हें अयोध्या में अश्वमेध यज्ञ के दौरान इसका पाठ करने के लिए चुना गया, जिससे राम और उनके पुत्रों का पुनर्मिलन हुआ।",
+              gujarati: "વાલ્મીકિ, જેમણે રામાયણ રચ્યું હતું, તેમણે લવ અને કુશને તે ગીત રૂપે શીખવ્યું. બંને ભાઈએ શ્રદ્ધાપૂર્વક તેનો અભ્યાસ કર્યો. છેલ્લે તેમને અયોધ્યામાં અશ્વમેધ યજ્ઞ દરમિયાન રામાયણના પાઠ માટે પસંદ કરવામાં આવ્યા, જેના પરિણામે રામ અને પુત્રો વચ્ચે પુનર્મેળ થયો.",
+              sanskrit: "वाल्मीकिः, यः रामायणस्य कर्ता आसीत्, सः लवकुशयोः रामायणं गायनं शिक्षितवान्। तौ भ्रातरौ श्रद्धया तस्य अभ्यासं कृतवन्तौ। पश्चात् अयोध्यायां अश्वमेधयज्ञे समये तौ पाठाय चयनितौ, येन रामस्य पुत्रैः सह पुनर्मिलनं जातम्।"
+            }
+          },
+          {
+            question: "How did Lav contribute to the Ashwamedha Yagna in Ayodhya?", //Q.5
+            answers: {
+              english: "During the Ashwamedha Yagna performed by Ram in Ayodhya, Lav and Kush intercepted the sacrificial horse and defeated Ram’s army, showcasing their valor. This incident shocked Ram and led to their identities being revealed. Lav’s role was pivotal in bringing the family together and revealing the truth.",
+              hindi: "अयोध्या में राम द्वारा आयोजित अश्वमेध यज्ञ के दौरान, लव और कुश ने यज्ञ का अश्व रोका और राम की सेना को पराजित किया। इस वीरता ने राम को चकित कर दिया और बाद में उनकी पहचान उजागर हुई। इस प्रकार लव की भूमिका परिवार को पुनः एकत्र करने में महत्वपूर्ण रही।",
+              gujarati: "અયોધ્યામાં રામ દ્વારા યોજાયેલા અશ્વમેધ યજ્ઞ દરમિયાન, લવ અને કુશે યજ્ઞનો ઘોડો અટકાવ્યો અને રામની સેના પર વિજય મેળવ્યો. તેમની શૂરવીરતાથી રામ આશ્ચર્યચકિત થઈ ગયા અને ત્યારબાદ તેમની ઓળખ ખુલ્લી પડી. લવની ભૂમિકા પરિવારમાં પુનર્મેળ માટે અગત્યની હતી.",
+              sanskrit: "अयोध्यायां रामेण आयोजिते अश्वमेधयज्ञे लवकुशयोः यज्ञाश्वं निवार्य, रामस्य सैन्यं पराजितम्। तयोः पराक्रमेण रामः विस्मितः अभवत्, पश्चात् तयोः वास्तविकं ज्ञानं अभवत्। लवस्य भूमिः कुलस्य पुनर्मिलने महत्त्वपूर्णा आसीत्।"
+            }
+          },
+          {
+            question: "What was Lav's reaction when he faced Ram's army during the Ashwamedha Yagna?", //Q.6
+            answers: {
+              english: "Lav, unaware that he was fighting his father’s army, displayed immense courage and strength. Along with Kush, he defeated powerful warriors like Lakshman, Bharat, and Shatrughna. His sense of duty to protect the horse, as taught by Valmiki, and his unflinching valor, amazed everyone present at the battlefield.",
+              hindi: "लव, यह जाने बिना कि वह अपने पिता की सेना से लड़ रहा है, अद्भुत वीरता और साहस दिखाता है। कुश के साथ मिलकर उसने लक्ष्मण, भरत और शत्रुघ्न जैसे योद्धाओं को हराया। वाल्मीकि द्वारा सिखाई गई धर्मनिष्ठा और साहस से वह प्रेरित था, जिससे सब चकित रह गए।",
+              gujarati: "લવે, પોતે પોતાના પિતાની સેના સામે લડી રહ્યો છે તે જાણ્યા વિના, અદ્ભુત શૌર્ય અને સાહસ દર્શાવ્યું. તેણે કુશ સાથે મળીને લક્ષ્મણ, ભરત અને શત્રુઘ્ન જેવા યોધ્ધાઓને પરાજિત કર્યા. વાલ્મીકીથી મેળવેલી ધર્મનિષ્ઠા અને પરાક્રમે બધાને આશ્ચર્યચકિત કર્યા.",
+              sanskrit: "लवः, स्वपितुः सैन्येन सह युद्धं कुर्वन् अपि तदज्ञानात्, अतिवीर्यम् साहसं च दर्शयामास। कुशेन सह सः लक्ष्मणं, भरतं, शत्रुघ्नं च अपिजिगाय। वाल्मीकिनः शिक्षया प्रेरितः धर्मनिष्ठः च सः सर्वान् विस्मयम् आनयत्।"
+            }
+          },
+          {
+            question: "How did Ram come to know that Lav was his son?", //Q.7
+            answers: {
+              english: "After Lav and Kush recited the Ramayana in Ayodhya during the Ashwamedha Yagna, Ram was deeply moved. He noticed the familiarity in their faces and speech. Upon inquiry, Valmiki revealed their true identity as Sita’s sons. This emotional revelation helped Ram recognize Lav as his own child.",
+              hindi: "अश्वमेध यज्ञ के दौरान जब लव और कुश ने अयोध्या में रामायण का पाठ किया, तो राम अत्यंत प्रभावित हुए। उन्होंने उनके चेहरे और वाणी में अपनापन देखा। पूछताछ पर वाल्मीकि ने बताया कि वे सीता के पुत्र हैं। यह भावनात्मक खुलासा राम के लिए पुत्र की पहचान का क्षण था।",
+              gujarati: "અશ્વમેધ યજ્ઞ દરમિયાન જ્યારે લવે અને કુશે અયોધ્યામાં રામાયણનો પાઠ કર્યો, ત્યારે રામ ખૂબ જ ભાવવિભોર થયા. રામે તેમના ચહેરા અને બોલચાલમાં કોઈ લાગણીશીલ ઓળખ જોઈ. પુછપરછ કરતા વાલ્મીકીએ તેમનો સાચો પરિચય આપ્યો કે તેઓ સીતાના પુત્રો છે. રામે લવને પોતાનો પુત્ર તરીકે ઓળખ્યો.",
+              sanskrit: "अश्वमेधयज्ञे समये लवकुशयोः अयोध्यायां रामायणपाठेन रामः अत्यन्तं स्पृष्टः अभवत्। तयोः मुखविन्यासे वचने च स्वपरिचयं अनुभूतवान्। पृच्छायाम् वाल्मीकिना एषा रहस्यं उद्घाटितं यत् तौ सीतायाः पुत्रौ। अनेन रामः लवं स्वपुत्रं इति ज्ञातवान्।"
+            }
+          },
+          {
+            question: "What qualities of Lav made him an ideal prince?", //Q.8
+            answers: {
+              english: "Lav was brave, righteous, respectful, and wise. Despite being raised in a hermitage, he had royal grace and leadership qualities. His commitment to truth, humility towards elders, and sense of justice reflected the ideal qualities of a ruler as envisioned in the Ramayana.",
+              hindi: "लव साहसी, धर्मनिष्ठ, विनम्र और बुद्धिमान थे। आश्रम में पले-बढ़े होने के बावजूद उनमें राजसी गरिमा और नेतृत्व की क्षमता थी। सत्य के प्रति उनकी निष्ठा, बड़ों के प्रति आदर और न्याय की भावना उन्हें एक आदर्श राजकुमार बनाती है।",
+              gujarati: "લવ શૂરવીર, ધર્મનિષ્ઠ, નમ્ર અને બુદ્ધિશાળી હતા. આશ્રમમાં ઉછર્યા હોવા છતાં, તેમના અંદર રાજસી ગ્રેસ અને નેતૃત્વના ગુણ હતા. સત્યપ્રતિનિષ્ઠા, વડીલોના પ્રત્યે નમ્રતા અને ન્યાયની ભાવના તેમને આદર્શ રાજકુમાર બનાવે છે.",
+              sanskrit: "लवः साहसी, धर्मनिष्ठः, नम्रः, बुद्धिमान् च आसीत्। आश्रमे वृद्धिः अपि तस्य राजसी गरिमा नेतृत्वगुणः च दृष्टाः। सत्यानुरक्तता, ज्येष्ठेषु विनयः, न्यायभावनाः च तं आदर्शराजकुमारम् अकरोत्।"
+            }
+          },
+          {
+            question: "What was Lav's role in Sita’s final decision to return to Mother Earth?", //Q.9
+            answers: {
+              english: "Lav indirectly influenced Sita's final choice. After the reunion at Ayodhya, when Sita was called upon to prove her purity again, Lav stood by her with respect and dignity. Yet, seeing the continued doubt in society, Sita chose to return to Mother Earth, entrusting her sons, Lav and Kush, to Ram’s care.",
+              hindi: "लव ने सीता के अंतिम निर्णय को अप्रत्यक्ष रूप से प्रभावित किया। अयोध्या में पुनर्मिलन के बाद जब सीता को फिर से अपनी पवित्रता सिद्ध करनी पड़ी, तब लव ने उनका सम्मानपूर्वक साथ दिया। लेकिन समाज के संदेह को देखकर सीता ने पृथ्वी में लौटने का निर्णय लिया और अपने पुत्रों को राम को सौंप दिया।",
+              gujarati: "લવે સીતાના અંતિમ નિર્ણયમાં પરોક્ષ રીતે પ્રભાવ પાડી. અયોધ્યામાં પુનર્મેળ બાદ જ્યારે સીતાને ફરી પોતાની પવિત્રતા સાબિત કરવાની ફરજ પડી, ત્યારે લવે સંમાનથી તેમનું સાથ આપ્યું. પણ સમાજના શંકાભાવને જોઈ સીતાએ પૃથ્વીમાં વિલીન થવાનું પસંદ કર્યું અને પોતાનાં પુત્રોને રામના ભરોસે સોંપ્યા.",
+              sanskrit: "लवः सीतायाः अन्तिमं निर्णयं अप्रत्यक्षेण प्रभावितवान्। अयोध्यायां पुनर्मिलने अनन्तरं यदा सीता पुनः पावनतां प्रदर्शयितुं प्रार्थिता, तदा लवेन सदा सः समर्थनं दत्तम्। तथापि समाजे संशयं दृष्ट्वा, सीता पृथिव्याः गात्रं प्रविष्टवती, पुत्रौ च रामाय समर्पितवन्त्या।"
+            }
+          },
+          {
+            question: "How did Lav’s upbringing reflect the values of both royal and ascetic traditions?", //Q.10
+            answers: {
+              english: "Lav’s upbringing in Valmiki’s hermitage blended the discipline and humility of ascetic life with the virtues of royal duty and valor. Though not raised in a palace, he learned governance, warfare, and scriptures. He was equally compassionate and brave, showing the perfect harmony of kingly responsibility and saintly wisdom.",
+              hindi: "लव का पालन-पोषण वाल्मीकि के आश्रम में हुआ, जहाँ उन्हें संयम और विनम्रता की शिक्षा मिली, साथ ही राजधर्म और वीरता के गुण भी सिखाए गए। यद्यपि उन्होंने महल में जीवन नहीं जिया, फिर भी उन्होंने शासन, युद्ध और शास्त्रों की गहराई से शिक्षा ली। वह दयालु और साहसी दोनों थे, जो राजा और ऋषि के गुणों का संगम दर्शाता है।",
+              gujarati: "લવનું લાલનપાલન વાલ્મીકીના આશ્રમમાં થયું, જ્યાં તેણે તપસ્વી જીવનનું શિસ્તભર્યું જીવન શીખ્યું અને રાજધર્મ તથા શૂરવીર્યના ગુણો પણ પ્રાપ્ત કર્યા. મહેલમાં ઉછર્યો નહીં છતાં, તેણે શાસન, યુદ્ધ અને શાસ્ત્રોનું ઊંડાણપૂર્વક શિક્ષણ મેળવ્યું. તે દયાળુ અને શૂરવીર બંને હતો, રાજસિ અને ઋષિસી ગુણોના સમન્વયનો ઉદાહરણ.",
+              sanskrit: "लवस्य पालनं वाल्मीकिमुनिना आश्रमे कृतम्, यत्र सः संयमं नम्रतां च अधीतवान्। तत्रैव राजधर्मं शौर्यं च अपि प्राप्तवान्। सः न कदापि राजमहले वर्धितः, परंतु शासनविद्या, युद्धविद्या, शास्त्रज्ञानं च अधीतवान्। दयालुः च वीरः च सः, यः राजर्षीणां समन्वयं दर्शयति।"
+            }
+          },
+          {
+            question: "How did Lav contribute to the spreading of the Ramayana?", //Q.11
+            answers: {
+              english: "Lav, along with Kush, was trained by Sage Valmiki to recite the Ramayana with musical rhythm and emotion. They memorized and performed the entire epic, traveling to different regions. Their performances captivated listeners and helped spread the divine story of Lord Ram across the land, ensuring its eternal legacy.",
+              hindi: "लव ने कुश के साथ मिलकर रामायण के प्रसार में महत्वपूर्ण भूमिका निभाई। वाल्मीकि ऋषि ने उन्हें संगीत और भाव के साथ रामायण का पाठ करना सिखाया। उन्होंने इसे कंठस्थ किया और विभिन्न स्थानों पर जाकर प्रस्तुतियाँ दीं। उनकी मधुर वाणी और कथा की शक्ति ने रामकथा को जन-जन तक पहुँचाया।",
+              gujarati: "લવે કુશ સાથે મળીને રામાયણના પ્રસારમાં મહત્વપૂર્ણ ભૂમિકા ભજવી. વાલ્મીકિએ તેમને સંગીતભર્યા ભાવથી રામાયણના પાઠ માટે તાલીમ આપી. બંનેએ સમગ્ર રામાયણ કંઠસ્થ કરી અને અનેક સ્થળોએ રજૂઆત કરી. તેમની સુરીલી વાણી અને ભક્તિભાવથી ભરેલી કહાનીયે રામકથાને બધાં સુધી પહોંચાડી.",
+              sanskrit: "लवः कुशेन सह रामायणप्रसारणे विशेषं योगदानं अकरोत्। वाल्मीकिना तौ सङ्गीतयुक्तं भावपूर्वकं पाठं शिक्षितौ। सम्पूर्णं रामायणं कण्ठस्थं कृत्वा तौ देशे देशे गत्वा गाथां गायतः। तयोः मधुरवाणी कथा च जनमानसं स्पृशति स्म।"
+            }
+          },
+          {
+            question: "What kind of relationship did Lav share with his twin brother Kush?", //Q.12
+            answers: {
+              english: "Lav and Kush shared an inseparable bond, both as brothers and companions. They trained together under Valmiki, supported each other in battles, and respected one another’s strengths. Their unity symbolized harmony, cooperation, and mutual respect, forming a powerful duo that represented ideal brotherhood in the Ramayana.",
+              hindi: "लव और कुश के बीच गहरा और अटूट भाईचारा था। वे वाल्मीकि के सान्निध्य में साथ-साथ शिक्षित हुए और युद्धों में एक-दूसरे का सहयोग किया। वे एक-दूसरे की क्षमताओं का सम्मान करते थे। उनका संबंध आपसी समझ और एकता का प्रतीक था, जो रामायण में आदर्श भ्रातृत्व को दर्शाता है।",
+              gujarati: "લવ અને કુશ વચ્ચે ખૂબ ઊંડો અને અખંડ ભાઈચારો હતો. વાલ્મીકિના આશ્રમમાં બંનેએ સાથે શિક્ષણ લીધું અને યુદ્ધ સમયે એકબીજાની મદદ કરી. તેઓ પરસ્પરની ક્ષમતાનો માન કરતા. તેમનું બંધન સહભાગિતા અને સમજદારીનું પ્રતિક હતું અને રામાયણમાં આદર્શ ભાઈચારાનું પ્રતિનિધિત્વ કરતું હતું.",
+              sanskrit: "लवः कुशः च अपरिच्छिन्नं भ्रातृस्नेहं धारयतः। वाल्मीकिः आश्रमे समं शिक्षां प्राप्तवन्तौ। युद्धे अपि अन्योन्यं सहायौ आस्ताम्। तयोः बन्धनं सौहार्दस्य, सहकार्यस्य च प्रतीकम्, यः रामायणे आदर्शभ्रातृत्वं दर्शयति।"
+            }
+          },
+          {
+            question: "How did Lav show leadership qualities during conflict?", //Q.13
+            answers: {
+              english: "Lav exhibited remarkable leadership during the Ashwamedha conflict. Despite being young, he showed strategic thinking, motivated others, and maintained calmness under pressure. His ability to lead Kush and face the royal army with courage and discipline marked him as a natural leader destined for rulership.",
+              hindi: "अश्वमेध यज्ञ के संघर्ष में लव ने अद्वितीय नेतृत्व क्षमता दिखाई। कम उम्र होने के बावजूद, उन्होंने रणनीतिक सोच, प्रेरणा देने की शक्ति, और दबाव में शांत रहने की योग्यता दिखाई। कुश का नेतृत्व करते हुए और राजसी सेना का सामना करते हुए उनका साहस उन्हें एक जन्मजात शासक सिद्ध करता है।",
+              gujarati: "અશ્વમેધના સંઘર્ષ દરમિયાન લવે અસાધારણ નેતૃત્વ દર્શાવ્યું. તેની વય ઓછી હોવા છતાં, તેણે વ્યૂહરચનાત્મક વિચારો, અન્યને પ્રેરણા આપવા અને દબાણમાં શાંતિ જાળવવાની ક્ષમતા બતાવી. તેણે કુશનું નેતૃત્વ કર્યું અને રાજસિ સેના સામે ધૈર્યપૂર્વક લડતાં તે જન્મજાત રાજા તરીકે ઉભરી આવ્યો.",
+              sanskrit: "अश्वमेधयज्ञसमये लवेन अद्भुतं नेतृत्वं दर्शितम्। अल्पवयस्कः अपि सः रणनीतिज्ञता, प्रेरणाशक्तिः, शमभावः च धारयन् आसीत्। कुशस्य नेतृत्वं कृत्वा, राजसैन्यं प्रति वीर्यं दर्शयन्, सः जन्मतः नायकः इति प्रमाणितः।"
+            }
+          },
+          {
+            question: "How did Lav honor the teachings of Sage Valmiki?", //Q.14
+            answers: {
+              english: "Lav deeply respected Sage Valmiki, whom he regarded as both a mentor and a father figure. He followed his teachings of righteousness, humility, and devotion throughout his life. Even in battle and palace life, Lav upheld the values instilled in him by the sage, proving his loyalty and gratitude.",
+              hindi: "लव ने वाल्मीकि ऋषि को अत्यंत श्रद्धा और सम्मान दिया। उन्हें गुरु और पिता के रूप में देखा और उनके उपदेशों का पालन किया। धर्म, विनम्रता और भक्ति के गुणों को जीवनभर निभाया। युद्ध और राज्य में रहते हुए भी उन्होंने वाल्मीकि की शिक्षा का आदर किया।",
+              gujarati: "લવે વાલ્મીકિ ઋષિને ખુબ જ આદર આપ્યો અને તેમને ગુરુ તથા પિતૃતુલ્ય માન્યા. તેણે તેમનાં ધર્મ, નમ્રતા અને ભક્તિના ઉપદેશોનું જીવનભર પાલન કર્યું. યુદ્ધમાં કે રાજ્યમાં હોવા છતાં તેણે વાલ્મીકિની શિક્ષાનું કદી ઉલ્લંઘન કર્યું નહીં.",
+              sanskrit: "लवः वाल्मीकिनं अत्यन्तं श्रद्धया सस्मार। तम् सः गुरुं पितरं च मानयामास। तेन धर्मः, विनयः, भक्तिः च शिक्षिता गुणाः जीवनभरं अनुगताः। युद्धे वा राजकार्ये वा, सः वाल्मीकिनः शिक्षां कदापि विस्मरन् न।"
+            }
+          },
+          {
+            question: "How was Lav's rule remembered after he became king?", //Q.15
+            answers: {
+              english: "Lav's rule over Shravasti was marked by peace, justice, and prosperity. He upheld dharma and followed Ram’s ideals. His subjects praised him for being kind-hearted, brave, and wise. Lav ensured a just administration, making his reign memorable in the history of the Ramayana as one of harmony and noble leadership.",
+              hindi: "लव का श्रावस्ती पर शासन शांतिपूर्ण, न्यायपूर्ण और समृद्ध था। उन्होंने धर्म का पालन किया और राम के आदर्शों पर चले। प्रजा उन्हें दयालु, वीर और बुद्धिमान राजा मानती थी। उनके द्वारा स्थापित न्यायप्रिय शासन व्यवस्था ने उनके राज्य को रामायण की कथा में गौरवपूर्ण स्थान दिलाया।",
+              gujarati: "લવે શ્રાવસ્તી પર શાંતિપૂર્ણ, ન્યાયસંપન્ન અને સમૃદ્ધ રાજ્ય કર્યો. તેણે ધર્મનું પાલન કર્યું અને રામના આદર્શોને અનુસર્યા. પ્રજાએ તેને દયાળુ, શૂરવીર અને બુદ્ધિશાળી રાજા તરીકે માની. તેણે સ્થાપિત કરેલી ન્યાયસભર શાસનપદ્ધતિએ તેનું નામ રામાયણના ઇતિહાસમાં અમર બનાવ્યું.",
+              sanskrit: "लवस्य श्रावस्त्यां राज्यं शान्तिपूर्णं न्यायपूर्णं च आसीत्। सः धर्मं पालयन् रामस्य आदर्शान् अनुसृतवान्। प्रजया सः कृपालुः, वीरः, बुद्धिमान् च इति स्तुत्यः आसीत्। तेन स्थापितं न्याययुक्तं शासनं इतिहासे कीर्तिम् प्राप्तवती।"
+            }
+          },
+          {
+            question: "What was Lav's role in restoring Sita’s honor?", //Q.16
+            answers: {
+              english: "Lav, along with Kush, unknowingly played a role in restoring Sita’s honor by reciting her story before Rama during the Ashwamedha Yagna. Their soulful narration, describing her purity and suffering, touched Rama’s heart. Through their words, the world heard Sita’s side of the story, bringing her dignity and truth to light once again.",
+              hindi: "लव ने कुश के साथ मिलकर अश्वमेध यज्ञ के दौरान सीता की गरिमा पुनः स्थापित करने में योगदान दिया। उन्होंने अपनी गायन-कला से सीता के त्याग, पवित्रता और दुःख की कथा सुनाई। उनकी भावपूर्ण प्रस्तुति ने राम और समस्त श्रोताओं को भावविभोर कर दिया। इस प्रकार सीता की सच्चाई सबके सामने उजागर हुई।",
+              gujarati: "લવે કુશ સાથે મળીને અશ્વમેધ યજ્ઞ દરમ્યાન સીતા માતાના માનના પુનઃસ્થાપન માટે અનાયાસે યોગદાન આપ્યું. તેમની ભાવનાભર્યું રામાયણ ગાયકીની અંદર સીતાના દુઃખ, ત્યાગ અને પવિત્રતાની વાત હતી. રામ સહિત બધાને આ વાર્તા હૃદયસ્પર્શી લાગી. એ રીતે સીતાની સત્યકથા દુનિયા સમક્ષ આવી.",
+              sanskrit: "लवः कुशेन सह अश्वमेधयज्ञसमये अनवबुध्य मातुः सीतायाः कीर्तिं पुनः स्थापयामास। तयोः गायनकला तस्याः शुद्धिं, दुःखं च प्रकटयति स्म। तयोः प्रस्तुति रामं श्रोतॄंश्च स्पृशति स्म। एवं जगति पुनः सीताया यथार्थः प्रकाशितः।"
+            }
+          },
+          {
+            question: "How did Lav demonstrate moral strength during trials?", //Q.17
+            answers: {
+              english: "Lav showed unwavering moral strength even in the face of battle and conflict. He refused to act out of anger or hatred, choosing righteousness over revenge. His actions reflected the values taught by both Sita and Valmiki—compassion, restraint, and wisdom, making him a moral role model for future generations.",
+              hindi: "लव ने संकट की घड़ी में भी नैतिक दृढ़ता का परिचय दिया। उन्होंने कभी क्रोध या घृणा से प्रेरित होकर कार्य नहीं किया, बल्कि सदैव धर्म का पालन किया। उनकी करुणा, संयम और विवेक, माता सीता और गुरु वाल्मीकि की शिक्षा का प्रभाव था। वे एक आदर्श नैतिक पुरुष बने।",
+              gujarati: "લવે મુશ્કેલી અને સંઘર્ષની ઘડીઓમાં પણ પોતાની નૈતિકતામાં ક્યારેય ભંગ પડવા دیا નહીં. તેણે ક્યારેય ક્રોધ કે બદલો લઈને નિર્ણય લીધો નહિ, પરંતુ ધર્મની પંક્તિમાં ચાલતો રહ્યો. સીતામાતા અને વાલ્મીકિ દ્વારા અપાયેલી દયાળુતા અને વિવેક તેનામાં દેખાતી હતી. તે નૈતિકતાના આદર્શ બની રહ્યા.",
+              sanskrit: "लवेन आपत्काले अपि धर्मनिष्ठा न परित्यक्ता। सः क्रोधद्वेषाभ्यां प्रेरितं कर्म न कदापि अकरोत्। सः धर्ममार्गं अनुगतः। सीताया वाल्मीकिनश्च शिक्षया तस्मिन् करुणा, संयमः, विवेकः च दृष्टः। सः भाविनां नैतिकपुरुषः इव बभूव।"
+            }
+          },
+          {
+            question: "What lessons can we learn from Lav’s life?", //Q.18
+            answers: {
+              english: "Lav’s life teaches us the importance of humility, devotion to parents, moral courage, and the pursuit of truth. Despite being a prince, he led a life of simplicity and discipline. His obedience, bravery, and righteousness offer timeless lessons in character, making him an enduring figure of inspiration.",
+              hindi: "लव का जीवन हमें विनम्रता, माता-पिता के प्रति भक्ति, नैतिक साहस और सत्य की खोज का महत्व सिखाता है। राजकुमार होते हुए भी उन्होंने साधारण जीवन जिया। उनकी आज्ञाकारिता, वीरता और धर्मपरायणता चरित्र निर्माण के लिए प्रेरणादायक हैं और आज भी प्रासंगिक हैं।",
+              gujarati: "લવનું જીવન અમને નમ્રતા, માતા-પિતાની ભક્તિ, નૈતિક ધૈર્ય અને સત્યની શોધનું મહત્વ શીખવે છે. ભલે તે રાજકુમાર હતો, તેણે સરળ અને શિસ્તભર્યું જીવન જીવ્યું. તેનું આજ્ઞાપાલન, પરાક્રમ અને ધર્મમાં સ્થિર રહેવું આજે પણ એક ઉત્તમ માર્ગદર્શક છે.",
+              sanskrit: "लवस्य जीवनं नम्रता, पितृमातृभक्तिः, नैतिकसाहसं, सत्यस्य अन्वेषणं च शिक्षयति। राजकुमारः सन् अपि तेन सरलं शीलवंतं च जीवनं यापितम्। तस्य आज्ञापालनं, वीरत्वं, धर्मनिष्ठा च युगान्तरपर्यन्तं प्रेरणादायिनी।"
+            }
+          },
+          {
+            question: "How did Lav balance strength with compassion?", //Q.19
+            answers: {
+              english: "Lav balanced his warrior strength with a deep sense of compassion. While he fought valiantly in the Ashwamedha battle, he never acted cruelly or unnecessarily harmed others. His sense of justice was tempered with kindness, embodying the ideal of a righteous and benevolent warrior as portrayed in the Ramayana.",
+              hindi: "लव ने अपनी शक्ति और करुणा के बीच संतुलन बनाए रखा। अश्वमेध युद्ध में उन्होंने वीरता से युद्ध किया, परन्तु कभी क्रूरता नहीं दिखाई। उनका न्याय हमेशा दयालुता से जुड़ा रहा। वे रामायण में वर्णित धर्मनिष्ठ और करुणामय योद्धा के आदर्श रूप को दर्शाते हैं।",
+              gujarati: "લવે પોતાની શક્તિ અને દયાળુતામાં સમતુલા જાળવી. અશ્વમેધના યુદ્ધમાં તેણે પરાક્રમથી લડત આપી, પરંતુ ક્યારેય નિષ્ઠુરતા દાખવી નહોતી. તેનું ન્યાયબુદ્ધિ હંમેશા કરુણાથી ભરેલું હતું. તે રામાયણમાં દર્શાવેલા ધર્મપરાયણ અને દયાળુ યોધ્ધાના આદર્શને પ્રતિબિંબિત કરે છે.",
+              sanskrit: "लवः बलं करुणया सह सम्यक् संयोजयामास। अश्वमेधयुद्धे सः वीर्येण युध्यन् अपि, कदाचित् अकारुण्यम् न प्रदर्शितवान्। तस्य न्यायः सदा सौम्यतया सह युतः। सः रामायणे धर्मिष्ठस्य करुणासंपन्नस्य च योद्धुः आदर्शरूपेण वर्णितः।"
+            }
+          },
+          {
+            question: "What legacy did Lav leave behind for future generations?", //Q.20
+            answers: {
+              english: "Lav left behind a legacy of righteousness, devotion, and fearless leadership. His role in preserving and narrating the Ramayana ensured its transmission across centuries. As a ruler, warrior, and son of Sita and Rama, Lav inspired generations with his values, becoming a timeless symbol of ideal character and dharma.",
+              hindi: "लव ने धर्म, भक्ति और निर्भीक नेतृत्व की विरासत छोड़ी। रामायण के संरक्षण और गायन में उनकी भूमिका ने इसे युगों तक जीवित रखा। शासक, योद्धा और सीता-राम के पुत्र के रूप में उन्होंने एक आदर्श चरित्र प्रस्तुत किया, जो आज भी प्रेरणा देता है।",
+              gujarati: "લવે ધર્મ, ભક્તિ અને નિર્ભય નેતૃત્વની વારસો છોડ્યો. રામાયણના પઠન અને પ્રચારમાં તેની ભૂમિકા એ ગાથાને યોગ સુધી જીવંત રાખતી રહી. રાજા, યોધ્ધા અને સીતારામના પુત્ર તરીકે તેણે એક આદર્શ વ્યક્તિત્વ જમાવ્યું કે જે આજે પણ લોકોને પ્રેરણા આપે છે.",
+              sanskrit: "लवः धर्मस्य, भक्तेः, निर्भयनेतृत्वस्य च महान् धरोहरं अवशिष्टवान्। रामायणस्य गायने रक्षणे च तस्य योगदानं युगान्तरं यावत् स्थायित्वं दत्तवान्। राजा योद्धा च सीतारामपुत्ररूपेण, सः आदर्शचरित्रस्य प्रतीकः भूत्वा यथास्ति प्रेरणास्रोतः।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

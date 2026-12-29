@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Shatrughna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Shatrughna</h2>
+      <p>
+        Shatrughna, the youngest son of King Dasharatha in the Valmiki Ramayana, is known for his unwavering devotion to his brothers, especially Bharata. Though often in the background, he displayed immense strength and humility, and proved his valor by slaying the demon Lavanasura and ruling Madhura with justice and wisdom. </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+    <script>
+    const data = [
+        {
+            question: "What role did Shatrughna play in defeating Lavanasura?", //Q.1
+            answers: {
+            english: "Shatrughna played a significant role in eliminating Lavanasura, the demon king of Madhura. On Rama’s command, he proceeded to Madhura, where Lavanasura terrorized the citizens. Shatrughna, despite being the youngest and less discussed among the brothers, displayed great valor. With the divine bow given by Rama, he waited for the right moment when Lavanasura was without his invincible weapon and struck him down in a fierce battle. His victory over Lavanasura marked his emergence as a powerful and capable warrior.",
+            hindi: "शत्रुघ्न ने मधुरा के राक्षस राजा लवणासुर का वध कर महत्वपूर्ण भूमिका निभाई। राम के आदेश पर, वह मधुरा गया, जहाँ लवणासुर जनता को आतंकित करता था। सबसे छोटे और कम चर्चित भाई होते हुए भी, शत्रुघ्न ने अद्भुत पराक्रम दिखाया। राम द्वारा दिए गए दिव्य धनुष से, उसने लवणासुर के निर्बल क्षण की प्रतीक्षा की और उसे भीषण युद्ध में पराजित किया। लवणासुर पर उसकी विजय ने उसे एक शक्तिशाली योद्धा के रूप में स्थापित किया।",
+            gujarati: "શત્રુઘ્ને મધુરાના રાક્ષસ રાજા લવણાસુરનો નાશ કરીને મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. શ્રીરામના આદેશ પરથી તે મધુરા ગયો હતો, જ્યાં લવણાસુર પ્રજાને આતંકિત કરતો હતો. સૌથી નાનો અને ઓછી ચર્ચિત ભાઈ હોવા છતાં, શત્રુઘ્ને અદભૂત શૂરવીરતા દર્શાવી. શ્રીરામના દ્વારા અપાયેલ દિવ્ય ધનુષથી, તેણે યોગ્ય ક્ષણની રાહ જોઈ અને લવણાસુરને ભયાનક યુદ્ધમાં સંહાર્યો. તેની આ વિજયે તેને શક્તિશાળી યોદ્ધા તરીકે પ્રતિષ્ઠિત કર્યો.",
+            sanskrit: "शत्रुघ्नः मधुरायाः राक्षसराजं लवणासुरं हत्वा महत्वपूर्णं कृत्यं अकुर्वत। रामस्य आज्ञया सः मधुरां गतवान्, यत्र लवणासुरः जनान् आतंकयत्। सः यद्यपि कनिष्ठः अपि, अद्भुतं वीर्यं प्रदर्शितवान्। रामेण प्रदत्तं दिव्यं धनुः गृहीत्वा, सः उचितं कालं प्रतीक्ष्य लवणासुरं तीव्रे युद्धे निहन्ति। तस्य विजयः तम् एकं प्रभावशालीं योद्धारं रूपेण स्थापयति।"
+            }
+        },
+        {
+            question: "How did Shatrughna serve his brothers, especially Bharata?", //Q.2
+            answers: {
+            english: "Shatrughna is portrayed as deeply devoted to Bharata, almost like his shadow. After Rama's exile, Shatrughna stayed with Bharata at Nandigrama, supporting him in his vow to live as an ascetic ruler. He managed affairs, cared for his elder brother’s needs, and refrained from indulgences, mirroring Bharata’s discipline. His dedication was rooted in familial love and a deep sense of dharma. Though often in the background, his loyalty was unshakable and essential to Bharata’s stability.",
+            hindi: "शत्रुघ्न को भरत के प्रति अत्यंत समर्पित दिखाया गया है, जैसे उनकी परछाईं। राम के वनवास के बाद, शत्रुघ्न भरत के साथ नंदिग्राम में रहे और उनके तपस्वी जीवन में सहायता की। उन्होंने राजकार्य सँभाले, भरत की आवश्यकताओं का ध्यान रखा और विलास से दूर रहे। उनका यह समर्पण पारिवारिक प्रेम और धर्म की भावना से प्रेरित था। यद्यपि वे प्रायः पृष्ठभूमि में रहे, परंतु उनकी निष्ठा भरत के संतुलन के लिए अत्यावश्यक थी।",
+            gujarati: "શત્રુઘ્નને ભરત પ્રતિ અત્યંત સમર્પિત દર્શાવવામાં આવ્યો છે, જેમ કે તેમનો પડછાયો. શ્રીરામનાવનવાસ બાદ, શત્રુઘ્ન ભરત સાથે નંદિગ્રામમાં રહ્યા અને તેમની તપસ્વી જિંદગીમાં સહાયતા કરી. તેમણે રાજ્યકાર્ય સંભાળ્યા, ભરતની જરૂરિયાતોની કાળજી લીધી અને વિલાસિતાથી દૂર રહ્યા. તેમનું આ સમર્પણ પારિવારિક પ્રેમ અને ધર્મભાવનાથી પ્રેરિત હતું. ભલે તેઓ પૃષ્ઠભૂમિમાં રહ્યા હોય, તેમનું લોયલટી ભરત માટે અત્યંત અગત્યનું હતું.",
+            sanskrit: "शत्रुघ्नः भरतः प्रति अत्यन्तं समर्पितः आसीत्, तस्य छायायामिव। रामस्य वनवासे स्थिते, शत्रुघ्नः नन्दिग्रामे भरतेन सह स्थित्वा तस्य तपस्विव्रतं सम्यक् पालनं कृतवान्। सः राजकार्याणि अपि यथायोग्यं संचालितवान्, भरतः आवश्यकतानां चिन्ता च अकुर्वत्। तस्य समर्पणं पारिवारिकं स्नेहम् धर्मबुद्धिं च सूचयति। यद्यपि सः पृष्ठभूमौ आसीत्, तस्य निष्ठा भरतस्य स्थैर्ये मुख्यं आसीत्।"
+            }
+        },
+        {
+            question: "Why is Shatrughna considered an embodiment of humility?", //Q.3
+            answers: {
+            english: "Shatrughna’s character is marked by deep humility and selflessness. Despite being a prince and a warrior capable of great feats, he never sought recognition or fame. He always remained supportive of his brothers, never questioning decisions or seeking attention. His quiet strength and ability to serve without ego made him an ideal example of humility. His actions were always for the greater good, not personal gain.",
+            hindi: "शत्रुघ्न का चरित्र गहन विनम्रता और निःस्वार्थता से युक्त है। एक शक्तिशाली योद्धा और राजकुमार होने के बावजूद, उन्होंने कभी मान या प्रसिद्धि की इच्छा नहीं की। वे सदा अपने भाइयों का समर्थन करते रहे, बिना प्रश्न किए। उनका मौन बल और निरहंकारी सेवा उन्हें विनम्रता का प्रतीक बनाता है। उनके सभी कार्य लोकमंगल के लिए थे, व्यक्तिगत लाभ के लिए नहीं।",
+            gujarati: "શત્રુઘ્નનું પાત્ર ઊંડા નમ્રતાભાવ અને નિસ્વાર્થતાથી ભરેલું છે. શક્તિશાળી યુદ્ધવીર અને રાજકુમાર હોવા છતાં, તેમણે ક્યારેય પ્રતિષ્ઠા કે પ્રસિદ્ધિની ઈચ્છા વ્યક્ત કરી નથી. તેમણે હંમેશા ભાઈઓનો સમર્થન કર્યું છે અને ક્યારેય પ્રશ્ન કર્યો નથી. તેમનો શાંત બળ અને નિહંકાર સેવાભાવ તેમને નમ્રતાનું જીવન્ત દ્રષ્ટાંત બનાવે છે. તેમના બધાં કાર્યો લોકમંગળ માટે હતા, વ્યક્તિગત લાભ માટે નહીં.",
+            sanskrit: "शत्रुघ्नस्य स्वभावः गम्भीरया विनयता च निःस्वार्थतया च चिह्नितः अस्ति। सः शक्तिमान् योद्धा राजपुत्रः च अपि सन्, कदापि कीर्तिं न स्पृहयत्। सः सदा भ्रातॄणां सेवा अपि कृत्वा प्रशंसा न याचत। तस्य मौनबलं च निरहंकारसेवा च तम् विनयस्य आदर्शं करोति। सः सदा परहितं पश्यन् कार्याणि अकुरुत्, न कदाचित् स्वार्थाय।"
+            }
+        },
+        {
+            question: "What was Shatrughna’s relationship with Sita like?", //Q.4
+            answers: {
+            english: "Shatrughna held Sita in deep reverence, considering her as his elder sister and a divine figure. He supported her during her exile and shared in the sorrow that befell the family after her departure. His heart was aligned with Rama and Sita’s path of dharma, and he stood in quiet solidarity during her trials. Though not at the forefront, his love and respect for her reflected his noble character and sense of righteousness.",
+            hindi: "शत्रुघ्न सीता को अत्यंत श्रद्धा से देखते थे, उन्हें बड़ी बहन और दिव्य स्वरूप मानते थे। उन्होंने वनवास के समय उनका समर्थन किया और उनके विरह में परिवार पर आई पीड़ा को साझा किया। वे राम और सीता के धर्मपथ में उनके साथ थे, यद्यपि मौन रूप से। उनका प्रेम और सम्मान सीता के प्रति उनके महान चरित्र और धर्मबुद्धि को दर्शाता है।",
+            gujarati: "શત્રુઘ્ને સીતાજી પ્રતિ ઊંડી શ્રદ્ધા હતી, તેમને મોટી બહેન અને દેવરૂપા માનતા. વનવાસ દરમ્યાન તેમણે તેમનો સમર્થન કર્યું અને વિયોગથી પરિવારમાં થયેલા દુઃખમાં ભાગીદાર બન્યા. તેઓ શ્રીરામ અને સીતાજીના ધર્મપથમાં શાંત રીતે જોડાયેલા રહ્યા. તેમનું સીતાજી પ્રતિનું પ્રેમ અને માન તેમના ઊંચા ચરિત્ર અને ધર્મભાવને દર્શાવે છે.",
+            sanskrit: "शत्रुघ्नः सीतायाः प्रति गाढं श्रद्धां धारयत्, तां ज्येष्ठभगिनीं दिव्यस्वरूपां च मन्यते। वनवासे तस्यां सह स्थित्वा दुःखेषु सहभागी अभवत्। रामस्य सीतायाश्च धर्ममार्गे सः मौनं समर्थनं अदत्त। तस्य सीतायां स्नेहः सम्मानश्च तस्य महानं चरित्रं धर्मबुद्धिं च दर्शयतः।"
+            }
+        },
+        {
+            question: "How did Shatrughna's coronation as king of Madhura reflect his character?", //Q.5
+            answers: {
+            english: "When Rama appointed Shatrughna as the ruler of Madhura after Lavanasura’s defeat, it was a testament to his trust and recognition of Shatrughna’s capabilities. Though hesitant, Shatrughna accepted the responsibility with humility, putting duty above personal comfort. He governed wisely and justly, restoring peace and prosperity in the region. His rule was marked by discipline, compassion, and dedication, reflecting his noble upbringing and deep sense of dharma.",
+            hindi: "जब राम ने लवणासुर के वध के बाद शत्रुघ्न को मधुरा का राजा नियुक्त किया, तो यह उनके प्रति विश्वास और योग्यता की स्वीकृति का प्रतीक था। शत्रुघ्न ने संकोच के बावजूद यह दायित्व विनम्रता से स्वीकार किया और कर्तव्य को आराम से ऊपर रखा। उन्होंने बुद्धिमानी और न्याय से राज्य चलाया और शांति व समृद्धि स्थापित की। उनका शासन अनुशासन, करुणा और धर्मनिष्ठा से युक्त था।",
+            gujarati: "જ્યારે શ્રીરામે લવણાસુરના વધ પછી શત્રુઘ્નને મધુરાનો રાજા બનાવ્યો, ત્યારે તે તેમની ક્ષમતા અને વિશ્વાસનો પ્રતિબિંબ હતો. શત્રુઘ્ને સંકોચ હોવા છતાં એ જવાબદારી નમ્રતાથી સ્વીકારી અને ફરજને આરામ કરતા ઉપર રાખી. તેમણે બુદ્ધિ અને ન્યાયથી રાજ્ય ચલાવ્યું અને શાંતિ તથા સમૃદ્ધિ પાછી લાવી. તેમનું શાસન શિસ્ત, કરુણા અને ધર્મનિષ્ઠાથી ભરેલું હતું.",
+            sanskrit: "रामेण लवणासुरवधे पश्चात् मधुरायाः राजत्वं शत्रुघ्नाय प्रदत्तं तस्य पात्रतायाः प्रमाणं आसीत्। सः किंचित् संकुच्य अपि विनयेन उत्तरदायित्वं स्वीकृतवान्। तेन युक्त्या न्यायेन च शासनं कृत्वा शान्तिं समृद्धिं च पुनः स्थाप्यते। तस्य शासनं अनुशासनं, करुणां, धर्मनिष्ठां च प्रदर्शयति।"
+            }
+        },
+        {
+            question: "What qualities made Shatrughna an ideal brother?", //Q.6
+            answers: {
+            english: "Shatrughna embodied qualities such as loyalty, obedience, humility, and affection. He never allowed ego to interfere in his relationships and always placed his brothers’ happiness above his own. Whether it was serving Bharata or fighting for Rama, his actions were driven by a sense of duty and familial love. He never sought the spotlight, yet always performed his responsibilities diligently, making him the perfect example of a selfless and devoted brother.",
+            hindi: "शत्रुघ्न में निष्ठा, आज्ञाकारिता, विनम्रता और स्नेह जैसे गुण विद्यमान थे। उन्होंने कभी अहंकार को अपने संबंधों में आने नहीं दिया और हमेशा अपने भाइयों की प्रसन्नता को अपनी प्रसन्नता से ऊपर रखा। चाहे भरत की सेवा हो या राम के लिए युद्ध करना, उनका हर कार्य कर्तव्य और पारिवारिक प्रेम से प्रेरित था। उन्होंने कभी मान नहीं चाहा, परंतु अपने कर्तव्यों को सदा निष्ठा से निभाया, जिससे वे एक आदर्श भाई बन गए।",
+            gujarati: "શત્રુઘ્નમાં લોયલટી, આज्ञાપાલન, નમ્રતા અને સ્નેહ જેવા ગુણો હતા. તેમણે ક્યારેય પોતાનો અહંકાર સંબંધોમાં આવવા دیا નહીં અને હંમેશા ભાઈઓના સુખને પોતાના કરતા આગળ રાખ્યું. ભરતની સેવા હોય કે રામ માટે યુદ્ધ કરવું હોય, દરેક કાર્યમાં તેમનું ધર્મ અને પરિવારપ્રેમ સ્પષ્ટ દેખાતું. તેઓ ક્યારેય પ્રસિદ્ધિની શોધમાં નહોતા, છતાં પોતાનું ફરજ ભક્તિપૂર્વક નિભાવતા, જેને કારણે તેઓ સંપૂર્ણ ભાઈનું પ્રતિમૂર્તિ બન્યા.",
+            sanskrit: "शत्रुघ्नस्य व्यक्तित्वे निष्ठा, आज्ञापालनं, विनयः, स्नेहश्च दृष्टः। सः कदापि स्वं अहंकारं भ्रातॄणां सम्बन्धेषु न अङ्गीकृतवान्। तेषां सुखं स्वसुखात् अपि श्रेष्ठं मन्यते। भरतः सेवा वा रामस्य कृते युद्धं, सर्वं तेन कर्तव्यभावनया कृतम्। सः यद्यपि कीर्तिं न इच्छति, तथापि सदा सम्यक् कर्तव्यम् अकुर्वत् – तेन सः आदर्शभ्राता अभवत्।"
+            }
+        },
+        {
+            question: "How did Shatrughna react to Rama’s return from exile?", //Q.7
+            answers: {
+            english: "When Rama returned to Ayodhya after 14 years of exile, Shatrughna, like the rest of the family, was overwhelmed with joy. He welcomed his brother with deep reverence and tears of devotion. Shatrughna had remained steadfast during Rama's absence, supporting Bharata and maintaining dharma in his way. His reunion with Rama was not only emotional but also a reaffirmation of his loyalty and love, showing how deeply he revered his elder brother.",
+            hindi: "राम के 14 वर्षों के वनवास के पश्चात अयोध्या लौटने पर शत्रुघ्न अत्यंत हर्षित हुए। उन्होंने अपने बड़े भाई का श्रद्धा और प्रेम के आँसुओं के साथ स्वागत किया। राम की अनुपस्थिति में वे भरत के साथ रहकर धर्म का पालन करते रहे। राम से पुनर्मिलन उनके लिए केवल भावनात्मक क्षण नहीं था, बल्कि उनकी निष्ठा और प्रेम की पुनः पुष्टि भी थी, जो यह दर्शाता है कि वे अपने भाई को कितना मानते थे।",
+            gujarati: "શ્રીરામ 14 વર્ષના વનવાસ પછી અયોધ્યામાં પરત ફર્યા ત્યારે શત્રુઘ્ન અત્યંત આનંદિત થયા. તેમણે ભાઈનું અભિવાદન શ્રદ્ધા અને પ્રેમભર્યા આંસુઓ સાથે કર્યું. રામના અભાવે તેઓ ભરતની સાથે રહીને ધર્મપાળન કરતા રહ્યા. રામ સાથેનો પુનર્મિલન માત્ર ભાવનાત્મક ક્ષણ ન હતી, પણ તેમના પ્રેમ અને લોયલટીનો પુનઃપ્રમાણ પણ હતો – જે બતાવે છે કે તેમને મોટા ભાઈ માટે કેટલો સન્માન હતો.",
+            sanskrit: "चतुर्दशवर्षपर्यन्तं वनवासात् रामेण आगते, शत्रुघ्नः परमं हर्षं अनुभवितवान्। सः भ्रातरं श्रद्धया प्रेमाश्रुभिः च अभिनन्दितवान्। रामस्य अनुपस्थितौ भरतेन सह स्थित्वा धर्ममार्गं अन्वितः। रामस्य पुनर्मिलनं केवलं भावनात्मकं न, अपि तु तस्य निष्ठाया प्रेमस्य च पुनः प्रतिपादनं आसीत्।"
+            }
+        },
+        {
+            question: "What was Shatrughna’s role during Rama’s coronation?", //Q.8
+            answers: {
+            english: "During Rama’s coronation, Shatrughna played a supportive but vital role. He assisted in the organization of the grand event, attending to rituals, guests, and arrangements. Unlike Bharata who declined the throne, Shatrughna never questioned the authority of Rama and rejoiced in his brother’s ascent. His presence, though subtle, symbolized unity and familial harmony. His contributions were driven by joy and devotion, reflecting his humble and service-oriented nature.",
+            hindi: "राम के राज्याभिषेक के समय शत्रुघ्न ने सहयोगी किन्तु महत्वपूर्ण भूमिका निभाई। उन्होंने अनुष्ठानों, अतिथियों और आयोजन की व्यवस्थाओं में सहायता की। भरत की तरह वे कभी सिंहासन के लिए इच्छुक नहीं थे और राम के राज्यारोहण में हर्षित थे। यद्यपि उनकी भूमिका शांत थी, परंतु वह पारिवारिक एकता और सौहार्द का प्रतीक बनी। उनका योगदान सेवा और समर्पण की भावना से प्रेरित था।",
+            gujarati: "શ્રીરામના રાજાભિષેક વખતે શત્રુઘ્ને સહાયક છતાં મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. તેમણે વિધિઓ, મહેમાનો અને આયોજનમાં સહાય કરી. ભરતની જેમ તેઓ ક્યારેય સિંહાસન માટે ઇચ્છુક ન હતા અને રામના રાજ્યારોહણમાં આનંદ અનુભવ્યો. તેમનું શાંત હસ્તક્ષેપ કુટુંબની એકતા અને શાંતિનું પ્રતિક હતું. તેમનું યોગદાન ભક્તિ અને સેવા ભાવનાથી ભરેલું હતું.",
+            sanskrit: "रामस्य राज्याभिषेककाले शत्रुघ्नः सहायकरूपेण किंतु महत्वपूर्णं कार्यं अकुरुत्। सः अनुष्ठानेषु, अतिथिस्वागताय, आयोजनव्यवस्थायां च संलग्नः आसीत्। भरतः इव सः कदापि राजसिंहासने न स्पृहयत्, रामस्य राज्ये आनन्दं अनुभूतवान्। तस्य मौनं योगदानं पारिवारिकैक्यस्य सौहार्दस्य च प्रतीकं आसीत्। सः सेवाभावेन प्रेरितः सन् कार्याणि अकुरुत्।"
+            }
+        },
+        {
+            question: "Did Shatrughna face any inner conflict while accepting kingship of Madhura?", //Q.9
+            answers: {
+            english: "Yes, Shatrughna did experience inner conflict when asked to rule Madhura. He was inherently humble and did not seek power or authority. Initially reluctant, he accepted kingship only because Rama instructed him. His heart was always inclined toward service rather than command. Yet, once appointed, he performed his duties with utmost sincerity, proving that his strength lay not in desire for rule but in commitment to duty and righteousness.",
+            hindi: "हाँ, शत्रुघ्न ने मधुरा का राजा बनने के समय आंतरिक संघर्ष का अनुभव किया। वे स्वभाव से विनम्र थे और सत्ता या अधिकार की इच्छा नहीं रखते थे। पहले उन्होंने संकोच किया, परंतु राम के आदेश पर ही उन्होंने यह दायित्व स्वीकार किया। उनका मन सदैव सेवा में अधिक रमता था, न कि शासन में। परंतु एक बार राजा बनने के बाद, उन्होंने पूर्ण निष्ठा से अपने कर्तव्यों का पालन किया और धर्म में उनकी आस्था को सिद्ध किया।",
+            gujarati: "હા, શત્રુઘ્ને મધુરાનું રાજપદ સ્વીકારતી વખતે આંતરિક સંઘર્ષ અનુભવ્યો હતો. તેઓ નમ્ર સ્વભાવના હતા અને સત્તા કે હુકમની ઈચ્છા નહોતી. શરૂઆતમાં તેઓ સંકોચમાં હતાં, પણ રામના આદેશથી તેમણે જવાબદારી સ્વીકારી. તેમનું હૃદય હંમેશાં સેવા તરફ વળેલું હતું. છતાં એક વાર રાજપદ પામ્યા બાદ, તેમણે પૂરી ઈમાનદારીથી ફરજ બજાવી અને ધર્મપાલનનું ઊંડું ઉદાહરણ પૂરું પાડ્યું.",
+            sanskrit: "आम्, मधुरायाः राज्यम् स्वीकुर्वतः शत्रुघ्नस्य अन्तर्बहिः संघर्षः आसीत्। सः स्वभावतः विनयी आसीत्, न च सत्तायाः कामनां कृतवान्। आरम्भे सः संकोचेन स्थितः, किन्तु रामस्य आज्ञया एव सः कर्तव्यम् अङ्गीकृतवान्। तस्य चित्तं सेवायाम् अधिकं लग्नं आसीत्। तथापि एकदा राज्यं प्राप्तं, सः निष्ठया धर्मेण च कार्यं कृतवान्।"
+            }
+        },
+        {
+            question: "How did Shatrughna balance devotion and leadership as king?", //Q.10
+            answers: {
+            english: "Shatrughna balanced devotion and leadership with grace and wisdom. Though he ruled Madhura with justice and strength, he never distanced himself from his spiritual and familial duties. He remained devoted to Rama, regularly consulting him and seeking guidance. His rule was not merely administrative but deeply ethical and compassionate. This unique blend of governance and humility made him a rare example of a dharmic king guided by devotion.",
+            hindi: "शत्रुघ्न ने भक्ति और नेतृत्व के बीच संतुलन अत्यंत कुशलता और बुद्धिमानी से बनाया। उन्होंने मधुरा पर न्यायपूर्वक और शक्तिपूर्वक शासन किया, परंतु कभी भी अपने आध्यात्मिक और पारिवारिक कर्तव्यों से विमुख नहीं हुए। वे राम के प्रति सदा समर्पित रहे और मार्गदर्शन लेते रहे। उनका शासन केवल प्रशासनिक नहीं था, बल्कि नैतिकता और करुणा से युक्त था। इस संतुलन ने उन्हें एक धर्मनिष्ठ और भक्ति से प्रेरित राजा बना दिया।",
+            gujarati: "શત્રુઘ્ને ભક્તિ અને નેતૃત્વ વચ્ચેનો સંતુલન ખૂબ જ સમજદારીથી જાળવ્યો. મધુરા પર તેમણે ન્યાયસંગત અને શક્તિશાળી શાસન કર્યું, પણ તેઓ પોતાના આધ્યાત્મિક અને પરિવારજન કर्तવ્યોથી ક્યારેય દુર ન થયા. તેઓ શ્રીરામના પ્રત્યે સતત સમર્પિત રહ્યા અને માર્ગદર્શન લેતા રહ્યા. તેમનું શાસન માત્ર શાસન પૂરતું નહોતું – તે નૈતિકતા અને દયા સાથે જોડાયેલું હતું. આ સંતુલન તેમને એક અનોખા ધાર્મિક રાજા બનાવે છે.",
+            sanskrit: "शत्रुघ्नः भक्तिं च नेतृत्वं च सौम्यतया बुद्ध्या च सम्यक् संतुलितवान्। सः मधुरायां न्या्येन बलवता च राज्यं कृतवान्, किन्तु आत्मिकं पारिवारिकं च धर्मं कदापि न विलोमयत्। सः सदा रामं प्रति समर्पितः आसीत्, तस्मात् उपदेशं अपि लभते स्म। तस्य शासनं केवलं प्रशासनात्मकं न, अपि तु नैतिकं करुणायुक्तं च आसीत्। एषः संतुलनं तम् एकं भक्तिधर्मयुक्तं राजानं करोति।"
+            }
+        },
+        {
+            question: "What was Shatrughna’s relationship with Lakshman like?", //Q.11
+            answers: {
+            english: "Shatrughna shared a deep bond with Lakshman, similar to the one between Rama and Bharata. Though he was more closely associated with Bharata, Shatrughna respected and loved Lakshman as an elder brother. They worked together during times of royal duties and family matters. Their relationship was one of mutual respect, free from rivalry or jealousy. Both brothers were committed to Rama’s cause, which further strengthened their camaraderie.",
+            hindi: "शत्रुघ्न और लक्ष्मण के बीच का संबंध अत्यंत गहरा था, जैसा राम और भरत के बीच था। यद्यपि शत्रुघ्न का अधिक समीपता भरत के साथ थी, फिर भी उन्होंने लक्ष्मण को बड़े भाई के रूप में सदा सम्मान और प्रेम दिया। वे राजकाज और पारिवारिक विषयों में साथ काम करते थे। उनके संबंध में कोई स्पर्धा या ईर्ष्या नहीं थी, बल्कि आपसी सम्मान और सहयोग था। दोनों राम के उद्देश्य के प्रति समर्पित थे, जिससे उनका संबंध और भी प्रगाढ़ हुआ।",
+            gujarati: "શત્રુઘ્ન અને લક્ષ્મણ વચ્ચેનો સંબંધ ખૂબ ઊંડો હતો, જેમ કે રામ અને ભરત વચ્ચે. જો કે શત્રુઘ્ન ભરત સાથે વધુ નજીક હતા, તેમ છતાં તેઓ લક્ષ્મણનો હંમેશાં મોટા ભાઈ તરીકે સન્માન કરતા અને પ્રેમ રાખતા. તેઓ રાજકાર્ય અને કુટુંબના વિષયો સાથે મળીને નિભાવતા. તેમના સંબંધમાં કદી સ્પર્ધા કે ઈર્ષ્યા નહોતી – ત્યાં માત્ર પરસ્પર માન અને સહકાર હતો. બંને રામના ધ્યેય માટે સમર્પિત હતા, જેના કારણે તેમનો બંધ વધુ મજબૂત બન્યો.",
+            sanskrit: "शत्रुघ्नस्य लक्ष्मणेन सह सम्बन्धः रामभरतयोः सम्बन्धवत् अतीव गाढः आसीत्। यद्यपि सः भरतसमीपस्थः आसीत्, तथापि लक्ष्मणं ज्येष्ठभ्रातरं इव सदा सम्मानं प्रेम च अकरोत्। तौ राजकार्येषु पारिवारिकविषये च सह कार्यं अकुरुताम्। तयोः मध्ये स्पर्धा वा ईर्ष्या न आसीत् – केवलं परस्परसम्मानः स्नेहश्च। रामकार्ये तयोः समर्पणं तं सम्बन्धं अधिकं दृढं अकरोत्।"
+            }
+        },
+        {
+            question: "How did Shatrughna show his valor in battle against Lavanasura?", //Q.12
+            answers: {
+            english: "Shatrughna’s valor was evident when he battled Lavanasura, a fierce demon who had defeated many warriors before. Lavanasura wielded a powerful divine trident given by Shiva, which made him nearly invincible. Shatrughna waited patiently until Lavanasura set the trident aside and then engaged him in direct combat. With Rama’s blessings and the celestial bow, he displayed extraordinary courage and strategy, ultimately slaying the demon and freeing Madhura from his tyranny.",
+            hindi: "शत्रुघ्न ने अपनी वीरता उस समय प्रदर्शित की जब उन्होंने भयानक राक्षस लवणासुर से युद्ध किया। लवणासुर को शिवजी से प्राप्त एक दिव्य त्रिशूल था, जिससे वह लगभग अजेय बन गया था। शत्रुघ्न ने धैर्यपूर्वक प्रतीक्षा की जब तक वह त्रिशूल को एक ओर न रख दे और फिर प्रत्यक्ष युद्ध किया। राम के आशीर्वाद और दिव्य धनुष के साथ उन्होंने अद्वितीय पराक्रम और रणनीति का प्रदर्शन किया और अंततः लवणासुर का वध कर मधुरा को मुक्ति दिलाई।",
+            gujarati: "શત્રુઘ્ને પોતાની વીરતા ત્યારે દર્શાવી જ્યારે તેમણે ભયાનક લવણાસુર સાથે યુદ્ધ કર્યું. લવણાસુર પાસે શિવજી તરફથી મળેલું દૈવી ત્રિશૂલ હતું જે તેને લગભગ અજય બનાવતું. શત્રુઘ્ને ધીરજથી રાહ જોઈ જ્યારે લવણાસુરએ ત્રિશૂલ એક બાજુ મૂકી દીધું અને પછી ખડકયુદ્ધ કર્યું. રામના આશીર્વાદ અને દૈવી ધનુષથી તેમણે અદભૂત શૂરવીરતા અને રણનીતિ બતાવી અને અંતે લવણાસુરનો નાશ કરીને મધુરાને મુક્ત કરી.",
+            sanskrit: "शत्रुघ्नः तदा स्वं वीर्यं प्रदर्शितवान् यदा तेन लवणासुरेण युद्धं कृतम्। लवणासुरः शिवदत्तं त्रिशूलं धारयन् अजेयः अभवत्। शत्रुघ्नः धैर्येण प्रतीक्षां कृतवान् यदा त्रिशूलं तेन परित्यक्तं, ततः सः समरं प्रविष्टः। रामस्य आशीर्वादेन दिव्यधनुषा च सः अद्वितीयं साहसं कौशलं च दर्शितवान्। अन्ते, लवणासुरं हत्वा मधुरां मुक्तां चकार।"
+            }
+        },
+        {
+            question: "What made Shatrughna’s rule in Madhura dharmic and effective?", //Q.13
+            answers: {
+            english: "Shatrughna’s rule in Madhura was marked by adherence to dharma, justice, and compassion. He ensured that the kingdom recovered from Lavanasura’s devastation and established systems for peace and prosperity. He treated his subjects with respect and care, often listening to their grievances personally. His decisions were guided by moral principles and not personal gain. Shatrughna’s leadership created a golden age in Madhura, earning him the love and respect of his people.",
+            hindi: "शत्रुघ्न का मधुरा में शासन धर्म, न्याय और करुणा पर आधारित था। उन्होंने लवणासुर की विनाशलीला से राज्य को पुनः समृद्ध किया और शांति व समृद्धि की व्यवस्था स्थापित की। वे अपने प्रजा का सम्मानपूर्वक और स्नेह से व्यवहार करते थे तथा उनकी समस्याओं को स्वयं सुनते थे। उनके निर्णय सदैव नैतिकता पर आधारित होते थे, न कि निजी लाभ पर। उनके नेतृत्व में मधुरा में एक स्वर्ण युग प्रारंभ हुआ और जनता उन्हें अत्यंत प्रेम करती थी।",
+            gujarati: "શત્રુઘ્નનું મધુરામાં શાસન ધર્મ, ન્યાય અને દયા પર આધારિત હતું. તેમણે લવણાસુરના વિનાશ પછી રાજ્યને પુનઃ સ્થાપિત કર્યું અને શાંતિ-સમૃદ્ધિના તંત્ર રચ્યા. તેઓ પોતાની પ્રજાના દુ:ખદર્દને સાંભળી હમદર્દી અને સન્માનપૂર્વક વ્યવહાર કરતા. તેમના નિર્ણયો નૈતિક મૂલ્યો પર આધારિત હતા, વ્યક્તિગત લાભ પર નહીં. તેમના નેતૃત્વમાં મધુરામાં સુવર્ણ યુગ આવ્યો અને પ્રજાએ તેમને ખૂબ પ્રેમ અને સન્માન આપ્યું.",
+            sanskrit: "शत्रुघ्नस्य मधुरायां राज्यं धर्मे न्याये करुणायां च आधारितम् आसीत्। सः लवणासुरविनाशेन ध्वस्तं राज्यं पुनः समृद्धिं नीतवान्। सः प्रजायाः समस्याः स्वयमेव शृणोति, स्नेहं सम्मानं च प्रदत्तवान्। तस्य निर्णयाः सदैव नीतिपरः, न स्वार्थेन प्रेरितः। तेन मधुरायां सुवर्णयुगं आरब्धम्, जनाः अपि तं सप्रेमं ससम्मानं च अनुयायुः।"
+            }
+        },
+        {
+            question: "How did Shatrughna’s humility reflect in his kingship?", //Q.14
+            answers: {
+            english: "Despite being a powerful king, Shatrughna remained humble and grounded. He never let pride cloud his judgment or separate him from his people. He often sought advice from sages and elders, recognizing that true leadership involves listening and learning. His humility made him approachable and beloved by all. Even while exercising authority, he carried himself as a servant of dharma, which earned him a unique place among the ideal rulers of the Ramayana.",
+            hindi: "शक्तिशाली राजा होने के बावजूद शत्रुघ्न अत्यंत विनम्र और सरल बने रहे। उन्होंने कभी भी अहंकार को अपने निर्णयों या जनता से संबंधों में नहीं आने दिया। वे प्रायः ऋषियों और बड़ों से परामर्श करते थे, क्योंकि वे जानते थे कि सच्चा नेतृत्व सुनना और सीखना होता है। उनकी विनम्रता ने उन्हें सबका प्रिय बना दिया। अधिकार में रहते हुए भी वे स्वयं को धर्म का सेवक मानते थे, जिससे वे रामायण के आदर्श शासकों में गिने जाते हैं।",
+            gujarati: "શક્તિશાળી રાજા હોવા છતાં શત્રુઘ્ન સદાય નમ્ર અને સરળ હતા. તેમણે ક્યારેય અહંકારને પોતાની ચર્ચાઓ કે પ્રજાના સંબંધોમાં આવવા દીધો નહીં. તેઓ મહાર્ષિઓ અને વડીલોથી પરામર્શ લેતા, કારણ કે તેઓ જાણતા હતા કે સાચું નેતૃત્વ એ સાંભળવું અને શીખવું હોય છે. તેમની નમ્રતા તેમને સૌના હૈયામાં સ્થાન આપતી. સત્તામાં હોવા છતાં તેઓ પોતાની જાતને ધર્મનો સેવક જ માનતા, જેથી તેઓ રામાયણના શ્રેષ્ઠ રાજાઓમાં ગણાતા.",
+            sanskrit: "बलवान् राजा अपि सन्, शत्रुघ्नः सदा विनयी एव आसीत्। सः कदापि अहंकारं स्वविवेकं वा प्रजासंवादं न बाधयत्। सः ऋषीणां वृद्धानां च उपदेशं ग्रहीतुम् अर्हति इति ज्ञात्वा तेषां सल्लेखं करोति स्म। तस्य विनयः तम् सर्वैः प्रियं कृतवान्। सत्तायां स्थितः अपि, सः आत्मानं धर्मस्य सेवकं इति पश्यति स्म – यतः सः रामायणस्य आदर्शराज्ञां मध्ये गण्यते।"
+            }
+        },
+        {
+            question: "How did Shatrughna contribute to preserving Rama’s legacy?", //Q.15
+            answers: {
+            english: "Shatrughna preserved Rama’s legacy by ruling Madhura in accordance with dharma and by upholding the ideals set by his elder brother. He regularly visited Ayodhya to remain connected with the royal family and followed the path shown by Rama in governance and life. By eliminating Lavanasura, establishing justice, and ruling with humility, Shatrughna extended the spiritual and moral principles of Rama’s reign to new regions, ensuring that Rama’s name and values endured.",
+            hindi: "शत्रुघ्न ने राम की विरासत को धर्मपूर्वक शासन करके और उनके आदर्शों का पालन करके सुरक्षित रखा। वे अयोध्या आते-जाते रहते थे ताकि परिवार से संपर्क बना रहे और शासन में राम द्वारा दिखाए मार्ग का अनुसरण करते थे। लवणासुर का वध, न्याय की स्थापना और विनम्र शासन शैली से उन्होंने रामराज्य के आध्यात्मिक और नैतिक मूल्यों को नई भूमि तक पहुँचाया और राम के नाम और सिद्धांतों को जीवित रखा।",
+            gujarati: "શત્રુઘ્ને રામની વારસાગત મૂલ્યોને ધર્મપ્રમાણે શાસન કરીને અને રામના આદર્શોને અનુસરીને જીવંત રાખ્યા. તેઓ અયોધ્યામાં આવજાવ કરતા રહેતા જેથી કુટુંબથી સંપર્ક રહે અને રામના શાસનમાર્ગને અનુસરી શકે. લવણાસુરના સંહારથી, ન્યાયની સ્થાપનાથી અને નમ્ર શાસનથી તેમણે રામરાજ્યના આધ્યાત્મિક અને નૈતિક મૂલ્યોને નવી ભૂમિ પર પહોંચાડ્યા અને રામના નામને સજીવ રાખ્યું.",
+            sanskrit: "शत्रुघ्नः रामस्य परम्परां धर्मानुसारं राज्यं कृत्वा तस्य आदर्शान् पालनं च कृत्वा संरक्षितवान्। सः अयोध्यां नियमितरूपेण आगच्छति स्म यथा कुटुम्बेन सम्बन्धः स्थिरः स्यात्। सः रामस्य शासनमार्गं अनुसृतवान्। लवणासुरवधेन न्यायस्य स्थापनया च, सः रामराज्यस्य आध्यात्मिक-नैतिकमूल्यानि नवीनप्रदेशे प्रतिपादितवान्। रामनाम धर्मश्च तेन चिरकालं यथावत् स्थापितः।"
+            }
+        },
+        {
+            question: "Why did Rama choose Shatrughna to fight Lavanasura instead of Lakshman or Bharata?", //Q.16
+            answers: {
+            english: "Rama chose Shatrughna to fight Lavanasura because he wanted to give his younger brother an opportunity to prove his valor and leadership. While Lakshman and Bharata had already demonstrated their strength and commitment in previous tasks, Shatrughna had remained largely in the background. Rama recognized his potential and trusted his discipline, humility, and strength. Sending him against Lavanasura was a test of character, which Shatrughna passed with glory, earning widespread respect.",
+            hindi: "राम ने शत्रुघ्न को लवणासुर से युद्ध करने के लिए इसलिए चुना क्योंकि वे उन्हें पराक्रम और नेतृत्व का अवसर देना चाहते थे। लक्ष्मण और भरत पहले ही कई बार अपनी शक्ति और निष्ठा प्रदर्शित कर चुके थे, परंतु शत्रुघ्न प्रायः पृष्ठभूमि में रहते थे। राम ने उनके सामर्थ्य को पहचाना और उनके अनुशासन, विनय और शक्ति पर विश्वास किया। लवणासुर के विरुद्ध भेजकर उन्होंने शत्रुघ्न की परीक्षा ली, जिसे उन्होंने सफलता पूर्वक उत्तीर्ण किया।",
+            gujarati: "રામે લવણાસુર સામે યુદ્ધ માટે શત્રુઘ્નને પસંદ કર્યા કારણ કે તેઓ તેમને પોતાની વીરતા અને નેતૃત્વ દર્શાવવાનો અવસર આપવા માંગતા હતા. લક્ષ્મણ અને ભરતે અગાઉ અનેક વખત પોતાની શક્તિ અને નિષ્ઠા સાબિત કરી હતી, જયારે શત્રુઘ્ન સૌથી પાછળ રહેતા હતા. રામે તેમની અંદર રહેલી ક્ષમતાને ઓળખી અને તેમના શિસ્ત, નમ્રતા અને શક્તિ પર વિશ્વાસ રાખ્યો. લવણાસુર સામે મોકલીને તેમણે તેમની કસોટી લીધી – અને શત્રુઘ્ને તે વિજયો સાથે પાસ કરી.",
+            sanskrit: "रामः शत्रुघ्नं लवणासुरेण युद्धाय तस्मात् प्रेषितवान् यतः सः तस्मै पराक्रमस्य नेतृत्वस्य च अवसरं दातुम् इच्छत्। लक्ष्मणभरतयोः पूर्वं स्वबलं निष्ठां च प्रदर्शितम्। शत्रुघ्नः तु सदा पार्श्वे स्थितः। रामः तस्य सामर्थ्यम् अवगत्य तस्मिन् शीलं विनयं बलं च दृष्ट्वा विश्वसनीयं मन्यते। लवणासुरेण समरं तस्य परीक्षा आसीत्, यां सः विजयं प्राप्त्वा उत्तीर्णः अभवत्।"
+            }
+        },
+        {
+            question: "What qualities of Shatrughna made him an ideal king like Rama?", //Q.17
+            answers: {
+            english: "Shatrughna shared many qualities with Rama, making him an ideal ruler. He was just, compassionate, disciplined, and deeply respectful of elders and sages. His humility and devotion to dharma mirrored Rama’s own values. He placed the welfare of his people above his own comfort, and ruled with a sense of duty rather than desire for power. Like Rama, Shatrughna governed through service, which made his kingdom peaceful and prosperous.",
+            hindi: "शत्रुघ्न में राम जैसे अनेक गुण थे, जिससे वे एक आदर्श राजा बने। वे न्यायप्रिय, करुणामय, अनुशासित और बड़ों व ऋषियों के प्रति श्रद्धालु थे। उनका विनम्र स्वभाव और धर्म के प्रति समर्पण राम के मूल्यों को प्रतिबिंबित करता था। वे सदैव प्रजा के हित को अपने सुख से ऊपर रखते थे और सत्ता के लिए नहीं, कर्तव्य के लिए शासन करते थे। राम की भाँति उन्होंने सेवा के माध्यम से राज्य चलाया, जिससे उनका राज्य सुखी और समृद्ध हुआ।",
+            gujarati: "શત્રુઘ્નમાં રામ જેવા ઘણા ગુણો હતા, જેના કારણે તેઓ એક આદર્શ રાજા બન્યા. તેઓ ન્યાયપ્રિય, દયાળુ, શિસ્તબદ્ધ અને વડીલો તથા ઋષિઓ પ્રત્યે શ્રદ્ધાળુ હતા. તેમનું નમ્ર સ્વભાવ અને ધર્મપ્રતિ નિષ્ઠા રામના મૂલ્યોની છાયા હતી. તેઓ હંમેશાં પોતાની પ્રજાના કલ્યાણને આગળ રાખતા હતા અને સત્તા માટે નહિ, પરંતુ ફરજ માટે શાસન કરતા હતા. રામની જેમ તેમણે સેવા દ્વારા શાસન કર્યું અને તેમનું રાજ્ય સુખી અને સમૃદ્ધ બન્યું.",
+            sanskrit: "शत्रुघ्नः रामस्य सदृशान् अनेकान् गुणान् धारयन् आदर्शराजा अभवत्। सः न्यायप्रियः करुणामयः अनुशासितः वृद्धऋषिप्रति श्रद्धावान् आसीत्। तस्य विनयः धर्मनिष्ठा च रामस्य मूल्येषु प्रतिबिम्बं जातम्। सः प्रजायाः हितं स्वसुखात् अपि अग्रे स्थापयन्, सत्तायै न, किन्तु कर्तव्यार्थं शासनम् अकरोत्। रामवद् सेवा मार्गेण राज्यं कृत्वा सः तं राज्यं सुखसमृद्धिं च प्राप्तवान्।"
+            }
+        },
+        {
+            question: "How did Shatrughna handle the responsibilities of kingship after killing Lavanasura?", //Q.18
+            answers: {
+            english: "After defeating Lavanasura, Shatrughna took up the responsibility of rebuilding and governing Madhura. He focused on restoring order, ensuring justice, and rebuilding public trust. He appointed wise ministers, maintained law and discipline, and ensured that every citizen’s needs were met. He didn’t rule with fear but with care and service, embodying the spirit of Rama Rajya. His commitment to righteous leadership won the hearts of his subjects.",
+            hindi: "लवणासुर का वध करने के बाद शत्रुघ्न ने मधुरा के पुनर्निर्माण और शासन की ज़िम्मेदारी संभाली। उन्होंने व्यवस्था की पुनः स्थापना, न्याय की गारंटी और जन विश्वास की पुनः प्राप्ति पर ध्यान केंद्रित किया। उन्होंने बुद्धिमान मंत्रियों की नियुक्ति की, विधि और अनुशासन का पालन कराया, और प्रत्येक नागरिक की आवश्यकताओं की पूर्ति सुनिश्चित की। उन्होंने भय नहीं, सेवा और स्नेह से शासन किया। उनका धर्मयुक्त नेतृत्व प्रजा के हृदय को जीत गया।",
+            gujarati: "લવણાસુરનો નાશ કર્યા પછી શત્રુઘ્ને મધુરાના પુનર્નિર્માણ અને શાસનની જવાબદારી સંભાળી. તેમણે વ્યવસ્થાની પુનઃ સ્થાપના, ન્યાય અને જનવિશ્વાસ પુનઃ સ્થાપિત કરવાનો પ્રયાસ કર્યો. બુદ્ધિશાળી મંત્રીઓની નિમણૂંક કરી, કાયદો અને શિસ્ત જાળવી અને દરેક નાગરિકની જરૂરિયાતોની પૂર્તિ કરી. તેમણે ભયથી નહિ, પરંતુ સેવા અને પ્રેમથી શાસન કર્યું. તેમના ધર્મપ્રધાન નેતૃત્વે પ્રજાના હૃદય જીતી લીધા.",
+            sanskrit: "लवणासुरवधे अनन्तरं शत्रुघ्नः मधुरायाः पुनर्निर्माणं शासनं च आरब्धवान्। सः व्यवस्थां पुनः स्थापयन् न्यायं सुनिश्चित्य जनविश्वासं पुनः प्राप्तवान्। सः बुद्धिमन्तं मन्त्रिणं नियुक्तवान्, विधेः अनुशासनस्य च पालनं अकरोत्, सर्वनागरिकानां आवश्यकतां पूरयत्। सः न भयेन, अपि तु सेवा-स्नेहेन शासनं कृतवान्। तस्य धर्मयुक्तं नेतृत्त्वं प्रजायाः हृदयानि जितवान्।"
+            }
+        },
+        {
+            question: "What was Shatrughna’s role during Rama’s coronation and rule?", //Q.19
+            answers: {
+            english: "During Rama’s coronation and subsequent rule, Shatrughna remained a loyal and supportive brother. He actively participated in royal duties and assisted in state affairs when needed. Though he was not often in the spotlight, his presence was vital in maintaining the unity of the royal family. His humility and obedience reflected the harmony and respect among the four brothers. He helped strengthen the values that Rama’s reign stood for—truth, duty, and righteousness.",
+            hindi: "राम के राज्याभिषेक और शासनकाल के दौरान शत्रुघ्न एक निष्ठावान और सहायक भाई के रूप में उपस्थित रहे। उन्होंने आवश्यकतानुसार राजकीय कार्यों में भाग लिया और शासन में सहायता की। यद्यपि वे प्रायः पृष्ठभूमि में रहते थे, उनका योगदान परिवार की एकता को बनाए रखने में महत्वपूर्ण था। उनकी विनम्रता और आज्ञाकारिता चारों भाइयों के बीच सौहार्द और सम्मान को दर्शाती थी। उन्होंने रामराज्य के मूल्यों—सत्य, कर्तव्य और धर्म—को सुदृढ़ करने में योगदान दिया।",
+            gujarati: "રામના રાજ્યાભિષેક અને શાસનકાળ દરમ્યાન શત્રુઘ્ન એક નિષ્ઠાવાન અને સહાયક ભાઈ તરીકે રહ્યા. તેમણે જરૂર મુજબ રાજકાર્યમાં સહભાગીતા આપી અને રાજ્ય કાર્યોમાં મદદ કરી. તેઓ હંમેશાં પાછા રહ્યા હોય તેમ લાગતું હતું, પરંતુ રાજપરિવારની એકતા જાળવવામાં તેમનું યોગદાન મહત્વપૂર્ણ હતું. તેમની નમ્રતા અને આજ્ઞાપાલન ચારેય ભાઈઓ વચ્ચે પ્રેમ અને સન્માન દર્શાવતું હતું. તેમણે રામરાજ્યના મૂલ્યો – સત્ય, ફરજ અને ધર્મ – મજબૂત બનાવવામાં સહયોગ આપ્યો.",
+            sanskrit: "रामस्य राज्याभिषेके शासनकाले च शत्रुघ्नः निष्ठावान् सहयोगी च भ्राता इव आसीत्। आवश्यकं चेत् सः राजकार्येषु भागं स्वीकृतवान्। यद्यपि सः पृष्ठभूमौ आसीत्, तस्य उपस्थिति राजपरिवारैक्यस्य पोषणाय अत्यावश्यकं आसीत्। तस्य विनयः आज्ञापालनं च चतुर्भ्रातॄणां सौहार्दं दर्शयति स्म। सः रामराज्यस्य मूल्यानि – सत्यं कर्तव्यं धर्मश्च – दृढं कर्तुं सहायं अकरोत्।"
+            }
+        },
+        {
+            question: "How did Shatrughna’s life reflect the values of an ideal brother and king?", //Q.20
+            answers: {
+            english: "Shatrughna’s life is a shining example of brotherhood, humility, and duty. He served his brothers selflessly, especially Bharata, with deep affection and loyalty. As a king, he was righteous, brave, and devoted to dharma. He never sought glory for himself but always worked for the welfare of others. His life reflected the Ramayana’s values of familial harmony, sacrifice, and service. Shatrughna stands as a noble symbol of quiet strength and unwavering devotion.",
+            hindi: "शत्रुघ्न का जीवन भ्रातृत्व, विनम्रता और कर्तव्य का जीवंत उदाहरण है। उन्होंने विशेषकर भरत की निःस्वार्थ सेवा की, गहन स्नेह और निष्ठा के साथ। एक राजा के रूप में वे धर्मनिष्ठ, पराक्रमी और न्यायप्रिय थे। उन्होंने कभी व्यक्तिगत यश की इच्छा नहीं की, बल्कि सदैव दूसरों के हित के लिए कार्य किया। उनका जीवन रामायण के पारिवारिक सौहार्द, त्याग और सेवा के मूल्यों को दर्शाता है। शत्रुघ्न मौन शक्ति और अटल निष्ठा के प्रतीक हैं।",
+            gujarati: "શત્રુઘ્નનું જીવન ભાઈચારું, નમ્રતા અને ફરજનું ઉજળું ઉદાહરણ છે. તેમણે ખાસ કરીને ભરતની નિઃસ્વાર્થ સેવા કરી, ઊંડા પ્રેમ અને નિષ્ઠા સાથે. રાજા તરીકે તેઓ ધર્મનિષ્ઠ, બહાદુર અને ન્યાયપ્રિય હતા. તેમણે ક્યારેય પોતાની ખ્યાતિ માટે પ્રયત્ન ન કર્યો, પરંતુ હંમેશા અન્યનાં કલ્યાણ માટે કામ કર્યું. તેમનું જીવન રામાયણના કુટુંબિય સુમેળ, ત્યાગ અને સેવા જેવા મૂલ્યોને પ્રતિબિંબિત કરે છે. શત્રુઘ્ન શાંત શક્તિ અને અચલ નિષ્ઠાનું પ્રતિક છે.",
+            sanskrit: "शत्रुघ्नस्य जीवनं भ्रातृत्वस्य विनयस्य कर्तव्यस्य च द्योतकं आदर्शं वर्तते। विशेषतः भरतस्य निःस्वार्थसेवा सः गाढस्नेहं निष्ठां च प्रदर्शितवान्। राजा सन् सः धर्मनिष्ठः वीरः न्यायप्रियः च आसीत्। कदापि स्वकियं यशः न अभिलषितवान्, अपि तु अन्यजनहिताय सदा कार्यं कृतवान्। तस्य जीवनं रामायणस्य पारिवारिकसौहार्दं त्यागं सेवां च प्रतिबिम्बयति। सः मौनबलस्य अचलनिष्ठायाः च प्रतीकः अस्ति।"
+            }
+        },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

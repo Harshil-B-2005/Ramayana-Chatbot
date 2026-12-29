@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Ahalya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Ahalya</h2>
+      <p>
+        Ahalya, in the Valmiki Ramayana, is the wife of sage Gautama and renowned for her beauty and grace. Deceived by Indra, she is cursed to become invisible or turn to stone (as per versions), but after years of penance, she is liberated by Lord Rama’s touch, symbolizing redemption and divine grace.     </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Ahalya and what was her origin according to the Valmiki Ramayana?", //Q.1
+            answers: {
+              english: "Ahalya was the wife of Sage Gautama and is considered one of the most beautiful women created by Brahma. According to Valmiki Ramayana, she was created by Brahma from the purest elements to be the perfect woman. She was later given in marriage to Sage Gautama due to his penance and righteousness. Ahalya’s beauty and her story are significant in the Ramayana due to the moral and spiritual lessons they convey.",
+              hindi: "अहल्या महर्षि गौतम की पत्नी थीं और उन्हें ब्रह्मा द्वारा सृष्टि की सबसे सुंदर स्त्री माना गया है। वाल्मीकि रामायण के अनुसार, उन्हें ब्रह्मा ने सबसे शुद्ध तत्वों से निर्मित किया था ताकि वह आदर्श स्त्री बन सकें। बाद में उन्हें महर्षि गौतम को उनके तप और धर्म के कारण पत्नी रूप में प्रदान किया गया। अहल्या की सुंदरता और कथा रामायण में नैतिक और आध्यात्मिक संदेशों के कारण महत्वपूर्ण है।",
+              gujarati: "અહલ્યા મહર્ષિ ગૌતમની પત્ની હતી અને તેમને બ્રહ્મા દ્વારા બનાવવામાં આવેલી સૌથી સુંદર સ્ત્રી માનવામાં આવે છે. વાલ્મીકી રામાયણ અનુસાર, બ્રહ્માએ તેમને શુદ્ધ તત્વોથી સર્જી હતી જેથી તેઓ સંપૂર્ણ સ્ત્રી બની શકે. પછીતે ગૌતમના તપ અને ધર્મને લીધે તેમને તેમની પત્ની તરીકે અપાઈ હતી. અહલ્યાની સુંદરતા અને તેમની કહાણી રામાયણમાં નૈતિક અને આધ્યાત્મિક પાઠ માટે મહત્વપૂર્ણ છે.",
+              sanskrit: "अहल्या गौतममहर्षेः पत्नी आसीत्। सा ब्रह्मणाऽत्यन्तं सौन्दर्ययुक्ता स्त्री इत्याकल्पिता। वाल्मीकि रामायणे उक्तं यत्, ब्रह्मा सा स्त्रीं शुद्धतत्त्वैः सृज्य परिपूर्णरूपया अकुर्वत। गौतमस्य तपोबलं च धर्मनिष्ठां दृष्ट्वा ब्रह्मा तां तस्मै पत्नीरूपेण दत्तवान्। अहल्याया सौन्दर्यं च कथा च रामायणे नीतिशिक्षायै च अध्यात्मविद्यायै च अत्यन्तं महत्वपूर्णम्।"
+            }
+          },
+          {
+            question: "Why did Indra approach Ahalya and how did he deceive her?", //Q.2
+            answers: {
+              english: "Indra was captivated by Ahalya's divine beauty and desired her. Knowing she was the wife of Sage Gautama, he chose to deceive her by disguising himself as Gautama. Early one morning, when the sage had gone to bathe, Indra took his form and approached Ahalya. Though she suspected the truth, she momentarily yielded, and this moment of weakness led to her curse. The episode highlights themes of desire, deception, and divine justice.",
+              hindi: "इन्द्र अहल्या की दिव्य सुंदरता से मोहित हो गए और उन्हें पाने की इच्छा रखने लगे। उन्होंने यह जानते हुए कि अहल्या महर्षि गौतम की पत्नी हैं, छल का सहारा लिया। एक प्रातः जब गौतम स्नान के लिए गए थे, इन्द्र ने उनका रूप धारण कर अहल्या के पास गए। अहल्या को संदेह हुआ, परंतु वह क्षणिक दुर्बलता का शिकार हुईं। यही घटना उनके श्राप का कारण बनी। यह प्रसंग कामना, छल और दैवी न्याय को दर्शाता है।",
+              gujarati: "ઇન્દ્ર અહલ્યાની દેવસમાન સુંદરતાથી મોહીત થયો અને તેને મેળવવા ઇચ્છી બેઠો. તેણે જાણ્યું હતું કે અહલ્યા મહર્ષિ ગૌતમની પત્ની છે, એટલે તેણે તેમને છલથી જીતવાનો પ્રયાસ કર્યો. વહેલી સવારે જ્યારે ગૌતમ સ્નાન માટે ગયા હતા, ત્યારે ઇન્દ્રએ તેમનો રૂપ ધારણ કરીને અહલ્યાની પાસે ગયો. અહલ્યાને શંકા તો થઇ હતી, પણ તે ક્ષણિક દુર્બળતા હેઠળ ઝૂકી ગઈ. આเหตุનાથી તેને શાપ મળ્યો. આ કથામાં ઈચ્છા, છલ અને દૈવી ન્યાયની છબી મળે છે.",
+              sanskrit: "इन्द्रः अहल्यायाः दिव्यं रूपं दृष्ट्वा मोहितः अभवत्। सः तस्याः पतिं गौतममहर्षिं जानन्, तं रूपं धारयित्वा तां प्राप्तुम् इच्छत्। प्रभाते गौतमः स्नानार्थं गते, इन्द्रः तस्य रूपेण आगत्य अहल्यां सम्प्राप्तवान्। सा सत्यं ज्ञातवती अपि, क्षणिकं दुर्बलत्वेन पतिता। एषः प्रसंगः तस्याः शापकारणम् अभवत्। अयं प्रसंगः काम, माया च, दैवीन्यायं च दर्शयति।"
+            }
+          },
+          {
+            question: "How did Sage Gautama react upon discovering Indra’s deceit?", //Q.3
+            answers: {
+              english: "When Sage Gautama returned and discovered Indra’s deceit, he was enraged. Realizing the deception and Ahalya’s momentary fall, he cursed Indra to be covered in a thousand female marks (later changed to eyes) and cursed Ahalya to become invisible, living as a spirit in the forest. However, he stated that she would be redeemed when Lord Rama would touch the land she resided on. His response was firm but allowed for future redemption, reflecting both justice and mercy.",
+              hindi: "जब महर्षि गौतम लौटे और इन्द्र की माया को देखा, तो उन्हें अत्यंत क्रोध आया। उन्होंने इन्द्र को सहस्र स्त्रियों के चिह्नों से युक्त होने का शाप दिया (बाद में ये नेत्रों में परिवर्तित हुए) और अहल्या को अदृश्य रूप में जंगल में निवास करने का शाप दिया। परंतु उन्होंने कहा कि श्रीराम के चरणस्पर्श से अहल्या मुक्त होंगी। यह प्रतिक्रिया कठोर होते हुए भी, भविष्य में उद्धार की संभावना को प्रकट करती है – न्याय और करुणा दोनों का परिचय देती है।",
+              gujarati: "જ્યારે મહર્ષિ ગૌતમ પાછા ફર્યા અને ઇન્દ્રના છલને જોઈ લીધું, ત્યારે તેઓ ગુસ્સે થઈ ગયા. તેમણે ઇન્દ્રને શાપ આપ્યો કે તે હજારો સ્ત્રીઓના ચિહ્નોથી ભરી જશે (જ્યાંપછી તેને આંખો તરીકે બદલવામાં આવ્યું) અને અહલ્યાને શાપ આપ્યો કે તે અદૃશ્ય બની જંગલમાં ભટકતી રહેશે. પણ તેમણે કહ્યુ કે જ્યારે શ્રીરામ એ સ્થાન પર પગ મુકશે ત્યારે તે મુક્ત થશે. આ ક્રોધમાં પણ ભવિષ્યમાં ઉદ્ધારની આશા છે – ન્યાય અને કરુણાની સમકાલીન અભિવ્યક્તિ.",
+              sanskrit: "गौतममहर्षिः प्रत्यागत्य इन्द्रस्य माया अवगत्य कोपेन व्याप्तः। तेन इन्द्राय शापः दत्तः यत् सः सहस्रयोषिच्चिह्नैः युक्तः भविष्यति (यः पश्चात् नेत्रस्वरूपे परिवर्तितः)। अहल्यां च तेन शापितवती या अदृश्यरूपेण अरण्ये वसिष्यति। किन्तु उवाच यत् रामः तां भूमिं स्पृष्ट्वा तस्याः मोक्षणं करिष्यति। एषः प्रतिक्रिया कठोरा अपि, मोक्षस्य अपेक्षा प्रदर्शयति – न्यायः च करुणा च।"
+            }
+          },
+          {
+            question: "What curse did Sage Gautama give to Indra, and how did it affect him?", //Q.4
+            answers: {
+              english: "Sage Gautama cursed Indra to be marked with a thousand signs of disgrace in the form of female genitals all over his body. The gods, distressed by this, pleaded to Brahma, who then transformed the marks into eyes, earning Indra the name Sahasraksha (thousand-eyed). The curse served as a lasting punishment and symbol of shame for his misconduct, while its mitigation showed divine intervention in restoring dignity.",
+              hindi: "महर्षि गौतम ने इन्द्र को शाप दिया कि उसके शरीर पर हजारों स्त्रियों के अंगों के चिह्न उत्पन्न होंगे। देवताओं ने इस लज्जाजनक स्थिति से व्यथित होकर ब्रह्मा से प्रार्थना की, तब ब्रह्मा ने इन चिह्नों को नेत्रों में परिवर्तित कर दिया। इस प्रकार इन्द्र को सहस्राक्ष कहा जाने लगा। यह शाप इन्द्र के कुकर्म का प्रतीक बना, जबकि ब्रह्मा द्वारा उसका रूपांतरण दैवी कृपा का परिचायक था।",
+              gujarati: "મહર્ષિ ગૌતમએ ઇન્દ્રને શાપ આપ્યો કે તેના શરીર પર હજારો સ્ત્રીઓના અંગોની છાપ હશે. દેવતાઓ આથી દુઃખી થઈને બ્રહ્માજી પાસે ગયા અને પ્રાર્થના કરી. બ્રહ્માએ આ ચિહ્નોને આંખોમાં બદલ્યા, અને તેથી ઇન્દ્ર સહસ્રાક્ષ તરીકે ઓળખાયો. આ શાપ તેના પાપનો સન્માનહિન સ્મારક બન્યો, જ્યારે તેનો બદલો દૈવી કૃપાની નિશાની હતો.",
+              sanskrit: "गौतमेन इन्द्राय शापः दत्तः यत् तस्य शरीरं सहस्रयोषित्सङ्केतैः आच्छादितं भविष्यति। देवाः एतस्मिन् लज्जास्पदस्थितौ विषण्णाः सन्तः ब्रह्माणं प्रार्थयन्त। ब्रह्मा तानि चिह्नानि नेत्राणि कृत्वा, इन्द्रं “सहस्राक्षः” इति प्रसिद्धं चकार। शापः तु अधर्मस्य स्मृति: अभवत्, तस्य परिष्करणं च दैवीअनुग्रहम्।"
+            }
+          },
+          {
+            question: "What was the nature of Ahalya’s curse and how was it eventually lifted?", //Q.5
+            answers: {
+              english: "Ahalya was cursed to become invisible and live in isolation in the forest, surviving without food or water, unseen by all. She remained in a penitent state for years, awaiting deliverance. According to Valmiki Ramayana, her curse would end when Lord Rama, an incarnation of Vishnu, would visit the forest and set foot near her ashram. When Rama arrived, Ahalya regained her form and was freed, symbolizing the triumph of divine grace over human fallibility.",
+              hindi: "अहल्या को शाप दिया गया कि वह अदृश्य होकर वन में तपस्विनी की भांति निवास करेंगी, बिना अन्न-जल के, और कोई उन्हें देख नहीं सकेगा। वर्षों तक उन्होंने तप किया और उद्धार की प्रतीक्षा की। वाल्मीकि रामायण के अनुसार, जब भगवान राम उस वन में आए और उनके आश्रम की भूमि पर पग रखे, तब अहल्या का उद्धार हुआ और उन्हें पुनः स्वरूप प्राप्त हुआ। यह घटना दैवी कृपा की विजय का प्रतीक है।",
+              gujarati: "અહલ્યાને શાપ મળ્યો કે તે અદૃશ્ય બની જંગલમાં રહીશું, અજાણ્યાંભાવે, અને કોઈ તેને જોઈ શકશે નહીં. તેણીએ વર્ષો સુધી તપસ્યા કરી અને મુક્તિની રાહ જોઈ. વાલ્મીકી રામાયણ પ્રમાણે, જ્યારે ભગવાન શ્રીરામ તેના આશ્રમ નજીક આવ્યા અને ભૂમિ સ્પર્શી, ત્યારે તે મુક્ત થઈ અને પોતાનું સ્વરૂપ પુનઃપ્રાપ્ત કર્યું. આ ઘટના દૈવી કૃપાની વિજય દર્શાવે છે.",
+              sanskrit: "अहल्या शापिता आसीत् यत् सा अदृश्यरूपेण वने वसिष्यति, न तया कश्चन दृष्टुं शक्नोति। सा विना अन्नजलं दीर्घकालं तपसि लीनासीत्। वाल्मीकि रामायणे उक्तं यत् श्रीरामः वनं आगत्य, आश्रमभूमिं स्पृष्ट्वा, तां मोचितवान्। अहल्याया शापमोक्षणं दैवकृपाया विजयस्य प्रतीकम्।"
+            }
+          },
+          {
+            question: "How is Ahalya’s redemption connected to Lord Rama’s journey in the Ramayana?", //Q.6
+            answers: {
+              english: "Ahalya’s redemption occurs during Rama’s journey with Sage Vishwamitra. While traveling to Mithila, Vishwamitra leads Rama and Lakshmana through the forest where Ahalya dwelled. Vishwamitra narrates her story and tells Rama to enter the hermitage. As Rama steps onto the sacred ground, Ahalya is purified, regains her form, and is reunited with her husband. This event highlights Rama's divine nature and the spiritual power of his mere presence.",
+              hindi: "अहल्या का उद्धार श्रीराम की यात्रा के दौरान हुआ जब वे महर्षि विश्वामित्र के साथ मिथिला जा रहे थे। विश्वामित्र उन्हें वन के उस भाग में लाए जहाँ अहल्या तपस्या कर रही थीं। उन्होंने राम को अहल्या की कथा सुनाई और आश्रम में प्रवेश करने को कहा। जैसे ही राम ने भूमि को स्पर्श किया, अहल्या शुद्ध हुईं और उनका उद्धार हुआ। यह प्रसंग राम की दिव्यता और उनके स्पर्श की आध्यात्मिक शक्ति को दर्शाता है।",
+              gujarati: "અહલ્યાનું મુક્તિપ્રાપ્ત થવું શ્રીરામની યાત્રા સાથે જોડાયેલું છે જ્યારે તેઓ મહર્ષિ વિશ્વામિત્ર સાથે મિથિલા જતાં હતાં. વિશ્વામિત્ર તેમને એ અરણ્યમાં લઈ ગયા જ્યાં અહલ્યા તપસ્યા કરતી હતી. તેમણે રામને અહલ્યાની કહાણી કહી અને આશ્રમમાં પ્રવેશ કરવા કહ્યું. રામના પગ મૂકતાં જ અહલ્યા શુદ્ધ થઈ અને મુક્ત થઈ. આ ઘટના રામની દિવ્યતા અને તેમના સ્પર્શની આધ્યાત્મિક શક્તિ દર્શાવે છે.",
+              sanskrit: "अहल्याया मोक्षणं श्रीरामस्य विश्वामित्रसह यात्रायाः समये अभवत्। मिथिलां गच्छतः, विश्वामित्रः तं वनप्रदेशं प्राप्तवान् यत्र अहल्या तपस्यां निरता आसीत्। सः रामाय कथां कथयित्वा तं आश्रमं प्रवेष्टुं उक्तवान्। यदा रामः तां भूमिं स्पृष्टवान्, तदा अहल्या शुद्धा अभवत् च स्वं रूपं प्राप्तवती। अयं प्रसङ्गः रामस्य दिव्यभावं च स्पर्शस्य आध्यात्मिकशक्तिं दर्शयति।"
+            }
+          },
+          {
+            question: "What lesson does Ahalya’s story convey in the context of dharma and forgiveness?", //Q.7
+            answers: {
+              english: "Ahalya’s story emphasizes that while human beings may falter, sincere penance and divine grace can lead to redemption. Her fall was due to a moment of confusion and deception, but her years of repentance show a commitment to dharma. Ultimately, Rama’s arrival forgives her, highlighting that even those who err can be restored through humility, devotion, and divine compassion. It teaches the balance between justice and mercy.",
+              hindi: "अहल्या की कथा यह सिखाती है कि मनुष्य से त्रुटियाँ हो सकती हैं, परंतु सच्चे प्रायश्चित और ईश्वर की कृपा से उद्धार संभव है। उनका पतन भ्रम और छल का परिणाम था, परंतु वर्षों की तपस्या उनके धर्म के प्रति समर्पण को दर्शाती है। अंततः राम के आगमन से उन्हें क्षमा मिली, जो यह बताता है कि पश्चाताप, भक्ति और दैवी करुणा से मोक्ष संभव है। यह कथा न्याय और दया के संतुलन को दर्शाती है।",
+              gujarati: "અહલ્યાની કહાણી દર્શાવે છે કે માણસ પાસેથી ભૂલ થઈ શકે છે, પણ સચ્ચો પ્રાયશ્ચિત અને ઈશ્વર કૃપાથી મુક્તિ મેળવી શકાય છે. તેમનો પતન ભ્રમ અને છલનો પરિણામ હતો, પણ વર્ષોથી કરેલી તપસ્યા તેમનો ધર્મપ્રત્યેનો ભક્તિભાવ દર્શાવે છે. અંતે રામના આગમનથી તેમને ક્ષમાવણી મળી, જે દર્શાવે છે કે લાચારતા, ભક્તિ અને દૈવી કરુણા દ્વારા મોક્ષ મળે છે. આ વાર્તા ન્યાય અને દયા વચ્ચેનો સંતુલન બતાવે છે.",
+              sanskrit: "अहल्याया कथा दर्शयति यत् मानुषैः त्रुटयः भवितुं शक्नुवन्ति, किन्तु सत्यं प्रायश्चित्तं च दैवीकृपया सह मोक्षणं सुलभम्। तस्याः पतनं भ्रान्तेः च छलस्य च परिणामः आसीत्, परं दीर्घतपः तस्या धर्मनिष्ठां दर्शयति। अन्ततः रामस्य आगमनेन तस्याः क्षमा अभवत्, यत् भक्ति, नम्रता, च करुणया सह मोक्षः सुलभः इति सूच्यते। एषा कथा न्यायदया द्वयोर् संतुलनं दर्शयति।"
+            }
+          },
+          {
+            question: "How did the other sages and divine beings react to Ahalya’s redemption?", //Q.8
+            answers: {
+              english: "After Ahalya was redeemed by Rama, the sages, celestial beings, and Gandharvas rejoiced. They showered flowers from the heavens and praised Rama’s divine act. The event was seen as the restoration of righteousness and the fulfillment of a divine prophecy. Ahalya’s purification was also symbolic of the power of divine intervention to cleanse past sins and restore dignity, earning Rama immense reverence from all present.",
+              hindi: "जब राम ने अहल्या का उद्धार किया, तो सभी ऋषि, देवता और गंधर्व हर्षित हो उठे। आकाश से पुष्पवर्षा हुई और राम की स्तुति की गई। यह घटना धर्म की पुनर्स्थापना और दैवी भविष्यवाणी की पूर्ति के रूप में देखी गई। अहल्या का शुद्धिकरण यह प्रतीक था कि दैवी कृपा से पापों का प्रायश्चित और सम्मान की पुनः प्राप्ति संभव है। इस कारण राम को सभी से महान सम्मान प्राप्त हुआ।",
+              gujarati: "જ્યારે રામએ અહલ્યાનું ઉદ્ધાર કર્યું, ત્યારે બધા ઋષિઓ, દેવતાઓ અને ગંધર્વોએ આનંદ વ્યક્ત કર્યો. આકાશમાંથી પુષ્પ વરસ્યા અને રામની સ્તુતિ કરવામાં આવી. આ ઘટનાને ધર્મના પુન:સ્થાપન અને દૈવી ભવિષ્યવાણીના પરિપૂર્ણ રૂપમાં જોવામાં આવી. અહલ્યાનું શુદ્ધિકરણ એ દર્શાવે છે કે દૈવી કૃપાથી પાપો મટાડી અને ઈજ્જત પાછી મેળવી શકાય છે. તેથી રામને અત્યંત માન મળ્યો.",
+              sanskrit: "रामेण अहल्याया मोक्षणे कृतः, सर्वे ऋषयः, देवाः, गन्धर्वाश्च हृष्टाः अभवन्। दिव्यात् पुष्पवर्षं अभवत् च रामस्य स्तुतिः कृतवत्यः। एषः प्रसङ्गः धर्मस्य पुनःस्थापनं च दैवीभविष्यवाण्याः सिद्धिः इति गृहीतः। अहल्याया शुद्धिः अपि दर्शयति यत् दैवीप्रभावेण पापानां निवारणं च मानस्य पुनः प्राप्तिः साध्या। अतो रामः मह्यं यशः प्राप्य।"
+            }
+          },
+          {
+            question: "How does Valmiki Ramayana portray Ahalya’s penance during her curse?", //Q.9
+            answers: {
+              english: "Valmiki describes Ahalya’s penance as deeply austere and silent. She remained invisible, untouched by the elements, sustaining herself without food or drink. She stayed rooted to the spot in constant meditation, embodying endurance and repentance. Her presence in the ashram was known only through the sage’s narration, and her inner transformation is central to her redemption. This portrayal evokes sympathy and reverence for her spiritual strength.",
+              hindi: "वाल्मीकि अहल्या की तपस्या को अत्यंत कठोर और मौन बताते हैं। वह अदृश्य थीं, प्रकृति से अछूती, बिना अन्न-जल के जीवित रहीं। वे एक ही स्थान पर ध्यानस्थ होकर तप करती रहीं। उनकी उपस्थिति केवल विश्वामित्र की कथा से ज्ञात होती है। उनकी आंतरिक साधना ही उनके उद्धार की आधारशिला बनी। यह चित्रण उनकी आत्मिक शक्ति के प्रति श्रद्धा उत्पन्न करता है।",
+              gujarati: "વાલ્મીકી અહલ્યાની તપસ્યાને અત્યંત કઠોર અને મૌન દર્શાવે છે. તે અદૃશ્ય હતી, કુદરતી તત્વોથી અસ્પૃશ્ય અને ભોજન-જળ વિના જીવી રહી હતી. તે એક જગ્યાએ સ્થિર રહીને ધ્યાનમાં લીન રહી હતી. તેમની હાજરી માત્ર વિશ્વામિત્રની કહાણીથી જ જાણી શકાય છે. તેમની અંદરની સાધના જ તેમના મુક્તિનો આધાર બની. આ ચિત્રણ આત્મિક શક્તિ માટે શ્રદ્ધા ઊભી કરે છે.",
+              sanskrit: "वाल्मीकिना अहल्याया तपोव्रतम् अत्यन्तं कठोरं मौनं च निरूपितम्। सा अदृश्यरूपेण प्रकृतेः स्पर्शं विना, अन्नपानं विना जीवमाना आसीत्। एका स्थाने स्थिता सततम् ध्याननिष्ठा अभवत्। तस्याः अस्तित्वं केवलं विश्वामित्रस्य कथनात् ज्ञायते। अन्तस्तपश्चर्या एव तस्याः मोक्षणस्य कारणम्। एषा प्रस्तुति आत्मबलस्य आदरं जनयति।"
+            }
+          },
+          {
+            question: "What symbolic meaning does Ahalya’s story hold for devotees and readers today?", //Q.10
+            answers: {
+              english: "Ahalya’s story symbolizes hope, forgiveness, and the transformative power of divine grace. It reminds devotees that even after committing a grave mistake, one is not beyond redemption. Her tale is often interpreted as an allegory for the soul trapped in ignorance and illusion, liberated by the divine presence. It teaches that penance, patience, and surrender to the divine can lead to spiritual awakening and dignity.",
+              hindi: "अहल्या की कथा आशा, क्षमा और दैवी कृपा की परिवर्तनकारी शक्ति का प्रतीक है। यह भक्तों को स्मरण कराती है कि गंभीर पाप के बाद भी मोक्ष संभव है। उनकी कथा आत्मा के अज्ञान में बंधे होने और ईश्वर के दर्शन से मुक्त होने की प्रतीकात्मक व्याख्या भी रखती है। यह सिखाती है कि तप, धैर्य और ईश्वर के प्रति समर्पण से आत्मिक जागृति संभव है।",
+              gujarati: "અહલ્યાની કહાણી આશા, ક્ષમા અને દૈવી કૃપાની રૂપાંતરક શક્તિનો પ્રતીક છે. તે ભક્તોને યાદ અપાવે છે કે મોટું પાપ થઈ જાય પછી પણ મુક્તિ શક્ય છે. તેની વાર્તા ઘણીવાર આત્માના અજ્ઞાનમાં બંધાઈને ઈશ્વરના દર્શનથી મુક્ત થવાની પ્રતીકરૂપે લેવામાં આવે છે. તે દર્શાવે છે કે તપ, ધૈર્ય અને ઈશ્વરપ્રતિ સમર્પણથી આત્મજાગૃતિ મેળવી શકાય છે.",
+              sanskrit: "अहल्याया कथा आशायाः, क्षमायाः, दैवकृपायाश्च रूपेण प्रतीकत्वं वहति। सा भक्तान् स्मारयति यत् महत्पापं कृत्वापि मोक्षणं साध्यम्। सा कथा आत्मनः अविद्यायाम् बद्धस्य च दैवसाक्षात्कारात् विमुक्तेः रूपेण अपि विवेच्यते। एषा शिक्षां यच्छति यत् तपसा, धैर्येण, ईश्वरस्मरणेन च आत्मबोधः संभवति।"
+            }
+          },
+          {
+            question: "Why was Ahalya cursed to become invisible and not transformed into a stone, as often misunderstood?", //Q.11
+            answers: {
+              english: "In the Valmiki Ramayana, Ahalya was not turned into stone, contrary to popular retellings. Instead, she became invisible to the world, living in isolation through intense penance. This invisibility signified her detachment from worldly existence and her shame. The curse was spiritual in nature—removing her from the physical realm until she was purified by divine touch. Her invisibility is symbolic of inner withdrawal and deep repentance.",
+              hindi: "वाल्मीकि रामायण के अनुसार, अहल्या को पत्थर नहीं बनाया गया था, जैसा कि सामान्यतः कहा जाता है। वह अदृश्य हो गई थीं और एकांत में तपस्या करने लगी थीं। यह अदृश्यता उनके आत्मविलगाव और लज्जा का प्रतीक थी। यह शाप भौतिक नहीं बल्कि आध्यात्मिक था, जो उन्हें संसार से अलग कर देता है जब तक कि राम के स्पर्श से उनका उद्धार न हो जाए। यह गहन पश्चाताप का प्रतीक था।",
+              gujarati: "વાલ્મીકી રામાયણ અનુસાર, અહલ્યા પથ્થર બની નહોતી જેવી વાર્તાઓ પ્રચલિત છે, પરંતુ તે અદૃશ્ય બની હતી અને એકલતામાં તપસ્યા કરતી હતી. તેમની અદૃશ્યતા દુનિયા માટેથી વિમુખ થવાની અને શર્મા દર્શાવતી હતી. શાપ ભૌતિકથી વધુ આધ્યાત્મિક હતો – તે દેવ સ્પર્શથી શુદ્ધ થાય ત્યાં સુધી. આ અંતર્મુખતા અને ગંભીર પશ્ચાતાપનું પ્રતિક છે.",
+              sanskrit: "वाल्मीकि-रामायणे अहल्या शिलारूपे न जाता, यथा जनश्रुतिः अस्ति। सा अदृश्यरूपेण वनं प्रविश्य दीर्घतपः अकरोत्। एषा अदृश्यता तस्याः लोकात् वैराग्यं च लज्जां च सूचयति। शापः आध्यात्मिकः आसीत्, या तस्याः दैवस्पर्शपर्यन्तं जगतः वियोजनम्। अदृश्यभावः तपस्यायाः गाम्भीर्यस्य च प्रतीकः।"
+            }
+          },
+          {
+            question: "What role did Ahalya’s redemption play in establishing Rama's divine identity early in the Ramayana?", //Q.12
+            answers: {
+              english: "Ahalya’s redemption is one of the earliest miraculous acts in the Ramayana that reveals Rama’s divine nature. Without performing any rituals, Rama’s mere presence purifies Ahalya, signaling his avatar status. This act demonstrated his role as the restorer of dharma and the deliverer of the fallen. It prepared the audience to view Rama not just as a prince, but as an incarnation of Vishnu destined to uplift the righteous and destroy evil.",
+              hindi: "अहल्या का उद्धार रामायण की आरंभिक चमत्कारिक घटनाओं में से एक है, जो राम के दिव्य स्वरूप को प्रकट करता है। बिना किसी विशेष अनुष्ठान के केवल राम के स्पर्श से अहल्या शुद्ध हो जाती हैं। यह उनके विष्णु अवतार होने का प्रमाण था। यह घटना उन्हें धर्म का पुनःस्थापक और पतितों का उद्धारकर्ता सिद्ध करती है, जिससे पाठक उन्हें एक साधारण राजकुमार नहीं, बल्कि दिव्य पुरुष के रूप में देखना शुरू करते हैं।",
+              gujarati: "અહલ્યાનું ઉદ્ધાર રામાયણની પ્રારંભિક ચમત્કારિક ઘટનાઓમાંનુ એક છે, જે રામના દિવ્ય સ્વરૂપને વ્યક્ત કરે છે. કોઈ વિશિષ્ટ વિધિ વિના, માત્ર રામની હાજરીથી અહલ્યા શુદ્ધ થાય છે. આ ઘટનાએ તેમનો ભગવાન વિષ્ણુનો અવતાર હોવાનો સંકેત આપ્યો. રામને માત્ર રાજકુમાર નહીં, પરંતુ ધર્મના પુનઃસ્થાપક અને પતિત ઉદ્ધારક રૂપે સ્થાપિત કરવામાં આવ્યા.",
+              sanskrit: "रामस्य अहल्यामोक्षणं रामायणस्य आरम्भे एव तस्य दिव्यत्वस्य सूचकं भवति। किमपि अनुष्ठानं विना केवलं रामस्य आगमनेन अहल्या शुद्धा अभवत्। एषः कार्यः तं विष्णोः अवतारत्वं दर्शयति। अयं प्रसङ्गः तं धर्मस्थापकं पतितपावनं च प्रतिपादयति, येन पाठकाः तं केवलं राजकुमारं न, किन्तु दैवस्वरूपं इति पश्यन्ति।"
+            }
+          },
+          {
+            question: "How does Ahalya’s husband, Gautama Rishi, respond to her redemption and return?", //Q.13
+            answers: {
+              english: "After Ahalya’s redemption by Rama, Sage Gautama accepts her once again. His return is not marked by anger or bitterness, but rather by a peaceful reconciliation. The years of penance had purified Ahalya, and her husband recognized her sincerity. This reunion illustrates forgiveness, maturity, and the power of transformation through penance. It also reinstates Ahalya’s dignity and place in society through Gautama’s acceptance.",
+              hindi: "राम द्वारा अहल्या के उद्धार के पश्चात, महर्षि गौतम उन्हें पुनः स्वीकार करते हैं। यह पुनर्मिलन क्रोध या कटुता से नहीं, बल्कि शांति और समझदारी से भरा होता है। वर्षों की तपस्या ने अहल्या को शुद्ध कर दिया था और गौतम ने उनकी निष्ठा को स्वीकारा। यह घटना क्षमा, परिपक्वता और तपस्या की परिवर्तनकारी शक्ति को दर्शाती है। गौतम द्वारा स्वीकृति से अहल्या को समाज में पुनः सम्मान प्राप्त होता है।",
+              gujarati: "શ્રીરામ દ્વારા અહલ્યાના ઉદ્ધાર પછી, ઋષિ ગૌતમ તેમને ફરીથી સ્વીકાર કરે છે. આ પુનર્મિલન રોષભર્યું નથી, પણ શાંતિપૂર્ણ અને સમજદારીભર્યું છે. વર્ષોની તપસ્યાએ અહલ્યાને શુદ્ધ બનાવી હતી અને ગૌતમે તેમની ભક્તિને માન આપી. આ ઘટના ક્ષમા, પરિપક્વતા અને તપસ્યાથી જીવન પરિવર્તન થવાની શક્તિ દર્શાવે છે. ગૌતમના સ્વીકારથી અહલ્યાને સામાજિક માન-સન્માન પાછું મળે છે.",
+              sanskrit: "रामेण मोक्षप्राप्ते अहल्यायाम्, महर्षिः गौतमः ताम् पुनः स्वीकृतवान्। पुनर्मिलनं क्रोधरहितं शान्तिपूर्णं च आसीत्। दीर्घतपसा अहल्या शुद्धा अभवत्, गौतमः तस्याः निष्ठां ज्ञातवान्। एषः प्रसङ्गः क्षमायाः, परिपक्वतायाः च, तपस्याः च रूपान्तरणशक्तेः उदाहरणं। गौतमेन स्वीकृत्या अहल्यायाः समाजे पुनः प्रतिष्ठा प्राप्ता।"
+            }
+          },
+          {
+            question: "How is the Ahalya episode unique in terms of feminine agency and redemption in the Ramayana?", //Q.14
+            answers: {
+              english: "The Ahalya episode is unique because it portrays a woman's fall and redemption with depth and spiritual dignity. Unlike other tales of punishment, Ahalya is shown as capable of introspection and transformation. Her agency is expressed through her penance and willingness to accept her error. She is not demonized but restored. The story challenges conventional narratives of blame and offers a powerful depiction of feminine spiritual resilience.",
+              hindi: "अहल्या की कथा रामायण में स्त्री की आत्मशक्ति और उद्धार को विशेष रूप से प्रस्तुत करती है। अन्य कथाओं की भाँति यह केवल दंड की कहानी नहीं है, बल्कि आत्मचिंतन और परिवर्तन की भी है। अहल्या अपनी गलती को स्वीकार कर तपस्या करती हैं। उन्हें राक्षसी नहीं बनाया गया, बल्कि पुनः सम्मानित किया गया। यह कथा स्त्री के आत्मबल और आध्यात्मिक संघर्ष को दर्शाती है।",
+              gujarati: "અહલ્યાની વાર્તા રામાયણમાં સ્ત્રી શક્તિ અને મુક્તિનો અનોખો ઉદાહરણ છે. અન્ય કથાઓની જેમ ફક્ત દંડ નથી, પણ આત્મમંથન અને પરિવર્તન છે. અહલ્યા પોતાનાં દોષને સ્વીકારી તપસ્યા કરે છે. તેમને કળીંકિત કરવામાં આવી નથી, પણ પુનઃમાન મળ્યું છે. આ સ્ત્રીઓના આધ્યાત્મિક સંઘર્ષ અને આત્મબળને પ્રતિબિંબિત કરે છે.",
+              sanskrit: "अहल्यायाः प्रसङ्गः रामायणे स्त्रीस्वातन्त्र्यस्य च मोक्षणस्य च विशेषं चित्रणं करोति। अन्येषां कथासु यथा केवलं दण्डः दृश्यते, अत्र आत्मविमर्शनं परिवर्तनं च अस्ति। अहल्या स्वदोषं स्वीकृत्य तपस्यां यता। सा न खलस्वरूपेण चित्रिता, किन्तु पुनः प्रतिष्ठिता। एषा कथा स्त्रीणां आत्मबलं आध्यात्मिकसंघर्षं च दर्शयति।"
+            }
+          },
+          {
+            question: "How does the forest setting of Ahalya’s penance contribute to the mood of her story?", //Q.15
+            answers: {
+              english: "The forest in which Ahalya performed her penance is described as serene, secluded, and untouched by human activity. This isolation mirrors her inner state—withdrawn, reflective, and silent. The quiet and austerity of the forest emphasize the depth of her repentance. The setting enhances the spiritual tone of her story, creating a sacred atmosphere for her eventual redemption through Rama's arrival.",
+              hindi: "जिस वन में अहल्या ने तपस्या की, वह शांत, एकांत और मानवीय स्पर्श से दूर था। यह स्थान उनके मन:स्थिति का प्रतीक था—विलगाव, आत्मचिंतन और मौन। वन का वातावरण उनकी तपस्या की गंभीरता को बढ़ाता है। यह पवित्रता और शुद्धता का प्रतीक बन जाता है, जहाँ श्रीराम के आगमन से उनका उद्धार होता है।",
+              gujarati: "અહલ્યાએ તપસ્યા કરેલું અરણ્ય શાંત, એકાંત અને માનવીય પ્રવૃત્તિથી અજંપેલું હતું. આ એકાંત તેમનાં આંતરિક સ્થિતિનું પ્રતિબિંબ છે – તટસ્થતા, અંતર્મંથન અને મૌન. આ તપોભૂમિ તેમની તપસ્યાની ઊંડાણતાને વધારતી હતી. રામના આગમનથી તેનું પવિત્રત્વ ઊભરાય છે અને ઉદ્ધારની ભૂમિ બની જાય છે.",
+              sanskrit: "अहल्यायाः तपोवनं शान्तं, एकाकि च मानवरहितं आसीत्। एषः प्रदेशः तस्याः मनोभावस्य प्रतिबिम्बं—वैराग्यं, आत्मचिन्तनं, मौनं च। वनस्य निःशब्दता तपस्याः गाम्भीर्यं सूचयति। अयं स्थलः पवित्रत्वं वहति, यत्र रामागमनात् मोक्षणं सम्पद्यते।"
+            }
+          },
+          {
+            question: "How does the Ahalya episode reflect the concept of karma and consequences in the Ramayana?", //Q.16
+            answers: {
+              english: "The Ahalya episode emphasizes the law of karma—actions have consequences. Ahalya's error, whether through deception or lapse in judgment, leads to her curse. Yet her years of penance show that karma is not always punishment, but also an opportunity for purification. Her redemption through Rama proves that sincere repentance can neutralize negative karma. The story underscores that dharma, karma, and grace coexist in the spiritual journey.",
+              hindi: "अहल्या की कथा कर्म और उसके फल के सिद्धांत को दर्शाती है। चाहे वह धोखे का शिकार बनी हों या उनकी समझ में चूक हुई हो, उनका कर्म उन्हें शाप की ओर ले गया। लेकिन उनकी वर्षों की तपस्या यह दर्शाती है कि कर्म केवल दंड नहीं, बल्कि शुद्धि का अवसर भी होता है। राम के द्वारा उद्धार यह सिद्ध करता है कि सच्चे प्रायश्चित से पाप का क्षय हो सकता है। यह कथा धर्म, कर्म और कृपा के सहअस्तित्व को दर्शाती है।",
+              gujarati: "અહલ્યાની ઘટના રામાયણમાં કર્મ સિદ્ધાંતને પ્રતિબિંબિત કરે છે – કર્મના પરિણામો હોય છે. ભલે તે ધોકાથી ભુલાઈ હોય કે વિચારમાં ભૂલ થઈ હોય, તેને શાપ મળ્યો. પરંતુ તેની તપસ્યાએ બતાવ્યું કે કર્મ ફક્ત દંડ નથી, એ આત્મશુદ્ધિ માટે તક છે. રામ દ્વારા ઉદ્ધાર એ દર્શાવે છે કે સાચા પ્રાયશ્ચિતથી પાપ નિવારી શકાય છે. આ કથા ધર્મ, કર્મ અને કૃપાના સંતુલનને દર્શાવે છે.",
+              sanskrit: "अहल्यायाः कथा रामायणे कर्मसिद्धान्तं प्रतिपादयति। यद्यपि सा मोहवशात् भ्रान्ता आसीत्, तस्याः कर्म ताम् शापं योजयत्। किन्तु दीर्घतपसा तया दर्शितं यत् कर्म केवलं दण्डरूपेण न, अपि तु आत्मशुद्धये अवसरः अपि अस्ति। रामेण तस्याः मोक्षणं प्रायश्चित्तस्य प्रभावं दर्शयति। कथा धर्म-कर्म-करुणायाः संगतिं सूचयति।"
+            }
+          },
+          {
+            question: "What is the philosophical significance of Rama’s act of stepping into Ahalya’s ashram?", //Q.17
+            answers: {
+              english: "Rama stepping into Ahalya’s hermitage signifies the divine entering the realm of the forgotten and the shunned. His act is both physical and symbolic—bringing light into darkness. Philosophically, it illustrates that no soul is beyond redemption, and divine grace reaches even the most hidden. Rama’s compassion reinforces the idea that deliverance comes not by birth or status, but by inner sincerity and divine will.",
+              hindi: "राम का अहल्या के आश्रम में प्रवेश करना दर्शाता है कि ईश्वर त्यागे गए और भूले हुए स्थानों में भी प्रवेश करते हैं। यह केवल एक शारीरिक कार्य नहीं बल्कि एक गूढ़ संकेत है—अंधकार में प्रकाश का प्रवेश। दार्शनिक रूप से यह बताता है कि कोई भी आत्मा उद्धार से परे नहीं है और ईश्वर की कृपा सबसे छिपे स्थानों तक पहुँच सकती है। यह करुणा और आंतरिक निष्ठा की शक्ति को दर्शाता है।",
+              gujarati: "રામનો અહલ્યાના આશ્રમમાં પ્રવેશ કરવો એ દર્શાવે છે કે દિવ્યતા ત્યજાયેલ અને ભુલાયેલા સ્થળોમાં પણ પ્રવેશ કરે છે. આ ફક્ત ભૌતિક નથી, પરંતુ આધ્યાત્મિક રીતે અંધકારમાં પ્રકાશ લાવવાનો સંકેત છે. દર્શનશાસ્ત્રના દ્રષ્ટિકોણે, કોઈપણ આત્મા ઉદ્ધારથી પર નથી અને ભગવાનની કૃપા અંતરાલ સુધી પહોંચી શકે છે. રામની દયાળુતા આ બોધ આપે છે કે ઉદ્ધાર આત્મનિષ્ઠા અને દૈવી ઈચ્છાથી થાય છે.",
+              sanskrit: "रामस्य अहल्याश्रमे प्रवेशः तात्त्विकतः दैवस्य निर्जनस्थले आगमनं दर्शयति। एषः कर्म केवलं भौतिकः न, अपि तु आध्यात्मिकं प्रकाशं तमसि प्रवेशयति। दर्शनदृष्ट्या, न काचित् आत्मा उद्धारात् बहिः अस्ति। दैवी कृपा सर्वत्र गच्छति। रामस्य करुणा दर्शयति यत् मोक्षः जात्या वा स्थित्या न लभ्यते, अपि तु आन्तरिकनिष्ठया।"
+            }
+          },
+          {
+            question: "What does Ahalya’s story teach about society’s attitude towards women and transgression?", //Q.18
+            answers: {
+              english: "Ahalya’s story reveals how society often judges women harshly, especially in matters of morality. Despite her penance, later versions sometimes depict her as impure. However, Valmiki’s Ramayana offers a more balanced view—recognizing her as a victim and showing her path to redemption. It critiques societal hypocrisy and emphasizes that women too deserve grace and restoration. Her journey questions rigid gender norms and redefines purity through spiritual resilience.",
+              hindi: "अहल्या की कथा समाज के स्त्रियों के प्रति कठोर दृष्टिकोण को उजागर करती है, विशेषकर नैतिकता के मामलों में। तपस्या के बावजूद, कई बाद की कथाओं में उन्हें अशुद्ध बताया गया। परंतु वाल्मीकि रामायण उन्हें एक पीड़िता के रूप में प्रस्तुत करती है और उनके उद्धार का मार्ग दिखाती है। यह सामाजिक पाखंड की आलोचना करती है और बताती है कि स्त्रियाँ भी कृपा और पुनःस्थापन की अधिकारी हैं।",
+              gujarati: "અહલ્યાની વાર્તા બતાવે છે કે સમાજ સ્ત્રીઓને વિશેષ કરીને નૈતિક મુદ્દાઓમાં કેવી રીતે કઠોરતાથી આંકે છે. તેમનાં તપસ્યાના છતાં અનેક વાર્તાઓમાં તેમને અશુદ્ધ ગણાવવામાં આવે છે. પરંતુ વાલ્મીકી રામાયણ તેમને પીડિત તરીકે દર્શાવે છે અને મુક્તિનું માર્ગ પણ આપે છે. આ સમાજની દ્વિધા નીતિને ટકોરે છે અને બતાવે છે કે સ્ત્રીઓને પણ ઉદ્ધાર અને માન મળવું જોઈએ.",
+              sanskrit: "अहल्यायाः कथा दर्शयति यः समाजः स्त्रीषु विशेषतः नैतिकविषये कठोरः भवति। तस्या दीर्घतपस्याः अपि परं, कतिचन संस्करणेषु सा अपवित्रा इति चित्रिता। किन्तु वाल्मीकि रामायणे सा पीडिता इव दर्शिता, तथा मोक्षमार्गः अपि दर्शितः। एषा कथा सामाजिकद्वेषं निन्दति च स्त्रीणाम् अपि कृपायाः योग्यता इति सूचयति।"
+            }
+          },
+          {
+            question: "Why is Ahalya’s story still relevant in contemporary discussions on justice and forgiveness?", //Q.19
+            answers: {
+              english: "Ahalya’s tale resonates with modern discussions on justice, victimhood, and societal forgiveness. It poses questions: Should one mistake define a life? Can repentance restore dignity? Her story teaches that true justice includes compassion, context, and second chances. It reminds us that societal judgment often lacks depth, while spiritual perspectives offer more holistic redemption. Ahalya remains a timeless symbol of inner strength and transformation.",
+              hindi: "अहल्या की कथा आज भी न्याय, पीड़ित की स्थिति और समाज की क्षमाशीलता के संदर्भ में प्रासंगिक है। यह प्रश्न उठाती है—क्या एक भूल से किसी का पूरा जीवन तय हो सकता है? क्या पश्चाताप से सम्मान वापस मिल सकता है? यह कथा सिखाती है कि सच्चा न्याय करुणा, संदर्भ और दूसरा अवसर देता है। यह समाज की एकतरफा दृष्टि पर सवाल उठाती है।",
+              gujarati: "અહલ્યાની વાર્તા આજના સમયમાં ન્યાય, પીડિતત્વ અને ક્ષમાસીલી સમાજ વિષે વિચારણા માટે પ્રેરક છે. એ પ્રશ્ન કરે છે—શું એક ભૂલ આખું જીવન નિર્ધારિત કરી શકે છે? શું સાચો પ્રાયશ્ચિત માન પાછું આપી શકે છે? એ બતાવે છે કે સાચો ન્યાય દયાળુતા અને સંજ્ઞાનુરૂપ હોવો જોઈએ. આધ્યાત્મિક દૃષ્ટિકોણ વધુ સંતુલિત ઉદ્ધાર આપે છે.",
+              sanskrit: "अहल्यायाः कथा अधुनापि न्याये, पीडितवृत्तेः च, क्षमायाः च चर्चायां सान्दर्भिकी अस्ति। एषा कथा पृच्छति—किं एकदोषः जीवितं निर्णयति? किं प्रायश्चित्तेन पुनः मानं लभ्यते? कथा दर्शयति यत् न्यायः केवलं दण्डं न, अपि तु करुणां, संदर्भं च अपेक्षते। सा आध्यात्मिकदृष्ट्या पुनरुद्धारस्य आदर्शः अस्ति।"
+            }
+          },
+          {
+            question: "What does Ahalya’s silence during her penance reveal about her character and strength?", //Q.20
+            answers: {
+              english: "Ahalya’s prolonged silence and seclusion symbolize her inner strength. She does not curse society or rebel against fate, but turns inward through deep meditation. Her silence is not weakness, but a conscious choice to seek purification rather than vindication. This inner resolve reflects her maturity, patience, and spiritual depth. Her quiet endurance makes her one of the most powerful yet misunderstood women in the Ramayana.",
+              hindi: "अहल्या का मौन और एकांत तपस्या उनके आंतरिक बल को दर्शाता है। उन्होंने समाज को कोसा नहीं, न ही भाग्य के विरुद्ध विद्रोह किया, बल्कि आत्मविमर्श का मार्ग चुना। उनका मौन उनकी कमजोरी नहीं, बल्कि आत्मशुद्धि की इच्छा का प्रतीक है। यह उनके धैर्य, परिपक्वता और आध्यात्मिक गहराई को दिखाता है। उनका मौन उन्हें रामायण की सबसे शक्तिशाली परंतु गलत समझी गई स्त्रियों में स्थान दिलाता है।",
+              gujarati: "અહલ્યાનું મૌન અને તપસ્યાનું એકાંત તેમના આંતરિક બળનું પ્રતિક છે. તેમણે સમાજને દોષારોપણ નથી કર્યું કે કિસ્મત સામે બળવો કર્યો નથી, પણ આત્મમંથનનો માર્ગ પસંદ કર્યો. મૌન દુર્બળતા નથી, પણ શુદ્ધિની ઈચ્છાનું પ્રતિક છે. આ તેમના ધૈર્ય અને આધ્યાત્મિક ઊંડાણ દર્શાવે છે. તેમનું મૌન તેમને રામાયણની એક શક્તિશાળી અને ગેરસમજાયેલી સ્ત્રી બનાવે છે.",
+              sanskrit: "अहल्यायाः मौनं च एकान्ततपः च तस्याः आन्तरिकबलं दर्शयतः। सा न समाजं दोषयति, न च भाग्यं प्रति विद्रोहं करोति, किन्तु आत्मचिन्तनं व्रजति। मौनं न दुर्बलता, अपि तु आत्मशुद्धेः चिन्तनात्मकं लक्षणं। अयं तस्याः धैर्यं, परिपक्वता च प्रकटयति। अनेन सा रामायणस्य अतिशक्त्या किन्तु दुर्बोध्या नारी अस्ति।"
+            }
+          },
+    ];
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

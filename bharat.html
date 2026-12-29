@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Bharat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Bharat</h2>
+      <p>
+        Bharat, the younger brother of Ram in the Valmiki Ramayana, is revered for his unwavering devotion, humility, and righteousness. Despite being offered the throne, he refused to rule in Ram’s absence and governed Ayodhya as Ram’s representative, placing Ram’s sandals on the throne. His character embodies ideal brotherhood, selflessness, and deep commitment to Dharma.
+    </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+    <script>
+    const data = [
+        {
+            question: "Why did Bharat refuse to accept the throne of Ayodhya?", //Q.1
+            answers: {
+            english: "Bharat refused to accept the throne because he deeply revered his elder brother Ram and believed that the kingdom rightfully belonged to him. Though Kaikeyi had secured the throne for Bharat by sending Ram to exile, Bharat was distressed by this manipulation. He felt ashamed of his mother’s actions and took a vow that he would serve as a caretaker of the kingdom until Ram's return, placing Ram’s sandals on the throne as a symbol of true kingship.",
+            hindi: "भरत ने अयोध्या का सिंहासन स्वीकार करने से इनकार कर दिया क्योंकि वे अपने बड़े भाई राम का अत्यंत सम्मान करते थे और मानते थे कि राज्य का अधिकार राम को ही है। हालांकि कैकेयी ने भरत के लिए राम को वनवास भेजकर सिंहासन प्राप्त किया था, पर भरत इससे अत्यंत दुखी थे। उन्होंने अपनी माता के कर्मों पर लज्जा व्यक्त की और प्रतिज्ञा की कि जब तक राम नहीं लौटते, वह केवल राज्य के संरक्षक बनकर रहेंगे। उन्होंने राम की खड़ाओं को सिंहासन पर रखकर असली राजा के रूप में प्रतिष्ठित किया।",
+            gujarati: "ભરતે અયોધ્યાનો સિંહાસન સ્વીકારવાનું ઇનકાર કર્યું કારણ કે તેઓ પોતાના મોટા ભાઈ રામને ખૂબ માન આપતા અને માનતા કે રાજ્ય પર રામનો હક છે. જોકે કૈકેયીએ રામને વનમાં મોકલીને રાજ્ય ભરત માટે મેળવ્યું હતું, પણ ભરત આ વાતથી ખૂબ દુઃખી થયા. તેઓ પોતાની માતાના આ કૃત્યથી લજ્જિત થયા અને પ્રણ લીધો કે રામ પાછા ન ફરે ત્યાં સુધી તેઓ માત્ર રાજ્યના તત્કાલિન સંચાલક રહેશે. તેમણે રામની ખડાઓને સિંહાસન પર મૂકીને રામને સચ્ચો રાજા સ્વીકાર્યો.",
+            sanskrit: "भरतः अयोध्यायाः सिंहासनं न स्वीकृतवान्, यः कारणं तस्य ज्येष्ठभ्रातुः रामस्य महत्‌ सम्मानः आसीत्। सः मन्यते स्म यत् राज्यं केवलं रामस्य अधिकारः अस्ति। यद्यपि कैकेयी रामं वनं प्रेष्य भरताय राज्यं प्राप्तवती, तथापि भरतः दुःखितः आसीत्। सः मातुः कृत्ये लज्जां अनुभवन्, प्रतिज्ञां च कृतवान् यत् रामः प्रत्यागच्छति पर्यन्तं सः केवलं पालकः भविष्यति। सः रामस्य पादुकां सिंहासने स्थाप्य तं राजानं प्रतिष्ठितवान्।"
+            }
+        },
+        {
+            question: "What was Bharat’s reaction upon learning about Ram’s exile?", //Q.2
+            answers: {
+            english: "When Bharat returned from his maternal uncle's house and learned about Ram’s exile, he was shocked and heartbroken. He was unaware of his mother’s conspiracy and was furious at Kaikeyi. His grief was compounded by King Dasharath’s death. Bharat expressed deep sorrow, condemned Kaikeyi's actions, and immediately resolved to bring Ram back to Ayodhya and restore rightful order.",
+            hindi: "जब भरत अपने मामा के घर से लौटे और राम के वनवास के बारे में जाना, तो वे स्तब्ध और व्यथित हो गए। वे अपनी माता कैकेयी की साजिश से अनभिज्ञ थे और उन पर अत्यंत क्रोधित हुए। राजा दशरथ की मृत्यु से उनका दुख और बढ़ गया। भरत ने गहन शोक व्यक्त किया, कैकेयी के कर्मों की निंदा की और तुरंत राम को अयोध्या वापस लाने तथा उचित व्यवस्था पुनः स्थापित करने का निश्चय किया।",
+            gujarati: "જ્યારે ભરત પોતાના મામાના ઘેરથી પાછા ફર્યા અને રામના વનવાસ વિશે જાણ્યું, ત્યારે તેઓ આશ્ચર્યચકિત અને દુઃખી થયા. તેમને કૈકેયીની યુક્તિની ખબર ન હતી અને તેઓ તેની પર ખૂબ ક્રોધિત થયા. રાજા દશરથના અવસાનથી તેમનું દુઃખ દૂગણું થયું. ભરતે ઊંડો શોક વ્યક્ત કર્યો, કૈકેયીના કાર્યની નિંદા કરી અને તરત જ રામને પાછા લાવવાનો અને રાજ્યમાં યોગ્ય વ્યવસ્થા પુનઃ સ્થાપિત કરવાનો નિર્ણય લીધો.",
+            sanskrit: "यदा भरतः मातुलगृहात् प्रत्यागच्छन् रामस्य वनवासं ज्ञातवान्, तदा सः अतीव स्तब्धः च दुःखितः च आसीत्। सः कैकेय्याः योजनां न जानाति स्म, तस्या अपि अतीव क्रुद्धः अभवत्। दशरथस्य निधनं तं दुःखेन पूर्णं कृतवान्। सः गाढं शोकं प्रकट्य कैकेय्याः कर्म निन्दितवान् च, शीघ्रं रामं प्रत्यागमनाय च निर्णयं कृतवान्।"
+            }
+        },
+        {
+            question: "How did Bharat try to convince Ram to return to Ayodhya?", //Q.3
+            answers: {
+            english: "Bharat traveled with a large entourage of ministers, sages, and citizens to Chitrakoot, where Ram was staying. He fell at Ram’s feet and pleaded with him to return and rule Ayodhya. Bharat spoke with humility, expressing that he had no desire for the throne and only wished to see Dharma restored. Despite his emotional appeal, Ram firmly upheld his vow and advised Bharat to respect their father’s word.",
+            hindi: "भरत मंत्रियों, ऋषियों और नागरिकों के साथ एक बड़े दल के साथ चित्रकूट पहुँचे, जहाँ राम ठहरे हुए थे। उन्होंने राम के चरणों में गिरकर उनसे अयोध्या लौटने और राज्य संभालने की विनती की। भरत ने अत्यंत विनम्रता से कहा कि उन्हें सिंहासन की कोई इच्छा नहीं, वे केवल धर्म की पुनः स्थापना चाहते हैं। भावनात्मक अपील के बावजूद, राम ने अपने व्रत को दृढ़ता से निभाया और भरत को पिता के वचन का सम्मान करने की सलाह दी।",
+            gujarati: "ભરત મોટો દળ લઈ – જેમાં મંત્રીઓ, ઋષિઓ અને પ્રજાજનો હતાં – ચિત્રકૂટ પહોંચ્યા જ્યાં રામ રહેતા હતાં. તેમણે રામના ચરણોમાં પડીને અયોધ્યા પરત જઈને રાજ્ય સંભાળવાની વિનંતી કરી. ભરતે નમ્રતાથી જણાવ્યું કે તેમને રાજ્યનો લાલચ નથી, તેઓ માત્ર ધર્મની પુનઃ સ્થાપન ઈચ્છે છે. તેમની ભાવનાત્મક વિનંતી છતાં રામે પોતાનું વ્રત નિભાવ્યું અને પિતાના વચનનો માન રાખવાનો ઉપદેશ આપ્યો.",
+            sanskrit: "भरतः मन्त्रिणः, ऋषयः, प्रजाजनैः सह च चित्रकूटं गत्वा रामं समुपगम्य चरणयोः पतितः। सः रामं अयोध्याम् प्रतिगत्वा राज्यं पालयितुं विनयं कृतवान्। भरतः अत्यन्तं विनयपूर्वकं उक्तवान् यत् तस्य राज्ये स्पृहायाः अभावः अस्ति, केवलं धर्मस्य पुनः प्रतिष्ठा इच्छ्यते। भावनापूर्णं निवेदनं अपि कुर्वन्, रामः स्वं व्रतं दृढतया पालनं कृत्वा पितुः वचः सम्मानं करणीयम् इति उक्तवान्।"
+            }
+        },
+        {
+            question: "What was the symbolic importance of Ram’s sandals in Bharat’s rule?", //Q.4
+            answers: {
+            english: "Bharat requested Ram to give him his sandals (padukas) as a representation of royal authority. Upon returning to Ayodhya, Bharat placed the sandals on the throne and ruled as a regent, not a king. The sandals symbolized that Ram was the rightful ruler, and Bharat was merely holding the position in his stead. This act displayed Bharat’s devotion, humility, and commitment to Dharma, making his governance deeply revered.",
+            hindi: "भरत ने राम से उनकी खड़ाओं को मांगा, जो राजशक्ति के प्रतीक रूप में ली गईं। अयोध्या लौटकर भरत ने उन खड़ाओं को सिंहासन पर रखा और स्वयं को केवल प्रतिनिधि के रूप में स्थापित किया। खड़ाएं यह दर्शाती थीं कि असली राजा राम हैं और भरत केवल उनके स्थान पर सेवा कर रहे हैं। यह कार्य भरत की भक्ति, विनम्रता और धर्मनिष्ठा का प्रतीक बना और उनकी शासन व्यवस्था अत्यंत सराही गई।",
+            gujarati: "ભરતે રામને તેમની ખડાઓ માગી, જેને રાજશક્તિના પ્રતીક તરીકે સ્વીકારવામાં આવી. અયોધ્યા પરત ફરીને તેમણે ખડાઓ સિંહાસન પર મૂકી અને પોતાને માત્ર પ્રતિનિધિ તરીકે જ સ્થાપિત કર્યો. ખડાઓ એ દર્શાવે છે કે સાચો રાજા રામ છે અને ભરત માત્ર તેમનો સ્થાનપાલક છે. આ કાર્ય ભરતની ભક્તિ, નમ્રતા અને ધર્મ પરની નિષ્ઠાનું પ્રતીક બન્યું અને તેમનું શાસન ખૂબ જ પ્રશંસાયું.",
+            sanskrit: "भरतः रामस्य पादुकां याचितवान्, या राजशक्तेः प्रतीकत्वेन गृहीता। अयोध्यां प्रत्यागत्य, सः ताः सिंहासने स्थाप्य स्वयं केवलं प्रतिनिधिरूपेण राज्यं पालयति स्म। पादुकाः एतत् सूचयन्ति यत् असलीनः राजा रामः एव, भरतः केवलं तस्य स्थाने सेवकः अस्ति। एषः कार्यः भरतस्य भक्तिं, विनयम्, धर्मनिष्ठां च प्रदर्शयति, तेन तस्य शासनं अत्यन्तं प्रशंसितम् अभवत्।"
+            }
+        },
+        {
+            question: "How did Bharat live during Ram’s exile?", //Q.5
+            answers: {
+            english: "During Ram’s 14-year exile, Bharat lived a life of austerity and simplicity at Nandigram, outside Ayodhya. He wore hermit’s clothes, ate simple food, and performed daily rituals like a sage. He refused royal luxuries and constantly thought of Ram, managing the kingdom with fairness and devotion. His self-discipline and unwavering loyalty earned him immense respect among sages and citizens alike.",
+            hindi: "राम के 14 वर्षों के वनवास के दौरान भरत ने अयोध्या के बाहर नंदीग्राम में तपस्वी के समान जीवन व्यतीत किया। उन्होंने साधु का वस्त्र धारण किया, सादा भोजन किया और प्रतिदिन धार्मिक अनुष्ठान किए। उन्होंने राजसी सुख-सुविधाओं का त्याग किया और राम का स्मरण करते हुए निष्ठा से राज्य का संचालन किया। उनके संयम और अटूट भक्ति ने उन्हें ऋषियों और प्रजाजनों से विशेष सम्मान दिलाया।",
+            gujarati: "રામના ૧૪ વર્ષના વનવાસ દરમિયાન ભરતે અયોધ્યાથી બહાર નંદીગ્રામમાં સઘન તપસ્વી જીવન જીવ્યું. તેમણે ઋષિઓ જેવી વસ્ત્રધારી રાખી, સહેજ ભોજન લીધું અને દરરોજ ધાર્મિક ક્રીયાઓ કરી. તેમણે રાજસિક વૈભવનો ત્યાગ કર્યો અને રામના સ્મરણ સાથે રાજ્ય વ્યવસ્થા નિષ્ઠાપૂર્વક સંભાળી. તેમનો અહંકાર વિનાનો સ્વભાવ અને અટલ ભક્તિએ તેમને ઋષિઓ અને પ્રજાના દિલમાં શ્રદ્ધા અપાવી.",
+            sanskrit: "रामस्य चतुर्दशवर्षीयं वनवासकालं यावत् भरतः अयोध्यायाः बहिः नन्दिग्रामे तपस्विवद् जीवनं यापनं कृतवान्। सः मुनिवत् वसनं धारयन्, लघुभोजनं कृत्वा, नित्यं धार्मिककर्माणि अपि कृतवान्। सः राजसुखं परित्यज्य रामस्य चिन्तनं कृत्वा निष्ठया राज्यं पालयति स्म। तस्य संयमः च भक्तिः च तं ऋषीणां प्रजायाः च मध्ये पूजनीयं कृतवंतौ।"
+            }
+        },
+        {
+            question: "Why did Bharat choose to live in Nandigram instead of the royal palace?", //Q.6
+            answers: {
+            english: "Bharat chose to live in Nandigram, a hermitage outside Ayodhya, as an act of penance and detachment from royal pleasures. He felt unworthy of staying in the palace while Ram was suffering in exile. Nandigram became a symbol of his devotion, humility, and protest against injustice. Bharat led a simple life there, ruling the kingdom from a distance, always considering himself as Ram's representative.",
+            hindi: "भरत ने अयोध्या के राजमहल में रहने के बजाय नंदीग्राम को चुना, जो एक तपोभूमि थी। यह उनका तपस्वी जीवन, वैराग्य और राम के प्रति समर्पण का प्रतीक था। उन्होंने अनुभव किया कि जब राम वन में कष्ट झेल रहे हैं, तब उनका महलों में रहना अनुचित होगा। नंदीग्राम में रहकर भरत ने सादा जीवन अपनाया और राम के प्रतिनिधि के रूप में राज्य चलाया।",
+            gujarati: "ભરતે અયોધ્યાના મહેલમાં રહેવાને બદલે નંદીગ્રામને વસવાટ માટે પસંદ કર્યું, જે એક તપોબૂમિ હતી. આ તેમના વેરાગ્ય અને રામ પ્રત્યેના અખૂટ સમર્પણનું પ્રતિક હતું. તેમને લાગ્યું કે જ્યારે રામ વનમાં દુઃખ ભોગવી રહ્યા છે, ત્યારે પોતે મહેલમાં રહેવું યોગ્ય નથી. નંદીગ્રામમાં રહીને તેમણે સાદગીભર્યું જીવન વિતાવ્યું અને રામના પ્રતિનિધિ રૂપે રાજ્ય સંચાલન કર્યું.",
+            sanskrit: "भरतः अयोध्यायाः राजमहालये न निवसन्, नन्दिग्रामे वासं चकार, यः तपोवनः आसीत्। एषः तस्य व्रतशीलता, वैराग्यं च रामे समर्पणं च सूचयति। यदा रामः वनवासं भुङ्क्ते स्म, तदा भरतः स्वं महालये वासं अनुचितं मन्यते स्म। नन्दिग्रामे वसन् सः सादुजीवनं कृत्वा रामस्य प्रतिनिधिरूपेण राज्यं पालयामास।"
+            }
+        },
+        {
+            question: "What qualities of Bharat made him an ideal brother and prince?", //Q.7
+            answers: {
+            english: "Bharat displayed unwavering devotion to Ram, humility despite being a royal prince, and strong moral integrity. He never sought power for himself and always prioritized Dharma. His deep empathy, loyalty to family, and ability to manage the kingdom without greed made him an ideal brother and exemplary prince. His selfless nature won him admiration from sages and citizens alike.",
+            hindi: "भरत में अपने भाई राम के प्रति अटल भक्ति, विनम्रता और उच्च नैतिकता की भावना थी। उन्होंने कभी भी सत्ता की लालसा नहीं की और सदैव धर्म को सर्वोपरि रखा। उनका करुणामय स्वभाव, परिवार के प्रति निष्ठा और राज्य संचालन की दक्षता उन्हें एक आदर्श भाई और राजकुमार बनाती है। उनकी निःस्वार्थता ने उन्हें ऋषियों और प्रजाजनों का प्रिय बना दिया।",
+            gujarati: "ભરતમાં રામ પ્રત્યેની અડગ ભક્તિ, રાજકુમાર હોવા છતાં નમ્રતા અને ઊંચી નૈતિકતા હતી. તેમણે કદી પણ સત્તા માટે લાલચ દાખવ્યો નહોતો અને હંમેશા ધર્મને મહત્ત્વ આપ્યું. તેમનો સહાનુભૂતિભર્યો સ્વભાવ, પરિવાર પ્રત્યેની નિષ્ઠા અને રાજ્ય સંચાલનમાં પ્રભુત્વ તેમને આદર્શ ભાઈ અને રાજકુમાર બનાવે છે. તેમની નિષ્કપટતા કારણે તેઓ ઋષિ અને પ્રજાની આંખે ગમે છે.",
+            sanskrit: "भरतः रामे अचलभक्तिम्, राजपुत्रत्वे अपि विनयं, च उच्चं नैतिकतां प्रदर्शितवान्। सः कदापि स्वार्थाय शक्तिं न स्पृहयत्, धर्मं सर्वदा अग्रे स्थापयामास। तस्य करुणा, कुलनिष्ठा, च लोभवर्जितं राज्यपालनं तं आदर्शभ्रातरं च आदर्शराजपुत्रं च कृतवान्। तस्य निःस्वार्थभावः तं मुनिप्रजायः च प्रियं कृतवान्।"
+            }
+        },
+        {
+            question: "How did the citizens of Ayodhya react to Bharat's return from Kekaya?", //Q.8
+            answers: {
+            english: "When Bharat returned from Kekaya and learned about Ram's exile, the citizens were initially hopeful that he would ascend the throne. But upon witnessing his grief and outrage at his mother’s actions, they realized his innocence. The people of Ayodhya admired Bharat’s virtue, selflessness, and loyalty, and they stood by him as he vowed to bring Ram back and reject kingship.",
+            hindi: "जब भरत केकय से लौटे, तो अयोध्यावासी पहले सोचते थे कि वे सिंहासन पर बैठेंगे। पर जब उन्होंने भरत के शोक और कैकेयी के प्रति क्रोध को देखा, तब उन्हें भरत की निष्कलंकता का एहसास हुआ। भरत की निःस्वार्थता और धर्मपरायणता से वे प्रभावित हुए और उनके राम को वापस लाने के संकल्प में उनका समर्थन किया।",
+            gujarati: "જ્યારે ભરત કેકયાથી પરત ફર્યા, ત્યારે અયોધ્યાવાસીઓએ પહેલેથી ધાર્યું હતું કે હવે ભરત રાજગાદી સંભાળશે. પરંતુ જ્યારે ભરતનો દુઃખ અને પોતાની માતા ઉપરનો ગુસ્સો જોયો, ત્યારે લોકોને ભરતના નિર્દોષ હોવાનો ભાન થયું. તેમની નિષ્કપટતા અને ધર્મના પાલનથી પ્રજાજનો અતિ પ્રભાવિત થયા અને રામને પાછા લાવવા તેમના સંકલ્પમાં તેમનું સમર્થન કર્યું.",
+            sanskrit: "यदा भरतः केकयदेशात् प्रत्यागतः, तदा अयोध्यावासिनः मन्यन्ते स्म यत् सः सिंहासने उपविष्टः भविष्यति। किन्तु यदा ते तस्य शोकं च कैकेय्याः प्रति रोषं च दृष्टवन्तः, तदा ते तस्य निष्कलंकभावं ज्ञातवन्तः। तेन स्वार्थत्यागः धर्मनिष्ठा च दृष्ट्वा, ते तं पूजां कृतवन्तः, रामं प्रत्यागमयितुं तस्य संकल्पे च तं अनुयायिनः अभवन्।"
+            }
+        },
+        {
+            question: "How did Ram respond to Bharat’s plea to return to Ayodhya?", //Q.9
+            answers: {
+            english: "Ram was deeply moved by Bharat’s devotion and pleas, but he remained firm in his resolve. He explained that their father's command must be honored and that breaking his vow would dishonor the values of Dharma. Ram praised Bharat’s virtues and reassured him that their mutual love would endure, even in separation. Ram’s response highlighted his steadfastness and the deep spiritual bond between the brothers.",
+            hindi: "राम भरत की भक्ति और प्रार्थना से बहुत प्रभावित हुए, पर उन्होंने अपने निर्णय में कोई बदलाव नहीं किया। उन्होंने कहा कि पिताजी का वचन पालन करना ही धर्म है, और उसका उल्लंघन अधर्म होगा। राम ने भरत के गुणों की प्रशंसा की और उन्हें विश्वास दिलाया कि उनका प्रेम अलगाव में भी अटूट रहेगा। यह वार्तालाप राम की धर्मनिष्ठा और भाईयों के बीच आध्यात्मिक बंधन को दर्शाता है।",
+            gujarati: "રામ ભરતની ભક્તિ અને વિનંતીથી ખૂબ પ્રભાવિત થયા, પરંતુ તેમણે પોતાનું સંકલ્પ ટાળ્યો નહી. તેમણે જણાવ્યું કે પિતાના વચનનું પાલન કરવું એ જ ધર્મ છે અને તેનું ઉલ્લંઘન કરવું અધર્મ છે. રામે ભરતના ગુણોનું વખાણ કર્યું અને તેમને ભરોસો આપ્યો કે તેમનું પ્રેમ બંધન વિયોગમાં પણ અતૂટ રહેશે. રામનો જવાબ તેમની ધર્મ પરની અડગતા અને ભાઈઓના અધ્યાત્મિક સંબંધને દર્શાવે છે.",
+            sanskrit: "रामः भरतः भक्तिं विनयं च दृष्ट्वा अतीव स्पृष्टः जातः, किन्तु स्वनिश्चये दृढः अभवत्। सः उक्तवान् यत् पितुः वचनस्य पालनं एव धर्मः, तस्य उल्लङ्घनं तु अधर्मः। रामः भरतः गुणान् स्तुतवान् च तं विश्वसनीयं कृतवान् यत् तयोः स्नेहबन्धनं वियोगे अपि अविच्छिन्नं भविष्यति। एषः संवादः रामस्य धर्मपरायणता च भ्रातृस्नेहस्य आध्यात्मिकगुणं च सूचयति।"
+            }
+        },
+        {
+            question: "What did Bharat do after completing Ram’s 14-year exile period?", //Q.10
+            answers: {
+            english: "At the end of 14 years, Bharat prepared Ayodhya for Ram’s return with great devotion and fanfare. He counted every day and maintained his austere lifestyle till the last moment. When Ram finally returned, Bharat joyfully welcomed him with the entire kingdom and handed over the reins of governance. He bowed to Ram and resumed his role as a humble younger brother, fulfilling his vow.",
+            hindi: "१४ वर्षों की अवधि पूर्ण होते ही भरत ने राम के स्वागत की भव्य तैयारी की। उन्होंने प्रत्येक दिन की गिनती की और अंत तक तपस्वी जीवन जीया। जब राम लौटे, तो भरत ने पूरे राज्य के साथ उनका उल्लासपूर्वक स्वागत किया और शासन की बागडोर उन्हें सौंप दी। वे राम के चरणों में झुके और पुनः छोटे भाई की भूमिका में लौट गए, अपनी प्रतिज्ञा पूरी की।",
+            gujarati: "૧૪ વર્ષ પૂરા થતાં જ ભરતે રામના આગમન માટે અયોધ્યામાં ભવ્ય આયોજન કર્યું. તેમણે દરરોજની ગણતરી રાખી અને અંતિમ ક્ષણ સુધી તપસ્વી જીવન જાળવ્યું. જ્યારે રામ પાછા આવ્યા, ત્યારે ભરતે સમગ્ર રાજ્ય સાથે તેમની આત્મિયતાપૂર્વક વધામણી કરી અને રાજ્યની બાગડોર તેમને સોંપી. તેમણે રામના ચરણમાં નમન કર્યું અને ફરીથી નાના ભાઈની ભૂમિકામાં પરત ફરીને પોતાનું વચન પૂર્ણ કર્યું.",
+            sanskrit: "चतुर्दशवर्षपर्यन्तं यदा कालः समाप्तः, तदा भरतः रामस्य आगमनार्थं अयोध्यायां भव्यं आयोजनं कृतवान्। सः प्रतिदिनं गणितवान्, अन्तिमक्षणं यावत् तपस्विजीवनं धृतवान्। यदा रामः प्रत्यागतः, तदा सः समग्रेण राज्येन सह तं हर्षेण स्वागतवान्, शासनं च तस्मै समर्पितवान्। रामस्य पादयोः प्रणम्य, सः पुनः अनुजस्वरूपेण स्थित्वा प्रतिज्ञां पूर्णां कृतवान्।"
+            }
+        },
+        {
+            question: "What was Bharat’s role in preserving Dharma during Ram's exile?", //Q.11
+            answers: {
+            english: "During Ram's exile, Bharat upheld Dharma by ruling as Ram's representative, not as king. He placed Ram's sandals on the throne to signify that the true ruler was Ram. Bharat ensured justice, welfare, and moral governance throughout the kingdom, mirroring Ram's values. His actions prevented instability and maintained the sacred order of righteousness in Ayodhya, proving his commitment to Dharma.",
+            hindi: "राम के वनवास के दौरान भरत ने धर्म की रक्षा के लिए स्वयं राजा न बनकर राम के प्रतिनिधि के रूप में राज्य चलाया। उन्होंने राम की खड़ाऊं को सिंहासन पर रखकर यह स्पष्ट किया कि असली शासक राम ही हैं। भरत ने न्याय, कल्याण और धर्मपरायण शासन से अयोध्या की स्थिरता बनाए रखी। उनका यह आचरण धर्म के प्रति उनके समर्पण को दर्शाता है।",
+            gujarati: "રામના વનવાસ દરમ્યાન ભરતે ધર્મની રક્ષા માટે પોતાને રાજા તરીકે નહીં, પરંતુ રામના પ્રતિનિધિ તરીકે રજૂ કર્યો. તેમણે રામના ખડાઉને સિંહાસન પર મૂકીને દર્શાવ્યું કે સાચો શાસક તો રામ જ છે. ભરતે ન્યાય, કલ્યાણ અને નૈતિક શાસન દ્વારા અયોધ્યામાં સ્થિરતા જાળવી રાખી. તેમનું આ વર્તન ધર્મ પ્રત્યેના તેમના સમર્પણને દર્શાવે છે.",
+            sanskrit: "रामस्य वनवासकाले, भरतः धर्मस्य संरक्षणाय आत्मानं न राजानं किंतु रामस्य प्रतिनिधिं मन्यते स्म। तेन रामस्य पादुकां सिंहासने स्थापित्य दर्शितं यत् रामः एव सत्यराजा अस्ति। भरतः धर्मयुक्तं शासनं कृत्वा न्यायं च प्रजाकल्याणं च संस्थितं अकारयत्। एषः तस्य धर्मनिष्ठां सूचयति।"
+            }
+        },
+        {
+            question: "How did Bharat show his rejection of the throne after Kaikeyi’s scheme?", //Q.12
+            answers: {
+            english: "Bharat outrightly rejected the throne, expressing horror and disgust at Kaikeyi's actions. He publicly declared his allegiance to Ram and considered Kaikeyi’s boon a grave injustice. To symbolize his refusal, he dressed in simple clothes, renounced royal pleasures, and placed Ram's sandals on the throne. His conduct was a silent protest and a powerful message of truth and righteousness.",
+            hindi: "भरत ने कैकेयी की योजना के विरुद्ध स्पष्ट रूप से सिंहासन को अस्वीकार कर दिया। उन्होंने राम के प्रति अपनी निष्ठा की घोषणा की और माता के वरदान को अन्यायपूर्ण माना। भरत ने राजसी वस्त्र त्यागकर साधारण वेश धारण किया और राम की खड़ाऊं को सिंहासन पर रखकर अपने निर्णय को स्पष्ट किया। यह उनके सत्य और धर्म के प्रति संकल्प का प्रतीक था।",
+            gujarati: "ભરતે કૈકેયીની યોજના વિરુદ્ધ સિંહાસનને સ્પષ્ટપણે નકારી દીધું. તેણે રામ પ્રત્યે પોતાની નિષ્ઠાની જાહેર ઘોષણા કરી અને માતાનું વર્દાન અન્યાયરૂપ માન્યું. ભરતે રાજસિક જીવનશૈલી ત્યજીને સાદું વસ્ત્ર ધારણ કર્યું અને રામના ખડાઉને સિંહાસન પર મૂકીને પોતાનો નિર્ણય સ્પષ્ટ કર્યો. આ તેમનાં સત્ય અને ધર્મપ્રતિની પ્રતિબદ્ધતાનું પ્રતિક હતું.",
+            sanskrit: "भरतः कैकेय्याः कुटिलयोजनां प्रतिषेध्य स्पष्टतया सिंहासनं त्यक्तवान्। तेन रामे निष्ठां घोषितां कृत्वा कैकेय्याः वरं अन्यायं इति प्रतिपन्नं। सः राजवस्त्राणि परित्यज्य साधुवेषं धृतवान्, रामस्य पादुकां च सिंहासने स्थाप्य स्वं निश्चयं दर्शितवान्। एषः सत्यधर्मयोः प्रतीकः आसीत्।"
+            }
+        },
+        {
+            question: "How did sages and citizens view Bharat during Ram’s absence?", //Q.13
+            answers: {
+            english: "Sages and citizens revered Bharat for his integrity, humility, and loyalty. Despite having the opportunity to become king, he chose the path of service and sacrifice. His spiritual discipline, righteous governance, and unwavering devotion to Ram earned him deep respect. They saw in him a reflection of Ram’s virtues, calling him an ideal ruler even though he refused the title.",
+            hindi: "राम की अनुपस्थिति में ऋषियों और प्रजाजनों ने भरत की सत्यनिष्ठा, विनम्रता और भक्ति को अत्यंत सराहा। उन्होंने राजा बनने का अवसर ठुकराकर सेवा और त्याग का मार्ग चुना। भरत का तपस्वी जीवन और धर्ममय शासन उन्हें विशेष रूप से पूजनीय बना देता था। वे उन्हें राम के सद्गुणों का प्रतिबिंब मानते थे।",
+            gujarati: "રામના અભાવમાં ઋષિ-મુનિઓ અને પ્રજાજનો ભરતની ઇમાનદારી, નમ્રતા અને ભક્તિથી પ્રભાવિત થયા. રાજા બનવાની તક છતાં, તેમણે સેવા અને ત્યાગનો માર્ગ પસંદ કર્યો. તેમના તપસ્વી જીવનશૈલી અને નૈતિક શાસનથી લોકોને તેમને રામના ગુણોની પ્રતિબિંબરૂપ લાગતું હતું. તેથી તેઓ તેઓને આદર્શ શાસક માનતા હતા.",
+            sanskrit: "रामस्य अनुपस्थितौ, मुनयः प्रजाश्च भरतः सत्यनिष्ठां, विनयं, रामभक्तिं च अतीव प्रशशंसुः। सः राज्यम् अलभ्य सेवायाः त्यागस्य च पथं स्वीकरोत्। तस्य तपस्विजीवनं धर्ममयशासनं च तं विशेषं पूज्यं कृतवन्। ते तम् रामगुणानां प्रतिबिम्बरूपेण दृष्टवन्तः।"
+            }
+        },
+        {
+            question: "How did Bharat's rule impact Ayodhya during Ram's exile?", //Q.14
+            answers: {
+            english: "Under Bharat's stewardship, Ayodhya remained stable, prosperous, and righteous. He administered the kingdom with a sense of duty toward Ram and the people, avoiding indulgence or luxury. Laws were upheld, justice was delivered fairly, and citizens flourished. His leadership preserved the spiritual and moral atmosphere of Ayodhya, paving the way for Ram’s return to a well-governed realm.",
+            hindi: "भरत के नेतृत्व में अयोध्या स्थिर, समृद्ध और धर्ममय बनी रही। उन्होंने राम और प्रजा के प्रति कर्तव्य भावना से राज्य का संचालन किया, किसी विलास या भोग से दूर रहे। कानूनों का पालन हुआ, न्याय उचित रूप से दिया गया और प्रजा सुखी रही। उनके शासन ने अयोध्या के धार्मिक और नैतिक वातावरण को सुरक्षित रखा।",
+            gujarati: "ભરતના નેતૃત્વમાં અયોધ્યા સ્થિર, સમૃદ્ધ અને નૈતિક રહી. તેણે રામ અને પ્રજા પ્રત્યેના ફરજભાવથી રાજ્ય સંચાલન કર્યું, કોઈ પણ પ્રકારના ભોગવિલાસથી દૂર રહીને. કાયદાનું પાલન થયું, ન્યાય યોગ્ય રીતે અપાયો અને પ્રજા સુખી રહી. તેમના શાસને અયોધ્યાનું આધ્યાત્મિક અને નૈતિક માહોલ જાળવી રાખ્યો.",
+            sanskrit: "भरतस्य नेतृत्वे अयोध्या स्थिरा समृद्धा च धर्मनिष्ठा च आसीत्। सः रामस्य प्रजायाश्च कृते कर्तव्यबुद्ध्या शासनं कृतवान्, विलासं च त्यक्तवान्। धर्माः पालिताः, न्यायः सम्यक् दत्तः, प्रजाः सुखिनः आसन्। तेन अयोध्यायाः आध्यात्मिकं नीतिमयं च वातावरणं संरक्षितं।"
+            }
+        },
+        {
+            question: "Why did Bharat consider Ram not just his brother but his Lord?", //Q.15
+            answers: {
+            english: "For Bharat, Ram was the embodiment of Dharma and divinity. His reverence transcended familial affection—he saw Ram as the very ideal of righteousness. Bharat worshipped Ram's feet, obeyed his words as sacred commands, and lived a life of spiritual service. His love was free of ego or rivalry, grounded in humility and surrender. To him, Ram was God in human form.",
+            hindi: "भरत के लिए राम केवल भाई नहीं, धर्म और ईश्वर का साक्षात स्वरूप थे। उनका प्रेम केवल स्नेह नहीं था, वह भक्ति में रूपांतरित हो चुका था। भरत राम के चरणों की पूजा करते, उनकी बातों को आदेश मानकर पालन करते, और आध्यात्मिक सेवा में जीवन बिताते थे। उनके प्रेम में अहंकार या प्रतिस्पर्धा का लेश भी नहीं था।",
+            gujarati: "ભરત માટે રામ માત્ર ભાઈ ન હતા, પરંતુ ધર્મ અને દિવ્યતાના જીવંત સ્વરૂપ હતા. તેમનો પ્રેમ ભાઈચારા કરતા ઉપર હતો—તે ભક્તિમાં બદલાઈ ગયો હતો. ભરત રામના ચરણોની પૂજા કરતા, તેમના વચનોને આદેશ સમજી અનુસરતા અને આધ્યાત્મિક સેવામાં જીવન વિતાવતા. તેમના પ્રેમમાં અહંકાર કે હરીફાઈનો લેશમાત્ર પણ ન હતો.",
+            sanskrit: "भरतः रामं केवलं भ्रातरं न, किंतु धर्मस्य देवत्वस्य च मूर्तरूपं मन्यते स्म। तस्य प्रेम अतीतः स्नेहस्य, भक्तिरूपं जातम्। सः रामपादयोः पूजां कृत्वा, तस्य वचांसि आज्ञारूपेण स्वीकरोति स्म, सेवायाम् आत्मनं न्यस्तवान्। तस्य स्नेहे न अहंकारः, न स्पर्धा, केवलं नम्रता च समर्पणं च।"
+            }
+        },
+        {
+            question: "What emotions did Bharat express when he first met Ram in Chitrakoot?", //Q.16
+            answers: {
+            english: "When Bharat met Ram at Chitrakoot, he was overwhelmed with grief, guilt, and longing. He fell at Ram's feet, weeping uncontrollably, and repeatedly expressed sorrow for the events caused by Kaikeyi. He begged Ram to return and assume the throne, insisting he had no desire for power. His emotions reflected pure devotion, repentance, and a deep bond of love and respect for Ram.",
+            hindi: "चित्रकूट में जब भरत ने राम से भेंट की, तब वे अत्यंत शोक, पश्चाताप और विरह से व्याकुल हो उठे। वे राम के चरणों में गिरकर करुण क्रंदन करने लगे और बार-बार कैकेयी के कृत्य के लिए क्षमा याचना करते रहे। उन्होंने राम से अयोध्या लौटने की प्रार्थना की और स्वयं के लिए सत्ता की कोई लालसा नहीं जताई। उनकी भावनाएँ निष्कलंक भक्ति और भ्रातृप्रेम का प्रतीक थीं।",
+            gujarati: "ચિત્રકૂટમાં જ્યારે ભરતે રામ સાથે મુલાકાત કરી, ત્યારે તે દુઃખ, પસ્તાવો અને વિરહથી વ્યથિત થઈ ગયો. તેણે રામના ચરણોમાં પડી રડી પડ્યું અને કૈકેયીના કૃત્ય માટે ક્ષમાયાચના કરી. તેણે રામને અયોધ્યામાં પાછા આવવા વિનંતી કરી અને રાજસત્તા માટે કોઈ ઇચ્છા ન હોવાનું જણાવ્યું. તેની ભાવનાઓ નિર્મળ ભક્તિ અને સ્નેહપૂર્ણ શ્રદ્ધાનું પ્રતિબિંબ હતી.",
+            sanskrit: "चित्रकूटे यदा भरतः रामं ददर्श, तदा सः अत्यन्तं शोकेन, ग्लान्या च व्याकुलः जातः। सः रामस्य पादयोः पतित्वा अश्रुभिः सिञ्चमानः कैकेय्याः कर्मणः क्षमां याचत। सः रामं अयोध्यां प्रत्यागमनाय याचत, स्वस्य सत्ता-अभिलाषां न प्रकटयत्। तस्य भावाः शुद्धभक्तेः भ्रातृप्रेम्णः च प्रतीकः आसन्।"
+            }
+        },
+        {
+            question: "What was Ram’s response to Bharat’s request to return to Ayodhya?", //Q.17
+            answers: {
+            english: "Ram lovingly refused Bharat’s plea, affirming that he must honor their father Dasharath’s command and fulfill the promise given to Kaikeyi. He praised Bharat’s nobility and urged him to return to Ayodhya as his representative. Ram emphasized the importance of Dharma over personal desires and reminded Bharat that true righteousness lay in obeying one's duty, even when painful.",
+            hindi: "राम ने भरत की प्रार्थना को स्नेहपूर्वक अस्वीकार कर दिया। उन्होंने कहा कि वे पिताश्री दशरथ की आज्ञा और कैकेयी को दिए वचन का पालन करना अपना धर्म मानते हैं। राम ने भरत की उदात्तता की सराहना की और उनसे अनुरोध किया कि वे अयोध्या लौटकर उनके प्रतिनिधि के रूप में शासन करें। उन्होंने धर्म के पालन को व्यक्तिगत इच्छाओं से ऊपर बताया।",
+            gujarati: "રામે પ્રેમપૂર્વક ભરતની વિનંતીને નકારી દીધી. તેમણે કહ્યું કે પિતાશ્રી દશરથની આજ્ઞા અને કૈકેયીને આપવામાં આવેલું વચન પાલન કરવું તેમનું ધર્મ છે. રામે ભરતના ઊંચા ગુણોની પ્રશંસા કરી અને અયોધ્યા પરત જઈને પોતાનું પ્રતિનિધિત્વ કરવા કહ્યું. રામે ધર્મને વ્યક્તિગત ઇચ્છાઓ કરતા શ્રેષ્ઠ ગણાવ્યો.",
+            sanskrit: "रामः प्रेम्णा भरतः याचनाम् अनङ्गीकृतवान्। सः उक्तवान् यत् पितुः दशरथस्य आदेशः च कैकेय्यै प्रदत्तं वचनं पालनं मम धर्मः इति। तेन भरतः गुणानां प्रशंसा कृतवती, तं च अयोध्यां प्रत्यागत्य प्रतिनिधिरूपेण शासनं करणीयम् इति उक्तम्। धर्मपालनं स्वेच्छाभिः अधिकं इति रामः स्मारितवान्।"
+            }
+        },
+        {
+            question: "What role did Bharat’s sandals (Ram’s Padukas) play in governance?", //Q.18
+            answers: {
+            english: "Bharat placed Ram’s sandals (Padukas) on the throne as a symbol of Ram’s authority. He ruled not as king but as a humble servant of Ram, considering the Padukas as the sovereign. The Padukas served as a daily reminder of Ram’s principles and ensured that governance remained righteous. Bharat’s devotion turned them into sacred emblems of Dharma and loyalty.",
+            hindi: "भरत ने राम की खड़ाऊं को अयोध्या के सिंहासन पर स्थापित किया और उन्हें ही असली शासक माना। वे स्वयं राजा नहीं बने बल्कि राम के सेवक के रूप में राज्य का संचालन करते रहे। खड़ाऊं प्रतिदिन उन्हें राम के आदर्शों की याद दिलाती थीं और शासन को धर्ममय बनाए रखती थीं। भरत की भक्ति ने खड़ाऊं को धर्म और निष्ठा का प्रतीक बना दिया।",
+            gujarati: "ભરતે રામના ખડાઉને અયોધ્યાના સિંહાસન પર સ્થાપિત કર્યા અને તેમને જ સાચો શાસક માન્યો. પોતે રાજા તરીકે નહીં, પણ રામના સેવક તરીકે શાસન ચલાવ્યું. ખડાઉ દરરોજ રામના ધર્મિક સિદ્ધાંતોની યાદ અપાવતી હતી. ભરતની ભક્તિએ ખડાઉને ધર્મ અને નિષ્ઠાનું પવિત્ર પ્રતીક બનાવી દીધું.",
+            sanskrit: "भरतः रामस्य पादुकां सिंहासने स्थाप्य ताम् एव अधिपतिं मन्यते स्म। सः न स्वयम् राजा अभवत्, किंतु रामस्य सेवकत्वेन राज्यं चालयत्। पादुका प्रतिदिनं रामस्य सिद्धान्तानां स्मारकत्वं वहन्ति स्म। भरतः भक्तिरेव पादुकां धर्मनिष्ठायाः प्रतीकम् अकरोत्।"
+            }
+        },
+        {
+            question: "What vows did Bharat take after Ram left for exile?", //Q.19
+            answers: {
+            english: "Bharat vowed to live a life of austerity until Ram returned. He renounced royal luxuries, wore simple garments made of bark, and stayed at Nandigram outside Ayodhya. He ate simple food, slept on the floor, and lived like an ascetic. These vows were a mark of his deep pain and his resolve to not enjoy life without Ram. His lifestyle reflected his inner commitment to love and dharma.",
+            hindi: "भरत ने राम के वनवास के पश्चात् तपस्वी जीवन का संकल्प लिया। उन्होंने राजसी सुखों का त्याग कर वल्कल वस्त्र धारण किए और अयोध्या के बाहर नंदिग्राम में रहने लगे। वे साधारण आहार लेते, भूमि पर सोते और तपस्वियों की भांति जीवन व्यतीत करते। ये व्रत उनके प्रेम, पीड़ा और धर्मनिष्ठा का प्रतीक थे।",
+            gujarati: "રામના વનગમન પછી ભરતે તપસ્વી જીવન જીવવાનો સંકલ્પ કર્યો. તેણે રાજસી વૈભવનો ત્યાગ કરીને વલ્કલ ધારણ કર્યા અને અયોધ્યાથી બહાર નંદિગ્રામમાં નિવાસ કર્યો. તે સરળ આહાર લેતા, જમીન પર સુતા અને તપસ્વીની જેમ જીવન જીવી રહ્યા હતા. તેમના ઉપવાસો પ્રેમ, પીડા અને ધર્મપ્રતિ નिष्ठાનું પ્રતિક હતા.",
+            sanskrit: "रामस्य वनगमनानन्तरं भरतः तपस्विजीवनस्य व्रतम् अकरोत्। सः राजसुखं परित्यज्य वल्कलवस्त्रं धारयामास, अयोध्यायाः बहिः नन्दिग्रामे वसति स्म। सः लघुं भोजनं कुर्वन्, भूमौ शयनं च करोति स्म। एते व्रताः तस्य प्रेम्णः, दुःखस्य च धर्मनिष्ठायाः च प्रतीकानि आसन्।"
+            }
+        },
+        {
+            question: "How did Bharat contribute to Ram’s successful return to Ayodhya?", //Q.20
+            answers: {
+            english: "Bharat played a crucial role in ensuring a smooth return for Ram by maintaining order in Ayodhya during his exile. He sent messengers ahead, prepared the city, and personally welcomed Ram with immense reverence. His sincere governance and symbolic rule made Ram's transition seamless. Bharat’s unwavering devotion created an environment of joy and harmony upon Ram’s return.",
+            hindi: "राम की वापसी को सफल और सम्मानजनक बनाने में भरत की भूमिका महत्वपूर्ण थी। उन्होंने अयोध्या की व्यवस्था को सुव्यवस्थित बनाए रखा और राम की आगवानी के लिए नगर को सजाया। उन्होंने स्वयं राम का स्वागत अत्यंत श्रद्धा से किया। भरत के प्रतीकात्मक शासन ने राम की पुनःस्थापना को सरल बना दिया।",
+            gujarati: "રામની સફળ અને યશસ્વી પરતફેરમાં ભરતનું યોગદાન મહત્ત્વપૂર્ણ હતું. તેણે અયોધ્યામાં શાંતિ અને વ્યવસ્થા જાળવી રાખી, રામના આગમન માટે શહેરને સજાવ્યું અને જાતે શ્રદ્ધાભાવે રામનું સ્વાગત કર્યું. તેના પ્રતિનિધિ રૂપે શાસનના કારણે રામની સ્થાપનાને સરળતા મળી.",
+            sanskrit: "रामस्य सफलं पुनरागमनं साधयितुं भरतः अत्यन्तं महत्त्वपूर्णं कर्तृत्वं कृतवान्। सः अयोध्यायां सुव्यवस्था रक्षितवान्, नगरं च शोभितवान्, रामस्य स्वागतं श्रद्धया कृतवान्। तेन प्रतीकात्मकशासनं रामस्य पुनःस्थापनाय सुकरं कृतम्।"
+            }
+        },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

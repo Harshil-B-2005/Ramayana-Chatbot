@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Shurpanakha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Shurpanakha</h2>
+      <p>
+        Shurpanakha, the sister of Ravana in the Valmiki Ramayana, is depicted as a rakshasi (demoness) with a fiery temperament and uncontrolled desires. Her infatuation with Rama and humiliation by Lakshmana ultimately trigger the chain of events leading to the great war between Rama and Ravana.</p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "Who was Shurpanakha, and what was her lineage?", //Q.1
+            answers: {
+              english: "Shurpanakha was the sister of Ravan, the demon king of Lanka. She was the daughter of the sage Vishrava and the demoness Kaikasi. This made her a Rakshasi by birth but born into a powerful family. Her brothers included Ravan, Kumbhkaran, and Vibhishan. Despite being from a learned and noble lineage, she followed the path of destruction and indulgence like her brother Ravan.",
+              hindi: "शूर्पणखा लंका के राक्षस राजा रावण की बहन थी। वह ऋषि विश्रवा और राक्षसी कैकसी की पुत्री थी। इसलिए वह जन्म से राक्षसी थी, परंतु एक शक्तिशाली कुल में उत्पन्न हुई थी। उसके भाई रावण, कुम्भकर्ण और विभीषण थे। यद्यपि वह एक विद्वान और कुलीन वंश की थी, फिर भी उसने अपने भाई रावण की तरह विनाश और भोग का मार्ग अपनाया।",
+              gujarati: "શૂર્પણખા લંકાના રાક્ષસ રાજા રાવણની બહેન હતી. તે ઋષિ વિશ્રવા અને રાક્ષસ કૈકસીની પુત્રી હતી. તેથી તે જન્મથી રાક્ષસી હતી પરંતુ શક્તિશાળી કુળમાં જન્મેલી હતી. તેના ભાઈઓમાં રાવણ, કુંભકર્ણ અને વિભીષણનો સમાવેશ થાય છે. ભલે તે વિદ્વાન અને ઉંચા વંશની હતી, તોય તેણે તેના ભાઈ રાવણની જેમ વિનાશ અને ભોગવિલાસનો માર્ગ અપનાવ્યો હતો.",
+              sanskrit: "शूर्पणखा लङ्कानाथ राक्षसराजस्य रावणस्य भगिनी आसीत्। सा विश्रवसः ऋषेः च कैकस्याः राक्षस्याः च कन्या आसीत्। अतः सा राक्षसी जात्या आसीत् किन्तु बलिष्ठस्य कुलस्य अंगीभूता। तस्याः भ्रातरः रावणः, कुम्भकर्णः, विभीषणः च। या अपि साधु-वृत्तान्तस्य कुलस्य आसीत्, तथापि रावणवत् विनाश-मार्गम् अनुयाता।"
+            }
+          },
+          {
+            question: "Why did Shurpanakha go to Panchavati?", //Q.2
+            answers: {
+              english: "Shurpanakha wandered into Panchavati during her travels through the Dandaka forest. She was captivated by the beauty and serenity of the place. There she saw Rama and was instantly attracted to his divine form. Her desire for love and lust led her to approach Rama, hoping he would accept her as his consort. Panchavati was where Rama, Sita, and Lakshmana were living during their exile.",
+              hindi: "शूर्पणखा दंडकारण्य के भ्रमण के दौरान पंचवटी पहुँची। वह उस स्थान की सुंदरता और शांति से मोहित हो गई। वहाँ उसने राम को देखा और उनके दिव्य रूप से आकर्षित हो गई। प्रेम और वासना की इच्छा से प्रेरित होकर वह राम के पास गई, यह आशा करते हुए कि वह उसे पत्नी रूप में स्वीकार करेंगे। पंचवटी वह स्थान था जहाँ राम, सीता और लक्ष्मण अपने वनवास के समय निवास कर रहे थे।",
+              gujarati: "શૂર્પણખા દંડકારણ્યમાં ફરતી વખતે પંચવટી પહોંચી હતી. તે ત્યાંની સુંદરતા અને શાંતિથી આકર્ષાઈ ગઈ હતી. ત્યાં તેણે ભગવાન રામને જોયા અને તેમના દિવ્ય સ્વરૂપથી મોહિચ ગઈ. પ્રેમ અને કામનાથી પ્રેરિત થઈ તેણે રામને પત્નિ તરીકે મળવાની ઇચ્છા વ્યક્ત કરી. પંચવટી એ જગ્યા હતી જ્યાં રામ, સીતા અને લક્ષ્મણ વનમાં નિવાસ કરતા હતા.",
+              sanskrit: "शूर्पणखा दण्डकारण्यं भ्रमन्ती पंचवटीं प्राप्तवती। सा तस्याः स्थले सौन्दर्येन शान्त्या च मोहिताभूत्। तत्र सा रामं दृष्टवती च तस्य दिव्यरूपेण आकृष्टा। स्नेहकामनया प्रेरिता, सा तं स्वं पतिं कर्तुं प्रार्थयामास। पंचवटी रामः सीता लक्ष्मणः च वनवासे निवसन्ति स्म।"
+            }
+          },
+          {
+            question: "What proposal did Shurpanakha make to Rama, and how did he respond?", //Q.3
+            answers: {
+              english: "Shurpanakha proposed marriage to Rama, expressing her desire to become his wife. She praised his beauty and valor, and offered to take him away from the forest life. Rama, with a smile, gently declined, explaining that he was already married and devoted to Sita. He suggested she approach Lakshmana instead, playfully deflecting her attention.",
+              hindi: "शूर्पणखा ने राम को विवाह का प्रस्ताव दिया और उनकी पत्नी बनने की इच्छा प्रकट की। उसने उनकी सुंदरता और वीरता की प्रशंसा की और उन्हें वनवास छोड़ने का प्रस्ताव भी दिया। राम ने मुस्कराकर विनम्रता से मना कर दिया और कहा कि वे पहले से ही सीता के पति हैं और उनसे अत्यधिक प्रेम करते हैं। उन्होंने शरारतपूर्वक शूर्पणखा को लक्ष्मण के पास जाने का सुझाव दिया।",
+              gujarati: "શૂર્પણખાએ રામને લગ્ન માટે પ્રસ્તાવ આપ્યો અને તેની પત્ની બનવાની ઇચ્છા વ્યક્ત કરી. તેણે રામની સુંદરતા અને વિરતાની પ્રશંસા કરી અને તેમને જંગલ જીવન છોડવાનો પણ પ્રસ્તાવ આપ્યો. રામે હસતાં-હસતાં વિનમ્રતાથી એ ના પાડી અને કહ્યું કે તે પહેલેથી જ સીતા સાથે વિવાહિત છે. મજાકમાં તેણે શૂર્પણખાને લક્ષ્મણ સાથે વાત કરવાની સલાહ આપી.",
+              sanskrit: "शूर्पणखा रामं प्रति विवाहं प्रस्तावयामास, स्वं पत्नीं कर्तुं कामं प्रकटयामास च। सा तस्य सौन्दर्यं वीर्यं च स्तुतवती, तं वनवासात् नेतुं चोदयामास। रामः स्मितेन सौम्यया वाचया प्रत्याख्यानं कृतवान् यत् सः सीतायाः पतिः अस्ति, तया सह अनुरक्तः च। सः शृङ्गारात् प्रेरितः लक्ष्मणं प्रति गन्तुं ताम् उपदिशत्।"
+            }
+          },
+          {
+            question: "How did Lakshmana react to Shurpanakha’s proposal?", //Q.4
+            answers: {
+              english: "Lakshmana, understanding Rama’s playful deflection, also responded with jest. He mockingly said that he was only a servant of Rama and not worthy of her attention. He hinted that she should return to Rama. This continued teasing enraged Shurpanakha, who felt insulted and humiliated by both brothers. Her unfulfilled desire soon turned into vengeance.",
+              hindi: "लक्ष्मण ने राम के संकेत को समझकर शूर्पणखा से हँसी में उत्तर दिया। उन्होंने व्यंग्य करते हुए कहा कि वे तो केवल राम के सेवक हैं और उसके योग्य नहीं। उन्होंने संकेत में कहा कि वह राम के पास ही लौट जाए। यह बार-बार की चिढ़ शूर्पणखा को क्रोधित कर गई। वह स्वयं को अपमानित और तिरस्कृत समझने लगी और बदले की भावना से भर गई।",
+              gujarati: "લક્ષ્મણે રામની મજાકિય શૈલીને સમજીને શૂર્પણખાને મજાકમાં જવાબ આપ્યો. તેણે કહ્યું કે તે તો રામનો દાસ છે અને તેની લાયક નથી. તેણે ઇશારો કર્યો કે તે પાછા રામ પાસે જ જઈ રહે. સતત થતી ઉણચી વાતોથી શૂર્પણખા ગુસ્સે થઈ ગઈ. તેણે પોતાને અપમાનિત અને તિરસ્કૃત માન્યું અને બદલો લેવાનો નક્કી કર્યો.",
+              sanskrit: "लक्ष्मणः रामस्य संकेतं ज्ञात्वा हास्येन प्रत्युत्तरं दत्तवान्। सः व्यङ्ग्येन उक्तवान् यः सः केवलं रामस्य सेवकः अस्ति, न तस्याः योग्यः। सः तां पुनः रामं प्रति प्रेषयामास। एषः उपहासः शूर्पणखायाः क्रोधं उत्पादितवान्। सा आत्मानं अपमानितां ज्ञात्वा प्रतिशोधेन प्रेरिता अभवत्।"
+            }
+          },
+          {
+            question: "What did Shurpanakha do to Sita, and what was the result?", //Q.5
+            answers: {
+              english: "Enraged by rejection and jealous of Sita’s place beside Rama, Shurpanakha attacked Sita in a fit of fury. She intended to kill her, hoping that without Sita, Rama would accept her. Lakshmana, defending Sita, intervened and disfigured Shurpanakha by cutting off her nose and ears. This act was a major turning point, as it led her to seek vengeance from her brothers.",
+              hindi: "अपमान और सीता के प्रति ईर्ष्या से भरी शूर्पणखा ने क्रोध में आकर सीता पर आक्रमण किया। उसका उद्देश्य सीता को मार देना था ताकि राम उसे अपना सकें। लक्ष्मण ने सीता की रक्षा करते हुए बीच में हस्तक्षेप किया और शूर्पणखा की नाक और कान काट दिए। यह घटना अत्यंत महत्वपूर्ण थी, क्योंकि इससे शूर्पणखा ने अपने भाइयों से बदला लेने की ठानी।",
+              gujarati: "અપમાન અને સીતા પ્રત્યેની ઈર્ષ્યા સાથે શૂર્પણખાએ ગુસ્સામાં આવીને સીતા પર હુમલો કર્યો. તેનો ઉદ્દેશ સીતા ને મારી નાખવાનો હતો જેથી રામ તેને સ્વીકારી શકે. લક્ષ્મણે સીતા ની રક્ષા કરતાં શૂર્પણખાની નાક અને કાન કાપી નાંખ્યા. આ ઘટના ખૂબ મહત્વપૂર્ણ હતી કારણ કે ત્યારબાદ શૂર્પણખાએ તેના ભાઈઓથી બદલો લેવા નો નક્કી કર્યો.",
+              sanskrit: "अपमानेन च सीतायाः विषये ईर्ष्यया च प्रेरिता शूर्पणखा क्रोधेन सीतां हन्तुं प्रयत्ता। सा चिंतयामास यत् सीता विना रामः तां स्वीकरिष्यति। लक्ष्मणः सीतायाः रक्षणं कृत्वा तस्याः नासिका-कर्णयोः छेदनं कृतवान्। एषा घटना अत्यन्तं महत्वपूर्णा आसीत्, यत् सा भ्रातॄन् प्रति प्रतिशोधं चिन्तयामास।"
+            }
+          },
+          {
+            question: "How did Shurpanakha react after Lakshmana disfigured her?", //Q.6
+            answers: {
+              english: "After Lakshmana disfigured her by cutting off her nose and ears, Shurpanakha screamed in pain and rage. Humiliated and furious, she ran to her brothers Khara and Dushan, who ruled a region in Dandaka forest. She exaggerated the insult and urged them to avenge her humiliation. This reaction set the wheels of war in motion, ultimately leading to the conflict between Rama and Ravan.",
+              hindi: "लक्ष्मण द्वारा उसकी नाक और कान काट दिए जाने के बाद, शूर्पणखा ने पीड़ा और क्रोध में चीखना शुरू कर दिया। अपमानित और क्रोधित होकर वह अपने भाइयों खर और दूषण के पास पहुँची, जो दंडकारण्य में क्षेत्र पर शासन करते थे। उसने अपने अपमान को बढ़ा-चढ़ाकर बताया और उनसे बदला लेने का आग्रह किया। उसकी यह प्रतिक्रिया राम और रावण के बीच युद्ध की नींव बन गई।",
+              gujarati: "લક્ષ્મણે શૂર્પણખાની નાક અને કાન કાપી નાખ્યા પછી, તે દુઃખ અને ગુસ્સામાં ચીસો પાડવા લાગી. અપમાનિત અને રોષાવિષ્ટ થઈને તે પોતાના ભાઈઓ ખર અને દૂષણ પાસે પહોંચી, જે દંડકાંવનમાં શાસન કરતા હતા. તેણે તેનો અપમાન વધારીને કહ્યું અને બદલો લેવા માટે તેમની પાસે વિનંતી કરી. આ પ્રતિક્રિયાએ રામ અને રાવણ વચ્ચેના યુદ્ધના બિયારણો રોપ્યા.",
+              sanskrit: "लक्ष्मणेन नासिकायाः कर्णयोः च छेदने कृते, शूर्पणखा पीडया कोपेन च आक्रन्दती आसीत्। सा लज्जिता क्रुद्धा च, भ्रातॄन् खर-दूषणौ यत्र, तत्र गतवती। अपमानं अतिशयितं प्रदर्शयित्वा, प्रतिशोधाय तौ प्रेरयामास। एषा क्रिया रामरावणयोः युद्धस्य आरम्भकारणं जातम्।"
+            }
+          },
+          {
+            question: "Who were Khara and Dushan, and how did they respond to Shurpanakha’s plea?", //Q.7
+            answers: {
+              english: "Khara and Dushan were powerful Rakshasa generals and brothers of Shurpanakha. They ruled parts of the Dandaka forest. Enraged by her account, they gathered a huge army of demons and marched toward Panchavati to kill Rama and Lakshmana. Their attack was fierce, but Rama single-handedly destroyed Khara, Dushan, and their entire army in a display of divine strength.",
+              hindi: "खर और दूषण शक्तिशाली राक्षस योद्धा और शूर्पणखा के भाई थे। वे दंडकारण्य के कुछ हिस्सों पर शासन करते थे। शूर्पणखा की बात सुनकर वे क्रोधित हो उठे और विशाल राक्षस सेना के साथ पंचवटी की ओर बढ़े ताकि राम और लक्ष्मण को मार सकें। उनका आक्रमण उग्र था, परंतु राम ने अकेले ही अपनी दिव्य शक्ति से खर, दूषण और पूरी सेना का संहार कर दिया।",
+              gujarati: "ખર અને દુષણ શક્તિશાળી રાક્ષસ યુદ્ધવીરો અને શૂર્પણખાના ભાઈઓ હતા. તેઓ દંડકાંવનના કેટલાક ભાગ પર શાસન કરતા હતા. શૂર્પણખાની વાત સાંભળી તેઓ ગુસ્સામાં આવી ગયા અને રાક્ષસોની મોટી સૈના લઈને પંચવટી તરફ ગયા. તેમનો આક્રમણ ભારે હતું, પરંતુ ભગવાન રામે એકલાએ જ પોતાનું દિવ્ય શક્તિથી તમામને સંહાર્યા.",
+              sanskrit: "खर-दूषणौ शक्तिमन्तौ राक्षसयोद्धारौ शूर्पणखायाः भ्रातरौ च आस्ताम्। तौ दण्डकारण्यस्य अंशेषु शासनं कुर्वन्तौ आस्ताम्। शूर्पणखायाः वाक्यं श्रुत्वा, क्रुद्धौ राक्षससेनया सह पंचवटीं प्रति ययतुः। तयोः आक्रमणं तीव्रं आसीत्, किन्तु रामः एक एव दिव्यबलात् तान् च तेषां सेनां च नाशयामास।"
+            }
+          },
+          {
+            question: "How did the defeat of Khara and Dushan impact Ravan?", //Q.8
+            answers: {
+              english: "When Ravan heard about the death of Khara and Dushan and the humiliation of his sister Shurpanakha, he was deeply disturbed. He realized that Rama was no ordinary mortal. Ravan’s pride was hurt, and he began to view Rama as a threat. This incident became the catalyst for Ravan’s decision to abduct Sita as revenge, thus escalating the conflict to a greater war.",
+              hindi: "जब रावण ने खर और दूषण की मृत्यु और अपनी बहन शूर्पणखा के अपमान के बारे में सुना, तो वह अत्यंत व्यथित हुआ। उसे समझ में आया कि राम कोई साधारण मनुष्य नहीं हैं। रावण के अहंकार को चोट पहुँची और उसने राम को एक खतरे के रूप में देखना शुरू किया। यह घटना सीता के अपहरण और आगे चलकर युद्ध की नींव बन गई।",
+              gujarati: "જ્યારે રાવણે ખર અને દુષણના મૃત્યુ અને પોતાની બહેન શૂર્પણખાના અપમાન વિશે સાંભળ્યું, ત્યારે તે ખૂબ જ દુઃખી અને ચિંતિત થયો. તેને સમજાયું કે રામ કોઈ સામાન્ય મનુષ્ય નથી. રાવણના ઘમંડને આંચકો પહોંચ્યો અને તેણે રામને ધમકીરૂપ માનવા લાગ્યો. આ ઘટના સીતાનું અપહરણ અને યુદ્ધ તરફની પહેલ બની.",
+              sanskrit: "यदा रावणः खर-दूषणयोः मरणं शूर्पणखायाः च अपमानं श्रुत्वा, सः अत्यन्तं दुःखितः अभवत्। तेन ज्ञातं यत् रामः न सामान्यः नरः। रावणस्य अहंकारे स्पर्शः जातः, तेन रामं शत्रुवत् दृष्टवान्। एषा घटना सीताहरणस्य कारणं जात्वा, महायुद्धस्य प्रारम्भं च अभवत्।"
+            }
+          },
+          {
+            question: "What role did Shurpanakha play in the abduction of Sita?", //Q.9
+            answers: {
+              english: "Shurpanakha played a crucial role in instigating Ravan to abduct Sita. After the defeat of Khara and Dushan, she described Sita’s beauty in vivid detail to Ravan and claimed that Sita was the true cause of all the events. She provoked Ravan’s ego and lust, convincing him that he deserved Sita more than Rama. Her manipulation was a turning point in the Ramayana's narrative.",
+              hindi: "शूर्पणखा ने रावण को सीता का अपहरण करने के लिए उकसाने में महत्वपूर्ण भूमिका निभाई। खर और दूषण की पराजय के बाद, उसने रावण के सामने सीता की सुंदरता का अत्यंत वर्णन किया और कहा कि वही सारी घटनाओं की जड़ है। उसने रावण के अहंकार और वासना को भड़काया और उसे समझाया कि वह सीता के अधिक योग्य है। उसकी यह चाल रामायण की कथा में एक निर्णायक मोड़ बन गई।",
+              gujarati: "શૂર્પણખાએ રાવણને સીતા અપહરણ માટે ઉશ્કેરવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી હતી. ખર અને દુષણની હાર પછી, તેણે રાવણને સીતાની સુંદરતાનું વિશદ વર્ણન કર્યું અને જણાવ્યું કે આ બધાનું મૂળ કારણ સીતા છે. તેણે રાવણના ઘમંડ અને કામને ઉશ્કેર્યા અને સમજાવ્યું કે તે સીતાનો યોગ્ય પાત્ર છે. તેનો આ પ્રભાવશાળી યત્ન રામાયણમાં મોટો વળાંક સાબિત થયો.",
+              sanskrit: "शूर्पणखा रावणं प्रति सीताहरणे प्रेरयन्ती अत्यन्तं महत्त्वपूर्णं पात्रं आसीत्। खर-दूषणयोः पराजयायाः अनन्तरं, सा रावणं प्रति सीतायाः सौन्दर्यं विषदतया वर्णयामास। सा रावणस्य मदं कामं च प्रज्वालयामास, रामात् सः अधिकः इति प्रतिपादयामास। एषः चालनं रामायणकथायाः निर्णायकं परिवर्तनं अभवत्।"
+            }
+          },
+          {
+            question: "How does Shurpanakha's character influence the overall plot of the Ramayana?", //Q.10
+            answers: {
+              english: "Shurpanakha, though a minor character, becomes the key trigger for many pivotal events in the Ramayana. Her actions lead to the confrontation at Panchavati, the death of many demons, and eventually, the abduction of Sita. Through her wounded pride and desire, the epic shifts from a peaceful exile to a divine war. She symbolizes how unchecked emotion can alter the fate of worlds.",
+              hindi: "शूर्पणखा, यद्यपि एक छोटी पात्र है, परंतु रामायण की कई प्रमुख घटनाओं की प्रेरक बनती है। उसके कार्यों के कारण पंचवटी में संघर्ष होता है, अनेक राक्षसों की मृत्यु होती है, और अंततः सीता का अपहरण होता है। उसके अपमान और इच्छा के कारण वनवास से कथा एक महान युद्ध की ओर मुड़ जाती है। वह दर्शाती है कि अनियंत्रित भावनाएँ किस प्रकार संसारों की दिशा बदल सकती हैं।",
+              gujarati: "શૂર્પણખા, ભલે નાના પાત્ર તરીકે હોય, પરંતુ રામાયણની અનેક મુખ્ય ઘટનાઓનું કારણ બની જાય છે. તેના પગલાંઓથી પંચવટીમાં સંઘર્ષ થાય છે, ઘણા રાક્ષસોનું મૃત્યુ થાય છે અને અંતે સીતાનું અપહરણ થાય છે. તેના અપમાન અને કામનાથી કથા વનવાસમાંથી યુદ્ધ તરફ વળે છે. તે દર્શાવે છે કે બેકાબૂ ભાવનાઓ કઈ રીતે સમગ્ર ઘટનાક્રમ બદલાવી શકે છે.",
+              sanskrit: "शूर्पणखा, यद्यपि लघुपात्रम् आसीत्, किन्तु रामायणस्य मुख्यप्रसङ्गानां कारणभूता अभवत्। तया कृतं पंचवट्यां संग्रामं समारभ्य, राक्षसानां वधं, सीताहरणं च सञ्जातम्। तस्याः अपमानेन, वाञ्छया च कथा वनवासात् महायुद्धं प्रति परिवर्तिता। सा दर्शयति यत् अयुक्ता भावना जगतः गति परिवर्तनं कर्तुं शक्नोति।"
+            }
+          },
+          {
+            question: "Why did Shurpanakha choose to approach Rama instead of other men?", //Q.11
+            answers: {
+              english: "Shurpanakha was captivated by Rama’s divine beauty, strength, and composure. She saw him in the forest and immediately desired him as a husband. Unlike other men she had encountered, Rama radiated nobility and power. Her demonic instincts led her to believe that she could seduce him, ignoring the fact that he was already married to Sita. Her choice reflects her impulsive nature and lack of moral restraint.",
+              hindi: "शूर्पणखा राम की दिव्य सुंदरता, बल और शालीनता से मोहित हो गई थी। उसने उन्हें वन में देखा और तुरंत उन्हें अपना पति बनाने की इच्छा की। अन्य पुरुषों के विपरीत, राम में दिव्यता और तेज का अनुभव हुआ। उसकी राक्षसी प्रवृत्ति ने उसे यह सोचने पर मजबूर किया कि वह राम को मोहित कर सकती है, यह भूलकर कि वे पहले से ही सीता के पति हैं। उसका यह निर्णय उसकी अधीरता और नैतिक विवेक की कमी को दर्शाता है।",
+              gujarati: "શૂર્પણખા રામના દૈવી રૂપ, શૌર્ય અને શાંતિથી મંત્રમુગ્ધ થઈ ગઈ હતી. તેણે રામને વનમાં જોયા અને તરત જ તેમને પતિ બનાવવાની ઈચ્છા રાખી. અન્ય પુરુષોથી વિપરીત, રામમાં એક દિવ્યતાનું આભાસ થયો. તેની રાક્ષસી સ્વભાવને કારણે તે માની બેઠી કે તે રામને આકર્ષી શકે છે, એ ભૂલીને કે તે પહેલાથી જ સીતાના પતિ છે. તેનું આ પગલું તેની અસહિષ્ણુતા અને નૈતિક સંયમની અછત દર્શાવે છે.",
+              sanskrit: "शूर्पणखा रामस्य दिव्यरूपेण, वीर्येण, स्थैर्येण च आकृष्टा आसीत्। सा वनमध्ये तं दृष्ट्वा तं स्वपतिम् इच्छति स्म। अन्येभ्यः नरात् भिन्नं तेजस्विनं पुरुषं दृष्ट्वा, तस्य प्रति रागं प्रकटयामास। राक्षसी स्वभावेन सा चिन्तयामास यत् तं मोहितुं शक्यते, सीतायाः पतिः इति विस्मर्य। एषा प्रवृत्तिः तस्या असंयतचित्तत्वं प्रदर्शयति।"
+            }
+          },
+          {
+            question: "How did Rama respond to Shurpanakha’s proposal?", //Q.12
+            answers: {
+              english: "Rama responded with composure and wit. He gently mocked Shurpanakha by saying that he was already married and devoted to Sita. He playfully suggested she approach Lakshmana instead, who was unmarried. Rama’s reply was not cruel but strategic, aimed at diffusing the situation without violence. However, it provoked Shurpanakha further, showcasing how misunderstandings can lead to disaster.",
+              hindi: "राम ने शूर्पणखा के प्रस्ताव पर संयम और चतुरता से प्रतिक्रिया दी। उन्होंने कहा कि वे सीता के प्रति समर्पित हैं और पहले से विवाहित हैं। मजाक में उन्होंने शूर्पणखा से लक्ष्मण से संपर्क करने का सुझाव दिया, जो अविवाहित थे। यह उत्तर कठोर नहीं था, बल्कि स्थिति को शांतिपूर्वक सुलझाने का प्रयास था। परंतु इससे शूर्पणखा और अधिक भड़क उठी, जिससे यह स्पष्ट होता है कि कैसे गलतफहमियाँ संकट को जन्म देती हैं।",
+              gujarati: "રામે શૂર્પણખાના પ્રસ્તાવ પર શાંતિ અને બુદ્ધિથી પ્રતિસાદ આપ્યો. તેણે કહ્યું કે તે પહેલાથી જ સીતાની પતિ છે અને તેમનો ભક્તિભાવ છે. મજાકમાં તેણે શૂર્પણખાને અવિવાહિત લક્ષ્મણના પરિપાક માટે કહી દીધું. રામનો જવાબ કઠોર નહોતો, પરંતુ પરિસ્થિતિ શાંતિથી હલ કરવા માટે વ્યૂહાત્મક હતો. જોકે, આ વાતે શૂર્પણખાને વધુ ગુસ્સે કરી દીધું, જે બતાવે છે કે કેવી રીતે ગેરસમજીઓ વિપત્તિને જન્મ આપે છે.",
+              sanskrit: "रामः शूर्पणखायाः प्रस्तावे धैर्येण युक्तया च प्रत्युत्तरं दत्तवान्। सः उक्तवान् यत् अहं सीतायाः पतिः, तस्या एकपत्नीव्रती च अस्मि। हास्येन सः उक्तवान् यत् लक्ष्मणं प्राप्नुहि, सः तु अविवाहितः अस्ति। एषः उत्तरः न कठोरः, किन्तु शांतिपूर्वकं संकटं निवारयितुम् युक्तिमत्तया कृतः। तथापि, सा उत्तरं श्रुत्वा अतिव क्रुद्धा अभवत्, यत् दर्शयति यः मोहः अपत्तिं जनयति।"
+            }
+          },
+          {
+            question: "Why did Shurpanakha attack Sita, and what happened next?", //Q.13
+            answers: {
+              english: "Shurpanakha, enraged by Rama’s rejection and Sita’s presence, viewed Sita as the obstacle to her desires. Blinded by jealousy, she attempted to attack Sita with the intention of eliminating her. Lakshmana immediately intervened and, following Rama's instructions, disfigured Shurpanakha by cutting off her nose and ears. This act marked a crucial turning point in the Ramayana, igniting the enmity between Rama and the Rakshasas.",
+              hindi: "राम के द्वारा अस्वीकार किए जाने और सीता की उपस्थिति से क्रोधित होकर शूर्पणखा ने सीता को अपनी कामनाओं के मार्ग में बाधा के रूप में देखा। ईर्ष्या में अंधी होकर उसने सीता पर आक्रमण करने की कोशिश की। लक्ष्मण ने तुरंत हस्तक्षेप किया और राम के आदेश पर उसकी नाक और कान काट दिए। यह घटना रामायण में एक महत्वपूर्ण मोड़ बन गई, जिससे राक्षसों और राम के बीच शत्रुता आरंभ हुई।",
+              gujarati: "રામે નિકાર્ય આપવાથી અને સીતાની હાજરીથી શૂર્પણખા ગુસ્સે થઈ ગઈ અને સીતાને પોતાની ઈચ્છાઓના માર્ગમાં અવરોધ તરીકે જોયો. ઈર્ષ્યા કારણે તેણે સીતાને મારવાનો પ્રયાસ કર્યો. લક્ષ્મણે તરત જ હસ્તક્ષેપ કર્યો અને રામના આદેશ મુજબ તેની નાક અને કાન કાપી નાખ્યા. આ ઘટના રામાયણમાં એક મહત્વપૂર્ણ વળાંક બની અને રાક્ષસો અને રામ વચ્ચે દુશ્મની શરૂ થઈ.",
+              sanskrit: "रामस्य प्रत्याख्यानं, सीतायाश्च सन्निधिम् दृष्ट्वा, शूर्पणखा कोपेन ताम् द्वेष्यत्वेन पश्यति स्म। ईर्ष्यया विमूढा सा सीतायाः वधाय प्रयत्नं अकुरुत। लक्ष्मणः शीघ्रं प्रविश्य, रामस्य आज्ञया तस्या नासिकां कर्णौ च छिन्नवान्। एषा घटना रामरावणयोः वैरस्य आरम्भः अभवत्।"
+            }
+          },
+          {
+            question: "What qualities of Shurpanakha reflect typical traits of Rakshasas in the Ramayana?", //Q.14
+            answers: {
+              english: "Shurpanakha displays classic Rakshasa traits such as impulsiveness, aggression, pride, and deceit. Her desires are intense and selfish, and she has little regard for morality or dharma. Like many Rakshasas, she uses force and cunning to get her way. Her behavior contrasts sharply with the noble, disciplined conduct of Rama and Sita, highlighting the moral and spiritual divide between good and evil in the Ramayana.",
+              hindi: "शूर्पणखा में राक्षसों के पारंपरिक गुण जैसे अधैर्य, आक्रोश, अहंकार और छल स्पष्ट रूप से दिखते हैं। उसकी इच्छाएँ तीव्र और स्वार्थपूर्ण होती हैं, और उसे धर्म या नैतिकता की कोई परवाह नहीं है। अन्य राक्षसों की तरह वह बल और चालाकी से अपने उद्देश्य को प्राप्त करना चाहती है। उसका आचरण राम और सीता के शिष्ट और धर्मपरायण व्यवहार से पूर्णतः विपरीत है, जिससे रामायण में धर्म और अधर्म के बीच का भेद स्पष्ट होता है।",
+              gujarati: "શૂર્પણખામાં રાક્ષસો જેવા પરંપરાગત ગુણો જોવા મળે છે જેમ કે અધૈર્ય, ક્રોધ, અહંકાર અને છેતરપિંડી. તેની ઇચ્છાઓ તીવ્ર અને સ્વાર્થપૂર્ણ છે અને તેને ધર્મ કે નૈતિકતાનો વિચાર નથી. અન્ય રાક્ષસો જેવાં, તે પણ શક્તિ અને ચાલાકીથી પોતાનું કામ સાધવા માંગે છે. રામ અને સીતા જેવા નૈતિક પાત્રોની સામે તેનુ વર્તન ભારે વિરુદ્ધ છે, જે રામાયણમાં સદાચાર અને દુરાચાર વચ્ચેનો સ્પષ્ટ તફાવત દર્શાવે છે.",
+              sanskrit: "शूर्पणखायां राक्षसीगुणाः दृष्टाः, यथा – असंयमः, क्रोधः, अहंकारः, माया च। तस्या कामाः तीव्राः स्वार्थपराः च, धर्मनियमेषु तस्याः कोई सम्मान नास्ति। अन्यराक्षसेभ्यः सदृशं, सा बलं च कपटं च उपयुज्य लक्ष्यार्थं प्रयत्नं करोति। सा राम-सीतयोः सदाचरणस्य विरोधिनी, धर्माधर्मयोः भेदं प्रकटयति।"
+            }
+          },
+          {
+            question: "How is Shurpanakha's story relevant to the theme of dharma in the Ramayana?", //Q.15
+            answers: {
+              english: "Shurpanakha’s story serves as a cautionary tale about straying from dharma. Her unchecked desire, jealousy, and revenge lead to destruction—not only for her but for her entire race. Her actions contrast sharply with Rama and Sita, who uphold dharma despite personal hardship. The Ramayana uses her downfall to emphasize the importance of self-control, moral conduct, and righteous action.",
+              hindi: "शूर्पणखा की कथा अधर्म के मार्ग पर चलने की चेतावनी देती है। उसकी अनियंत्रित कामना, ईर्ष्या और प्रतिशोध की भावना न केवल उसके लिए, बल्कि उसके वंश के लिए भी विनाश का कारण बनती है। उसका आचरण राम और सीता के धर्मनिष्ठ आचरण के विपरीत है। रामायण में उसकी विफलता से यह संदेश दिया गया है कि आत्मसंयम, नैतिकता और धर्मपालन अत्यंत आवश्यक हैं।",
+              gujarati: "શૂર્પણખાની કહાણી ધર્મના માર્ગથી વિમુખ થવાની ચેતવણી આપે છે. તેનું અવિશ્રમિત ઈચ્છા, ઈર્ષ્યા અને બદલો આખી રાક્ષસ જાતિ માટે વિનાશ લાવે છે. તેનું વર્તન રામ અને સીતાના ધર્મનિષ્ઠ સ્વભાવથી સંપૂર્ણ વિરુદ્ધ છે. રામાયણમાં તેનાથી શીખ મળે છે કે આત્મસંયમ, નૈતિકતા અને ધર્મનું પાલન બહુ જરૂરી છે.",
+              sanskrit: "शूर्पणखायाः कथा धर्मात् अपसरणस्य शृङ्गकथा भवति। अनियन्त्रितं कामं, ईर्ष्यां च, प्रतिशोधं च अनुवर्त्य, सा स्वं च कुलं च विनाशयति। तस्या आचरणं राम-सीतयोः धर्मनिष्ठायाः विरोधि। रामायणे तस्या पतनं आत्मसंयमस्य, सदाचरणस्य, धर्मपालनस्य च महत्त्वं दर्शयति।"
+            }
+          },
+          {
+            question: "What role did Shurpanakha play in instigating Ravana’s war against Rama?", //Q.16
+            answers: {
+              english: "After being disfigured by Lakshmana, Shurpanakha went to Ravana and exaggerated the events. She described Sita’s beauty and portrayed Rama and Lakshmana as threats to Rakshasa supremacy. Her humiliation and desire for revenge drove her to manipulate Ravana, planting the seed of lust for Sita in his heart. This directly led to the abduction of Sita and the great war that followed.",
+              hindi: "लक्ष्मण द्वारा नाक-कान काटे जाने के बाद शूर्पणखा रावण के पास गई और घटनाओं को बढ़ा-चढ़ाकर बताया। उसने सीता की सुंदरता का वर्णन किया और राम-लक्ष्मण को राक्षसों के लिए खतरा बताया। अपनी अपमान और प्रतिशोध की भावना से प्रेरित होकर उसने रावण को भड़काया और उसके मन में सीता के प्रति वासना का बीज बोया। इसी के कारण सीता हरण और फिर भीषण युद्ध हुआ।",
+              gujarati: "લક્ષ્મણે તેની નાક અને કાન કાપ્યા પછી, શૂર્પણખા રાવણ પાસે ગઈ અને આખી ઘટના વધારેલી રીતે રજૂ કરી. તેણે સીતાની સુંદરતાનું વર્ણન કર્યું અને રામ-લક્ષ્મણને રાક્ષસોના સમ્રાજ્ય માટે ખતરા તરીકે રજૂ કર્યા. અપમાન અને બદલો લેવાની ભાવનાથી તે રાવણને ઉશ્કેરવા લાગી અને તેના મનમાં સીતાની લાલસાનું બીજ રોપ્યું. આ ઘટનાએ સીતા અપહરણ અને પછીના મહાયુદ્ધની શરૂઆત કરી.",
+              sanskrit: "लक्ष्मणेन नासिकाकर्णयोः छेदात् अनन्तरं, शूर्पणखा रावणं गत्वा घटनायाः अतिशयितं वर्णनं अकुरुत। सा सीतायाः सौन्दर्यं वर्णयित्वा रामलक्ष्मणौ राक्षसानां शत्रू इति प्रकटयामास। स्वविनाशस्य, प्रतिशोधस्य च कारणेन रावणं प्रेरयामास। एवं सीताहरणं, ततः च युद्धं आरब्धम्।"
+            }
+          },
+          {
+            question: "How did Ravana react to Shurpanakha’s tale of humiliation?", //Q.17
+            answers: {
+              english: "Ravana initially mocked Shurpanakha for her foolishness. However, when she described Sita’s unmatched beauty and Rama’s power, his interest was piqued. Shurpanakha cunningly presented Sita as a woman worthy of Ravana, which stirred his ego and desire. Although he acted under the guise of protecting his sister, his true motive was to possess Sita, leading to his eventual downfall.",
+              hindi: "रावण ने पहले तो शूर्पणखा की मूर्खता का मजाक उड़ाया। लेकिन जब उसने सीता की अनुपम सुंदरता और राम की शक्ति का वर्णन किया, तब रावण का ध्यान आकर्षित हुआ। शूर्पणखा ने चतुरता से सीता को रावण के योग्य स्त्री के रूप में प्रस्तुत किया, जिससे उसका अहंकार और वासना जागृत हुई। यद्यपि उसने अपनी बहन की रक्षा का बहाना बनाया, पर उसका वास्तविक उद्देश्य सीता को पाना था।",
+              gujarati: "શરૂઆતમાં રાવણએ શૂર્પણખાની મૂર્ખતાનું ઉહાપોહ કર્યું. પરંતુ જ્યારે તેણે સીતાની અસાધારણ સુંદરતા અને રામની શક્તિનું વર્ણન કર્યું, ત્યારે રાવણ ઉશ્કેરાયો. શૂર્પણખાએ ચાલાકીથી સીતાને રાવણના લાયક પાત્ર તરીકે રજૂ કરી, જેના કારણે રાવણનો અહંકાર અને કામજાગૃતિ ઉભી થઈ. બધી વાત ભેગી કરીને તેણે બહેનની રક્ષા તરીકે બતાવ્યું, પરંતુ હકીકતમાં તેનો હેતુ સીતાને હસ્તગત કરવાનો હતો.",
+              sanskrit: "प्रारम्भे रावणः शूर्पणखायाः मूर्खतां उपहासं च अकुरुत। किन्तु सा सीतायाः अद्वितीयं रूपं, रामस्य बलं च वर्णयामास। तदा रावणस्य चित्तं आकर्षितम्। शूर्पणखया सीता रावणस्य योग्यपत्नी रूपेण वर्णिता, येन तस्य अहंकारः कामः च उदितौ। यद्यपि सः स्वभगिन्याः रक्षणं इति कथयामास, तस्य सत्यं लक्ष्यं सीताग्रहणं आसीत्।"
+            }
+          },
+          {
+            question: "How did Shurpanakha’s actions indirectly lead to Ravana’s downfall?", //Q.18
+            answers: {
+              english: "Shurpanakha's vengeful manipulation set in motion the events that led to Ravana’s doom. Her incitement caused Ravana to abduct Sita, an act against dharma. This triggered Rama’s campaign to Lanka, culminating in Ravana’s death. Her personal humiliation thus spiraled into a cosmic battle between good and evil, making her a pivotal—though indirect—agent of Ravana’s destruction.",
+              hindi: "शूर्पणखा के प्रतिशोध की भावना ने घटनाओं की एक ऐसी श्रृंखला आरंभ की, जो रावण के विनाश तक पहुँची। उसकी उकसाहट से रावण ने सीता का हरण किया, जो कि धर्म के विरुद्ध था। इससे राम का लंका पर आक्रमण आरंभ हुआ, जिसके अंत में रावण की मृत्यु हुई। इस प्रकार, शूर्पणखा का व्यक्तिगत अपमान एक दिव्य युद्ध का कारण बन गया।",
+              gujarati: "શૂર્પણખાની બદલા લેવાની પ્રવૃત્તિને કારણે એક ઘટના શ્રેણી શરૂ થઈ, જે રાવણના વિનાશ સુધી પહોંચી. તેના ઉશ્કેરાવથી રાવણે સીતાનું અપહરણ કર્યું, જે ધર્મ વિરુદ્ધ હતું. પરિણામે રામે લંકા પર ચડાઈ કરી અને અંતે રાવણનો નાશ થયો. શૂર્પણખાના વ્યક્તિગત અપમાનથી નિત્ય-અનિત્યના યુદ્ધનો આરંભ થયો.",
+              sanskrit: "शूर्पणखायाः प्रतिशोधयुक्तया प्रेरणया घटनाः आरब्धाः, येन रावणस्य विनाशः अभवत्। तस्या प्रेरणया रावणः सीतां हरति स्म, यः धर्मविरुद्धः कर्म आसीत्। ततः रामस्य लङ्कायां युयुत्सायाः आरम्भः जातः, यत्र रावणस्य निधनं अभवत्। तेन शूर्पणखायाः आत्मअपमानं वैश्विकं धर्माधर्मयुद्धं जनयत्।"
+            }
+          },
+          {
+            question: "Did Shurpanakha ever regret her actions in the Ramayana?", //Q.19
+            answers: {
+              english: "The Valmiki Ramayana does not explicitly state whether Shurpanakha regretted her actions. However, after the death of Ravana and the destruction of her clan, her absence in the later narrative suggests isolation and downfall. Her silence speaks volumes about the consequences of unchecked emotions. Though she may not have voiced regret, her fate implies deep loss and despair.",
+              hindi: "वाल्मीकि रामायण में यह स्पष्ट नहीं बताया गया है कि शूर्पणखा को अपने कर्मों पर पछतावा हुआ या नहीं। लेकिन रावण की मृत्यु और राक्षस कुल के विनाश के बाद उसका उल्लेख न होना, उसके एकाकी और पतनशील अंत की ओर संकेत करता है। उसकी चुप्पी ही उसके भावों को प्रकट करती है। यद्यपि उसने पश्चाताप नहीं किया, परंतु उसकी नियति भारी क्षति और निराशा को दर्शाती है।",
+              gujarati: "વાલ્મીકી રામાયણમાં શૂર્પણખાને પસ્તાવો કર્યો કે નહીં એ સ્પષ્ટ જણાવાયું નથી. પણ રાવણના મરણ અને રાક્ષસ જાતિના નાશ બાદ તેનો ઉલ્લેખ ન થવું એ તેના એકાંકી અને દુઃખદ અંત તરફ સંકેત કરે છે. તેની મૌનતા જ તેના આંતરિક ભાવોને દર્શાવે છે. તેણે જો કે ખુલ્લેઆમ પસ્તાવો કર્યો નહીં, પરંતુ તેનું નસીબ ભારે ખોટ અને નિરાશા દર્શાવે છે.",
+              sanskrit: "वाल्मीकिरामायणे शूर्पणखायाः कृत्येषु पश्चात्तापः कृतः वा इति स्पष्टं न लभ्यते। किन्तु रावणवधात् अनन्तरं, राक्षसविनाशात् च, सा पुनः न दृश्यते। तस्याः मौनं आत्मविनाशस्य प्रतीकं भवति। यद्यपि सा न किमपि उक्तवती, तु तस्या भविष्यति: महाहानिं निराशां च सूचयति।"
+            }
+          },
+          {
+            question: "What is the symbolic significance of Shurpanakha’s mutilation in the epic?", //Q.20
+            answers: {
+              english: "Shurpanakha’s disfigurement symbolizes the defeat of uncontrolled desire and adharmic behavior. Her mutilation by Lakshmana is not just physical—it represents the consequences of moral transgression and the limits of indulgence. The act marks the beginning of the epic conflict and serves as a stark reminder that actions driven by ego and lust inevitably lead to downfall.",
+              hindi: "शूर्पणखा का विकृत होना केवल शारीरिक दंड नहीं है, बल्कि यह असंयमित वासना और अधार्मिक आचरण की हार का प्रतीक है। लक्ष्मण द्वारा किया गया यह कार्य यह दर्शाता है कि जब व्यक्ति मर्यादा का उल्लंघन करता है, तो उसे दंड भुगतना पड़ता है। यह घटना रामायण के मुख्य संघर्ष की शुरुआत भी बनती है और अहंकार व काम से प्रेरित कर्मों के विनाशकारी परिणामों का संकेत देती है।",
+              gujarati: "શૂર્પણખાનું વિકૃતિ પામવું એ માત્ર શારીરિક દંડ નહીં પણ અસંયમિત ઇચ્છાઓ અને અધર્મના વલણની હારનું પ્રતિક છે. લક્ષ્મણ દ્વારા તેનું નાક-કાન કાપવું એ દર્શાવે છે કે જ્યારે માણસ મર્યાદાની લક્ષરેખા લાંઘે છે, ત્યારે તેને પરિણામ ભોગવવું પડે છે. આ ઘટના રામાયણના મુખ્ય સંઘર્ષની શરૂઆત છે અને કામ તથા અહંકારથી થયેલા કર્મો કેવી રીતે વિનાશ તરફ લઈ જાય છે તેનું ઉદાહરણ છે.",
+              sanskrit: "शूर्पणखायाः विकृतिः केवलं दण्डस्वरूपं न, अपितु वासनायाः अधर्मस्य च पराभवस्य प्रतीकं अस्ति। लक्ष्मणेन कृतं कर्म दर्शयति यत् सीमालङ्घनं दुष्परिणामं जनयति। एषा घटना रामायणस्य संघर्षस्य आरम्भः च, अहंकारकृतकर्मणां विनाशकारी परिणामानां संकेतं च यच्छति।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

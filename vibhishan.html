@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Vibhishan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Vibhishan</h2>
+      <p>
+        Vibhishan, the younger brother of Ravana in the Valmiki Ramayana, is known for his unwavering commitment to dharma. Despite being born in a rakshasa family, he chose righteousness over familial loyalty by supporting Lord Rama and opposing Ravana’s unjust actions.</p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Why did Vibhishan choose to leave Lanka and side with Lord Rama?", //Q.1
+        answers: {
+          english: "Vibhishan left Lanka because he could not support Ravana's unrighteous actions, especially the abduction of Sita. As a firm devotee of dharma and Lord Vishnu, Vibhishan repeatedly advised Ravana to return Sita to avoid war. When Ravana insulted him and refused, Vibhishan realized that staying would make him complicit in adharma. His decision was based on moral integrity and devotion to righteousness, not personal gain.",
+          hindi: "विभीषण ने लंका इसलिए छोड़ी क्योंकि वे रावण के अधार्मिक कार्यों, विशेषकर सीता हरण का समर्थन नहीं कर सकते थे। वे धर्म और भगवान विष्णु के परम भक्त थे और बार-बार रावण को युद्ध से बचने हेतु सीता को लौटाने की सलाह देते रहे। जब रावण ने उनका अपमान किया और सलाह मानने से इनकार कर दिया, तब विभीषण ने समझ लिया कि वहाँ रहना अधर्म में सहभागी होना है। उनका निर्णय नैतिकता और धर्म के प्रति समर्पण पर आधारित था, लाभ की इच्छा पर नहीं।",
+          gujarati: "વિભીષણે લંકા છોડવા પસંદ કર્યું કારણ કે તેઓ રાવણના અધર્મમય કૃત્યો, ખાસ કરીને સીતાના અપહરણનું સમર્થન કરી શક્યા નહીં. તેઓ ધર્મના તથા ભગવાન વિષ્ણુના પરમ ભક્ત હતા અને વારંવાર રાવણને સીતાને પરત કરવા માટે સલાહ આપતા હતા. જ્યારે રાવણે તેમને અપમાનિત કર્યા અને સલાહ નકારી, ત્યારે વિભીષણે સમજ્યું કે ત્યાં રહેવું એટલે અધર્મમાં સહભાગી થવું. તેમનો નિર્ણય નૈતિકતાને આધારે અને ધર્મપ્રતિના સમર્પણથી થયો હતો, નફા માટે નહોતો.",
+          sanskrit: "विभीषणः लङ्कां त्यक्तवान् यतः सः रावणस्य अधार्मिककर्मणि, विशेषतः सीताहरणे, सहमतिं न दत्तवान्। सः धर्मस्य च भगवतः विष्णोः च परमभक्तः आसीत्। सः रावणं बारं बारं सीतायाः प्रत्यर्पणाय उपदेशं दत्तवान्। रावणेन तस्य तिरस्कारः कृतः च तस्य वचने अस्वीकृतिः जाता। तदा विभीषणः ज्ञातवान् यत् तत्र स्थित्वा अधर्मे सहभाजः भविष्यति। तेन तस्य निर्णयः नैतिकतायाः आधारः च धर्मे निष्ठायाः फलम् आसीत्, न स्वार्थेन।"
+        }
+      },
+      {
+        question: "How did Vibhishan approach Lord Rama after leaving Lanka?", //Q.2
+        answers: {
+          english: "Vibhishan, after being expelled from Lanka, arrived at Rama’s camp accompanied by four companions. He stood in the sky and expressed his wish to take refuge under Rama. Though some vanaras doubted his intentions, Hanuman and Rama sensed his honesty. Rama welcomed Vibhishan warmly, declaring that anyone who seeks refuge—even if an enemy—deserves protection. This event reflects Rama’s supreme adherence to dharma and compassion.",
+          hindi: "लंका से निष्कासित होने के बाद विभीषण चार साथियों के साथ राम की शरण में आए। वे आकाश में खड़े होकर शरणागति की इच्छा प्रकट करते हैं। यद्यपि कुछ वानर उनकी निष्ठा पर संदेह करते हैं, पर हनुमान और राम उनकी सच्चाई को पहचान लेते हैं। राम उन्हें प्रेमपूर्वक स्वीकार करते हैं और कहते हैं कि जो भी शरण में आता है, चाहे शत्रु ही क्यों न हो, उसकी रक्षा करनी चाहिए। यह घटना राम के धर्म और करुणा के पालन का प्रतीक है।",
+          gujarati: "લંકાથી નીકાળી પાડ્યા બાદ વિભીષણ ચાર સાથીઓ સાથે ભગવાન રામની શરણે આવ્યા. તેઓ આકાશમાં ઊભા રહીને શરણાગતિની ઇચ્છા વ્યક્ત કરે છે. કેટલીક વાનરોએ તેમના ઇરાદાઓ પર શંકા વ્યક્ત કરી, પરંતુ હનુમાન અને રામે તેમની સાચી ભાવનાઓ ઓળખી. રામે પ્રેમથી તેમને સ્વીકાર્યા અને જણાવ્યું કે જે કોઇ શરણ આવે છે—even દુશ્મન પણ—તેને રક્ષા મળવી જ જોઈએ. આ ઘટના રામના ધર્મ અને કરુણાભાવનું પ્રતિબિંબ છે.",
+          sanskrit: "लंका त्यक्त्वा विभीषणः चतुःसहितैः सह रामस्य सैन्यं प्राप्तवान्। सः आकाशे स्थित्वा रामं शरणं गन्तुं याचते स्म। वानरैः तस्य निष्ठायाम् आशङ्का अभवत्, किन्तु हनुमता रामेण च तस्य सत्यता ज्ञाता। रामः सस्नेहम् स्वागतं कृत्वा उक्तवान्—“यः मम शरणम् आगच्छति, सः शत्रुः अपि रक्षितव्यः।” एषा कथा रामस्य धर्मनिष्ठां करुणां च दर्शयति।"
+        }
+      },
+      {
+        question: "What role did Vibhishan play in helping Rama defeat Ravana?", //Q.3
+        answers: {
+          english: "Vibhishan played a crucial role by offering strategic insights into Ravana’s army and secrets. He informed Rama about the internal structure of Lanka, the strengths and weaknesses of Ravana’s warriors, and even revealed the secret of Ravana’s immortality—his life force stored in his navel. His guidance allowed Rama and the vanaras to plan their attacks efficiently. Without his help, breaching Lanka’s defenses would have been much harder.",
+          hindi: "विभीषण ने रावण की सेना और रहस्यों की रणनीतिक जानकारी देकर राम की सहायता की। उन्होंने लंका की भीतरी संरचना, रावण के योद्धाओं की शक्ति और कमजोरी तथा रावण की अमरता का रहस्य—जिसका स्रोत उसकी नाभि में था—बताया। उनके मार्गदर्शन से राम और वानरों को योजनाबद्ध ढंग से आक्रमण करना संभव हुआ। यदि उनकी सहायता न होती तो लंका को भेदना अत्यंत कठिन होता।",
+          gujarati: "વિભીષણે રાવણની સેના અને રહસ્યો અંગે રણનૈતિક માહિતી આપી રામની સહાય કરી. તેમણે લંકાની આંતરિક રચના, રાવણના યુદ્ધાળુઓની તાકાત અને નબળાઈઓ, તેમજ રાવણના અમરત્વનું રહસ્ય—જે તેની નાભિમાં વસેલું હતું—જણાવ્યું. તેમના માર્ગદર્શનથી રામ અને વાનરોને સુવ્યવસ્થિત રીતે યુદ્ધ માટે તૈયારી કરવી સરળ બની. જો તેમની સહાય ન હોત, તો લંકાના રક્ષણ તોડવું બહુ મુશ્કેલ બનત.",
+          sanskrit: "विभीषणः रावणसेनायाः रहस्यानि च रामाय समर्प्य परमं साहाय्यं कृतवान्। सः लङ्कायाः आन्तरिकरचनां, रावणयोद्धृणां बलदुर्बलतां च अवदत्। अपि च, रावणस्य अमरत्वस्य रहस्यम्—तस्य नाभौ जीवनशक्तिः स्थितिः—प्रकाशितवान्। तेन रामः वानरैः सह योजनाबद्धतया आक्रमणं कर्तुं शक्तवान्। तस्य साहाय्यं विना लङ्काभेदनं अत्यन्तं कठिनं स्यात्।"
+        }
+      },
+      {
+        question: "How was Vibhishan crowned the king of Lanka?", //Q.4
+        answers: {
+          english: "After Ravana’s defeat and death, Rama instructed Lakshmana to coronate Vibhishan as the king of Lanka. Though Vibhishan initially hesitated, stating he had no desire for the throne, Rama assured him that a righteous ruler was necessary to restore order. The coronation was performed with proper rituals by Lakshmana, with the vanaras and rakshasas present. This act symbolized the triumph of dharma and the reward for loyalty and virtue.",
+          hindi: "रावण के पराजय और मृत्यु के बाद, राम ने लक्ष्मण को विभीषण का राज्याभिषेक करने का आदेश दिया। यद्यपि विभीषण ने प्रारंभ में कहा कि उन्हें राज्य की इच्छा नहीं है, राम ने समझाया कि एक धर्मनिष्ठ शासक आवश्यक है। लक्ष्मण ने विधिपूर्वक उनका राज्याभिषेक किया, जिसमें वानर और राक्षस दोनों उपस्थित थे। यह घटना धर्म की विजय और निष्ठा व सद्गुण के पुरस्कार का प्रतीक बनी।",
+          gujarati: "રાવણના પરાજય અને મૃત્યુ પછી, રામે લક્ષ્મણને વિભીષણનો રાજાભિષેક કરવાનો આદેશ આપ્યો. વિભીષણે પ્રથમમાં રાજસિંહાસન માટે ઇચ્છા ન હોવાની વાત કરી, પણ રામે સમજાવ્યું કે ધર્મનિષ્ઠ શાસક જરૂરી છે. લક્ષ્મણે યોગ્ય વિધિથી રાજાભિષેક કર્યો, જેમાં વાનર અને રાક્ષસો બંને હાજર હતા. આ ઘટનાએ ધર્મની વિજય અને નૈતિકતાની ફરજવિહોઈ ને પુરસ્કૃત કરવાની ભાવના વ્યક્ત કરી.",
+          sanskrit: "रावणस्य निधनानन्तरं रामः लक्ष्मणं प्रति विभीषणस्य राज्याभिषेकं कर्तुं आज्ञां दत्तवान्। आरम्भे विभीषणेन उक्तं यत् तस्य राज्ये स्पृहा नास्ति, किन्तु रामेण उक्तं यत् धर्मनिष्ठः राजा आवश्यकः। ततः लक्ष्मणेन विधिपूर्वकं राज्याभिषेकः कृतः। वानरराक्षसाः च तत्र उपस्थिताः। एषा घटना धर्मस्य विजयः निष्ठायाः च फलस्वरूपं सूचयति।"
+        }
+      },
+      {
+        question: "What qualities made Vibhishan different from other rakshasas?", //Q.5
+        answers: {
+          english: "Vibhishan stood apart due to his unwavering adherence to dharma, truth, and devotion to Lord Vishnu. Unlike other rakshasas who indulged in violence and deceit, he lived a disciplined, pious life. He disapproved of harming the innocent and believed in compassion, self-control, and spiritual values. His gentle nature, moral integrity, and wisdom distinguished him from his kin and made him worthy of divine grace.",
+          hindi: "विभीषण अन्य राक्षसों से भिन्न थे क्योंकि वे धर्म, सत्य और भगवान विष्णु की भक्ति में अडिग थे। जहाँ अन्य राक्षस हिंसा और छल में लिप्त थे, वहीं विभीषण संयमी और धार्मिक जीवन जीते थे। वे निर्दोषों को कष्ट देने के विरोधी थे और करुणा, आत्मसंयम व आध्यात्मिक मूल्यों में विश्वास रखते थे। उनका सौम्य स्वभाव, नैतिकता और ज्ञान उन्हें विशिष्ट बनाता है।",
+          gujarati: "વિભીષણ અન્ય રાક્ષસોથી અલગ હતા કેમ કે તેઓ ધર્મ, સત્ય અને ભગવાન વિષ્ણુની ભક્તિમાં અડગ હતા. જ્યારે અન્ય રાક્ષસો હિંસા અને છલકપટમાં તત્પર હતા, ત્યારે વિભીષણે શિસ્તબદ્ધ અને ધાર્મિક જીવન અપનાવ્યું હતું. તેઓ નિર્દોષોને નુકસાન પહોંચાડવાનાં વિરોધી હતા અને કરુણા, આત્મસંયમ અને આધ્યાત્મિક મૂલ્યોમાં માનતા હતા. તેમનો સૌમ્ય સ્વભાવ, નૈતિકતા અને વિવેક તેમને અન્યોથી અલગ પાડતો હતો.",
+          sanskrit: "विभीषणः अन्यराक्षसैः भिन्नः यतः सः धर्मे, सत्यम्, विष्णोः भक्तौ च नित्यम् स्थितः। अन्ये राक्षसाः हिंसायाम् छलायां च प्रवृत्ताः, किन्तु विभीषणः संयमितं धार्मिकं च जीवनं अचरत्। सः निर्दोषजनस्य हिंसां न अन्वगच्छत्, अपि च करुणायाम्, आत्मनिग्रहे, आध्यात्मिकमूल्येषु च विश्वासं कृतवान्। तस्य सौम्यता, नैतिकता, बुद्धिमत्ता च तं विशिष्टं कुर्वन्ति।"
+        }
+      },
+      {
+        question: "How did Vibhishan maintain his devotion to dharma while living in Lanka?", //Q.6
+        answers: {
+          english: "Despite living in a kingdom filled with adharmic practices and rakshasa culture, Vibhishan remained firmly rooted in dharma. He stayed away from violence, followed a sattvic lifestyle, and engaged in spiritual practices. He frequently meditated and worshipped Lord Vishnu, staying mentally detached from Ravana’s sinful activities. His moral compass was guided by scriptures and inner discipline, allowing him to live virtuously even in an unrighteous environment.",
+          hindi: "अधर्म से भरे राक्षसी समाज में रहते हुए भी विभीषण धर्म में अडिग रहे। उन्होंने हिंसा से दूरी बनाए रखी, सात्विक जीवन अपनाया और आध्यात्मिक साधनाएँ कीं। वे नियमित रूप से ध्यान करते और भगवान विष्णु की पूजा करते थे, रावण के पापों से मानसिक रूप से अलग रहते थे। उनके नैतिक जीवन का आधार शास्त्र और आत्मनियंत्रण था, जिसने उन्हें अधार्मिक वातावरण में भी धर्म का पालन करने में सक्षम बनाया।",
+          gujarati: "અધર્મથી ભરેલા રાક્ષસ સમાજમાં રહીને પણ વિભીષણે ધર્મનો માર્ગ ન છોડ્યો. તેમણે હિંસાથી દુર રહેવાનું પસંદ કર્યું, સાત્વિક જીવનશૈલી અપનાવી અને આધ્યાત્મિક સાધનાઓ કરી. તેઓ નિયમિત રીતે ધ્યાન કરતા અને ભગવાન વિષ્ણુની ઉપાસના કરતા. રાવણના પાપથી તેઓ માનસિક રીતે અલગ રહેતા. તેમનો નૈતિક જીવન શાસ્ત્રો અને આત્મનિગ્રહ પર આધારિત હતો, જે તેમને અધર્મ વચ્ચે પણ ધર્મજ્ઞ જીવન જીવવા માટે સક્ષમ બનાવતો.",
+          sanskrit: "लङ्कायां अधार्मिकराक्षसपरिपूर्णे अपि विभीषणः धर्मे स्थितः। सः हिंसायाः दूरं स्थित्वा सात्त्विकजीवनं अचरत्। नित्यं ध्यानं कृत्वा भगवान् विष्णुं पूजयति स्म। सः रावणस्य पापकर्मणः मनसा विमुक्तः आसीत्। तस्य नैतिकजीवनं शास्त्रेषु आत्मनिग्रहे च आधारितं आसीत्, येन सः अधर्मपर्यावरणे अपि धर्माचरणं कर्तुं शक्तः आसीत्।"
+        }
+      },
+      {
+        question: "What advice did Vibhishan give to Ravana before leaving Lanka?", //Q.7
+        answers: {
+          english: "Before leaving Lanka, Vibhishan urged Ravana to return Sita to Rama and make peace, warning him of dire consequences. He reminded Ravana that kidnapping a chaste woman was a grievous sin and that no power could withstand Rama’s might. He pleaded with Ravana as a younger brother and a well-wisher, but Ravana, blinded by ego, rejected his counsel. This advice was Vibhishan’s final attempt to prevent destruction and uphold dharma.",
+          hindi: "लंका छोड़ने से पूर्व विभीषण ने रावण को सीता को राम को लौटा देने और शांति स्थापित करने की सलाह दी। उन्होंने कहा कि एक पवित्र स्त्री का अपहरण महापाप है और कोई भी शक्ति राम के पराक्रम का सामना नहीं कर सकती। उन्होंने छोटे भाई और हितैषी के रूप में रावण से विनती की, परंतु रावण ने अहंकारवश उनकी बात को नकार दिया। यह विभीषण का अंतिम प्रयास था विनाश रोकने और धर्म की रक्षा का।",
+          gujarati: "લંકા છોડતાં પહેલાં વિભીષણે રાવણને સલાહ આપી કે તે સીતાને રામને પરત કરે અને શાંતિ સ્થાપિત કરે. તેણે કહ્યું કે પવિત્ર સ્ત્રીનું અપહરણ મહાપાપ છે અને રામના પરાક્રમ સામે કોઈ શક્તિ ટકી શકતી નથી. વિભીષણે નાનો ભાઈ અને હિતેચ્છુક તરીકે રાવણને સમજાવવાનું ઘણું પ્રયત્ન કર્યું, પરંતુ રાવણે અભિમાનમાં આવી સલાહ નકારી. આ વિભીષણનો ધર્મ બચાવવાનો અને વિનાશ અટકાવવાનો અંતિમ પ્રયાસ હતો.",
+          sanskrit: "लङ्कात् प्रस्थानपूर्वं विभीषणः रावणं प्रति उक्तवान्—“सीतां रामाय प्रत्यर्पय, शान्तिं स्थापय।” सः उक्तवान् यत् पतिव्रतायाः अपहरणं महापापम्, च रामस्य वीर्यं न केनचित् सहनीयम्। सः अनुजः हितैषी च सन् रावणं विनयपूर्वकं याचत्। अहङ्कारात् रावणेन तस्य उपदेशः अस्वीकृतः। एषः विभीषणस्य धर्मरक्षणाय च विनाशनिवारणाय च अन्तिमः प्रयासः आसीत्।"
+        }
+      },
+      {
+        question: "How did Rama respond to Vibhishan’s request for refuge?", //Q.8
+        answers: {
+          english: "When Vibhishan requested refuge, Rama unhesitatingly accepted him, saying that anyone who surrenders to him—even an enemy—is to be protected. Despite the skepticism of some vanaras, Rama emphasized his unwavering commitment to dharma and compassion. He saw Vibhishan’s sincerity and granted him sanctuary, making it a defining moment of grace and acceptance in the Ramayana.",
+          hindi: "जब विभीषण ने शरण की याचना की, तब राम ने बिना किसी संकोच के उन्हें स्वीकार कर लिया। उन्होंने कहा कि जो भी उनके पास शरण में आता है—चाहे शत्रु ही क्यों न हो—वह उनकी रक्षा का अधिकारी होता है। वानरों के संदेह के बावजूद राम ने अपने धर्म और करुणा के पालन को प्राथमिकता दी। उन्होंने विभीषण की सच्चाई को पहचाना और उन्हें शरण दी। यह रामायण में अनुग्रह और स्वीकृति का एक महत्वपूर्ण क्षण बना।",
+          gujarati: "જ્યારે વિભીષણે શરણમાં લેવા માટે વિનંતી કરી, ત્યારે રામે કોઈ સંકોચ વિના તેમને સ્વીકાર્યા. તેમણે કહ્યું કે જે પણ તેમના શરણ આવે છે—even દુશ્મન પણ—તેને રક્ષાનું અધિકાર છે. વાનરોના શંકા હોવા છતાં, રામે પોતાના ધર્મ અને કરુણાને વધુ મહત્ત્વ આપ્યું. તેમણે વિભીષણની ભાવનાને ઓળખી અને તેમને શરણ આપ્યું. આ ઘટના રામાયણમાં અનુકંપા અને સ્વીકૃતિનું મુખ્ય ચિહ્ન બની.",
+          sanskrit: "यदा विभीषणः शरणं याचितवान्, तदा रामः किंचिदपि संकोचं विना तं स्वीकृतवान्। सः उक्तवान् यः मम शरणं गच्छति, सः शत्रुः अपि रक्षितव्यः। वानराणां सन्देहं परित्यज्य रामः धर्मं करुणां च प्रमुखीकृत्य तं स्वीकृतवान्। तस्य सत्यतां दृष्ट्वा सः शरणं दत्तवान्। एषः प्रसङ्गः रामायणस्य कृपाया स्वीकारस्य च प्रतिमानं जातम्।"
+        }
+      },
+      {
+        question: "What does Vibhishan’s character teach us about loyalty and righteousness?", //Q.9
+        answers: {
+          english: "Vibhishan’s life teaches that loyalty to dharma is greater than loyalty to family or nation. He chose righteousness over blood relations, proving that true devotion lies in following truth and justice. His courage to stand alone against his own kin and his faith in Rama show the power of inner conviction. Vibhishan embodies the principle that righteousness must prevail, even at the cost of personal sacrifice.",
+          hindi: "विभीषण का जीवन हमें सिखाता है कि धर्म के प्रति निष्ठा परिवार या राष्ट्र से भी अधिक महत्वपूर्ण है। उन्होंने रक्त संबंधों के ऊपर धर्म को चुना, और यह सिद्ध किया कि सच्ची भक्ति सत्य और न्याय के मार्ग पर चलने में है। अपने ही परिवार के विरुद्ध खड़े होने का साहस और राम में आस्था उनके आत्मबल को दर्शाते हैं। वे इस सिद्धांत के प्रतीक हैं कि धर्म की विजय होनी चाहिए, चाहे उसके लिए कोई भी बलिदान देना पड़े।",
+          gujarati: "વિભીષણનો જીવન આપણને શીખવે છે કે ધર્મ પ્રત્યેની નૈતિકતા કુટુંબ કે રાષ્ટ્રની નૈતિકતા કરતા મહત્ત્વપૂર્ણ છે. તેમણે લોહી સંબંધીઓ સામે ધર્મ પસંદ કર્યો, અને દર્શાવ્યું કે સાચી ભક્તિ એ સત્ય અને ન્યાયના માર્ગે ચાલવામાં છે. પોતાના પરિવાર સામે ઊભા રહીને રામમાં શ્રદ્ધા રાખવાની તેમની હિંમત તેમના આંતરિક વિશ્વાસની ગواહી આપે છે. તેઓ એ સિદ્ધાંતનું પ્રતિનિધિત્વ કરે છે કે ધર્મ જીતવો જ જોઈએ—even ત્યાગ કરવો પડે તો પણ.",
+          sanskrit: "विभीषणस्य जीवनं दर्शयति यत् धर्मे निष्ठा कुटुम्बात् राष्ट्रात् च अधिका भवति। सः रक्तबन्धून् परित्यज्य धर्मं अन्वगच्छत्, दर्शयन् यत् भक्तिः सत्यन्याययोः मार्गे एव अस्ति। स्वबान्धवानां विरुद्धं स्थित्वा रामे श्रद्धां च दर्शयन् तस्य आत्मबलं प्रकाशयति। सः एतत् सिद्धान्तं प्रतिपादयति—“धर्मस्य जयः अनिवार्यः, यद्यपि आत्मत्यागः अपेक्षितः स्यात्।”"
+        }
+      },
+      {
+        question: "How did Vibhishan support the vanara army during the war?", //Q.10
+        answers: {
+          english: "Vibhishan served as an advisor and strategist for Rama and the vanara army during the war. He revealed the identities, powers, and weaknesses of Ravana’s warriors, helping to plan counterattacks. He also mediated between the armies and provided moral encouragement to the vanaras. His knowledge of Lanka’s terrain and politics gave the vanaras a significant advantage. Vibhishan’s guidance played a vital role in the ultimate victory over Ravana.",
+          hindi: "युद्ध के दौरान विभीषण राम और वानर सेना के सलाहकार और रणनीतिकार बने। उन्होंने रावण के योद्धाओं की पहचान, शक्ति और कमजोरियों का खुलासा किया, जिससे प्रतिआक्रमण की योजना बनाना संभव हुआ। वे सेनाओं के बीच मध्यस्थ भी बने और वानरों को नैतिक प्रोत्साहन दिया। लंका के भूगोल और राजनीति की उनकी जानकारी ने वानरों को बड़ी बढ़त दिलाई। विभीषण का मार्गदर्शन रावण पर विजय में अत्यंत सहायक रहा।",
+          gujarati: "યુદ્ધ દરમિયાન વિભીષણ રામ અને વાનર સેના માટે સલાહકાર અને રણનૈતિકાર બન્યા. તેમણે રાવણના યુદ્ધાળુઓની ઓળખ, શક્તિ અને નબળાઈઓ જણાવીને પ્રતિઆક્રમણ માટે યોજના બનાવવામાં મદદ કરી. તેમણે બંને સેના વચ્ચે મધ્યસ્થીની ભૂમિકા પણ નિભાવી અને વાનરોને નૈતિક પ્રોત્સાહન પૂરું પાડ્યું. લંકાના ભૂગોળ અને રાજકારણ અંગેની તેમની જાણકારી વાનરો માટે લાભદાયક સાબિત થઈ. વિભીષણનું માર્ગદર્શન રાવણ પરની વિજયમાં મહત્વપૂર્ણ હતું.",
+          sanskrit: "युद्धकाले विभीषणः रामस्य वानरसैन्यस्य च मन्त्रदाता रणनीतिज्ञश्च अभवत्। सः रावणस्य सेनायाः योद्धृणां परिचयं, बलं, दुर्बलतां च प्रकाशयन् आसीत्, येन प्रत्याघातस्य योजना कर्तुं शक्यं अभवत्। सः सैन्ययोर् मध्ये मध्यस्थः अपि अभवत्, वानरान् नैतिकप्रोत्साहनं च दत्तवान्। लङ्कायाः प्रदेशराजनीत्योः ज्ञानं वानराणां पक्षे लाभदायकं जातम्। तस्य मार्गदर्शनं रावणविजये महत्वपूर्णं आसीत्।"
+        }
+      },
+      {
+        question: "How did Vibhishan contribute to Ravana’s downfall?", //Q.11
+        answers: {
+          english: "Vibhishan played a crucial role in Ravana’s downfall by providing Rama’s army with inside information about Lanka’s fortifications, military strategies, and Ravana’s key weaknesses. He exposed the vulnerabilities of Ravana’s commanders and suggested tactics to defeat them. His betrayal was not out of malice but a righteous stand against injustice. By aligning with dharma, Vibhishan ensured that Ravana’s oppressive reign would end.",
+          hindi: "विभीषण ने रावण के पतन में महत्वपूर्ण भूमिका निभाई। उन्होंने राम की सेना को लंका के किले, सेना की रणनीति, और रावण की कमजोरियों की जानकारी दी। उन्होंने रावण के प्रमुख योद्धाओं की दुर्बलताएँ उजागर कीं और उन्हें परास्त करने की रणनीति सुझाई। यह विश्वासघात द्वेषवश नहीं था, बल्कि अन्याय के विरुद्ध धर्म का समर्थन था। उन्होंने अधर्म के अंत को सुनिश्चित किया।",
+          gujarati: "વિભીષણે રાવણના પતનમાં મહત્ત્વપૂર્ણ ભૂમિકા ભજવી. તેણે રામની સેના માટે લંકાની કિલ્લેબંધી, લશ્કરી કૌશલ્ય અને રાવણની નબળાઈઓ વિશે માહિતી આપી. તેણે રાવણના મુખ્ય યોદ્ધાઓની ખામીઓ બતાવી અને તેમને કેવી રીતે હરાવા એ અંગે માર્ગદર્શન આપ્યું. તેનો રાવણને છોડવાનો નિર્ણય દ્વેષથી નહીં, પણ ધર્મના પક્ષમાં લીધો હતો. તેથી તે રાવણના અંધકારના શાસનના અંતનું કારણ બન્યો.",
+          sanskrit: "विभीषणः रावणस्य विनाशे अत्यन्तं महत्वपूर्णं योगदानं दत्तवान्। सः रामसेनायै लङ्कायाः दुर्गनिर्यातनानि, सैन्यव्यवस्थां, रावणस्य च दुर्बलतां प्रकाशयन् आसीत्। सः रावणस्य सेनापतीनां दोषान् उद्घाट्य तेषां पराजयाय उपायान् निर्देशितवान्। तेन विश्वासघातः न द्वेषात्, अपितु धर्मे स्थित्वा अन्यायस्य विरोधेन जातः। सः अधर्मनाशस्य साधनं अभवत्।"
+        }
+      },
+      {
+        question: "What role did Vibhishan play during Ravana’s final battle with Rama?", //Q.12
+        answers: {
+          english: "During Ravana’s final battle with Rama, Vibhishan stood by Rama’s side, acting as both a strategist and a witness to Ravana’s downfall. He identified Ravana’s mystical powers and informed Rama of his hidden strengths, like the nectar stored in his navel. This knowledge enabled Rama to finally strike Ravana down. Vibhishan’s insight and support were essential in ensuring victory.",
+          hindi: "रावण के अंतिम युद्ध के समय विभीषण राम के साथ खड़े रहे और उन्होंने रणनीतिकार और साक्षी दोनों की भूमिका निभाई। उन्होंने रावण की रहस्यमयी शक्तियों का खुलासा किया, जैसे कि उसकी नाभि में अमृत का होना। इस जानकारी ने राम को रावण को निर्णायक रूप से पराजित करने में सहायता की। विभीषण की जानकारी और सहयोग इस विजय के लिए अत्यंत आवश्यक था।",
+          gujarati: "રાવણના અંતિમ યુદ્ધ દરમિયાન વિભીષણ રામની બાજુએ હતા અને રણનિતિકાર તથા સાક્ષી બંને તરીકે રહ્યા. તેમણે રાવણની રહસ્યમય શક્તિઓ વિશે જણાવી, જેમ કે તેની નાભિમાં અમૃત હોવું. આ માહિતી રામને રાવણને નશ્ટ કરવા માટે મદદરૂપ સાબિત થઈ. વિભીષણની સમજદારી અને સહાય વિજય માટે મહત્વપૂર્ણ સાબિત થઈ.",
+          sanskrit: "रावणस्य अन्तिमयुद्धे विभीषणः रामस्य पार्श्वे स्थित्वा रणनीतिज्ञः साक्षी च आसीत्। सः रावणस्य रहस्यमयबलानि उद्घाटयत्—यथा तस्य नाभौ अमृतं स्थितम्। एषा सूचना रामं रावणं निर्णायकं वधं कर्तुं सक्षमं कृतवती। विभीषणस्य बुद्धिः साहाय्यं च विजये अनिवार्यं आसीत्।"
+        }
+      },
+      {
+        question: "How did Vibhishan react to Ravana’s death?", //Q.13
+        answers: {
+          english: "After Ravana’s death, Vibhishan was sorrowful but composed. Though he opposed Ravana’s actions, he still respected him as an elder brother. He mourned the tragedy brought upon their family by Ravana’s ego and unrighteous choices. However, he accepted his fate and took steps to perform Ravana’s final rites, as advised by Rama, upholding the values of dharma and familial duty.",
+          hindi: "रावण की मृत्यु के बाद विभीषण शोकाकुल तो थे, परंतु संयमित भी रहे। यद्यपि उन्होंने रावण का विरोध किया था, परंतु उन्हें बड़े भाई के रूप में सम्मान देते थे। उन्होंने रावण के अहंकार और अधार्मिक निर्णयों के कारण परिवार पर आई त्रासदी पर शोक व्यक्त किया। फिर भी, उन्होंने धर्म और पारिवारिक कर्तव्य का पालन करते हुए राम की सलाह पर रावण का अंतिम संस्कार किया।",
+          gujarati: "રાવણના મૃત્યુ પછી વિભીષણ દુઃખી થયા પણ શાંત રહ્યા. તેમણે રાવણના કાર્યનો વિરોધ કર્યો હતો, છતાં તેઓ તેમને મોટા ભાઈ તરીકે સન્માન આપતા હતા. રાવણના અહંકાર અને અધર્મના નિર્ણયોથી પરિવાર પર આવેલી દુઃખદ પરિસ્થિતિનું તેઓ શોક મનાવતા હતા. તેમ છતાં, તેમણે રામની સલાહથી રાવણના અંતિમ સંસ્કાર કરીને ધર્મ અને કુટુંબજ ઋણ નિભાવ્યું.",
+          sanskrit: "रावणवधानन्तरं विभीषणः शोकसन्तप्तः सन् अपि संयतः आसीत्। यद्यपि सः रावणस्य कर्मणाम् विरोधी आसीत्, सः तम् अग्रजं मान्यं च आसीत्। सः रावणस्य गर्वात् अधार्मिकनिर्णयैः च कुलस्य दुःखं अवलोक्य शोचन् आसीत्। तथापि, धर्मं कुटुम्बकर्तव्यं च पालयन्, रामस्य निर्देशेन तस्य अन्त्यसंस्कारं कृतवान्।"
+        }
+      },
+      {
+        question: "How did Vibhishan rule Lanka after becoming king?", //Q.14
+        answers: {
+          english: "After being crowned by Rama, Vibhishan ruled Lanka as a righteous and compassionate king. He reformed the kingdom, encouraged dharma, and ensured the welfare of all beings. He replaced fear and tyranny with peace and justice. Guided by Rama’s values, Vibhishan turned Lanka from a land of demons to a land of virtue and stability. His reign symbolized the triumph of righteousness over evil.",
+          hindi: "राम द्वारा राज्याभिषेक के बाद विभीषण ने धर्मनिष्ठ और करुणामय राजा के रूप में लंका का शासन किया। उन्होंने राज्य का पुनर्निर्माण किया, धर्म को प्रोत्साहित किया और सभी प्राणियों के कल्याण की व्यवस्था की। भय और अत्याचार की जगह अब शांति और न्याय था। राम के आदर्शों के अनुसार विभीषण ने लंका को पाप से पुण्य की भूमि बना दिया। उनका शासन धर्म की विजय का प्रतीक बना।",
+          gujarati: "રામ દ્વારા રાજ્યાભિષેક થયા પછી વિભીષણે લંકા પર ધર્મનિષ્ઠ અને દયાળુ રાજા તરીકે શાસન કર્યું. તેમણે રાજ્યમાં સુધારાઓ કર્યા, ધર્મને પ્રોત્સાહન આપ્યું અને તમામ જીવાતના કલ્યાણ માટે કામગીરી શરૂ કરી. જ્યાં પહેલાં આતંક અને દમન હતું, ત્યાં હવે શાંતિ અને ન્યાય સ્થાપિત થયો. રામના આદર્શોને અનુસરીને વિભીષણે લંકાને પાપભૂમિમાંથી પવિત્ર ભૂમિ બનાવી. તેમનું શાસન ધર્મની વિજયની ઓળખ બની.",
+          sanskrit: "रामेण राज्याभिषिक्तः विभीषणः धर्मनिष्ठः करुणासम्पन्नः च राजा भूत्वा लङ्कां शासितवान्। सः राज्ये सुधारान् कृत्वा धर्मप्रवृत्तिं च प्रवर्तितवान्। सर्वे प्राणिनः सुखेन जीवनं यापयन्ति स्म। भयात् अत्याचाराच्च मुक्तां लङ्कां सः न्यायशान्तिपूर्णां चकार। रामस्य आदर्शानुसारेण सः राक्षसभूमिं पुण्यभूमिं चकार। तस्य शासनं धर्मविजयस्य प्रतीकम् अभवत्।"
+        }
+      },
+      {
+        question: "What was Rama’s view of Vibhishan after the war?", //Q.15
+        answers: {
+          english: "After the war, Rama deeply respected and trusted Vibhishan. He praised him for his integrity, wisdom, and loyalty to dharma. Rama saw Vibhishan not just as an ally but as a true devotee and a righteous king. By giving him the throne of Lanka, Rama acknowledged his worth and sealed a bond of mutual respect. Their relationship became an enduring example of divine friendship and moral alignment.",
+          hindi: "युद्ध के बाद राम ने विभीषण को अत्यंत सम्मान और विश्वास प्रदान किया। उन्होंने उनकी निष्ठा, बुद्धिमत्ता और धर्म के प्रति समर्पण की सराहना की। राम ने उन्हें केवल सहयोगी नहीं, बल्कि सच्चे भक्त और धर्मपरायण राजा के रूप में देखा। लंका का राज्य देकर राम ने उनके मूल्य को मान्यता दी और आपसी सम्मान का संबंध स्थापित किया। यह संबंध दिव्य मित्रता और नैतिक समानता का प्रतीक बना।",
+          gujarati: "યુદ્ધ પછી રામે વિભીષણ પર ઊંડો વિશ્વાસ કર્યો અને તેમને ખૂબ માન આપ્યો. તેમણે વિભીષણની નૈતિકતા, બુદ્ધિ અને ધર્મ પ્રત્યેની ભક્તિની પ્રશંસા કરી. રામે તેમને માત્ર સાથીદાર નહીં, પણ એક સચ્ચા ભક્ત અને ધર્મનિષ્ઠ રાજા તરીકે સ્વીકાર્યા. લંકાનું રાજ્ય આપીને રામે તેમનું મૂલ્ય સ્વીકાર્યું અને આદરનો સંબંધ સ્થાપ્યો. તેમનું જોડાણ દૈવી મિત્રતા અને નૈતિક એકતાનું ઉદાહરણ બની ગયું.",
+          sanskrit: "युद्धोपरान्ते रामः विभीषणं प्रति गाढं विश्वासं श्रद्धां च अकरोत्। सः तस्य सत्यनिष्ठां, बुद्धिं, धर्मनिष्ठां च प्रशशंस। रामः तं केवलं मित्रं न, अपि तु भक्तं धर्मनिष्ठं च राजानं अपश्यत्। लङ्काराज्यं प्रदाय तस्य मूल्यं समर्पितं चक्रे, पारस्परिकं सम्मानं स्थापनं च अकरोत्। एषः सम्बन्धः दिव्यसख्यस्य नैतिकसमत्वस्य च प्रतीकम् अभवत्।"
+        }
+      },
+      {
+        question: "Why did Ravana refuse to listen to Vibhishan’s advice?", //Q.16
+        answers: {
+          english: "Ravana’s arrogance and attachment to power blinded him to reason. When Vibhishan advised him to return Sita and seek peace, Ravana saw it as weakness. His ego refused to accept that his actions were immoral. He considered Vibhishan’s counsel as betrayal and was enraged by the suggestion of surrender. Thus, Ravana's pride and delusion led him to reject the wise and dharmic path shown by his brother.",
+          hindi: "रावण का अहंकार और सत्ता का मोह उसे विवेक से दूर कर चुका था। जब विभीषण ने उसे सीता को लौटाकर शांति स्थापित करने की सलाह दी, तो रावण ने इसे कायरता समझा। उसके अहं को यह स्वीकार्य नहीं था कि उसके कर्म अधार्मिक थे। उसने विभीषण की सलाह को विश्वासघात माना और समर्पण के विचार पर क्रोधित हो गया। उसका घमंड और भ्रम उसे धर्म के मार्ग से दूर ले गया।",
+          gujarati: "રાવણનો અહંકાર અને સત્તા પ્રત્યેનો મોહ તેને બુદ્ધિથી વંચિત બનાવી રહ્યો હતો. જ્યારે વિભીષણે તેને સીતા પરત આપીને શાંતિ સ્થાપવા કહ્યું, ત્યારે રાવણે તેને નબળાઈ માન્યું. તેની ઈગોએ સ્વીકારવામાં આવતું નહોતું કે તેના કર્મો અધર્મમય છે. તેણે વિભીષણની સલાહને દ્રોહ તરીકે જોયો અને સમર્પણના વિચારથી ગુસ્સે થયો. તેથી, રાવણનો અહંકાર અને ભ્રમજાળ તેને ધર્મના માર્ગથી દૂર લઈ ગયો.",
+          sanskrit: "रावणस्य गर्वः स्वराज्ये मोहश्च तं विवेकात् विमुक्तं चकार। यदा विभीषणः सीतायाः प्रत्यर्पणं शान्तिपथं च उपदिशत्, तदा रावणः तदं कातरत्वं मन्यते स्म। तस्य अहंकारः कर्माणि अधार्मिकाणि इति न स्वीकर्तुं शशाक। सः भ्रातुर्मतं द्रोहमिति गृहीत्वा कोपात् उद्धतः जातः। एवं तस्य मदो मोहश्च धर्ममार्गात् च्यावनं कृतवन्तौ।"
+        }
+      },
+      {
+        question: "What did Vibhishan symbolize in the Ramayana’s moral framework?", //Q.17
+        answers: {
+          english: "Vibhishan symbolizes the triumph of dharma over familial loyalty and blind allegiance. He represents a person who chooses righteousness even when it means going against one’s own kin. His actions affirm that standing by truth and justice is more important than upholding bonds that support evil. Vibhishan’s journey teaches that moral courage and discernment are the cornerstones of true devotion and leadership.",
+          hindi: "रामायण में विभीषण धर्म की विजय का प्रतीक हैं, जहाँ वह पारिवारिक संबंधों और अंधभक्ति से ऊपर उठते हैं। उन्होंने धर्म का साथ देने के लिए अपने ही भाई के विरुद्ध जाने का निर्णय लिया। उनके कार्य यह सिद्ध करते हैं कि सत्य और न्याय का साथ देना, बुराई से जुड़े संबंधों से अधिक महत्वपूर्ण है। उनका जीवन सिखाता है कि नैतिक साहस और विवेक ही सच्ची भक्ति और नेतृत्व का आधार हैं।",
+          gujarati: "વિભીષણ રામાયણમાં ધર્મની જીતનું પ્રતીક છે, જ્યાં તે કુટુંબનાં સંબંધો અને અંધ ભક્તિ કરતાં ધર્મને પસંદ કરે છે. તેમણે ધર્મના માર્ગે જવા માટે પોતાના ભાઈનો પણ વિરોધ કર્યો. તેમના કાર્ય દર્શાવે છે કે સત્ય અને ન્યાય સાથે ઊભા રહેવું એ દુષ્ટ સંબંધો કરતા વધુ મહત્વપૂર્ણ છે. તેમનું જીવન શીખવે છે કે નૈતિક હિંમત અને વિવેક એ સાચી ભક્તિ અને નેતૃત્વના આધારસ્તંભ છે.",
+          sanskrit: "रामायणे विभीषणः धर्मस्य विजयस्य प्रतीकः अस्ति, यत्र सः कुटुम्बबन्धनानि अन्धभक्तिं च त्यक्त्वा धर्ममार्गं स्वीकरोति। स्वभ्रातुः विरोधं कृत्वा अपि सः धर्मं अनुगतः। तस्य कर्माणि दर्शयन्ति यत् सत्यम् न्यायं च अधर्मबन्धेभ्यः श्रेष्ठं भवति। तस्य जीवनम् दर्शयति यत् नैतिकशौर्यं विवेकश्च एव सत्यभक्तेः नेतृत्वस्य च आधारः।"
+        }
+      },
+      {
+        question: "How was Vibhishan received by Rama’s army?", //Q.18
+        answers: {
+          english: "Initially, Rama’s army was suspicious of Vibhishan’s intentions, fearing he could be a spy for Ravana. Many warriors, including Sugriva, advised caution. However, Rama welcomed him with open arms, stating that anyone who seeks refuge should not be turned away. Rama’s acceptance of Vibhishan not only reassured the army but also displayed his compassion and unwavering commitment to dharma.",
+          hindi: "प्रारंभ में राम की सेना को विभीषण की मंशा पर संदेह था और उन्हें लगा कि वह रावण का जासूस हो सकता है। सुग्रीव सहित कई योद्धाओं ने सतर्कता की सलाह दी। परंतु राम ने उसे शरणागत मानकर ससम्मान स्वीकार किया। राम ने कहा कि जो शरण में आता है, उसे अस्वीकार नहीं किया जाना चाहिए। इस निर्णय ने सेना को आश्वस्त किया और राम के करुणामय स्वभाव और धर्म के प्रति निष्ठा को दर्शाया।",
+          gujarati: "શરૂઆતમાં રામની સેના વિભીષણના ઉદ્દેશ્ય વિશે શંકાસ્પદ હતી અને વિચારતી હતી કે કદાચ તે રાવણનો જાસૂસ હોઈ શકે. સુગ્રીવ સહિત ઘણા યોદ્ધાઓએ સાવધાની રાખવાની સલાહ આપી. પરંતુ રામે તેને આશ્રયાર્થી માનીને સહર્ષ સ્વીકાર્યો. રામે કહ્યું કે જે શરણમાં આવે છે તેને છોડી ન દેવું જોઈએ. આ નિર્ણય રામની દયાળુતા અને ધર્મપ્રતિ નिष्ठાને દર્શાવે છે.",
+          sanskrit: "आरम्भे रामसेनायां विभीषणस्य उद्देश्यानि संदिग्धानि आसन्। केचन योद्धारः, सुग्रीवः अपि, तं रावणस्य गुप्तचरं इति मन्यन्ते स्म। किन्तु रामः तं शरणागतं इति ज्ञात्वा सादरं स्वीकृतवान्। सः उक्तवान्—“शरणागतं न परित्यज्यते।” तस्य स्वीकृतिः न केवलं सेनायाः शंका निवारयति, अपि तु तस्य करुणा धर्मे च निष्ठां प्रकाशयति।"
+        }
+      },
+      {
+        question: "What was the significance of Vibhishan’s coronation?", //Q.19
+        answers: {
+          english: "Vibhishan’s coronation by Rama after Ravana’s defeat signified the restoration of dharma in Lanka. It was symbolic of the victory of righteousness over ego and injustice. By placing a noble and dharmic ruler on the throne, Rama ensured peace and prosperity for Lanka. The event also reflected Rama’s role not just as a warrior, but as a restorer of order and upholder of cosmic balance.",
+          hindi: "रावण की पराजय के बाद विभीषण का राम द्वारा राज्याभिषेक लंका में धर्म की पुनर्स्थापना का प्रतीक था। यह अहंकार और अन्याय पर धर्म की विजय का संकेत था। एक धर्मपरायण और योग्य राजा को सिंहासन पर बैठाकर राम ने लंका की शांति और समृद्धि सुनिश्चित की। यह घटना राम को केवल योद्धा ही नहीं, बल्कि सृष्टि में संतुलन और व्यवस्था स्थापित करने वाले के रूप में भी दर्शाती है।",
+          gujarati: "રાવણની હાર પછી રામ દ્વારા વિભીષણનો રાજ્યાભિષેક લંકામાં ધર્મની પુનઃસ્થાપનાનું પ્રતીક હતું. તે અહંકાર અને અન્યાય પર ધર્મની જીત દર્શાવતો હતો. ધર્મનિષ્ઠ અને યોગ્ય રાજાને ગાદી પર બેસાડીને રામે લંકામાં શાંતિ અને સમૃદ્ધિ સુનિશ્ચિત કરી. આ ઘટના રામને ફક્ત યુદ્ધવીર નહીં, પણ વ્યસ્થાપન અને સંતુલન સ્થાપક તરીકે પણ દર્શાવે છે.",
+          sanskrit: "रावणवधोपरान्ते रामेण विभीषणस्य राज्याभिषेकः लङ्कायां धर्मस्य पुनर्निर्माणस्य प्रतीकः आसीत्। सः अहंकारस्य अन्यायस्य च पराजयाय धर्मविजयस्य च सूचकः। धर्मिष्ठं न्यायप्रियं च राजानं सिंहासने स्थाप्य रामः लङ्कायाः शान्तिं समृद्धिं च सुनिश्चितवान्। एषः प्रसङ्गः रामं केवलं योद्धारं न, अपि तु विश्वस्य समत्वविधानकर्तारं दर्शयति।"
+        }
+      },
+      {
+        question: "How is Vibhishan’s character relevant in today’s world?", //Q.20
+        answers: {
+          english: "Vibhishan's character teaches the importance of moral clarity, courage, and standing up for what is right—even when it means opposing one’s own family or community. In a world where blind loyalty can perpetuate harm, his choice reminds us to align with truth and justice. He embodies the timeless value of dharma—doing the right thing regardless of personal cost. His story remains a beacon for ethical decision-making.",
+          hindi: "विभीषण का चरित्र आज के युग में नैतिक स्पष्टता, साहस और सही के पक्ष में खड़े होने का संदेश देता है, भले ही वह अपने परिवार या समाज के विरुद्ध ही क्यों न हो। जब अंधभक्ति से हानि हो सकती है, तब उनका निर्णय हमें सत्य और न्याय के साथ जुड़ने की प्रेरणा देता है। वे धर्म के शाश्वत मूल्यों के प्रतीक हैं—सही कार्य करना, चाहे वह कितना भी कठिन क्यों न हो। उनकी कथा नैतिक निर्णय के लिए मार्गदर्शक है।",
+          gujarati: "આજના સમયમાં વિભીષણનો પાત્ર નૈતિક સ્પષ્ટતા, સાહસ અને યોગ્ય વાત માટે ઊભા રહેવાની પ્રેરણા આપે છે—even જો તે પોતાના કુટુંબ કે સમાજ સામે હોય. જ્યારે અંધભક્તિ હાનિકારક બની શકે છે, ત્યારે વિભીષણનો નિર્ણય સત્ય અને ન્યાય સાથે જોડાવાની યાદ અપાવે છે. તેઓ ધર્મના શાશ્વત મૂલ્યોનું પ્રતિનિધિત્વ કરે છે—સાચું કરવું, ભલે તે અઘરું હોય. તેમની કથા એ નૈતિક નિર્ણય માટે દીવો બની રહે છે.",
+          sanskrit: "अद्यतनजगति विभीषणस्य चरित्रं नैतिकस्पष्टतायाः, साहसस्य, सत्यमार्गे स्थितेः च उपदेशं करोति। स्वपरिवारं स्वसमाजं वा विरुद्धं गत्वापि यः धर्ममार्गं स्वीकरोति, सः आदर्शः भवति। अन्धभक्त्या हानिः संभाव्या चेत्, तदा विभीषणस्य निर्णयः सत्यन्याययोः पक्षे स्थितिं स्मारयति। सः धर्मस्य सनातनमूल्यस्य प्रतीकः। तस्य कथा नैतिकविचाराय दीपः अस्ति।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
+

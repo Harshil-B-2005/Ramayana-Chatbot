@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Lakshman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Lakshman</h2>
+      <p>
+        Lakshman is Lord Ram’s devoted younger brother, known for his unwavering loyalty, courage, and selfless service. He accompanies Ram and Sita into exile, protects them tirelessly, and plays a crucial role in the battle against Ravan, embodying the ideals of brotherhood and dharma.  </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const data = [
+      {
+        question: "Why did Lakshman choose to accompany Ram during his exile?", //Q.1
+        answers: {
+          english: "Lakshman chose to accompany Ram during his exile out of deep love, loyalty, and devotion toward his elder brother. Despite not being exiled himself, he insisted on joining Ram and Sita to serve them in the forest. He considered Ram to be his guide and ideal. Lakshman gave up royal comforts willingly, dedicating his life to protecting and assisting Ram. His decision showcases his selflessness and unwavering brotherly bond.",
+          hindi: "लक्ष्मण ने अपने बड़े भाई राम के प्रति गहरी प्रेम, निष्ठा और भक्ति के कारण वनवास में उनके साथ जाने का निर्णय लिया। स्वयं को वनवास न मिलने पर भी उन्होंने राम और सीता के साथ जाने की जिद की। वे राम को अपने मार्गदर्शक और आदर्श मानते थे। उन्होंने राजसी सुखों को त्याग कर, अपना जीवन उनकी सेवा में समर्पित कर दिया। उनका यह निर्णय उनके त्याग और भाईचारे की गहराई को दर्शाता है।",
+          gujarati: "લક્ષ્મણે પોતાના મોટા ભાઈ રામ પ્રત્યેની ઊંડી પ્રેમભાવના, નિષ્ઠા અને ભક્તિથી રામના વનવાસ દરમિયાન તેમની સાથે જવાનું પસંદ કર્યું. ભલે તેમને વનવાસ મળ્યો ન હતો, છતાં તેઓ રામ અને સીતા સાથે જવા આંજી રહ્યા. તેઓ રામને પોતાના માર્ગદર્શક અને આદર્શ માનતા હતા. લક્ષ્મણે રાજકીય સુખ-સગવડ ત્યજીને પોતાનું જીવન રામની સેવા માટે સમર્પિત કર્યું. તેમનો આ નિર્ણય તેમના ત્યાગ અને ભાઈચારા દર્શાવે છે.",
+          sanskrit: "लक्ष्मणः भ्रातुः रामस्य प्रति गाढं प्रेम, निष्ठां च भक्तिं च दृष्ट्वा तेन सह वनं गतः। सः स्वयमेव वनवासं न प्राप्तवान् अपि, रामं सीतां च अनुसृत्य तेषां सेवायै वनं ययौ। रामं स्वमार्गदर्शिनं आदर्शं च मन्यते स्म। राजसुखानि त्यक्त्वा, सः स्वजीवनं रामसेवायै समर्पितवान्। अस्य निर्णयस्य मूलं तस्य त्यागबुद्धिः भ्रातृप्रेम च।"
+        }
+      },
+      {
+        question: "What was Lakshman’s role during Ram and Sita’s exile?", //Q.2
+        answers: {
+          english: "During the exile, Lakshman took on the role of protector and caretaker for both Ram and Sita. He built their hermitage in Panchavati, guarded them from dangers, and ensured their safety at all times. He stayed awake at night to protect them from wild animals and demons. Lakshman lived a life of austerity, never complaining or resting, dedicating himself entirely to his brother's service. His vigilance and strength were key to their survival in the forest.",
+          hindi: "वनवास के दौरान, लक्ष्मण ने राम और सीता दोनों के रक्षक और सेवक की भूमिका निभाई। उन्होंने पंचवटी में उनके लिए कुटिया बनाई, उन्हें हर खतरे से बचाया और उनकी सुरक्षा सुनिश्चित की। वे रात्रि में जागरण करते थे ताकि जंगली जानवरों और राक्षसों से रक्षा कर सकें। उन्होंने कठोर जीवन जिया, कभी शिकायत नहीं की और न ही विश्राम किया। उनकी सतर्कता और शक्ति ने वन में उनके जीवित रहने में महत्वपूर्ण भूमिका निभाई।",
+          gujarati: "વનવાસ દરમિયાન, લક્ષ્મણે રામ અને સીતાની રક્ષા અને સેવા કરવાની ભૂમિકા ભજવી. તેમણે પંચવટીમાં તેમના માટે કૂટીર બનાવી, તેમને તમામ ખતરાઓથી બચાવ્યા અને તેમની સુરક્ષા સુનિશ્ચિત કરી. તેઓ રાત્રે જાગતા રહેતા કેwild જાનવરો અને રાક્ષસોથી રક્ષા કરી શકે. લક્ષ્મણે તપસ્વી જીવન વિતાવ્યું, કદી ફરિયાદ ન કરી કે આરામ લીધો નહિ. તેમની સતર્કતા અને શક્તિએ જંગલમાં રામ-સીતા માટે બચાવમાં મોટી ભૂમિકા ભજવી.",
+          sanskrit: "वनवासकाले लक्ष्मणः रामसीतयोः रक्षकः सेवकश्च बभूव। पंचवट्यां तयोः कृते आश्रमं निर्माय, तौ सर्वतः रक्षितवान्। रात्रौ जाग्रन् स्थित्वा, मृग-राक्षसादिभ्यः रक्षणं अकरोत्। तेन कठोरं जीवनं यापितं, न कदा अपि क्लेशं व्याहृतवान्। तस्य जागरूकता शक्तिश्च वनवासे तयोः जीवनरक्षणाय अत्यावश्यकम्।"
+        }
+      },
+      {
+        question: "Why did Lakshman cut off Surpanakha’s nose?", //Q.3
+        answers: {
+          english: "Surpanakha, Ravan’s sister, approached Ram with romantic intentions. When Ram rejected her and directed her to Lakshman, she grew angry upon being mocked. In a fit of rage, she attacked Sita, attempting to harm her. To protect Sita, Lakshman intervened swiftly and disfigured Surpanakha by cutting off her nose and ears. This act was not of cruelty but of defense, showing his deep commitment to Sita's safety and dharma.",
+          hindi: "रावण की बहन शूर्पणखा ने राम के सामने प्रेम प्रस्ताव रखा। राम के इंकार करने और लक्ष्मण की ओर इंगित करने पर, वह क्रोधित हो गई। गुस्से में आकर उसने सीता पर आक्रमण किया। सीता की रक्षा हेतु, लक्ष्मण ने तुरंत हस्तक्षेप कर उसकी नाक और कान काट दिए। यह कार्य क्रूरता का नहीं, बल्कि रक्षा का था, जो सीता की सुरक्षा और धर्म के प्रति उसकी प्रतिबद्धता दर्शाता है।",
+          gujarati: "રાવણની બહેન શૂર્પણખાએ રામને પ્રેમ પ્રસ્તાવ આપ્યો. રામે ઇનકાર કરતા અને લક્ષ્મણ તરફ ઈશારો કરતા, તે ક્રોધિત થઈ ગઈ. ગુસ્સામાં તે સીતાને નુકસાન પહોંચાડવા દોડતી. લક્ષ્મણે તરત જ હસ્તક્ષેપ કર્યો અને શૂર્પણખાની નાક અને કાન કાપી નાખ્યા. આ ક્રૂરતા નહીં, પરંતુ રક્ષા માટેનું કાર્ય હતું, જે સીતાની સુરક્ષા અને ધર્મ માટે લક્ષ્મણની પ્રતિબદ્ધતા દર્શાવે છે.",
+          sanskrit: "शूर्पणखा रावणस्य भगिनी रामं स्नेहेन उपगता। रामेण तस्याः प्रस्तावे निःस्पृहतया प्रत्युत्तरं दत्तम्। सा क्रुद्धा भूत्वा सीतां हन्तुं प्रवृत्ता। लक्ष्मणः शीघ्रं प्रवृत्त्याः तां रोद्धुम् उपक्रम्य, तस्याः नासिकां कर्णौ च छित्वा ताम् विकृतवती। एषा क्रिया न तु क्रूरता, अपितु सीतारक्षणाय धर्मपालनस्य प्रतीकः।"
+        }
+      },
+      {
+        question: "What was Lakshman’s reaction to Ram’s grief after Sita’s abduction?", //Q.4
+        answers: {
+          english: "After Sita’s abduction by Ravan, Ram was overwhelmed with sorrow and blamed himself for her loss. Lakshman, though equally distressed, remained composed and tried to console Ram. He encouraged Ram to remain strong and reminded him of his divine mission. Lakshman’s support was crucial during Ram’s despair, as he gave him emotional strength and logical reasoning. His calmness balanced Ram’s emotional turmoil.",
+          hindi: "सीता के अपहरण के बाद, राम अत्यधिक दुःखी हो गए और स्वयं को दोष देने लगे। लक्ष्मण भी दुःखी थे, परंतु उन्होंने धैर्य बनाए रखा और राम को सांत्वना देने का प्रयास किया। उन्होंने राम को बलपूर्वक संयमित रहने की प्रेरणा दी और उनके दिव्य उद्देश्य की याद दिलाई। राम के शोक में, लक्ष्मण का यह समर्थन अत्यंत महत्वपूर्ण था क्योंकि उन्होंने उन्हें भावनात्मक संबल और तार्किक दिशा दी।",
+          gujarati: "સીતા અપહરણ બાદ રામ ખૂબ દુઃખી થયા અને પોતાને દોષ આપતા હતા. લક્ષ્મણ પણ દુઃખી હતા પરંતુ શાંત રહ્યા અને રામને સમજાવવાનો પ્રયાસ કર્યો. તેમણે રામને મજબૂત રહેવાની પ્રેરણા આપી અને તેમના દૈવી ધ્યેયની યાદ અપાવી. રામના દુઃખની ક્ષણે, લક્ષ્મણનો ટેકો અત્યંત મહત્વનો હતો, કેમ કે તેમણે રામને ભાવનાત્મક શાંતિ અને તર્કસંગત દિશા આપી.",
+          sanskrit: "सीतायाः रावणेन हरणे जाता दुःखेन रामः आत्मनं दोषयामास। लक्ष्मणोऽपि दुःखितः सन् अपि धैर्यं धारयन् भ्रातरं सान्त्वयामास। सः रामं शक्तिमन्तं कृत्वा तस्य दिव्यकर्तव्यं स्मारयामास। रामस्य विषादे लक्ष्मणस्य समर्थनं परमं सहायकम् आसीत्, यः तं भावनात्मकबलं तर्कयुक्तं च दृष्टिं अददात्।"
+        }
+      },
+      {
+        question: "How did Lakshman react when Ram asked him to leave Sita alone in the forest?", //Q.5
+        answers: {
+          english: "When Ram commanded Lakshman to abandon Sita in the forest, Lakshman was devastated. He could not believe Ram’s decision, but out of obedience, he complied with a heavy heart. He took Sita to Valmiki’s ashram and left her there, his eyes filled with tears. Lakshman’s sorrow was immense, as he revered Sita like his own mother. His silent suffering showed his loyalty to duty despite personal anguish.",
+          hindi: "जब राम ने लक्ष्मण को सीता को वन में छोड़ आने का आदेश दिया, तो लक्ष्मण स्तब्ध रह गए। उन्हें यह निर्णय स्वीकार नहीं हुआ, परंतु आज्ञापालन में उन्होंने भारी मन से सीता को वाल्मीकि के आश्रम छोड़ दिया। उनकी आँखें आँसुओं से भर गईं। लक्ष्मण को यह कार्य अत्यंत पीड़ादायक लगा क्योंकि वे सीता को माँ के समान मानते थे। उनका मौन दुःख उनके कर्तव्य के प्रति समर्पण को दर्शाता है।",
+          gujarati: "જ્યારે રામે લક્ષ્મણને સીતાને જંગલમાં એકલી છોડી આવવાનું કહ્યું, ત્યારે લક્ષ્મણ આશ્ચર્યચકિત થઈ ગયા. તેમને આ નિર્ણય માન્ય ન લાગ્યો, પરંતુ ભાઈની આજ્ઞાનું પાલન કરવા ભારે હૃદયે તેમણે સીતાને વાલ્મીકિ આશ્રમ છોડ્યા. તેમની આંખો પાણીથી ભરાઈ ગઈ. સીતાને તેઓ માતા સમાન માનતા હોવાથી આ કાર્ય ખૂબ દુ:ખદ હતું. તેમનો મૌન દુઃખ તેમનો ફરજપ્રતિ નિષ્ઠા દર્શાવે છે.",
+          sanskrit: "यदा रामः लक्ष्मणं सीतां वने परित्यक्तुं आज्ञापयत्, तदा लक्ष्मणः दुःखेन विकम्पितः। सः निर्णयं न स्वीचक्रे, तथापि आज्ञां पालयन् सीतां वाल्मीक्याश्रमे न्यवेशयत्। तस्य नेत्रयोः अश्रूणि प्रवहन्ति स्म। सीतां मातृवत् पूज्यतां यः लक्ष्मणः, तस्य मनसि महान् शोकः आसीत्। सः मौनं दुःखं तस्य कर्तव्यानिष्ठां सूचयति।"
+        }
+      },
+      {
+        question: "Why did Lakshman draw the Lakshman Rekha, and what was its significance?", //Q.6
+        answers: {
+          english: "Lakshman drew the Lakshman Rekha, a protective line around the hut in Panchavati, before going in search of Ram at Sita’s request. It was meant to safeguard Sita in his absence. He warned her not to cross it, as it was imbued with mystical protection. The line symbolizes boundaries of dharma and obedience. Sita crossing it led to her abduction, making it a pivotal moment in the Ramayana that highlights the cost of crossing divine limits.",
+          hindi: "लक्ष्मण ने पंचवटी में कुटिया के चारों ओर लक्ष्मण रेखा बनाई जब सीता के आग्रह पर वे राम को ढूंढने गए। यह रेखा सीता की रक्षा के लिए खींची गई थी। उन्होंने सीता को चेतावनी दी थी कि वह इसे पार न करें क्योंकि यह एक दिव्य सुरक्षा रेखा थी। यह रेखा धर्म और मर्यादा की सीमा का प्रतीक बन गई। सीता के इसे पार करने से उनका अपहरण हुआ, जिससे यह घटना अत्यंत महत्वपूर्ण बन गई।",
+          gujarati: "લક્ષ્મણે પંચવટીમાં કૂટીર ની આસપાસ લક્ષ્મણ રેખા દોરેલી જ્યારે તેઓ સીતાના વિનંતિ પર રામને શોધવા ગયેલા. આ રેખા સીતાની રક્ષા માટે દોરી હતી. લક્ષ્મણે સીતાને ચેતવણી આપી કે તે આ રેખા પાર ન કરે, કારણ કે તેમાં દૈવી સંરક્ષણ હતું. લક્ષ્મણ રેખા ધર્મ અને મર્યાદાની સીમાનું પ્રતિક બની. સીતાના તેને પાર કરતા તેમનું અપહરણ થયું, જે રામાયણમાં એક મહત્વપૂર્ણ વળાંક છે.",
+          sanskrit: "लक्ष्मणः पंचवट्यां कुटीरस्य चतुर्दिशं लक्ष्मणरेखां अरेखयत्, यदा सः सीतायाः निवेदनात् रामं अन्वेष्टुं ययौ। तां रेखां सीतारक्षणाय रचितवान्। तया उवाच – एषा रेखा ते रक्षां करिष्यति, तां मा अतिक्रामः। एषा रेखा धर्मस्य मर्यादायाः च सूचकः। सीतया तस्याः अतिक्रमणेन अपहरणं जातं, यः रामायणस्य अत्यन्तं महत्त्वपूर्णः क्षणः।"
+        }
+      },
+      {
+        question: "How did Lakshman help in building the bridge to Lanka?", //Q.7
+        answers: {
+          english: "Lakshman played an active role in the construction of the bridge (Setu) to Lanka under the guidance of Nala. Alongside the Vanaras, he carried heavy boulders, cleared pathways, and organized the workforce. Though a prince, he labored like a common soldier, showcasing humility and dedication. His efforts in this task reflected his commitment to the mission of rescuing Sita and his readiness to perform any role for Ram’s cause.",
+          hindi: "लक्ष्मण ने नल के निर्देशन में लंका तक सेतु निर्माण में सक्रिय भूमिका निभाई। उन्होंने वानरों के साथ मिलकर पत्थर उठाए, रास्ते साफ किए और श्रमिकों का संचालन किया। एक राजकुमार होते हुए भी उन्होंने सामान्य सैनिक की तरह परिश्रम किया, जो उनके विनम्र स्वभाव और समर्पण को दर्शाता है। इस कार्य में उनका प्रयास सीता की मुक्ति और राम के उद्देश्य के प्रति उनकी प्रतिबद्धता को दर्शाता है।",
+          gujarati: "લક્ષ્મણે નલના માર્ગદર્શન હેઠળ લંકા સુધીના પુલ (સેતુ)ના નિર્માણમાં સક્રિય ભૂમિકા ભજવી. તેમણે વાનરો સાથે મળીને મોટા પથ્થરો ઉઠાવ્યા, રસ્તાઓ સાફ કર્યા અને શ્રમિકોને સંકલિત કર્યા. ભલે તે રાજકુમાર હતા, છતાં તેમણે સામાન્ય સૈનિકની જેમ કામ કર્યું, જે તેમના વિનમ્ર અને સમર્પિત સ્વભાવને દર્શાવે છે. સીતાની મુક્તિ માટે આ પ્રયત્ન રામના ધ્યેય માટે તેમની પ્રતિબદ્ધતા દર્શાવે છે.",
+          sanskrit: "लक्ष्मणः नलस्य नेतृत्वे लङ्कासेतुनिर्माणे सक्रियं योगदानं दत्तवान्। सः वानरैः सह शिलाः वाहयामास, मार्गान् शुद्धवान्, कर्मकरान् च संयोजितवान्। यद्यपि सः राजकुमारः आसीत्, तथापि सैनिकवत् परिश्रमेण कार्यं अकरोत्। एषः तस्य विनयः समर्पणं च सूचयति। सीतारक्षणाय तस्य प्रयासः रामकार्यार्थे तस्य भक्तिं दर्शयति।"
+        }
+      },
+      {
+        question: "What was Lakshman’s role in the battle against Indrajit?", //Q.8
+        answers: {
+          english: "Lakshman played a heroic role in defeating Indrajit, Ravan’s powerful son. Indrajit used illusions and dark magic in battle, making him nearly invincible. On Ram’s command, Lakshman fought alongside Vibhishan and finally killed Indrajit after a fierce battle. This victory was crucial in weakening Ravan’s forces. Lakshman’s courage, endurance, and divine aid from the gods helped him achieve this difficult task.",
+          hindi: "लक्ष्मण ने इंद्रजीत, जो रावण का शक्तिशाली पुत्र था, को पराजित कर वीरता का प्रदर्शन किया। इंद्रजीत मायावी और तंत्रविद्या में निपुण था, जिससे उसे पराजित करना कठिन था। राम के आदेश पर लक्ष्मण ने विभीषण के साथ युद्ध किया और भीषण संग्राम के बाद इंद्रजीत को मार डाला। यह विजय रावण की सेना को कमजोर करने में निर्णायक रही। लक्ष्मण की वीरता, सहनशीलता और देवताओं से प्राप्त सहायता इस कार्य में सहायक रही।",
+          gujarati: "લક્ષ્મણે રાવણના શક્તિશાળી પુત્ર ઇન્દ્રજિતનો પરાજય કરીને પરાક્રમ દર્શાવ્યો. ઇન્દ્રજિત માયાજાળ અને તંત્રમાં નિષ્ણાત હતો, જેથી તેને હરાવવું અતિ કઠિન હતું. રામના આદેશથી લક્ષ્મણે વિભીષણ સાથે યુદ્ધ કર્યું અને ભારે યુદ્ધ પછી ઇન્દ્રજિતને વિંધન કર્યું. આ વિજય રાવણની સેના માટે મોટો આઘાત હતો. લક્ષ્મણના શૌર્ય, સહનશક્તિ અને દેવોથી મળેલી સહાય તેમને સફળ બનાવવામાં ઉપકારક રહી.",
+          sanskrit: "लक्ष्मणः रावणपुत्रं महाबलीं इन्द्रजितं विजित्य वीरत्वं प्रदर्शितवान्। इन्द्रजितः मायायाः प्रयोगे तथा तन्त्रविद्यायां निपुणः आसीत्, येन तं जेतुं कठिनं आसीत्। रामस्य आज्ञया लक्ष्मणः विभीषणेन सह युद्धं कृत्वा, दीर्घयुद्धे इन्द्रजितं हत्वा। एषा विजयः रावणबलस्य दुर्बलनं कारणम् अभवत्। तस्य साहस, धैर्यं च, देवदत्तसाहाय्येन मिलित्वा, तं सफलं चकार।"
+        }
+      },
+      {
+        question: "What was Lakshman’s attitude towards Hanuman?", //Q.9
+        answers: {
+          english: "Lakshman deeply respected Hanuman for his devotion, strength, and wisdom. Initially skeptical during Hanuman’s first meeting, Lakshman quickly recognized his sincerity and grew to trust him. During the war, he relied on Hanuman’s support and even owed his life to him when Hanuman brought the Sanjeevani herb. Their bond was built on mutual respect, and Lakshman viewed Hanuman not as a servant, but as a noble ally.",
+          hindi: "लक्ष्मण हनुमान की भक्ति, शक्ति और बुद्धि के प्रति गहरा सम्मान रखते थे। प्रारंभिक भेंट में थोड़ी संदेह की भावना थी, परंतु जल्दी ही उन्होंने हनुमान की निष्ठा को पहचाना। युद्ध के समय उन्होंने हनुमान के सहयोग पर विश्वास किया और संजीवनी बूटी लाने पर तो उन्होंने अपने प्राण उन्हीं के कारण पाए। उनका संबंध आपसी सम्मान पर आधारित था और लक्ष्मण हनुमान को सेवक नहीं, एक श्रेष्ठ सहयोगी मानते थे।",
+          gujarati: "લક્ષ્મણ હનુમાનની ભક્તિ, શક્તિ અને બુદ્ધિનો ખૂબ માન કરતા હતા. શરૂઆતમાં થોડી શંકા રાખી હતી, પરંતુ હનુમાનની નિષ્ઠા વહેલી ઓળખી. યુદ્ધ દરમિયાન તેમણે હનુમાન પર પૂરો ભરોસો રાખ્યો અને સંજીવની લાવતાં તેઓ હનુમાનને જીવનદાતા માની રહ્યા. તેમનો સંબંધ પરસ્પર સન્માન પર આધારિત હતો અને લક્ષ્મણ હનુમાનને ભૃત્ય નહિ, પરંતુ મહાન સહયોગી માનતા.",
+          sanskrit: "लक्ष्मणः हनूमतः भक्तिं, बलं, बुद्धिं च अत्यन्तं सम्मानं अकरोत्। प्रारम्भे हनूमतः आगमनकाले सः किंचित् सन्देहं अकरोत्, किन्तु शीघ्रमेव तस्य निष्ठां जिज्ञासित्वा विश्वासं च प्राप्तवान्। युद्धकाले हनूमतः साहाय्ये निर्भरः आसीत्, यदा हनूमता संजीवनी औषधिः अनीताभवत्, तदा तेन जीवितं लब्धम्। तयोः सम्बन्धः परस्परसम्मानपूर्वकः आसीत्, लक्ष्मणः हनूमन्तं दासं न, किन्तु श्रेष्ठं मित्रं मन्यते।"
+        }
+      },
+      {
+        question: "How did Lakshman get injured in the war, and how was he saved?", //Q.10
+        answers: {
+          english: "Lakshman was gravely injured by Indrajit’s powerful weapon, the Shakti, during the battle in Lanka. He fell unconscious, and his life was in danger. Ram was devastated and nearly lost hope. At the advice of the physician Sushena, Hanuman flew to the Himalayas and brought the entire Dronagiri mountain with the Sanjeevani herb. The herb revived Lakshman. This event emphasized the bond between Ram, Lakshman, and Hanuman, and the divine protection they had.",
+          hindi: "लंका युद्ध में लक्ष्मण इंद्रजीत के शक्तिशाली अस्त्र ‘शक्ति’ से गंभीर रूप से घायल हो गए थे। वे मूर्छित हो गए और उनके प्राण संकट में आ गए। राम अत्यंत शोकाकुल हो गए और लगभग आशा खो बैठे। वैद्य सुषेण की सलाह पर हनुमान हिमालय गए और संजीवनी बूटी सहित पूरा द्रोणगिरि पर्वत ले आए। संजीवनी ने लक्ष्मण को पुनः जीवित किया। यह घटना राम, लक्ष्मण और हनुमान के आपसी संबंध और दिव्य संरक्षण को दर्शाती है।",
+          gujarati: "લંકાના યુદ્ધમાં લક્ષ્મણ ઇન્દ્રજિતના શક્તિ નામના શસ્ત્રથી ગંભીર રીતે ઘાયલ થયા હતા. તેઓ બેભાન પડી ગયા અને જીવ જોખમમાં મૂકાઈ ગયો. રામ ખૂબ દુઃખી થયા અને આશા ગુમાવી દીધી. વૈદ્ય સુષેણના સૂચનથી હનુમાને હિમાલય જઈને દ્રોણગિરિ પર્વત સહિત સંજીવની લાવી. સંજીવનીથી લક્ષ્મણ પુનઃ સજીવ થયા. આ ઘટનાએ રામ-લક્ષ્મણ-હનુમાનની જોડાણ અને દૈવી રક્ષણ દર્શાવ્યું.",
+          sanskrit: "लङ्कायां युद्धे इन्द्रजिता शक्तिनाम्ना अस्त्रेण लक्ष्मणः गम्भीरं व्रणं प्राप्तवान्। सः मूर्छितः भूत्वा मरणसीमां प्राप्नोत्। रामः दुःखेन व्याकुलः आशां त्यक्तवानिव। सुषेणवैद्यस्य उपदेशेन हनूमता हिमालयं गत्वा द्रोणगिरिं सह संजीवनी औषधिं अनीतम्। तया औषध्या लक्ष्मणः पुनः जीवितः। एषा घटना तेषां आपसीयम् अनुरागं दैविकं च रक्षणं सूचयति।"
+        }
+      },
+      {
+        question: "How did Lakshman show his anger during the exile?", //Q.11
+        answers: {
+          english: "Lakshman was known for his fierce temper, especially when it came to matters of dharma and disrespect toward Ram or Sita. During exile, he displayed intense anger when Sita questioned Ram’s decision to go after the golden deer, suspecting foul play. He also got enraged when Ram was insulted by others, including Parashuram and Kaikeyi. However, his anger was always rooted in loyalty, and he never crossed the boundaries of respect or duty.",
+          hindi: "लक्ष्मण अपने क्रोध के लिए प्रसिद्ध थे, विशेष रूप से जब बात धर्म की या राम और सीता के अपमान की होती थी। वनवास के दौरान उन्होंने तब क्रोध प्रकट किया जब सीता ने स्वर्ण मृग को लेकर राम के निर्णय पर संदेह किया। वे तब भी क्रोधित हुए जब परशुराम या कैकेयी ने राम का अपमान किया। फिर भी उनका क्रोध सदा भक्ति से प्रेरित था, और उन्होंने कभी भी मर्यादा का उल्लंघन नहीं किया।",
+          gujarati: "લક્ષ્મણ તેમના ઉગ્ર સ્વભાવ માટે જાણીતા હતા, ખાસ કરીને જ્યારે વાત ધર્મની અથવા રામ અને સીતાના અપમાનની આવતી.વનવાસ દરમ્યાન તેમણે તીવ્ર ક્રોધ વ્યક્ત કર્યો જ્યારે સીતાએ સુવર્ણ મૃગ વિશે રામના નિર્ણય પર શંકા વ્યક્ત કરી. તેઓ ત્યારે પણ ગુસ્સે થયા જ્યારે પરશુરામ અથવા કૈકેયીએ રામનો અપમાન કર્યો. તેમ છતાં, તેમનો ગુસ્સો હંમેશા ભક્તિથી ભરેલો હતો અને તેમણે ક્યારેય મર્યાદાનો ભંગ કર્યો ન હતો.",
+          sanskrit: "लक्ष्मणः क्रोधी स्वभावेन प्रसिद्धः आसीत्, विशेषतः यदा धर्महीनता वा रामसीतयोः अवमानः जातः। वनवासे सः तदा कुपितः अभवत् यदा सीतया स्वर्णमृगविषये रामस्य निर्णयः सन्दिग्धः अभवत्। यदा परशुरामः वा कैकेयी रामस्य निन्दां अकुरुत् तदा अपि सः कुपितः जातः। तथापि, तस्य क्रोधः भक्तिपूरितः आसीत्, सः कदापि मर्यादां न अतिक्रान्तवान्।"
+        }
+      },
+      {
+        question: "How did Lakshman react when Bharat came to meet Ram in the forest?", //Q.12
+        answers: {
+          english: "When Bharat arrived at Chitrakoot with his army to meet Ram and request him to return, Lakshman initially mistook it as an attack. His temper flared, and he expressed a strong desire to fight Bharat, thinking he had come with hostile intent. However, Ram calmed him and explained Bharat’s pure intentions. Lakshman, upon realizing the truth, felt remorseful and welcomed Bharat with great affection and humility.",
+          hindi: "जब भरत सेना सहित चित्रकूट आए और राम से अयोध्या लौटने का निवेदन किया, तब लक्ष्मण ने पहले इसे आक्रमण समझा। उन्होंने युद्ध की इच्छा प्रकट की क्योंकि उन्हें लगा कि भरत द्वेष भाव से आए हैं। परंतु राम ने उन्हें शांति से भरत के शुभ उद्देश्य को समझाया। सत्य जानने के बाद लक्ष्मण को पछतावा हुआ और उन्होंने भरत का स्नेहपूर्वक स्वागत किया।",
+          gujarati: "જ્યારે ભરત રામને મળવા અને તેમને અયોધ્યા પાછા લઈ જવા માટે ચિત્રકૂટ પહોંચ્યા, ત્યારે લક્ષ્મણે પહેલા તેને આક્રમણ માન્યું. તેમણે ભરત સામે યુદ્ધની ઈચ્છા વ્યક્ત કરી કારણ કે તેમને લાગ્યું કે ભરત દુશ્મનભાવથી આવ્યો છે. પરંતુ રામે તેમને શાંતિપૂર્વક સમજાવ્યું કે ભરતના આશય શુદ્ધ છે. સત્ય જાણ્યા પછી લક્ષ્મણને ખેદ થયો અને તેમણે ભરતનું પ્રેમપૂર્વક સ્વાગત કર્યું.",
+          sanskrit: "यदा भरतः सैन्येन सह चित्रकूटं आगतः रामं मिलित्वा अयोध्यां प्रत्यागमनं प्रार्थितुं, तदा लक्ष्मणः तं आक्रमणरूपेण मान्यतवान्। तेन युद्धे सम्मिलितुं इच्छा प्रकटिता, मन्यते स्म यः भरतः वैरभावेन आगतः। किन्तु रामः तं शांतपूर्वकं भरतस्य शुद्धं च मनोभावं व्याख्यातवान्। सत्यं ज्ञात्वा लक्ष्मणः खिन्नः अभवत्, सः भरतं प्रेम्णा सविनयेन च स्वागतवान्।"
+        }
+      },
+      {
+        question: "What was Lakshman’s role in the Agni Pariksha episode?", //Q.13
+        answers: {
+          english: "After the war, when Ram asked Sita to prove her chastity through the Agni Pariksha, Lakshman had to prepare the fire as instructed. Though deeply pained by the situation and aware of Sita’s purity, Lakshman obeyed Ram's command out of duty. His silent suffering in this episode reflects his unwavering loyalty and the difficult burdens he bore as a brother and servant of dharma, even when it conflicted with his emotions.",
+          hindi: "युद्ध के बाद जब राम ने सीता की पवित्रता सिद्ध करने हेतु अग्नि परीक्षा की बात कही, तब लक्ष्मण को अग्नि तैयार करने का आदेश मिला। यह कार्य करते समय लक्ष्मण अत्यंत पीड़ा में थे, क्योंकि वे सीता की पवित्रता जानते थे। फिर भी उन्होंने राम की आज्ञा का पालन किया। यह घटना उनके मन में छिपे दर्द और धर्म के प्रति उनकी अटूट निष्ठा को दर्शाती है।",
+          gujarati: "યુદ્ધ પછી જ્યારે રામે સીતાની પવિત્રતા સાબિત કરવા અગ્નિ પરીક્ષા માંગેલી, ત્યારે લક્ષ્મણને અગ્નિ તૈયાર કરવાનો આદેશ મળ્યો. તેમને સીતાની પવિત્રતા પર સંપૂર્ણ વિશ્વાસ હતો અને તેમ છતાં તેમણે રામની આજ્ઞા પાળીને ફરજ નિભાવી. આ પ્રસંગમાં લક્ષ્મણનો આંતરિક દુઃખ અને તેમના ધર્મ માટેનો તટસ્થ નમ્ર સમર્પણ સ્પષ્ટ દેખાય છે.",
+          sanskrit: "युद्धोत्तरकाले यदा रामः सीतायाः शुद्धिं सिद्ध्यर्थं अग्निपरीक्षां अन्वशासीत्, तदा लक्ष्मणाय अग्नेः समायोजनं आज्ञापितम्। लक्ष्मणः सीतायाः पावनतां जानन् अपि, तं कर्म अकुर्वन्, कारणं धर्मपालनम्। अस्मिन् प्रसङ्गे तस्य मौनं दुःखं च, भ्रातृभक्तिं धर्मनिष्ठां च दर्शयति।"
+        }
+      },
+      {
+        question: "How did Lakshman behave after the victory in Lanka?", //Q.14
+        answers: {
+          english: "After Ravan's defeat, Lakshman did not show pride or arrogance. Instead, he remained humble and focused on Ram’s command. He helped restore order in Lanka, supported Vibhishan’s coronation, and ensured the Vanara army’s needs were met. His behavior post-war reflected a true warrior’s spirit — not just valor in battle, but humility in victory. Lakshman always saw himself as Ram’s servant and maintained that attitude throughout.",
+          hindi: "लंका विजय के बाद लक्ष्मण ने कभी घमंड या अभिमान नहीं दिखाया। उन्होंने विनम्रता से राम के आदेशों का पालन किया, विभीषण के राज्याभिषेक में सहायता की और वानर सेना की आवश्यकताओं का ध्यान रखा। युद्ध के बाद उनका व्यवहार एक सच्चे योद्धा की भावना को दर्शाता है — युद्ध में पराक्रम और विजय में विनय। लक्ष्मण ने सदा अपने को राम का सेवक माना और यही भाव बनाए रखा।",
+          gujarati: "લંકા વિજય પછી લક્ષ્મણે ક્યારેય ઘમંડ અથવા અહંકાર દર્શાવ્યો ન હતો. તેમણે નમ્રતાથી રામના આદેશોને અનુસરી વાંરાઓની જરૂરિયાતો પૂરી કરી અને વિભીષણના રાજ્યાભિષેકમાં સહાય આપી. યુદ્ધ પછી તેમનું વર્તન એક સચ્ચા યોદ્ધાની ભાવનાને દર્શાવે છે — યુદ્ધમાં શૌર્ય અને વિજયમાં વિનમ્રતા. લક્ષ્મણે પોતાને હંમેશાં રામનો સેવક માન્યો અને તે ભાવનાને કાયમ રાખી.",
+          sanskrit: "लङ्काविजयेन पश्चात् लक्ष्मणः कदापि गर्वं न अकरोत्। सः विनयेन रामस्य आदेशान् अनुतिष्ठत्, विभीषणस्य राज्याभिषेकं समायोजितवान्, वानरसेनायाः च आवश्यकाणि सम्पादितवान्। युद्धोत्तरकालीनं तस्य आचरणं सत्यम् वीरस्वभावं दर्शयति — युद्धे शौर्यं, विजये विनयः। लक्ष्मणः सदा आत्मानं रामस्य सेवकं इति दृष्टवान्।"
+        }
+      },
+      {
+        question: "Why did Lakshman eventually leave his life, and what was its context?", //Q.15
+        answers: {
+          english: "Lakshman gave up his life during the final chapters of the Ramayana. When Sage Durvasa came to meet Ram while he was in a private discussion, Lakshman stopped him as per Ram’s orders. Durvasa threatened destruction if not allowed in. To protect Ayodhya and obey dharma, Lakshman interrupted Ram. Ram had vowed to punish anyone who interrupted, and so Lakshman accepted exile and entered the Sarayu River, sacrificing his life to uphold Ram’s word and dharma.",
+          hindi: "रामायण के अंतिम अध्यायों में लक्ष्मण ने अपना जीवन त्याग दिया। जब ऋषि दुर्वासा राम से मिलने आए और राम एक गोपनीय वार्ता में लीन थे, तब लक्ष्मण ने उन्हें रोका। दुर्वासा ने विनाश की धमकी दी। लक्ष्मण ने अयोध्या की रक्षा और धर्म के पालन हेतु राम की गोपनीयता भंग की। राम ने शपथ ली थी कि जो भी वार्ता में बाधा डालेगा, उसे दंडित किया जाएगा। अतः लक्ष्मण ने वनवास स्वीकार कर सरयू नदी में प्रवेश कर जीवन त्याग दिया।",
+          gujarati: "રામાયણના અંતિમ પ્રકરણોમાં લક્ષ્મણે પોતાનું જીવન ત્યાગ્યું. જ્યારે દુર્વાસા મુનિ રામને મળવા આવ્યા અને રામ એક ગુપ્ત ચર્ચામાં વ્યસ્ત હતા ત્યારે લક્ષ્મણે તેમને રોક્યા. દુર્વાસાએ વિનાશની ધમકી આપી. લક્ષ્મણે અયોધ્યા અને ધર્મ બચાવવા માટે રામની ગુપ્તતામાં ખલેલ પહોંચાડ્યો. રામે قسم લીધી હતી કે અવરોધકને દંડ મળશે. તેથી લક્ષ્મણે વનવાસ સ્વીકારી સરયૂ નદીમાં પ્રવેશ કરીને જીવન ત્યાગ્યું.",
+          sanskrit: "रामायणस्य अन्ते लक्ष्मणः स्वजीवनं परित्यक्तवान्। यदा दुर्वासाः मुनिः रामं द्रष्टुं आगतः, रामः च गोप्यवार्तायां लीनः आसीत्, तदा लक्ष्मणेन तं रोद्धम्। दुर्वासेन कोपात् सर्वनाशस्य धम्रिका कृता। लक्ष्मणः अयोध्यायाः रक्षणाय च धर्मपालनाय च रामस्य गोपनीयता भंगितवान्। रामः प्रतिज्ञां कृतवान् – यः वार्तां विघ्नयति, सः दण्डं अर्हति। अतः लक्ष्मणः वनवासं स्वीकृत्य सरयूनद्यां प्रविष्टः, जीवनं परित्यक्तवान्।"
+        }
+      },
+      {
+        question: "What was Lakshman's role in the construction of the bridge to Lanka?", //Q.16
+        answers: {
+          english: "Lakshman played a crucial role in organizing and supervising the Vanara army during the construction of the bridge to Lanka, known as the Setu Bandhan. While Nala, the Vanara engineer, led the construction, Lakshman ensured discipline and efficient coordination among the forces. His leadership and dedication helped maintain the pace of the work, and he also protected the site from any interruptions. His presence boosted morale and maintained order throughout the operation.",
+          hindi: "लंका सेतु निर्माण के दौरान लक्ष्मण ने वानर सेना के संगठन और अनुशासन को बनाए रखने में महत्वपूर्ण भूमिका निभाई। जबकि नल निर्माण कार्य का नेतृत्व कर रहे थे, लक्ष्मण ने सेना में समन्वय और अनुशासन सुनिश्चित किया। उन्होंने कार्य की गति बनाए रखी और किसी भी विघ्न से सेतु की रक्षा की। उनका नेतृत्व और समर्पण समस्त अभियान में ऊर्जा और व्यवस्था बनाए रखने में सहायक रहा।",
+          gujarati: "લંકા સુધીના પુલ (સેતુબંધન) નિર્માણ દરમિયાન લક્ષ્મણે વાનર સેના વચ્ચે સંચાલન અને શિસ્ત જાળવી રાખવામાં મહત્વપૂર્ણ ભૂમિકા ભજવી. જ્યારે નલ પુલના નિર્માણમાં આગેવાન હતા, ત્યારે લક્ષ્મણે કામમાં ગતિ અને વ્યવસ્થા જળવાઈ રહે તે માટે સંપૂર્ણ દક્ષતાથી કાર્ય કર્યું. તેમણે પુલના વિસ્તારમાં કોઇ વિક્ષેપ ન થાય તેની ખાતરી પણ કરી. તેમનો ઉત્સાહ આખા કાર્યમાં પ્રેરણા રૂપ રહ્યો.",
+          sanskrit: "लङ्कासेतोः निर्माणकाले लक्ष्मणेन वानरसैन्यस्य अनुशासनस्य च समन्वयस्य च पालने महत्त्वपूर्णं कार्यं कृतम्। यदा नलः निर्माणस्य प्रमुखः आसीत्, तदा लक्ष्मणः सैनिकानां व्यवस्थानं सुनिश्चितवान्। सः कार्यगत्याः संवर्धनं अपि अकरोत् तथा सेतोः क्षेत्रं विघ्नात् रक्षितवान्। तस्य नेतृत्वं च समर्पणं च सम्पूर्णे कार्ये प्रेरणादायकं आसीत्।"
+        }
+      },
+      {
+        question: "How did Lakshman respond to Sita’s abduction?", //Q.17
+        answers: {
+          english: "When Lakshman found that Sita was missing from the hut, he was devastated. He blamed himself for leaving her alone, even though he had done so only because of Sita's insistence and Ram's presumed danger. Lakshman searched desperately for her with Ram, showing both guilt and rage. He consoled Ram and remained by his side, determined to rescue Sita and punish her abductor. His pain showed his deep bond with both Ram and Sita.",
+          hindi: "जब लक्ष्मण ने देखा कि सीता कुटिया में नहीं हैं, तो वे अत्यंत दुःखी हुए। उन्होंने स्वयं को दोषी ठहराया, यद्यपि उन्होंने सीता की बात मानकर ही कुटिया छोड़ी थी। वे राम के साथ सीता की खोज में निकल पड़े, अत्यंत अपराधबोध और क्रोध के साथ। उन्होंने राम को सांत्वना दी और सीता की रक्षा और रावण को दंडित करने के लिए संकल्पित रहे। उनके दुख ने राम और सीता से उनके गहरे संबंध को दर्शाया।",
+          gujarati: "જ્યારે લક્ષ્મણે જોયું કે સિતા કૂટિરામાં નથી, ત્યારે તેઓ અત્યંત દુઃખી થયા. તેમણે પોતાને દોષી ગણાવ્યા, જમે કે તેઓ સીતાની આગ્રહથી જ કૂટિર છોડીને ગયા હતા. તેઓ રામ સાથે સીતાને શોધવા નીકળી પડ્યા, દુઃખ અને રોષ બંને સાથે. તેમણે રામને શાંત કર્યા અને સીતાને શોધવા તથા રાવણને દંડ આપવાનો સંકલ્પ કર્યો. તેમનું દુઃખ તેમની સીતાના અને રામના સાથેની આત્મીયતાને દર્શાવે છે.",
+          sanskrit: "यदा लक्ष्मणः दृष्टवान् यत् सीता कुट्यां नास्ति, तदा सः अत्यन्तं दुःखितः अभवत्। सः आत्मनं दोषिनं मन्यते, यद्यपि सः सीतायाः आग्रहात् एव कुटिं परित्यक्तवान्। सः रामेण सह सीतायाः अन्वेषणं कृतवान्, अपराधबोधेन च रोषेण च युक्तः। तेन रामं सान्त्वितवान्, च सीतायाः रक्षणाय रावणस्य दण्डनाय च दृढसंकल्पः जातः। तस्य दुःखं रामसीतयोः स्नेहम् प्रकाशयति।"
+        }
+      },
+      {
+        question: "What qualities of Lakshman made him an ideal brother?", //Q.18
+        answers: {
+          english: "Lakshman’s unwavering loyalty, self-sacrifice, humility, and fierce protectiveness made him an ideal brother. He left the luxuries of the palace to accompany Ram into the forest for fourteen years, not out of duty, but love. He never questioned Ram’s decisions and stood as his shield in all hardships. His dedication to Sita’s safety and his emotional strength during adversity highlighted his depth as a brother who considered his brother’s happiness as his own.",
+          hindi: "लक्ष्मण की निःस्वार्थ निष्ठा, त्याग, विनम्रता और रक्षक भावना उन्हें एक आदर्श भाई बनाती है। उन्होंने केवल कर्तव्य नहीं, अपितु प्रेमवश राम के साथ वनवास स्वीकार किया। उन्होंने कभी राम के निर्णयों पर प्रश्न नहीं उठाया और हर संकट में उनके रक्षक बनकर खड़े रहे। सीता की रक्षा और विपत्ति में उनकी दृढ़ता ने यह सिद्ध किया कि वे अपने भाई के सुख को ही अपना सुख मानते थे।",
+          gujarati: "લક્ષ્મણની નિઃસ્વાર્થ ભક્તિ, ત્યાગ, વિનમ્રતા અને રક્ષણભાવ તેમને આદર્શ ભાઈ બનાવે છે. તેમણે માત્ર ફરજથી નહીં, પ્રેમથી રામ સાથે ચૌદ વર્ષ માટે વનવાસ સ્વીકાર્યો. તેમણે ક્યારેય રામના નિર્ણયને પ્રશ્નિત કર્યો નહીં અને દરેક સંકટમાં રામનો ઢાળ બન્યા. સીતાની રક્ષા અને દુઃખમાં તેમનું સંયમ દર્શાવે છે કે તેઓ તેમના ભાઈના સુખને પોતાનું સુખ માનતા હતા.",
+          sanskrit: "लक्ष्मणस्य निःस्वार्थनिष्ठा, त्यागः, विनयः, रक्षणशीलता च तं आदर्शभ्रातरं कुर्वन्ति। सः केवलं धर्मात् न, अपि तु प्रेम्णा रामस्य सह वनवासं स्वीचक्रे। सः कदापि रामस्य निर्णयं न प्रश्नितवान्, सर्वेषु क्लेशेषु तस्य रक्षकः आसीत्। सीतायाः रक्षणे च दुःखकाले च तस्य धैर्यम्, भ्रातुः सुखं आत्मनः सुखं इति भावं दर्शयति।"
+        }
+      },
+      {
+        question: "How did Lakshman react to the golden deer incident?", //Q.19
+        answers: {
+          english: "When Sita insisted that Ram capture the golden deer, Lakshman grew suspicious. He warned that it could be a rakshasa’s trick, but Ram went after it anyway. Later, when Sita heard Ram’s cry and asked Lakshman to help, he refused initially, knowing Ram’s strength. But after Sita accused him of ill intent, a deeply hurt Lakshman reluctantly left to search for Ram. His inner turmoil showed his wisdom, restraint, and emotional depth.",
+          hindi: "जब सीता ने स्वर्ण मृग लाने के लिए राम से आग्रह किया, तो लक्ष्मण को संदेह हुआ। उन्होंने चेतावनी दी कि यह राक्षस का छल हो सकता है, परंतु राम चले गए। जब सीता ने राम की पुकार सुनी और लक्ष्मण से जाने को कहा, तब उन्होंने पहले मना किया क्योंकि उन्हें राम की शक्ति पर विश्वास था। लेकिन जब सीता ने उन पर आरोप लगाया, तो दुखी होकर वे राम की खोज में निकले। यह घटना उनके संयम और विवेक को दर्शाती है।",
+          gujarati: "જ્યારે સીતાએ સુવર્ણ મૃગ લાવવાની ઈચ્છા વ્યક્ત કરી ત્યારે લક્ષ્મણને શંકા થઈ. તેમણે ચેતવણી આપી કે એ રાક્ષસની યુક્તિ હોઈ શકે છે, છતાં રામ ગયા. પછી જ્યારે સીતાએ રામના સહાય માટે લક્ષ્મણને કહેવું શરૂ કર્યું, તેમણે પહેલા ઈન્કાર કર્યો. પરંતુ સીતાના આરોપથી દુઃખી થઈ તેઓ રામને શોધવા નીકળ્યા. આ પ્રસંગે તેમનો આત્મવિશ્વાસ, સમજદારી અને ભાવનાત્મક સંવેદના સ્પષ્ટ થાય છે.",
+          sanskrit: "यदा सीतया स्वर्णमृगस्य अनयनाय आग्रहः कृतः, तदा लक्ष्मणः सन्दिग्धः अभवत्। सः चेतयामास यत् राक्षसस्य माया एषा स्यात्, किन्तु रामः गन्तुम् निश्चितवान्। अनन्तरं यदा सीतया रामस्य शब्दः श्रुतः च, लक्ष्मणः प्रथमं गन्तुं न इच्छति स्म, रामस्य बलं जानन्। परं यदा सीतया तं आरोपितम्, सः दुःखितः सन् रामस्य अन्वेषणं कर्तुं निर्गतः। एषा घटना तस्य धैर्यं, विवेकं च दर्शयति।"
+        }
+      },
+      {
+        question: "What was Lakshman's bond with Urmila during exile?", //Q.20
+        answers: {
+          english: "Lakshman left his wife Urmila behind when he went into exile with Ram and Sita. Though deeply in love, he chose duty over personal desires. Urmila supported his decision and remained in Ayodhya, living a life of spiritual discipline and sacrifice. Their bond was built on mutual respect and understanding. Despite being apart for 14 years, their relationship remained strong, showing the strength of love rooted in dharma and trust.",
+          hindi: "लक्ष्मण ने वनवास के समय अपनी पत्नी उर्मिला को अयोध्या में छोड़ दिया। यद्यपि वे उनसे अत्यंत प्रेम करते थे, उन्होंने धर्म को व्यक्तिगत इच्छा से ऊपर रखा। उर्मिला ने भी इस निर्णय का सम्मान किया और तपस्विनी के रूप में जीवन बिताया। उनका संबंध आपसी सम्मान और समझ पर आधारित था। चौदह वर्षों की दूरी के बावजूद उनका प्रेम अडिग रहा, जो धर्म और विश्वास पर आधारित था।",
+          gujarati: "લક્ષ્મણે વનવાસ જતા સમયે પોતાની પત્ની ઉર્મિલાને અયોધ્યામાં છોડી દીધા. તેઓ ઉર્મિલાને પ્રેમ કરતા હતા છતાં પોતાના ધર્મને પ્રાથમિકતા આપી. ઉર્મિલાએ પણ તેને સમર્થન આપ્યું અને તપસ્વિ તરીકે જીવન વિતાવ્યું. તેમનો સંબંધ પરસ્પર આદર અને સમજ પર આધારિત હતો. ૧૪ વર્ષની વિયોગ છતાં તેમનું પ્રેમધારેલું સંબંધ અકબંધ રહ્યો.",
+          sanskrit: "लक्ष्मणः वनवासकाले स्वपत्नीं उर्मिलां अयोध्यायां त्यक्तवान्। सः तस्यां प्रति अतिशयं प्रेम्णा युक्तः आसीत्, तथापि धर्मं स्वस्वार्थात् अधिकं मन्यते स्म। उर्मिला अपि तं निर्णयं समादृत्य तपस्विन्या इव जीवनं यापयत्। तयोः सम्बन्धः परस्परसम्मानरूपः आसीत्। चतुर्दशवर्षीयं वियोगं अपि स्नेहबन्धं न शक्नोत् भञ्जयितुम्।"
+        }
+      },
+    ];
+
+    let availableQuestions = [...data];
+        let currentQuestions = [];
+    
+        const questionButtonsDiv = document.getElementById("question-buttons");
+        const answerBox = document.getElementById("answer-box");
+        const languageSelect = document.getElementById("language-select");
+
+        let activeQuestion = null;
+
+
+        function renderSelectedAnswer() {
+
+          if (!activeQuestion) return;
+
+
+          const lang = languageSelect.value.toLowerCase();
+
+          const answer = activeQuestion.answers[lang] || "Answer not available.";
+
+          answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+
+        }
+
+
+        // Update the displayed answer immediately when the language changes.
+
+        languageSelect.addEventListener("change", renderSelectedAnswer);
+    
+        function getRandomQuestion() {
+          if (availableQuestions.length === 0) return null;
+          const index = Math.floor(Math.random() * availableQuestions.length);
+          return availableQuestions.splice(index, 1)[0];
+        }
+    
+        function showInitialQuestions() {
+          for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+            const q = getRandomQuestion();
+            if (q) currentQuestions.push(q);
+          }
+          renderQuestions();
+        }
+    
+        function renderQuestions() {
+          questionButtonsDiv.innerHTML = "";
+          currentQuestions.forEach((q, index) => {
+            const btn = document.createElement("button");
+            btn.className = "question-btn";
+            btn.textContent = q.question;
+            btn.onclick = () => {
+
+              activeQuestion = q;
+
+              renderSelectedAnswer();
+    
+              const newQ = getRandomQuestion();
+              if (newQ) {
+                currentQuestions[index] = newQ;
+              }
+              renderQuestions();
+            };
+            questionButtonsDiv.appendChild(btn);
+          });
+        }
+    
+        showInitialQuestions();
+      </script>
+    </body>
+    </html>
+    
+    

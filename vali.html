@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Vali</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Vali</h2>
+      <p>
+        Vali, the powerful king of Kishkindha in the Ramayana, was known for his unmatched strength and valor. He was cursed by Sage Matanga and met his end at the hands of Lord Rama due to his injustice towards his brother Sugriva. His story reflects the themes of pride, betrayal, and eventual redemption.</p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        question: "Who was Vali and what was his role in the Ramayana?", //Q.1
+        answers: {
+          english: "Vali was the powerful king of Kishkindha and the elder brother of Sugriva. He was known for his immense strength and bravery. Vali played a key role in the Kishkindha Kanda of the Ramayana. Due to a misunderstanding, he exiled Sugriva and took his wife, leading to enmity between the brothers. His eventual death at the hands of Rama marks a turning point in the story.",
+          hindi: "वालि किष्किंधा का शक्तिशाली राजा और सुग्रीव का बड़ा भाई था। वह अपनी अपार शक्ति और वीरता के लिए प्रसिद्ध था। वालि रामायण के किष्किंधा कांड में एक महत्वपूर्ण पात्र है। एक गलतफहमी के कारण उसने सुग्रीव को निर्वासित कर दिया और उसकी पत्नी को अपने पास रख लिया, जिससे दोनों भाइयों के बीच दुश्मनी हो गई। राम द्वारा वालि की मृत्यु कथा में एक निर्णायक मोड़ लाती है।",
+          gujarati: "વાલી કિષ્કિંધાનો શક્તિશાળી રાજા અને સુગ્રીવનો મોટો ભાઈ હતો. તે swojej અસાધારણ શક્તિ અને વીરતાને લીધે પ્રખ્યાત હતો. વાલી રામાયણના કિષ્કિંધા કાંડમાં મહત્વપૂર્ણ પાત્ર છે. એક ગેરસમજને કારણે, તેણે સુગ્રીવને દેશમાંથી બહાર કરી દીધો અને તેની પત્નીને પોતાના હવાલે કરી, જેના કારણે ભાઈઓ વચ્ચે શત્રુતા ઊભી થઈ. રામના હાથોથી વાલીનું મૃત્યુ વાર્તામાં મહત્ત્વપૂર્ણ વળાંક લાવે છે.",
+          sanskrit: "वालिः किष्किन्धायाः बलवान् राजा आसीत्, स च सुग्रीवस्य ज्येष्ठः भ्राता आसीत्। सः अतिबलवान् वीरश्च आसीत्। वालिनः पात्रं रामायणस्य किष्किन्धा-काण्डे प्रमुखम् आसीत्। भ्रमेण सुग्रीवः निर्वासितः कृतः च तस्य भार्यां अपि हरितवान्। तेन भ्रातृविग्रहः उत्पन्नः। श्रीरामेण वालिनः वधः कथे महत्त्वपूर्णं मोचकम् अभवत्।"
+        }
+      },
+      {
+        question: "Why did Vali and Sugriva become enemies?", //Q.2
+        answers: {
+          english: "Vali and Sugriva became enemies due to a misunderstanding during a battle with the demon Mayavi. Vali entered a cave to kill Mayavi and asked Sugriva to wait outside. After a long time, when Sugriva heard demonic cries and saw blood flowing, he assumed Vali was dead and sealed the cave. When Vali returned alive, he thought Sugriva had betrayed him, leading to enmity.",
+          hindi: "वालि और सुग्रीव के बीच दुश्मनी का कारण राक्षस मायावी के साथ युद्ध के दौरान हुई गलतफहमी थी। वालि मायावी को मारने के लिए गुफा में गया और सुग्रीव को बाहर इंतजार करने को कहा। बहुत समय बाद जब सुग्रीव ने राक्षसी चीखें सुनीं और खून बहता देखा, तो उसने सोचा कि वालि मर गया है और गुफा बंद कर दी। जब वालि जीवित लौटा, तो उसने सुग्रीव को धोखेबाज़ समझा और उससे शत्रुता कर ली।",
+          gujarati: "વાલી અને સુગ્રીવ વચ્ચે શત્રુતાનું કારણ રાક્ષસ માયાવીના યુદ્ધ દરમિયાન થયેલી ગેરસમજ હતું. વાલી માયાવીને મારવા ગુફામાં ગયો અને સુગ્રીવને બહાર રાહ જોવાનો કહ્યું. લાંબા સમય પછી સુગ્રીવે રાક્ષસી ચીખો અને લોહી જોવા મળ્યું, તેથી તેણે વાલી મૃત્યુ પામ્યો છે એમ સમજ્યું અને ગુફાનું મોઢું બંધ કરી દીધું. વાલી જીવિત પાછો ફર્યો ત્યારે તેણે સુગ્રીવને દ્રોહી માન્યો અને શત્રુ બની ગયો.",
+          sanskrit: "वालिः सुग्रीवश्च राक्षसस्य मायाविनः सह युद्धे जातया भ्रान्त्या वैरिणौ अभवताम्। वालिः मायाविनं हन्तुं गुहां प्रविष्टः, सुग्रीवम् अपि बहिः स्थातुं उक्तवान्। चिरं कालं यावत् सुग्रीवः राक्षसीं नादं श्रुत्वा रक्तं दृष्ट्वा, सः वालिनं मृतम् इति मन्यते स्म, गुहाद्वारं च निगदितम्। वालिः जीवन् प्रत्यागत्य सुग्रीवम् विश्वासघातिनं मत्वा वैरं करोति स्म।"
+        }
+      },
+      {
+        question: "What boon did Vali have that made him nearly invincible?", //Q.3
+        answers: {
+          english: "Vali had received a boon from Lord Brahma that made him nearly invincible in combat. The boon granted him the ability to absorb half the strength of anyone who fought him face-to-face. This made him undefeatable in physical battles, as his opponent’s energy would become his own, making Vali stronger and the enemy weaker as the fight progressed.",
+          hindi: "वालि को ब्रह्मा जी से एक वरदान प्राप्त था, जिससे वह लगभग अजेय हो गया था। यह वरदान उसे यह शक्ति देता था कि जो भी उससे आमने-सामने युद्ध करता, उसकी आधी शक्ति वालि को प्राप्त हो जाती। इस कारण कोई भी योद्धा उससे सीधे युद्ध में जीत नहीं सकता था क्योंकि उसकी शक्ति स्वयं वालि की ताकत बन जाती थी।",
+          gujarati: "વાલીને ભગવાન બ્રહ્માથી એકવરદાન મળેલું હતું જેના કારણે તે લગભગ અપરાજેય બન્યો હતો. તેને મળેલા આ વરદાનથી જો કોઈ વાલી સાથે સામે-સામે યુદ્ધ કરે, તો તેની અડધી શક્તિ વાલીમાં ખેચાઈ જતી. આથી વાલી સાથે ફિજિકલ યુદ્ધમાં કોઈ તેને હરાવી શકતું નહતું કારણ કે શત્રુની શક્તિ વાલીની શક્તિમાં પરિવર્તિત થઈ જતી.",
+          sanskrit: "वालिः ब्रह्मणः वरं लब्धवान् यः तं युद्धे अजेयं करोत्। सः वरः तम् शक्तिम् अददात् यत् योऽपि वालिनं समुखतः युद्धं करोति, तस्य शक्तेः अर्धं वालिनं प्रति प्रवहति। अतः कोऽपि योद्धा तं समरांगणे पराजयितुं न शक्नोति स्म, यतः शत्रोः बलं वालिनः बलं जातम्।"
+        }
+      },
+      {
+        question: "How did Rama kill Vali despite his boon?", //Q.4
+        answers: {
+          english: "Rama killed Vali by shooting an arrow from hiding while Vali was engaged in combat with Sugriva. Since Vali’s boon only worked in direct combat, it didn’t protect him against a hidden attack. Rama justified his action by saying that Vali, as a king, had committed adharma by taking Sugriva’s wife, and it was Rama’s duty to uphold righteousness and assist his devotee Sugriva.",
+          hindi: "राम ने वालि को छिपकर बाण मारकर मृत्यु को पहुँचाया, जब वह सुग्रीव से युद्ध कर रहा था। वालि का वरदान केवल आमने-सामने की लड़ाई में कार्य करता था, इसलिए छिपे आक्रमण से उसकी रक्षा नहीं हुई। राम ने अपने कृत्य को उचित बताया, यह कहते हुए कि वालि ने राजा होते हुए अधर्म किया था—अपने भाई की पत्नी को रखकर—और उन्हें धर्म की रक्षा करनी थी व सुग्रीव की सहायता करनी थी।",
+          gujarati: "રામે વાલી અને સુગ્રીવ વચ્ચે યુદ્ધ ચાલતું હતું ત્યારે છુપાઈને તીરો ચલાવી વાલીનો વધ કર્યો. વાલીને મળેલું વરદાન માત્ર સામસામેના યુદ્ધમાં જ કાર્ય કરતી હતી, તેથી છુપાયેલી હુમલાથી તે બચી શક્યો નહીં. રામે પોતાના આ કાર્યને યોગ્ય ઠેરવ્યું કે વાલીએ એક રાજા તરીકે અયોગ્ય વર્તન કર્યું હતું—તેને ભાઈની પત્ની રાખી—અને રામનો ધર્મ હતો કે તે ધર્મની રક્ષા કરે અને ભક્ત સુગ્રીવની મદદ કરે.",
+          sanskrit: "रामः वालिनं सुग्रीवसहितं युद्धं कुर्वाणं दृष्ट्वा, गुप्ततः शरेण तं हन्तुं कृतवान्। वालिनः वरः केवलं सममुखयुद्धे कार्यकारी आसीत्, गूढप्रहारे तस्य रक्षणं न कृतम्। रामः स्वकर्म न्याय्यं इति उक्तवान् यतः वालिः अधर्मं कृतवान्—स्वभ्रातुः भार्यां स्वीकृत्य—रामस्य धर्मः च सुग्रीवस्य साहाय्यं च आसीत्।"
+        }
+      },
+      {
+        question: "What were Vali’s last words to Rama before dying?", //Q.5
+        answers: {
+          english: "Vali, though initially angry, accepted his fate with wisdom after Rama explained his reasons. In his final moments, Vali acknowledged Rama’s righteousness and expressed regret for his own actions. He advised Sugriva to rule justly and care for the kingdom. Vali's last words reflected both humility and realization, showcasing his nobility even in death.",
+          hindi: "वालि ने मृत्यु के समय, पहले क्रोधित होकर राम से प्रश्न किया, परंतु राम के स्पष्टीकरण के बाद उन्होंने अपने भाग्य को स्वीकार कर लिया। उन्होंने राम की धार्मिकता को माना और अपने कर्मों पर पश्चाताप किया। उन्होंने सुग्रीव को न्यायपूर्वक शासन करने और प्रजा की रक्षा करने की सलाह दी। वालि के अंतिम शब्दों में विनम्रता और आत्मबोध झलकता है।",
+          gujarati: "વાલીએ મૃત્યુ સમયે શરૂઆતમાં રામ પર રોષ વ્યક્ત કર્યો હતો, પણ જ્યારે રામે પોતાનું કારણ સમજાવ્યું ત્યારે વાલીએ તેને માન્યતા આપી અને પોતાનો ભાગ્ય સ્વીકાર્યો. તેણે રામના ધર્મને માન્યો અને પોતાના કર્મ પર પસ્તાવો કર્યો. વાલીએ સુગ્રીવને ન્યાયપૂર્ણ રાજ્ય કરવાનું અને પ્રજાની રક્ષા કરવાની સલાહ આપી. વાલીના અંતિમ શબ્દોમાં વિનમ્રતા અને જ્ઞાનની છાપ હતી.",
+          sanskrit: "वालिः मृत्युकाले प्रारम्भे कुपितः आसीत्, परं रामस्य कारणं शृत्वा, सः तं स्वीकारितवान्। सः रामस्य धर्मं अनुमन्यते स्म, स्वकर्मणः विषये खेदं व्यक्तं च अकरोत्। सः सुग्रीवम् न्यायपूर्वकं राज्यं कर्तुं, प्रजायाः रक्षणं च कर्तव्यम् इति उक्तवान्। वालिनः अन्त्यवाक्यानि विनयं च आत्मबोधनं च प्रकाशयन्ति।"
+        }
+      },
+      {
+        question: "What was the nature of Vali’s relationship with his brother Sugriva before their conflict?", //Q.6
+        answers: {
+          english: "Before their conflict, Vali and Sugriva shared a close bond of brotherhood. Vali protected Sugriva and trusted him as his companion and ally. They ruled Kishkindha together in harmony, with Vali as the elder and more dominant figure. Sugriva revered Vali and supported his leadership. Their relationship was built on mutual respect and loyalty until the unfortunate misunderstanding tore them apart.",
+          hindi: "अपने संघर्ष से पहले, वालि और सुग्रीव का संबंध गहरा और प्रेमपूर्ण था। वालि अपने छोटे भाई सुग्रीव की रक्षा करता था और उसे अपने सहयोगी के रूप में मानता था। दोनों ने मिलकर किष्किंधा का शासन किया, जहाँ वालि वरिष्ठ और प्रमुख थे। सुग्रीव उन्हें सम्मान देता था और उनके नेतृत्व को स्वीकार करता था। यह रिश्ता आपसी विश्वास और निष्ठा पर आधारित था, जब तक कि गलतफहमी ने उन्हें अलग नहीं कर दिया।",
+          gujarati: "સંઘર્ષથી પહેલા વાલી અને સુગ્રીવનો ભાઈગિરીનો સંબંધ ગાઢ અને પ્રેમભર્યો હતો. વાલી પોતાના નાના ભાઈ સુગ્રીવની હંમેશા રક્ષા કરતો અને તેને પોતાના સાથી તરીકે માનતો. તેઓએ સાથે મળીને કિષ્કિંધાનું શાસન સંચાલિત કર્યું, જ્યાં વાલી વધુ સક્રિય અને મુખ્ય નેતા હતો. સુગ્રીવે વાલીને સન્માન આપ્યો અને તેમનું નેતૃત્વ સ્વીકાર્યું. આ સંબંધ પરસ્પર વિશ્વાસ અને નિષ્ઠા પર આધારિત હતો.",
+          sanskrit: "सङ्घर्षात् पूर्वं वालिः सुग्रीवश्च अत्यन्तं स्नेहबन्धनं पालयतः आस्ताम्। वालिः सुग्रीवस्य रक्षणं करोतिस्म, तं सहचरं मन्यते स्म। तौ मिलित्वा किष्किन्धायाः शासनं कुर्वन्तौ आस्ताम्, वालिः ज्येष्ठः प्रमुखः च आसीत्। सुग्रीवः तम् सन्मान्य नेतारं मन्यते स्म। तयोः सम्बन्धः परस्पर-विश्वासे निष्ठायां च स्थितः आसीत्।"
+        }
+      },
+      {
+        question: "How did Vali treat Sugriva after returning from the cave?", //Q.7
+        answers: {
+          english: "After emerging from the cave, Vali was furious to find that Sugriva had sealed the entrance, assuming he was dead. Vali believed Sugriva had betrayed him and, blinded by rage, banished him from Kishkindha. He also took Sugriva’s wife Ruma as his own, violating dharma. Instead of investigating the situation, Vali acted impulsively, driven by emotion and suspicion.",
+          hindi: "गुफा से लौटने के बाद वालि को यह जानकर बहुत क्रोध आया कि सुग्रीव ने गुफा का द्वार बंद कर दिया था, यह सोचकर कि वह मर गया है। वालि को लगा कि सुग्रीव ने विश्वासघात किया है, और उसने उसे किष्किंधा से निष्कासित कर दिया। इसके अलावा, उसने सुग्रीव की पत्नी रुमा को भी अपने पास रख लिया, जो धर्म के विरुद्ध था। वालि ने बिना स्थिति की जाँच किए, केवल क्रोध और शंका में यह निर्णय लिया।",
+          gujarati: "ગુંફામાંથી બહાર આવીને વાલીને જ્યારે ખબર પડી કે સુગ્રીવે તેને મરી ગયો સમજીને ગુફાનું મોઢું બંધ કરી દીધું છે, ત્યારે તે ખુબ ગુસ્સામાં આવી ગયો. વાલીને લાગ્યું કે સુગ્રીવે દ્રોહ કર્યો છે અને ગુસ્સામાં આવીને તેને કિષ્કિંધાથી કાઢી મૂક્યો. એ જ નહીં, તેણે સુગ્રીવની પત્ની રૂમાને પણ પોતાના હવાલે કરી, જે ધર્મ વિરુદ્ધ હતું. વાલીએ સ્થિતિને સમજી વિના ક્રોધ અને શંકામાં આવીને આ પગલાં લીધા.",
+          sanskrit: "गुहात् आगत्य वालिः अतीव क्रुद्धः अभवत्, यः सुग्रीवेन गुहाद्वारं बद्धम्, मृतं मन्यते इति। वालिः भ्रातुः विश्वासघातं चिन्तयन्, तं किष्किन्धायाः निष्कासितवान्। सुग्रीवस्य भार्यां रुमा नाम्नीं अपि स्वीकृतवान्, यत् अधर्मस्य कार्यं आसीत्। विना परीक्षणं, केवलं रोषेण संशयेन च प्रेरितः इदं कृतवान्।"
+        }
+      },
+      {
+        question: "How did Hanuman come to serve Sugriva instead of Vali?", //Q.8
+        answers: {
+          english: "Hanuman, though originally a minister in Vali's court, chose to support Sugriva after Vali banished him. Recognizing Sugriva’s innocence and dharmic nature, Hanuman became his trusted advisor. Hanuman was drawn to righteousness and loyalty, and he saw that Sugriva was wrongly exiled. This decision later brought Hanuman into contact with Rama, leading to pivotal events in the Ramayana.",
+          hindi: "हनुमान पहले वालि के दरबार में मंत्री थे, परंतु जब वालि ने सुग्रीव को निष्कासित किया, तो उन्होंने सुग्रीव का साथ दिया। हनुमान ने सुग्रीव की धर्मनिष्ठा और निर्दोषता को पहचाना और उसके विश्वासी बन गए। हनुमान सदैव धर्म और निष्ठा के पथ पर चलते थे, और उन्होंने देखा कि सुग्रीव के साथ अन्याय हुआ है। इसी कारण वे राम से मिले और रामायण की प्रमुख घटनाएँ घटित हुईं।",
+          gujarati: "હનુમાન શરૂઆતમાં વાલીના દરબારમાં મંત્રી હતો, પરંતુ જ્યારે વાલીએ સુગ્રીવને બહાર કાઢી મૂક્યો, ત્યારે હનુમાન સુગ્રીવના પક્ષે આવ્યો. હનુમાને સુગ્રીવની નિર્દોષતા અને ધર્મનિષ્ઠતા ઓળખી અને તેનો વિશ્વાસુ સાથી બન્યો. હનુમાન સદા ન્યાય અને ધર્મના માર્ગે ચાલતા હતા અને તેણે જાણ્યું કે સુગ્રીવ સાથે અન્યાય થયો છે. આથી હનુમાન રામ સાથે મળ્યો અને રામાયણના મહત્વના પ્રસંગો શરૂ થયા.",
+          sanskrit: "हनुमान् पूर्वं वालिनः सभायां मन्त्री आसीत्। परं वालिना सुग्रीवः निष्कासितः सन्, हनुमान् तस्य पक्षं गृहीतवान्। तेन सुग्रीवस्य धर्मनिष्ठां निर्दोषत्वं च ज्ञातम्। हनुमान् सदा धर्मे निष्ठः, तस्मात् अन्यायं दृष्ट्वा सः सुग्रीवस्य विश्वस्तः अभवत्। एवं सः रामेण सह योगं प्राप्तवान्, यः रामायणस्य घटनासु कारणम् अभवत्।"
+        }
+      },
+      {
+        question: "How did Vali justify taking Sugriva’s wife, and how was it wrong?", //Q.9
+        answers: {
+          english: "Vali claimed that since Sugriva was banished and no longer part of the kingdom, his wife Ruma no longer belonged to him. However, this logic was flawed and against dharma. A wife remains devoted to her husband even if he is in exile. Vali’s action of taking Ruma was a grave violation of moral and social duty, and it became a major reason for Rama’s support of Sugriva.",
+          hindi: "वालि ने यह तर्क दिया कि चूंकि सुग्रीव को निष्कासित कर दिया गया है और वह अब राज्य का हिस्सा नहीं है, इसलिए उसकी पत्नी रुमा भी उसकी नहीं रही। परंतु यह तर्क धर्म के विपरीत था। पत्नी अपने पति की होती है, चाहे वह निर्वासन में ही क्यों न हो। वालि का यह कार्य एक गंभीर नैतिक और सामाजिक अपराध था, और यही राम द्वारा सुग्रीव का समर्थन करने का प्रमुख कारण बना।",
+          gujarati: "વાલીએ દલીલ આપી કે સુગ્રીવને કિષ્કિંધાથી કાઢી મૂકવામાં આવ્યો છે એટલે તેની પત્ની રૂમા પણ હવે તેની નથી રહી. પરંતુ આ વિચારધારા ધર્મ વિરુદ્ધ હતી. પત્ની પોતાની પતિની જ રહે છે, ભલે તે દેશમાં હોય કે নির্বાસનમાં. વાલીએ રૂમાને અપનાવવી એ ગંભીર નૈતિક અને સામાજિક ખોટ હતી અને આ જ કારણ રામે સુગ્રીવનો પક્ષ લીધો.",
+          sanskrit: "वालिः इत्युक्तवान् यत् सुग्रीवः निष्कासितः सन् राज्यात् बहिः गतः, तेन तस्य भार्या अपि तस्य नास्ति। परं एषा युक्तिः धर्मविरुद्धा आसीत्। पत्नी पतिसंयुक्ता सदा भवति, अपि च सः निर्वासितः चेत्। वालिनः एषः कर्म गंभीरं नैतिक-सामाजिकं च अपराधं आसीत्, यः रामस्य सुग्रीवपक्षे स्थितेः कारणम् अभवत्।"
+        }
+      },
+      {
+        question: "What lesson does the story of Vali teach about power and pride?", //Q.10
+        answers: {
+          english: "The story of Vali teaches that unchecked power and pride can lead to downfall. Despite his strength and valor, Vali let anger and suspicion cloud his judgment. His pride made him unjust toward his own brother and blinded him to dharma. His tragic death is a reminder that true greatness lies in humility, justice, and adherence to righteousness.",
+          hindi: "वालि की कथा यह सिखाती है कि जब शक्ति और अहंकार पर नियंत्रण नहीं होता, तो पतन निश्चित होता है। अपनी शक्ति और वीरता के बावजूद, वालि ने क्रोध और शंका में निर्णय लिए। उसका अहंकार उसे अपने भाई के प्रति अन्यायी बना गया और उसने धर्म की दृष्टि खो दी। उसकी मृत्यु हमें यह सिखाती है कि सच्ची महानता विनम्रता, न्याय और धर्मपालन में है।",
+          gujarati: "વાલીની કથા આ પાઠ આપે છે કે જ્યારે શક્તિ અને ઘમંડનો સંયમ નહીં હોય, ત્યારે પતન નિશ્ચિત છે. પોતાની શક્તિ અને વીરતાની વચ્ચે વાલીએ ક્રોધ અને શંકાથી પોતાના નિર્ણયો લીધા. તેનું ઘમંડ તેને પોતાના ભાઈ માટે અનીયાયી બનાવી દીધો અને ધર્મથી દૂર કરી દીધો. તેની દુ:ખદ મૃત્યુ બતાવે છે કે સાચી મહાનતા વિનમ્રતા, ન્યાય અને ધર્મના પાલનમાંથી આવે છે.",
+          sanskrit: "वालिनः कथा शिक्षां ददाति यत् अयुक्तं बलं गर्वं च पतनाय कारणं भवति। बलं वीर्यं च सन्ति अपि सन्, सः कोपेन संशयेन च मूढः जातः। स्वाभिमानः तं भ्रात्रे अन्याय्यं च कृतवान्, धर्माच्छादनं च अपि। तस्य दुःखपूर्णं निधनं दर्शयति यत् यथार्थ-महत्त्वं विनये, न्याये, धर्मे च अस्ति।"
+        }
+      },
+      {
+        question: "Why did Rama decide to kill Vali from hiding, and how did he justify it?", //Q.11
+        answers: {
+          english: "Rama killed Vali from hiding because it was not a personal battle but a political alliance with Sugriva, who sought justice. Rama argued that Vali had violated dharma by taking his brother’s wife and abusing his power. As a representative of righteousness, Rama saw it as his duty to punish a tyrant. He justified the act by stating that kings must uphold dharma, even if it means punishing wrongdoers unconventionally.",
+          hindi: "राम ने वालि को छिपकर मारा क्योंकि यह व्यक्तिगत युद्ध नहीं था, बल्कि सुग्रीव के साथ एक धर्मसंगत राजनीतिक गठबंधन था। राम ने तर्क दिया कि वालि ने अपने भाई की पत्नी को ले कर धर्म का उल्लंघन किया और अपनी शक्ति का दुरुपयोग किया। राम ने स्वयं को धर्म का प्रतिनिधि मानते हुए अत्याचारी को दंड देना उचित समझा। उन्होंने कहा कि राजा का कर्तव्य है कि वह अधर्म का अंत करे, चाहे तरीका पारंपरिक न हो।",
+          gujarati: "રામે વાલીને છુપાઈને માર્યો કારણ કે આ અંગત યુદ્ધ નહોતું, પરંતુ સુગ્રીવ સાથે ન્યાયસંગત રાજકીય જોડાણ હતું. રામે દલીલ કરી કે વાલીએ પોતાના ભાઈની પત્ની અપનાવીને ધર્મનો ભંગ કર્યો હતો અને પોતાની શક્તિને દુર્પયોગ કર્યો હતો. રામે પોતાને ધર્મનો રક્ષક માનતાં તાનાશાહને દંડ આપવો યોગ્ય ગણ્યો. તેમણે જણાવ્યું કે રાજાનું કર્તવ્ય છે કે તે અપરાધીને દંડ આપે, ભલે પદ્ધતિ પરંપરાગત ન હોય.",
+          sanskrit: "रामः वालिनं रहसि हत्वा धर्मसम्मतं कार्यं अकरोत्, यतः एषः स्वकीयः न युद्धः, किन्तु सुग्रीवस्य पक्षे न्यायार्थं कार्यम्। वालिना भ्रातुः भार्यां गृहीत्वा धर्मभङ्गः कृतः। रामः धर्मस्य प्रतिनिधिः सन्, तस्य दण्डं आवश्यकं मन्यते। सः उक्तवान् यः राजा धर्मं पालयन् अधर्मिणं दण्डयेत्, यथायोग्यं।"
+        }
+      },
+      {
+        question: "How did Vali respond to Rama after being shot with an arrow?", //Q.12
+        answers: {
+          english: "After being struck, Vali initially rebuked Rama, questioning the fairness of the ambush. He accused Rama of cowardice and injustice. However, when Rama calmly explained the reasons and Vali understood his own faults, his anger subsided. Vali ultimately acknowledged Rama’s wisdom and accepted his fate with humility. His transformation at the moment of death shows his capacity for introspection and dharma.",
+          hindi: "तीर लगने के बाद, वालि ने पहले राम की आलोचना की और इस प्रकार छिपकर मारने को अनुचित कहा। उसने राम पर कायरता और अन्याय का आरोप लगाया। परंतु जब राम ने शांति से अपने कर्तव्य और वालि की गलतियों को समझाया, तो वालि शांत हो गया। अंततः उसने राम की बुद्धि को स्वीकार किया और विनम्रता से मृत्यु को स्वीकार किया। यह परिवर्तन उसके भीतर धर्म के प्रति जागरूकता को दर्शाता है।",
+          gujarati: "તીર વાગ્યા પછી, વાલીએ શરૂઆતમાં રામની ટીકા કરી અને છુપાઈને મારવા ની યોગ્યતા પર પ્રશ્ન ઊઠાવ્યો. તેણે રામને કાયર અને અયોગ્ય ઠેરવ્યો. પરંતુ જ્યારે રામે શાંતિપૂર્વક ધર્મ અને વાલીના દુષ્કર્મોની સમજ આપીને વાત કરી, ત્યારે વાલી શાંત થયો. અંતે તેણે રામની બુદ્ધિ અને ન્યાયને સ્વીકારીને નમ્રતાથી મૃત્યુ સ્વીકારી. મરણના ક્ષણે થયેલું આ પરિવર્તન તેની ધર્મજ્ઞાનતાને દર્શાવે છે.",
+          sanskrit: "शराघातानन्तरं वालिः आरम्भे रामं निन्दन्, तं पृष्ठतः हन्तारं अनुचितं मन्यते। सः तम् कापुरुषं अन्याय्यं च उवाच। परं रामेण धर्मयुक्तं स्पष्टीकरणं दत्तम्। तदा वालिः आत्मदोषान् बुबोध, क्रोधः निवृत्तः। अन्ते सः रामस्य बुद्धिं प्रशंस्य, शान्तभावेन मृत्युम् अङ्गीकारयत्। तस्य ईदृशं परिवर्तनं धर्मगौरवं दर्शयति।"
+        }
+      },
+      {
+        question: "What did Vali ask Rama to do after his death?", //Q.13
+        answers: {
+          english: "As Vali lay dying, he let go of his resentment and humbly requested Rama to protect his son Angad. He acknowledged Angad’s loyalty and capability, hoping Sugriva would treat him well. Vali’s concern for Angad over his own pride highlighted his role as a caring father. His final request reflected his transformation and restored his dignity.",
+          hindi: "मरते समय वालि ने अपना क्रोध त्याग दिया और विनम्रतापूर्वक राम से अपने पुत्र अंगद की रक्षा करने की प्रार्थना की। उसने अंगद की निष्ठा और योग्यता को स्वीकार किया और आशा की कि सुग्रीव उसे आदरपूर्वक रखेगा। अपने अहंकार को छोड़कर, वालि का पुत्र के प्रति यह स्नेह एक सच्चे पिता का रूप दिखाता है। उसकी अंतिम प्रार्थना उसके अंतर्मन के परिवर्तन और गरिमा की पुनःस्थापना को दर्शाती है।",
+          gujarati: "મૃત્યુ પામતાં વાલીએ પોતાનો રોષ છોડીને નમ્રતાપૂર્વક રામને વિનંતી કરી કે તેના પુત્ર અંગદની રક્ષા કરે. તેણે અંગદની નિષ્ઠા અને ક્ષમતા માન્ય કરી અને આશા રાખી કે સુગ્રીવ તેને સન્માન આપે. વાલીએ પોતાનું અહંકાર છોડીને પુત્ર માટે ચિંતા વ્યક્ત કરી, જે પિતૃત્વના સાચા ભાવને દર્શાવે છે. તેની અંતિમ પ્રાર્થના તેના અંતઃકરણમાં આવેલા પરિવર્તન અને ગણવેશની પુનઃપ્રાપ્તિ બતાવે છે.",
+          sanskrit: "मरणकाले वालिः क्रोधं परित्यज्य, विनयेन रामं प्रार्थयत् यत् आत्मपुत्रं अङ्गदं रक्षेत्। सः अङ्गदस्य निष्ठां, दक्षतां च स्वीकारयत्, सुग्रीवेण सः सत्कृत्य पालनं करिष्यति इति आशां च अकरोत्। अहंकारं परित्यज्य, पितृभावेन तस्य चिन्ता प्रकटिता। तस्य अन्तिमं निवेदनं तस्य अन्तरात्मनि जातं परिवर्तनं च दर्शयति।"
+        }
+      },
+      {
+        question: "How did Vali’s death affect the Vanara kingdom of Kishkindha?", //Q.14
+        answers: {
+          english: "Vali’s death marked a turning point in the Vanara kingdom. Though powerful, his rule had become unjust. After his death, Sugriva was crowned king, and under Rama’s guidance, he led the Vanaras with justice and unity. Vali’s son Angad was made a prince, preserving his lineage. The transition brought stability to Kishkindha and strengthened their alliance with Rama in the war against Ravana.",
+          hindi: "वालि की मृत्यु वानर राज्य के लिए एक महत्वपूर्ण मोड़ थी। यद्यपि वह शक्तिशाली था, परंतु उसका शासन अन्यायी हो गया था। उसकी मृत्यु के बाद सुग्रीव राजा बने और राम के मार्गदर्शन में उन्होंने न्याय और एकता से शासन किया। अंगद को युवराज बनाया गया, जिससे वालि का वंश सुरक्षित रहा। इस परिवर्तन से किष्किंधा में स्थिरता आई और राम के साथ उनका गठबंधन मजबूत हुआ।",
+          gujarati: "વાલીની મૃત્યુ વાનર રાજ્ય માટે ફેરફારની ઘડી હતી. ભલે તે શક્તિશાળી હતો, તેનો શાસન અન્યાયી બની ગયો હતો. તેની મૃત્યુ પછી સુગ્રીવ રાજા બન્યા અને રામના માર્ગદર્શન હેઠળ ન્યાય અને એકતાથી રાજ ચલાવ્યું. વાલિના પુત્ર અંગદને યુવરાજ બનાવવામાં આવ્યો જેથી વંશ ટક્યો. આ બદલાવથી કિષ્કિંધામાં સ્થિરતા આવી અને રામ સાથેનો સંબંધ મજબૂત થયો.",
+          sanskrit: "वालिनः मृत्युर्वानरराज्यस्य परिवर्तनबिन्दुः आसीत्। सः शक्तिमान् अपि, अन्याय्यं शासनं अकरोत्। तस्य निधनानन्तरं सुग्रीवः राजा अभवत्, रामस्य नेतृत्वे न्याययुक्तं एकतायुक्तं च शासनम् अकरोत्। वालेः पुत्रं अङ्गदं युवराजं कृतवन्तः, तेन वंशः रक्षितः। एषा परिबर्तनस्य स्थैर्यं, रामसंबन्धस्य च सुदृढता उत्पन्ना।"
+        }
+      },
+      {
+        question: "In what way did Vali's story influence Rama's character portrayal?", //Q.15
+        answers: {
+          english: "Vali’s story revealed Rama’s commitment to dharma and complex moral responsibility. Despite the controversy of killing from hiding, Rama upheld justice for Sugriva and punished adharma. His detailed explanation to Vali displayed his integrity, patience, and wisdom. This episode emphasized Rama’s balanced approach—strong yet compassionate, righteous yet strategic—making his character even more multidimensional.",
+          hindi: "वालि की कथा राम के चरित्र को और गहराई देती है। यद्यपि छिपकर मारना विवादास्पद था, परंतु राम ने धर्म के लिए न्याय किया और अधर्म को दंडित किया। वालि को दिए गए उनके तर्क उनके धैर्य, बुद्धि और सत्यनिष्ठा को दर्शाते हैं। यह प्रसंग राम के संतुलित स्वरूप को उजागर करता है—वह शक्तिशाली भी हैं, लेकिन करुणामय और न्यायप्रिय भी।",
+          gujarati: "વાલીની વાર્તા રામના પાત્રને વધુ ઊંડો બનાવે છે. છુપાઈને મારવું વિવાદાસ્પદ હોવા છતાં, રામે ન્યાય અને ધર્મ માટે આ પગલું લીધું. વાલીને આપેલા જવાબો તેમની બુદ્ધિ, ધૈર્ય અને સત્યનિષ્ઠાને દર્શાવે છે. આ ઘટનાથી રામનો સંયમિત સ્વરૂપ દેખાય છે—મજબૂત પણ દયાળુ, ધાર્મિક પણ વ્યૂહાત્મક.",
+          sanskrit: "वालिनः कथा रामस्य चरित्रं अधिकं गम्भीरं करोति। यद्यपि रहसि हननं विवाद्यं, रामेण धर्मार्थं न्यायः कृतः, अधर्मः च दण्डितः। वालये प्रतिदत्तं स्पष्टीकरणं तस्य धैर्यं, प्रज्ञा, सत्यनिष्ठा च दर्शयति। एषः प्रसङ्गः रामस्य संतुलितं स्वरूपं प्रकाशयति—बलवत्त्वं सह करुणा, धर्मनिष्ठा सह नीति।"
+        }
+      },
+      {
+        question: "What role did Vali play in maintaining law and order among the Vanaras?", //Q.16
+        answers: {
+          english: "Vali was known for his immense strength and authoritative leadership, which helped maintain discipline among the Vanaras. His presence deterred internal conflicts and external threats. However, his harsh temperament also instilled fear rather than respect. While he ensured peace through power, his approach often ignored compassion and justice, causing dissatisfaction among some Vanaras, especially Sugriva.",
+          hindi: "वालि की अपार शक्ति और अधिकारपूर्ण नेतृत्व ने वानर समाज में अनुशासन बनाए रखने में मदद की। उसकी उपस्थिति से आंतरिक संघर्ष और बाहरी खतरे नियंत्रित रहते थे। परंतु उसका कठोर स्वभाव भय उत्पन्न करता था, सम्मान नहीं। उसने बल के द्वारा शांति स्थापित की, परंतु करुणा और न्याय की उपेक्षा से कुछ वानर असंतुष्ट थे, विशेषकर सुग्रीव।",
+          gujarati: "વાલીની અદભૂત શક્તિ અને પ્રભાવશાળી નેતૃત્વએ વાનરોમાં શિસ્ત જાળવવામાં મદદ કરી. તેની હાજરીથી આંતરિક ઝઘડા અને બાહ્ય ખતરા અટકાતા. પરંતુ તેની કઠોરતા વાનરોમાં ભય પેદા કરતી, સન્માન નહીં. શક્તિથી શાંતિ લાવવી એનો માર્ગ હતો, પણ તે દયાળુતા અને ન્યાય ભૂલી જતો, જેના કારણે ખાસ કરીને સુગ્રીવ અસંતોષ અનુભવતો.",
+          sanskrit: "वालिनः महाबलम् अधिपत्यं च वानराणां मध्ये अनुशासनं स्थापयितुं कारणम् आसीत्। तस्य सन्निधिः आन्तरिकविग्रहेभ्यः बाह्यविपद्भ्यश्च रक्षणं अकरोत्। किन्तु तस्य कठिनस्वभावः भीतिं जनयामास, न तु सम्मानम्। सः शक्त्या शान्तिं स्थापयामास, परन्तु करुणया न्यायेन च विरहितः आसीत्, येन सुग्रीवः अपि असन्तुष्टः आसीत्।"
+        }
+      },
+      {
+        question: "How did Vali’s curse lead to his eventual downfall?", //Q.17
+        answers: {
+          english: "Vali was once cursed by sage Matanga that if he ever stepped into the Rishyamukha Mountain, he would die. This curse played a critical role in the Ramayana, as Sugriva took refuge on that mountain, knowing Vali wouldn’t follow. This geographical limitation ultimately led to Vali’s defeat, as it allowed Sugriva to safely form an alliance with Rama without fear of confrontation.",
+          hindi: "वालि को एक बार मांतग ऋषि ने श्राप दिया था कि यदि वह ऋष्यमूक पर्वत पर कदम रखेगा, तो उसकी मृत्यु हो जाएगी। यह श्राप रामायण की कथा में महत्वपूर्ण बना, क्योंकि सुग्रीव ने उस पर्वत पर शरण ली, यह जानकर कि वालि वहाँ नहीं आएगा। यही कारण बना सुग्रीव और राम के गठबंधन का, जो अंततः वालि की पराजय में परिवर्तित हुआ।",
+          gujarati: "વાલીને એક વખત મતંગ ઋષિએ શ્રાપ આપ્યો હતો કે જો તે ઋષ્યમૂક પર્વત પર પગ મૂકે તો તે મરી જશે. આ શ્રાપ રામાયણમાં મહત્વપૂર્ણ બની ગયો કારણ કે સુગ્રીવએ એ પર્વત પર આશરો લીધો, તેને ખબર હતી કે વાલી ત્યાં નહીં આવે. આ શ્રાપના કારણે રામ અને સુગ્રીવનો બંધાણ થાય છે, જે છેલ્લે વાલીની હારનું કારણ બને છે.",
+          sanskrit: "वालिः कदाचित् मातङ्गऋषिणा शप्तः आसीत् यत् यदि सः ऋष्यमूकगिरौ पदं स्थापयेत्, तदा सः म्रियेत। एषः शापः रामायणकथायाम् अत्यन्तं महत्वपूर्णः अभवत्। सुग्रीवेण तत्र शरणं गृहीतम्, वालिनः आगमनं न स्यात् इति ज्ञात्वा। एषः प्रसङ्गः रामसुग्रीवयोः संयोगस्य निमित्तं जातः, येन वालिनः पराजयः अभवत्।"
+        }
+      },
+      {
+        question: "Why did Vali not accept Sugriva’s explanations about his innocence regarding Dundubhi and Mayavi?", //Q.18
+        answers: {
+          english: "Vali, clouded by pride and suspicion, refused to believe Sugriva’s explanations about Mayavi and Dundubhi. He thought Sugriva abandoned him during the cave battle, not knowing the truth. His inability to listen and verify facts led to mistrust. Vali’s arrogance prevented reconciliation, even though Sugriva repeatedly tried to explain his innocence and loyalty.",
+          hindi: "गर्व और संदेह के कारण वालि ने सुग्रीव की बातों को नहीं माना, जो दुंदुभि और मायावी के विषय में थी। उसने सोचा कि सुग्रीव ने उसे गुफा में छोड़ दिया, जबकि सत्य कुछ और था। तथ्य जांचने और सुनने की उसकी असमर्थता ने भ्रातृविरोध को जन्म दिया। उसका अहंकार मेल-मिलाप में बाधा बना, जबकि सुग्रीव ने कई बार अपनी निष्ठा सिद्ध करने का प्रयास किया।",
+          gujarati: "અહંકાર અને શંકાના કારણે વાલીએ દુન્દુભિ અને માયાવી સંબંધિત સુગ્રીવની વાતો પર વિશ્વાસ ન કર્યો. તેને લાગ્યું કે સુગ્રીવે તેને ગુફામાં છોડ્યો હતો, જયારે હકીકત અલગ હતી. વાત ન સાંભળવા અને તપાસવામાં અસમર્થતાને કારણે વિશ્વાસ તૂટી ગયો. વાલીનો અહંકાર સંતાપ નિવારવામાં અડચણ બની, જયારે સુગ્રીવે વારંવાર પોતાની નિષ્ઠા સાબિત કરવાનો પ્રયત્ન કર્યો.",
+          sanskrit: "अहंकारेण च शङ्कया च वालिः सुग्रीवस्य दुन्दुभेः मायाविनश्च विषये स्पष्टीकरणं न अङ्गीकृतवान्। सः मन्यते यत् सुग्रीवः तं गुहायां परित्यक्तवान्, सत्यं तु भिन्नम् आसीत्। तत्त्वनिरूपणं श्रोतुं च असमर्थः सन्, भ्रातृविरोधः उत्पन्नः। अहङ्कारः सन्धिम् अयच्छत्, यद्यपि सुग्रीवः पुनः पुनः स्वनिष्ठां दर्शितवान्।"
+        }
+      },
+      {
+        question: "How did the curse on Vali differ from the typical boons granted to other powerful characters in the Ramayana?", //Q.19
+        answers: {
+          english: "While many powerful characters in the Ramayana, like Ravana and Indrajit, received boons that made them nearly invincible, Vali received a curse that limited him. This contrast illustrates the theme of balance in the epic. Vali's curse was a check on his power, preventing him from absolute dominance. Unlike others who misused their boons, Vali’s curse was a divine safeguard against unchecked aggression.",
+          hindi: "जहां रामायण के अन्य शक्तिशाली पात्र जैसे रावण और इंद्रजीत को वरदान मिले थे, वहीं वालि को श्राप मिला था। यह अंतर महाकाव्य में संतुलन का प्रतीक है। वालि का श्राप उसकी शक्ति पर नियंत्रण रखने वाला था, जिससे वह पूर्ण वर्चस्व न पा सके। जहाँ अन्य वरदानों का दुरुपयोग करते थे, वालि का श्राप एक दैवीय नियंत्रण की भांति कार्य करता था।",
+          gujarati: "રામાયણના રાવણ અને ઈન્દ્રજિત જેવા પાત્રોને અવિનાશી બનાવતા વરદાન મળ્યા હતા, જ્યારે વાલીને શ્રાપ મળ્યો હતો. આ તફાવત એ મહાકાવ્યમાં સંતુલનની ભાવના દર્શાવે છે. વાલીનો શ્રાપ તેની અતિશક્તિને નિયંત્રિત કરવાનો એક માર્ગ હતો. જયારે બીજા પાત્રોએ પોતાના વરદાનનો દુરુપયોગ કર્યો, ત્યાં વાલીનો શ્રાપ ઈશ્વરીય રીતે તેનો દુરુપયોગ રોકતો.",
+          sanskrit: "यदा रामायणे रावणः इन्द्रजिद् च अन्ये च शक्तिमन्तः वरान् प्राप्नुवन्, तदा वालिः शापं प्राप्नोति। एषः भेदः महाकाव्ये समताभावं दर्शयति। वालिनः शापः तस्य शक्तेः नियंत्रणं अकरोत्, यत् पूर्णं अधिपत्यं न भवेत्। अन्ये वरान् दुरुपयुज्यन्त, वालिनः शापः तस्य अतिप्रभवस्य निरोधकः आसीत्।"
+        }
+      },
+      {
+        question: "What moral lesson can be drawn from Vali’s life and death?", //Q.20
+        answers: {
+          english: "Vali’s story teaches that unchecked pride and impulsiveness can lead to one’s downfall, no matter how powerful one is. His failure to forgive his brother and reflect on his actions cost him his life and throne. However, his humility at the end also shows that realization and redemption are always possible. His tale is a profound lesson in the importance of dharma, humility, and self-awareness.",
+          hindi: "वालि की कथा यह सिखाती है कि बिना नियंत्रण के घमंड और आवेग किसी को भी पतन की ओर ले जा सकते हैं। अपने भाई को क्षमा न करने और आत्मचिंतन न करने की गलती ने उसे जीवन और सिंहासन से वंचित कर दिया। फिर भी, अंत में उसका विनम्र होना यह दर्शाता है कि पश्चाताप और सुधार सदा संभव है। यह कथा धर्म, विनम्रता और आत्मचिंतन का गहरा संदेश देती है।",
+          gujarati: "વાલીની વાર્તા શીખવે છે કે નિયંત્રણ વિહિન અહંકાર અને ઉતાવળું સ્વભાવ કદાચ શಕ್ತિશાળી વ્યક્તિને પણ પતન તરફ દોરી શકે છે. તેના ભાઈને માફ ન કરવી અને આત્મપરીક્ષણ ન કરવું તેને જીવ અને ગાદી ગુમાવવાનું કારણ બન્યું. પરંતુ અંતે તેની નમ્રતા બતાવે છે કે અનુભૂતિ અને મુક્તિ હંમેશા શક્ય છે. તેની વાર્તા ધર્મ, નમ્રતા અને આત્મજ્ઞાનની મૂલ્યવાન શીખ આપે છે.",
+          sanskrit: "वालिनः कथा दर्शयति यत् अनियन्त्रितं गर्वं च आवेगं च यः, सः अपि महाशक्तिमान् सन् पतनं प्राप्नोति। भ्रातुः क्षमायाः अभावः आत्मविश्लेषणस्य च अभावः तं जीवनतः सिंहासनात् च वञ्चितवान्। तथापि, अन्ते तस्य विनयशीलता दर्शयति यत् आत्मसाक्षात्कारः मोक्षः च सदा सम्भवः। एषा कथा धर्मस्य, विनयस्य, आत्मचिन्तनस्य च गूढं पाठं दत्ते।"
+        }
+      },
+    ];
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>

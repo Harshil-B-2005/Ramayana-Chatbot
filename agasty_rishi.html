@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramayana Chatbot - Agastya Rishi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Serif+Devanagari&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height:100px;
+      
+      font-family: 'Noto Serif Devanagari', serif;
+      background-image: url('/static/wood_image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3e2f13;
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      background: rgba(247, 206, 184, 0.8);
+      border-radius: 5px;
+      padding: 20px;
+      height:40px
+      position: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-panel {
+      flex: 1;
+      margin-right: 20px;
+      background: #fff3dc;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left-panel h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #964B00;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .question-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      background-color: #f5d7a1;
+      border: 1px solid #c19a6b;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #ffe2b3;
+      transform: scale(1.02);
+    }
+
+    .right-panel {
+      flex: 2;
+      background: #fff0db;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #d8b165;
+      position: relative;
+    }
+
+    #answer-box {
+      white-space: pre-wrap;
+      font-size: 18px;
+      font-family: 'Noto Serif Devanagari', serif;
+      color: #4b3621;
+      margin-bottom: 50px;
+    }
+
+    .language-selector {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #c19a6b;
+      background-color: #fceacb;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h2>Character: Agastya Rishi</h2>
+      <p>
+        Agastya Rishi is a revered sage known for his immense spiritual power, wisdom, and contributions to dharma. He guided Lord Ram during his exile and gave him divine weapons, including the powerful bow and arrow to defeat evil forces. He symbolizes knowledge, restraint, and righteous action.      </p>
+      <div id="question-buttons"></div>
+    </div>
+
+    <div class="right-panel">
+      <div id="answer-box">Please select a question to see the answer.</div>
+      <div class="language-selector">
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="gujarati">Gujarati</option>
+          <option value="sanskrit">Sanskrit</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+        {
+            question: "What role did Rishi Agastya play in Rama’s journey during exile?", //Q.1
+            answers: {
+              english: "Rishi Agastya played a crucial role in Rama’s journey by guiding him with spiritual wisdom and offering divine weapons. When Rama visited him during his exile, Agastya welcomed him warmly and narrated the history of the place. He gifted Rama a powerful bow and other celestial weapons that would later help him defeat Ravana. His presence symbolized the guidance of sages in the path of dharma.",
+              hindi: "ऋषि अगस्त्य ने राम के वनवास के समय मार्गदर्शन करते हुए उन्हें दिव्य अस्त्र-शस्त्र प्रदान किए। राम जब वनवास के दौरान उनके आश्रम पहुंचे, तो अगस्त्य ऋषि ने उनका स्वागत कर उस क्षेत्र का इतिहास सुनाया। उन्होंने राम को एक दिव्य धनुष और अन्य अस्त्र दिए, जो रावण के वध में सहायक बने। उनका योगदान धर्म के मार्ग में संतों के नेतृत्व का प्रतीक है।",
+              gujarati: "અગસ્ત્ય ઋષિએ રામના વનવાસ દરમિયાન તેમને આધ્યાત્મિક માર્ગદર્શન આપ્યું અને દૈવી શસ્ત્રોનું દાન કર્યું. રામ જ્યારે તેમના આશ્રમમાં આવ્યા ત્યારે તેમણે આનંદપૂર્વક રામનું સ્વાગત કર્યું અને સ્થળનો ઈતિહાસ કહ્યો. તેમણે રામને એક દિવ્ય ધનુષ્ય અને શસ્ત્રો આપ્યા, જે રાવણને પરાજિત કરવામાં ઉપયોગી બન્યા. તેમનું યોગદાન ધર્મના માર્ગમાં ઋષિઓના માર્ગદર્શનનું પ્રતિક છે.",
+              sanskrit: "अगस्त्य ऋषिः रामस्य वनवासे मार्गदर्शनं कृत्वा दिव्यानि अस्त्राणि प्रदत्तवान्। यदा रामः तस्य आश्रमं आगतः, सः तं सादरं स्वागतवान् एवं प्रदेशस्य इतिहासं कथितवान्। सः रामाय दिव्यं धनुः अन्यानि च अस्त्राणि दत्तवान्, येन सः रावणं जेतुं शक्तः अभवत्। ऋषेः योगदानं धर्ममार्गे ऋषिप्रेरणाय प्रतिकम् अस्ति।"
+            }
+          },
+          {
+            question: "Why did Agastya Rishi give Rama the divine bow and arrows?", //Q.2
+            answers: {
+              english: "Agastya Rishi gave Rama the divine bow and arrows as a blessing for his future battles. These weapons were not ordinary but celestial, used by great deities. Agastya foresaw that Rama would face powerful demons, especially Ravana, and thus equipped him with tools of dharma. The act reflects the sage’s wisdom and support for righteousness.",
+              hindi: "अगस्त्य ऋषि ने राम को दिव्य धनुष और बाण आशीर्वाद स्वरूप दिए। ये अस्त्र सामान्य नहीं थे, बल्कि देवताओं द्वारा उपयोग किए गए थे। अगस्त्य को पूर्वज्ञान था कि राम को रावण जैसे शक्तिशाली राक्षसों से युद्ध करना होगा, इसलिए उन्होंने उन्हें धर्म की रक्षा के लिए आवश्यक साधन दिए। यह कार्य उनके ज्ञान और धर्म समर्थन को दर्शाता है।",
+              gujarati: "અગસ્ત્ય ઋષિએ રામને ભવિષ્યના યુદ્ધ માટે આશીર્વાદરૂપે દિવ્ય ધનુષ્ય અને બાણ આપ્યા. આ શસ્ત્રો સામાન્ય નહોતા, પણ દેવી શક્તિઓ દ્વારા વપરાતા હતા. તેમને ખબર હતી કે રામને રાવણ જેવા શક્તિશાળી દૈત્યોનો સામનો કરવો પડશે, તેથી તેમણે તેમને ધર્મ માટે શસ્ત્રો આપ્યા. આ ઋષિની દ્રષ્ટિ અને ધર્મની તરફદારી દર્શાવે છે.",
+              sanskrit: "अगस्त्यऋषिः रामाय भविष्ययुद्धाय आशीर्वादरूपेण दिव्यानि धनुः शरांश्च दत्तवान्। एते अस्त्राणि सामान्यानि न, अपि तु देवैः उपयोगितानि आसन्। अगस्त्यः पूर्वं ज्ञातवान् यत् रामः रावणं इत्यादीन् शक्तिमतः राक्षसान् युद्धे समन्वेष्यति, अतः सः धर्मरक्षणाय एतानि अस्त्राणि दत्तवान्। एषः तस्य प्रज्ञायाः धर्मनिष्ठायाश्च प्रतीकः अस्ति।"
+            }
+          },
+          {
+            question: "What was the significance of Panchavati according to Agastya Rishi?", //Q.3
+            answers: {
+              english: "Agastya Rishi advised Rama to settle in Panchavati during his exile, describing it as a peaceful and spiritually rich forest. It was a place with serene surroundings and sacred energies, ideal for a dharmic life. Agastya’s guidance led Rama, Sita, and Lakshmana to stay there, where major events like Sita’s abduction and Jatayu’s battle occurred, shaping the epic’s course.",
+              hindi: "अगस्त्य ऋषि ने पंचवटी को एक शांत और आध्यात्मिक रूप से समृद्ध वन बताया और राम को वहाँ निवास करने की सलाह दी। यह स्थान धर्ममय जीवन के लिए उपयुक्त था। राम, सीता और लक्ष्मण वहाँ रुके और वहीं सीता हरण और जटायु युद्ध जैसी घटनाएँ हुईं, जिससे रामायण की कथा आगे बढ़ी। पंचवटी अगस्त्य के मार्गदर्शन से चुना गया था।",
+              gujarati: "અગસ્ત્ય ઋષિએ પંચવટીને શાંતિપૂર્ણ અને આધ્યાત્મિક રીતે સમૃદ્ધ જંગલ તરીકે વર્ણવ્યું અને રામને ત્યાં નિવાસ કરવાનો ઉપદેશ આપ્યો. આ સ્થાન ધાર્મિક જીવન માટે યોગ્ય હતું. રામ, સીતા અને લક્ષ્મણ ત્યાં રહ્યાં અને સીતા હરણ તથા જટાયુનું યુદ્ધ જેવી ઘટનાઓ ત્યાં બન્યા, જેના પરથી કથાનો નવો વળાંક આવ્યો. પંચવટી આગસ્ત્યના માર્ગદર્શનથી પસંદ કરાયું હતું.",
+              sanskrit: "अगस्त्यऋषिः पंचवटिं शान्तमपि आध्यात्मिकसमृद्धं वनं इति वर्ण्य रामं तत्र वासं कर्तुं उपदिष्टवान्। एषः प्रदेशः धर्मयुक्तजीवनाय उपयुक्तः आसीत्। रामः सीता लक्ष्मणश्च तत्र वासं कृतवन्तः, यत्र सीताहरणं, जटायोः युद्धं च जातम्। एते घटनाः रामायणस्य प्रवाहं रूपयन्ति। पंचवटी अगस्त्यस्य उपदेशात् चयनिता।"
+            }
+          },
+          {
+            question: "How did Agastya Rishi describe the southern forest to Rama?", //Q.4
+            answers: {
+              english: "Agastya Rishi described the southern forest as filled with hidden dangers but also great spiritual power. He warned Rama of demons dwelling in those areas but encouraged him to overcome them through courage and righteousness. He emphasized that the southern path would test Rama’s resolve and dharma, shaping him into the ideal hero destined to destroy adharma.",
+              hindi: "अगस्त्य ऋषि ने दक्षिण के वन को खतरों से भरा परंतु आध्यात्मिक शक्ति से युक्त बताया। उन्होंने राम को चेताया कि वहाँ राक्षस रहते हैं, परंतु उन्हें धर्म और साहस से परास्त किया जा सकता है। उन्होंने कहा कि यह मार्ग राम की परीक्षा लेगा और उन्हें अधर्म के विनाश के लिए तैयार करेगा। यह मार्ग नायक बनने की दिशा था।",
+              gujarati: "અગસ્ત્ય ઋષિએ દક્ષિણના જંગલને જોખમોથી ભરેલું પણ આધ્યાત્મિક શક્તિથી સમૃદ્ધ કહીને વર્ણવ્યું. તેમણે રામને ચેતવણી આપી કે ત્યાં દૈત્યો વસે છે, પરંતુ તેમને ધર્મ અને સાહસથી પરાજિત કરી શકાય છે. તેમણે કહ્યું કે આ માર્ગ રામની પરીક્ષા લે છે અને તેમને અધર્મના વિનાશ માટે તૈયાર કરે છે. આ પથ એક નાયક બનવાની દિશામાં આગળ વધતો માર્ગ છે.",
+              sanskrit: "अगस्त्यऋषिः दक्षिणं वनं संकटैः पूर्णं किन्तु आध्यात्मिकशक्त्या समृद्धं इति रामाय अवदत्। सः तम् उपदिष्टवान् यत् तत्र राक्षसाः वसन्ति, किन्तु तान् धर्मेण साहसेन च पराजितुं शक्यते। एषः पन्थाः रामस्य धैर्यं धर्मं च परीक्षिष्यति, च तं अधर्मनाशाय योग्यं करिष्यति। एषः मार्गः वीरत्वाय पथम् आसीत्।"
+            }
+          },
+          {
+            question: "What was the importance of Agastya’s ashram in the Ramayana?", //Q.5
+            answers: {
+              english: "Agastya’s ashram symbolized a sanctuary of wisdom, peace, and divine knowledge. Located in the Dandakaranya forest, it was untouched by the evil of rakshasas. Rama’s visit to the ashram marked a spiritual turning point, where he received not only weapons but blessings for his dharmic mission. It stood as a center of tapasya, guidance, and divine foresight.",
+              hindi: "अगस्त्य ऋषि का आश्रम ज्ञान, शांति और दिव्यता का केंद्र था। यह दंडकारण्य के जंगल में स्थित था और राक्षसों के आतंक से मुक्त था। राम की वहाँ यात्रा एक आध्यात्मिक मोड़ था, जहाँ उन्हें अस्त्र-शस्त्र के साथ-साथ धर्म यज्ञ के लिए आशीर्वाद भी मिला। यह तपस्या, मार्गदर्शन और दिव्य दृष्टि का प्रतीक था।",
+              gujarati: "અગસ્ત્ય ઋષિનો આશ્રમ જ્ઞાન, શાંતિ અને દિવ્યતા માટેનું પવિત્ર સ્થાન હતું. તે દંડકારણ્યના જંગલમાં સ્થિત હતો અને દૈત્યોના આતંકથી મુક્ત હતો. રામની ત્યાં મુલાકાત એક આધ્યાત્મિક મોરચો બની, જ્યાં તેમને શસ્ત્રો સાથે ધર્મ યાત્રા માટે આશીર્વાદ મળ્યા. આ આશ્રમ તપસ્યા, માર્ગદર્શન અને દૈવી દ્રષ્ટિનું પ્રતિક હતું.",
+              sanskrit: "अगस्त्यऋषेः आश्रमः ज्ञान-शान्ति-दिव्यता च केन्द्रम् आसीत्। सः दण्डकारण्ये स्थितः, राक्षसैः न स्पृष्टः। रामस्य तत्र आगमनं आध्यात्मिकविपर्यासस्य सूचकः अभवत्, यत्र सः अस्त्राणि च धर्मार्पणाय आशीर्वादं च प्राप्नोत्। सः आश्रमः तपस्यायाः, मार्गदर्शनस्य च, दिव्यदृष्टेः च प्रतीकः।"
+            }
+          },
+          {
+            question: "What advice did Agastya Rishi give Rama regarding dharma and kingship?", //Q.6
+            answers: {
+              english: "Agastya Rishi reminded Rama that true kingship lies in upholding dharma and protecting the weak. He emphasized that a ruler should be compassionate yet firm, ensuring justice and peace. He also highlighted the importance of inner discipline and detachment for a ruler, warning against pride and attachment. His teachings reflected ancient ideals of righteous governance.",
+              hindi: "अगस्त्य ऋषि ने राम को बताया कि सच्चा राजधर्म धर्म की रक्षा और निर्बलों की सेवा में है। उन्होंने समझाया कि राजा को करुणामय परंतु न्यायप्रिय होना चाहिए। उन्होंने आंतरिक अनुशासन और वैराग्य की आवश्यकता बताई और अहंकार से सावधान किया। उनके उपदेश प्राचीन धर्म-राज्य की अवधारणा को दर्शाते हैं।",
+              gujarati: "અગસ્ત્ય ઋષિએ રામને સમજાવ્યું કે સાચો રાજધર્મ ધર્મની રક્ષા અને નિર્બળોની સેવા કરવો છે. તેમણે કહ્યું કે રાજાએ દયાળુ પણ ન્યાયી હોવો જોઈએ. તેમણે અંતરિક શિસ્ત અને વૈરાગ્યનું મહત્વ જણાવ્યું અને અહંકારથી બચવાની સલાહ આપી. તેમના ઉપદેશો પ્રાચીન ધર્મરાજ્યના સિદ્ધાંતોને દર્શાવે છે.",
+              sanskrit: "अगस्त्यऋषिः रामं उपदिशत् यत् सत्यं राजधर्मं धर्मरक्षणं निर्बलानां च सेवायाम् अस्ति। सः उक्तवान् यत् राजा करुणावान् अपि न्यायनिष्ठः स्यात्। आन्तरिकनियमं वैराग्यं च आवश्यकं इति निर्दिष्टवान्, अहंकारस्य च परिहारं उपदिष्टवान्। तस्य उपदेशाः प्राचीनधर्मराज्यस्य आदर्शं प्रकटयन्ति।"
+            }
+          },
+          {
+            question: "How did Agastya Rishi help Rama prepare for the war against Ravana?", //Q.7
+            answers: {
+              english: "Agastya Rishi not only gave Rama divine weapons but also mental strength and clarity. He spoke of Ravana’s might and urged Rama to remain firm in dharma and courage. His guidance was spiritual and strategic, making Rama more resolute. The weapons given, like Vishnu’s bow, became essential in the battle. His blessings empowered Rama’s path to victory.",
+              hindi: "अगस्त्य ऋषि ने राम को केवल दिव्य अस्त्र ही नहीं, मानसिक शक्ति और स्पष्टता भी प्रदान की। उन्होंने रावण की शक्ति का वर्णन किया और राम को धर्म और साहस में स्थिर रहने की प्रेरणा दी। उनका मार्गदर्शन आध्यात्मिक और रणनीतिक दोनों था। उन्होंने जो अस्त्र दिए, जैसे विष्णु का धनुष, युद्ध में निर्णायक सिद्ध हुए।",
+              gujarati: "અગસ્ત્ય ઋષિએ રામને માત્ર દિવ્ય શસ્ત્રો નહીં પણ માનસિક શક્તિ અને સ્પષ્ટતા પણ આપી. તેમણે રાવણની શક્તિનું વર્ણન કર્યું અને રામને ધર્મ અને સાહસમાં અડગ રહેવા પ્રેર્યા. તેમનું માર્ગદર્શન આધ્યાત્મિક અને વ્યૂહાત્મક હતું. જેમણે દીધેલ શસ્ત્રો, જેમ કે વિષ્ણુનું ધનુષ્ય, યુદ્ધમાં મહત્વપૂર્ણ સાબિત થયા.",
+              sanskrit: "अगस्त्यऋषिः रामाय केवलं दिव्यानि अस्त्राणि न दत्तवान्, अपि तु मानसिकशक्तिं स्पष्टतां च दत्तवान्। सः रावणस्य बलं वर्णयन् रामं धर्मे साहसे च स्थितिं करणीयम् इति अवोचत्। तस्य मार्गदर्शनं आध्यात्मिकं च रणनीतिकं च आसीत्। विष्णोः धनुः इत्यादीनि अस्त्राणि युद्धे अत्यावश्यकानि अभवन्।"
+            }
+          },
+          {
+            question: "What was the symbolic meaning behind Agastya giving Rama divine gifts?", //Q.8
+            answers: {
+              english: "Agastya’s gifting of divine weapons symbolized the transfer of spiritual authority and divine approval. By giving Rama sacred arms, he was not only arming him physically but also spiritually anointing him as the upholder of dharma. It was a ritual of empowerment, marking Rama as the chosen warrior of the gods in the fight against evil.",
+              hindi: "अगस्त्य ऋषि द्वारा राम को दिव्य अस्त्र देना केवल शारीरिक नहीं, बल्कि आध्यात्मिक सशक्तिकरण का प्रतीक था। यह एक प्रकार का अभिषेक था, जिसमें राम को धर्म के रक्षक के रूप में मान्यता मिली। यह उपहार उन्हें ईश्वरीय संग्राम के लिए चुने गए योद्धा के रूप में प्रतिष्ठित करता है।",
+              gujarati: "અગસ્ત્ય ઋષિ દ્વારા રામને દિવ્ય શસ્ત્રો આપવાનું અર્થ માત્ર શારીરિક નહિ પણ આધ્યાત્મિક સશક્તિકરણ હતું. આ એક પ્રકારનું અભિષેક હતું, જેમાં રામને ધર્મના રક્ષક તરીકે માન્યતા મળી. આ શસ્ત્રો તેમને દુષ્ટતાના વિરુદ્ધ ઈશ્વરીય યુદ્ધ માટે પસંદ કરાયેલા યુદ્ધા તરીકે સ્થાપિત કરે છે.",
+              sanskrit: "अगस्त्येन रामाय दिव्यानां अस्त्राणां दानं केवलं शारीरिकं न, अपि तु आध्यात्मिकशक्तिसंस्थानस्य प्रतीकम् आसीत्। एषः अभिषेकवद् आसीत्, यस्मिन् रामः धर्मस्य रक्षकः इति मान्यः जातः। एते अस्त्रदानेन सः ईश्वरसंघर्षे नियोजितः योद्धा इति प्रतिष्ठितः अभवत्।"
+            }
+          },
+          {
+            question: "How was Agastya Rishi’s role different from other sages in the Ramayana?", //Q.9
+            answers: {
+              english: "Unlike other sages who mostly lived in isolation, Agastya Rishi actively engaged in shaping events. He not only cursed and controlled demons but also guided kings and heroes. His role was both mystical and political—he bridged the spiritual and worldly realms. His teachings often contained practical wisdom rooted in deep yogic insight.",
+              hindi: "जहाँ अन्य ऋषि प्रायः एकांत में तप करते थे, वहीं अगस्त्य ऋषि घटनाओं को दिशा देने में सक्रिय थे। उन्होंने राक्षसों को नियंत्रित किया, राजाओं का मार्गदर्शन किया। उनका कार्य आध्यात्मिक और सामाजिक दोनों था। उनके उपदेश व्यावहारिक ज्ञान और योग की गहराई से युक्त होते थे।",
+              gujarati: "જ્યારે અન્ય ઋષિઓ એકાંતમાં તપશ્ચર્યામાં લાગેલા હોય છે, ત્યાં અગસ્ત્ય ઋષિ ઘટનાઓને આકાર આપતા હતા. તેમણે દૈત્યો પર નિયંત્રણ રાખ્યું અને રાજાઓને માર્ગદર્શન આપ્યું. તેમનો રોલ આધ્યાત્મિક અને સામાજિક બંને રીતે મહત્વપૂર્ણ હતો. તેમના ઉપદેશોમાં યોગિક જ્ઞાન અને વાસ્તવિક જીવનની સમજ હતી.",
+              sanskrit: "यत्र अन्ये ऋषयः एकान्ते तपस्यन्ति स्म, तत्र अगस्त्यऋषिः घटनासु सक्रियः आसीत्। सः राक्षसान् शप्तवान्, राज्ञः च मार्गदर्शकः आसीत्। तस्य भूमिका आध्यात्मिकसामाजिकयोः मध्ये स्थितम्। तस्य उपदेशाः योगज्ञानयुक्तं व्यावहारिकतत्त्वं च वहन्ति स्म।"
+            }
+          },
+          {
+            question: "What was Agastya Rishi’s connection to the Vindhya mountain story?", //Q.10
+            answers: {
+              english: "In a famous legend referenced in the Ramayana, the Vindhya mountain once began to grow endlessly, blocking the sun. Agastya Rishi, with his spiritual authority, commanded the mountain to stop growing until he returned. The mountain, out of respect, stayed still forever. This tale shows Agastya’s immense yogic power and his control over nature through tapasya.",
+              hindi: "रामायण में उल्लिखित एक प्रसिद्ध कथा के अनुसार, विंध्याचल पर्वत अत्यधिक बढ़ने लगा था और सूर्य की राह रोक रहा था। अगस्त्य ऋषि ने उसे आदेश दिया कि वह उनके लौटने तक न बढ़े। पर्वत ने सम्मानपूर्वक आज्ञा मानी और स्थिर हो गया। यह कथा अगस्त्य की तपस्या और प्रकृति पर नियंत्रण को दर्शाती है।",
+              gujarati: "રામાયણમાં એક પ્રખ્યાત કથામાં ઉલ્લેખ છે કે વિંધ્ય પર્વત સતત ઊંચો થતો જઈ રહ્યો હતો અને સુર્યમાર્ગ અવરોધી રહ્યો હતો. અગસ્ત્ય ઋષિએ તેને કહ્યું કે તે તેમના પાછા ફર્યા સુધી ઊંચો ન થાય. પર્વતે આ આદેશનો આદર કર્યો અને સ્થિર રહી ગયો. આ કથા અગસ્ત્યની તપશ્ચર્યાની શક્તિ અને કુદરત પરના નિયંત્રણને દર્શાવે છે.",
+              sanskrit: "रामायणे प्रसिद्धकथायां उक्तं यत् विंध्याचलः पर्वतः अतीव वृद्धिं कृत्वा सूर्यस्य मार्गं निवारयति स्म। अगस्त्यऋषिः तम् आज्ञप्तवान् यत् यावत् सः प्रत्यागच्छति, तावत् पर्वतः न वर्धेत। पर्वतः तस्य आज्ञां मान्यत्वं कृत्वा स्थिरः जातः। एषा कथा अगस्त्यस्य योगशक्तेः तपोबलस्य च प्रतीकः अस्ति।"
+            }
+          },
+          {
+            question: "How did Agastya Rishi contribute to the spread of dharma in the southern regions of India?", //Q.11
+            answers: {
+              english: "Agastya Rishi played a vital role in spreading Vedic dharma to the southern parts of India. He crossed the Vindhya mountains and settled in the south, where he taught local people the Vedas, rituals, and righteous conduct. His presence brought cultural integration and spiritual upliftment. He is revered as the pioneer of dharma in the Dravidian lands.",
+              hindi: "अगस्त्य ऋषि ने भारत के दक्षिणी क्षेत्रों में वैदिक धर्म के प्रचार में महत्वपूर्ण भूमिका निभाई। वे विंध्याचल को पार करके दक्षिण में बसे और वहाँ के लोगों को वेद, यज्ञ और धर्म का ज्ञान दिया। उनके कारण सांस्कृतिक एकता और आध्यात्मिक उन्नति हुई। वे द्रविड़ भूमि में धर्म के अग्रदूत माने जाते हैं।",
+              gujarati: "અગસ્ત્ય ઋષિએ દક્ષિણ ભારતમાં વૈદિક ધર્મના પ્રસારમાં અગત્યની ભૂમિકા ભજવી. તેમણે વિંધ્ય પર્વત પસાર કર્યા અને દક્ષિણ ભારતમાં વસીને ત્યાંના લોકોએ વેદ, યજ્ઞ અને નૈતિકતાનું જ્ઞાન આપ્યું. તેમણે સાંસ્કૃતિક એકતા અને આધ્યાત્મિક વિકાસ લાવ્યો. તેઓ દક્ષિણમાં ધર્મના પ્રવર્તક તરીકે માનવામાં આવે છે.",
+              sanskrit: "अगस्त्यऋषिः भारतस्य दक्षिणभागे वैदिकधर्मस्य प्रसारे महत्वपूर्णं कार्यं कृतवान्। सः विंध्यं पर्वतं अतिक्रम्य दक्षिणं प्रविष्टः, यत्र सः वेदनां, यज्ञानां, धर्मस्य च शिक्षां प्रदत्तवान्। तेन सांस्कृतिकैक्यं आध्यात्मिकविकासश्च अभवत्। सः द्राविडदेशे धर्मप्रवर्तकः इति पूज्यते।"
+            }
+          },
+          {
+            question: "What lesson does Agastya Rishi's life teach about humility and power?", //Q.12
+            answers: {
+              english: "Agastya Rishi, though immensely powerful through tapasya, remained humble and used his strength only to uphold dharma. He never misused his powers for personal gain. His interactions with kings, demons, and gods showed his calm composure and wise restraint. His life teaches that true power is best expressed through humility and service.",
+              hindi: "अत्यधिक तपशक्ति होने पर भी अगस्त्य ऋषि सदा विनम्र रहे और अपनी शक्ति का उपयोग केवल धर्म की रक्षा हेतु किया। उन्होंने कभी स्वार्थवश अपनी शक्ति का दुरुपयोग नहीं किया। उनके व्यवहार में धैर्य और संयम स्पष्ट दिखाई देता है। उनका जीवन यह सिखाता है कि सच्ची शक्ति विनम्रता और सेवा में प्रकट होती है।",
+              gujarati: "અગસ્ત્ય ઋષિ પાસે અત્યંત તપશક્તિ હતી છતાં તેઓ નમ્ર રહ્યા અને પોતાની શક્તિનો ઉપયોગ માત્ર ધર્મની રક્ષા માટે કર્યો. તેમણે ક્યારેય પોતાના ફાયદા માટે શક્તિનો દુરુપયોગ કર્યો નહોતો. રાજાઓ, દૈત્યો અને દેવતાઓ સાથેના તેમના વ્યવહારમાં શાંતિ અને શિસ્ત જોવા મળે છે. તેમનું જીવન બતાવે છે કે સાચી શક્તિ નમ્રતા અને સેવા દ્વારા વ્યક્ત થાય છે.",
+              sanskrit: "अगस्त्यऋषिः अत्यन्तं तपोबलसम्पन्नः अपि सन्, सदा विनीतः आसीत्। सः शक्तिं केवलं धर्मरक्षणाय प्रयुक्तवान्, स्वार्थाय कदापि न। तस्य व्यवहारः राज्ञः, राक्षसैः, देवैः च सह शान्तः संयतश्च आसीत्। तस्य जीवनं दर्शयति यत् सत्यम् बलं विनयेन सेवया च प्रकटते।"
+            }
+          },
+          {
+            question: "Why did the gods request Agastya Rishi’s help in controlling demons in the south?", //Q.13
+            answers: {
+              english: "The gods approached Agastya Rishi to restore balance in the southern regions, where demons like Ilvala and Vatapi were terrorizing sages and disturbing rituals. Agastya's immense yogic power made him an ideal protector. His presence purified the land, enabling peaceful spiritual practices. His intervention was crucial in establishing order in that region.",
+              hindi: "दक्षिण भारत में इल्वल और वातापी जैसे राक्षसों द्वारा ऋषियों को सताया जा रहा था। इस असंतुलन को ठीक करने के लिए देवताओं ने अगस्त्य ऋषि से सहायता मांगी। उनकी योगशक्ति इतनी प्रबल थी कि वे उस क्षेत्र के लिए उपयुक्त रक्षक बन गए। उनके आगमन से भूमि पवित्र हुई और धर्म पुनः स्थिर हुआ।",
+              gujarati: "દક્ષિણ ભારતમાં ઈલ્વલ અને વાતાપી જેવા રાક્ષસો ઋષિઓને ત્રાસ આપતા હતા. આ અસંતુલન ઠીક કરવા દેવતાઓએ અગસ્ત્ય ઋષિની મદદ માગી. તેમની યોગશક્તિ એટલી પ્રબળ હતી કે તેઓ તે પ્રદેશ માટે યોગ્ય રક્ષક સાબિત થયા. તેમના આગમનથી ધર્મ પુનઃ સ્થિર થયો.",
+              sanskrit: "दक्षिणे भारतदेशे इल्वल-वातापी-नामकौ राक्षसौ मुनीन् पीडयतौ आस्ताम्। अस्य अशान्तेः निवारणाय देवाः अगस्त्यं ऋषिं प्रार्थयन्त। तस्य योगबलं अतीव प्रभावशाली आसीत्, यत् सः तत्र रक्षकः अभवत्। तेन धर्मः पुनः स्थापनं प्राप्तवान्।"
+            }
+          },
+          {
+            question: "How is Agastya Rishi portrayed as a bridge between the divine and human realms?", //Q.14
+            answers: {
+              english: "Agastya Rishi served as a vital link between gods and humans. He conveyed divine messages, taught Vedic wisdom to humanity, and intervened when demonic forces threatened cosmic balance. His role was not just that of a sage, but of a spiritual diplomat who worked to harmonize all realms through wisdom, action, and presence.",
+              hindi: "अगस्त्य ऋषि देवताओं और मनुष्यों के बीच सेतु की तरह कार्य करते थे। वे दिव्य संदेशों को मानव समाज तक पहुँचाते, वेदों का ज्ञान देते और अधर्म के विरुद्ध कार्य करते थे। उनका कार्य केवल ऋषि का नहीं था, बल्कि एक दिव्य दूत का था जो संतुलन बनाए रखने हेतु कार्यरत रहते।",
+              gujarati: "અગસ્ત્ય ઋષિ દેવતાઓ અને માનવો વચ્ચે એક પુલ તરીકે કાર્ય કરતાં હતા. તેઓ દેવવિદ્યા અને સંદેશો માનવો સુધી લાવતાં, વેદોનું જ્ઞાન પાઠવતાં અને અધર્મ સામે લડતાં. તેમનું કાર્ય માત્ર ઋષિ તરીકે નહિ પણ એક આધ્યાત્મિક દૂત તરીકે હતું, જે સર્વક્ષેત્રમાં સંતુલન સ્થાપવા પ્રયત્નશીલ રહેતાં.",
+              sanskrit: "अगस्त्यऋषिः देवमानवयोः मध्ये सेतुस्तरीकेण कार्यं कृतवान्। सः दिव्यान् संदेशान् मानवान् प्रति आनयत्, वेदज्ञानं च अदात्, अधर्मस्य विरुद्धं च कार्यं अकुर्वत्। सः केवलं मुनिः न, अपि तु आध्यात्मिकदूतः यः समस्तेषु लोकेषु साम्यं स्थापयति।"
+            }
+          },
+          {
+            question: "What was Agastya Rishi’s influence on Rama’s spiritual growth?", //Q.15
+            answers: {
+              english: "Agastya Rishi was instrumental in guiding Rama beyond mere duty to deeper spiritual awareness. He encouraged Rama to see challenges as opportunities for inner growth and to remain centered amidst turmoil. His teachings helped Rama embody ideal kingship not only in action but in spirit, elevating him to a divine archetype of dharma.",
+              hindi: "अगस्त्य ऋषि ने राम को केवल कर्तव्य नहीं, अपितु आध्यात्मिक चेतना की ओर प्रेरित किया। उन्होंने राम को संकटों को आत्मविकास के अवसर की तरह देखने की सीख दी। उनके उपदेशों से राम न केवल कर्म में, बल्कि आत्मा में भी आदर्श राजा बन गए। उन्होंने राम को धर्म के दिव्य प्रतीक के रूप में विकसित किया।",
+              gujarati: "અગસ્ત્ય ઋષિએ રામને માત્ર કર્તવ્ય નહીં પરંતુ ઊંડી આધ્યાત્મિક જાગૃતિ તરફ દોરી. તેમણે રામને સંકટોને આંતરિક વિકાસના અવસરો તરીકે જોવાની દૃષ્ટિ આપી. તેમનાં ઉપદેશથી રામ માત્ર કૃત્યોમાં નહીં પરંતુ આત્મામાં પણ આદર્શ રાજા બની ગયા. તેઓ ધર્મના દિવ્ય પ્રતિકરૂપ બની ગયા.",
+              sanskrit: "अगस्त्यऋषिः रामं केवलं कर्तव्ये न, किन्तु गम्भीरां आध्यात्मिकचेतनां प्रति निर्देशितवान्। सः तम् उपदिशत् यत् संकटानि आत्मविकासस्य अवसराणि भवन्ति। तेन रामः न केवलं कर्मतः, अपि तु आत्मतः अपि आदर्शराजा अभवत्। सः धर्मस्य दिव्यरूपं साकारयत्।"
+            }
+          },
+          {
+            question: "What role did Agastya Rishi play in preserving sacred knowledge during times of turmoil?", //Q.16
+            answers: {
+              english: "Agastya Rishi acted as a guardian of sacred Vedic knowledge during turbulent times. When dharma was under threat, he secluded himself in forests and continued his spiritual practices and teaching. Through disciples and writings, he ensured that the knowledge of rituals, ethics, and metaphysics was not lost. His preservation of wisdom helped sustain Sanatana Dharma for future generations.",
+              hindi: "अगस्त्य ऋषि ने संकट के समयों में वैदिक ज्ञान की रक्षा का कार्य किया। जब धर्म संकट में था, वे वन में तप करते हुए शास्त्रों का अभ्यास और शिक्षण करते रहे। अपने शिष्यों और लेखन के माध्यम से उन्होंने इस ज्ञान को अगली पीढ़ियों तक पहुँचाया। उनके प्रयासों से सनातन धर्म की परंपरा जीवित रही।",
+              gujarati: "અગસ્ત્ય ઋષિએ સંકટના સમયમાં વૈદિક જ્ઞાનની રક્ષા માટે મહત્ત્વપૂર્ણ ભૂમિકા ભજવી. જ્યારે ધર્મ પર સંકટ આવ્યુ, ત્યારે તેમણે જંગલમાં રહીને તપસ્યા અને શાસ્ત્રોની શિક્ષા ચાલુ રાખી. પોતાના શિષ્યો અને લેખન દ્વારા તેમણે આ જ્ઞાનને આગળના યુગો સુધી પહોંચાડ્યું. તેમના પ્રયાસોથી સનાતન ધર્મ જીવંત રહ્યો.",
+              sanskrit: "अगस्त्यऋषिः संकटकालेषु वैदिकज्ञानस्य रक्षकः आसीत्। धर्मे संकटे सति, सः वनं प्रविश्य तपश्चर्यां शिक्षां च अकुरुत। तेन शिष्यानां लेखनं च माध्यमेन एतद् ज्ञानं अगामिप्रजाः प्रति वितारितम्। तस्य प्रयत्नेन सनातनधर्मः जीवितः अभवत्।"
+            }
+          },
+          {
+            question: "What was Agastya Rishi’s relationship with other great sages in the Ramayana?", //Q.17
+            answers: {
+              english: "Agastya Rishi maintained cordial and respectful relations with sages like Vishwamitra, Vasistha, and Bharadwaja. Though he was highly revered, he never saw himself above others and engaged in mutual learning. In gatherings of sages, his voice was considered authoritative yet inclusive. His relationships promoted unity and collective spiritual growth among the Rishis.",
+              hindi: "अगस्त्य ऋषि का अन्य महान ऋषियों जैसे विश्वामित्र, वशिष्ठ और भरद्वाज के साथ सौहार्दपूर्ण संबंध था। वे स्वयं को सर्वोच्च नहीं मानते थे और परस्पर शिक्षा को महत्व देते थे। ऋषियों की सभाओं में उनकी वाणी आदरणीय और समन्वयकारी मानी जाती थी। उन्होंने ऋषियों के बीच एकता और सामूहिक आध्यात्मिक उन्नति को बढ़ावा दिया।",
+              gujarati: "અગસ્ત્ય ઋષિનો વિશ્વામિત્ર, વસિષ્ઠ અને ભરદ્વાજ જેવા ઋષિઓ સાથે સૌહાર્દપૂર્ણ સંબંધ હતો. તેઓ પોતાને ક્યારેય સર્વોચ્ચ માનતા નહોતા અને પરસ્પર શિક્ષણમાં શ્રદ્ધા રાખતા હતા. ઋષિઓની સભાઓમાં તેમનું વચન મહત્વપૂર્ણ અને સંકલનશીલ માનવામાં આવતું. તેમણે ઋષિ સમાજમાં એકતા અને સામૂહિક આધ્યાત્મિક વિકાસને પ્રોત્સાહન આપ્યું.",
+              sanskrit: "अगस्त्यऋषेः विश्वामित्र-वसिष्ठ-भरद्वाजादिभिः ऋषिभिः सह सौहार्दपूर्णः सम्बन्धः आसीत्। सः आत्मानं सर्वोपरि न पश्यति स्म, परस्परं शिक्षां च अङ्गीकृतवान्। ऋषिसभासु तस्य वाक्यं आदरणीयं समन्वययुक्तं च आसीत्। तेन ऋषीणां मध्ये एकता सामूहिकविकासश्च अभवत्।"
+            }
+          },
+          {
+            question: "How did Agastya Rishi deal with the destructive ego of the Vindhya mountain?", //Q.18
+            answers: {
+              english: "The Vindhya mountain had grown so tall out of ego that it began obstructing the sun’s path. To humble it, Agastya Rishi requested Vindhya to bow down so he could pass to the south. Out of respect, the mountain obeyed and never rose again until Agastya returned—which he never did. This act showed Agastya’s wisdom in taming arrogance with humility and cleverness.",
+              hindi: "विंध्य पर्वत अपने अहंकारवश इतना ऊँचा हो गया कि वह सूर्य के मार्ग में बाधा बनने लगा। अगस्त्य ऋषि ने उसे नम्रता से झुकने का अनुरोध किया ताकि वे दक्षिण जा सकें। विंध्य ने उनका सम्मान करते हुए झुकना स्वीकार किया और फिर कभी नहीं उठा, क्योंकि अगस्त्य लौटे ही नहीं। यह घटना दिखाती है कि अगस्त्य ने अहंकार को विनम्रता से जीता।",
+              gujarati: "વિંધ્ય પર્વત અહંકારથી એટલો ઊંચો થઈ ગયો હતો કે તે સૂર્યના માર્ગમાં અવરોધ બની રહ્યો હતો. અગસ્ત્ય ઋષિએ તેને વિનમ્રતાથી નમવા કહ્યું જેથી તેઓ દક્ષિણ જઈ શકે. વિંધ્ય પર્વતે તેમનું માન રાખીને નમવાનું સ્વીકાર્યું અને પછી ક્યારેય ઊભો થયો નહીં, કારણ કે અગસ્ત્ય પાછા ફર્યા નહીં. આ ઘટનાથી જણાય છે કે તેઓએ અહંકારને બુદ્ધિ અને નમ્રતાથી હરાવ્યો.",
+              sanskrit: "विंध्यः पर्वतः अहंकारात् अतीव उन्नतः जातः, यः सूर्यस्य पन्थानं बाधमानः आसीत्। अगस्त्यऋषिः तम् नमयितुं विनयेन याचितवान् यत् सः दक्षिणं गच्छेत्। पर्वतः सः तस्य सम्मानं कृत्वा नमत्, यावत् अगस्त्यः न प्रत्यागच्छत्। एषा घटना दर्शयति यत् सः अहंकारं बुद्ध्या विनयेन च जितवान्।"
+            }
+          },
+          {
+            question: "What is the symbolism behind Agastya drinking the ocean?", //Q.19
+            answers: {
+              english: "In mythology, Agastya Rishi drank the ocean to assist the gods in defeating the demons hiding beneath its waters. Symbolically, this act represents the control of vast and turbulent emotions, showing his immense spiritual power to contain chaos. It also signifies how divine will, through a sage’s tapasya, can overcome the impossible for the good of the world.",
+              hindi: "पौराणिक कथाओं में अगस्त्य ऋषि ने समुद्र को पी लिया ताकि देवता समुद्र में छिपे असुरों को पराजित कर सकें। यह घटना प्रतीक है विशाल और उथल-पुथल भरे भावों पर नियंत्रण की, और उनके द्वारा तपस्या से प्राप्त शक्ति की। यह दर्शाता है कि कैसे एक ऋषि के माध्यम से दिव्य इच्छा असंभव को संभव बना सकती है।",
+              gujarati: "પૂરાણિક કથાઓમાં અગસ્ત્ય ઋષિએ સમુદ્ર પી લીધો હતો જેથી દેવતાઓ સમુદ્રમાં છુપાયેલા અસુરોને હરાવી શકે. આ ઘટના અશાંત ભાવનાઓ પર નિયંત્રણ અને અવિચલ તપશક્તિનું પ્રતિક છે. તે દર્શાવે છે કે કેવા રીતે એક ઋષિ દ્વારા દૈવી ઇચ્છા અશક્યને શક્ય બનાવી શકે છે.",
+              sanskrit: "पुराणकथासु अगस्त्यऋषिः समुद्रं पीत्वा देवतानां साहाय्यं कृतवान् यत् ते तत्र स्थितान् असुरान् जयन्तु। एषा कथा महतीं चञ्चलभावनां निग्रहे शक्तिं सूचयति। तपसा लब्धं तस्य बलं असम्भवस्य साधनं दर्शयति।"
+            }
+          },
+          {
+            question: "How is Agastya Rishi remembered and honored in Indian tradition today?", //Q.20
+            answers: {
+              english: "Agastya Rishi is revered across India, especially in the south, as a sage who brought Vedic wisdom to the region. Temples, hill shrines, and festivals are dedicated to him, celebrating his role in preserving dharma. His contributions to Tamil literature and Ayurveda are also recognized. Even today, he is invoked in rituals and remembered as a symbol of spiritual strength and wisdom.",
+              hindi: "अगस्त्य ऋषि को आज भी भारत में विशेषकर दक्षिण भारत में अत्यंत श्रद्धा से पूजा जाता है। उनके नाम पर मंदिर और पर्व बनाए जाते हैं। उन्हें तमिल साहित्य और आयुर्वेद में योगदान के लिए भी जाना जाता है। आज भी धार्मिक अनुष्ठानों में उनका स्मरण किया जाता है। वे तप, ज्ञान और धर्म के प्रतीक माने जाते हैं।",
+              gujarati: "અગસ્ત્ય ઋષિને આજે પણ ભારતમાં, ખાસ કરીને દક્ષિણ ભારતમાં, શ્રદ્ધા અને આદર સાથે યાદ કરવામાં આવે છે. તેમના નામે મંદિરો અને પર્વો છે. તેઓ તમિલ સાહિત્ય અને આયુર્વેદમાં પણ યોગદાન માટે ઓળખાય છે. આજે પણ ધાર્મિક વિધિઓમાં તેમનો ઉલ્લેખ થાય છે. તેઓ તપ, જ્ઞાન અને ધર્મના પ્રતિક તરીકે માનવામાં આવે છે.",
+              sanskrit: "अद्यापि भारतदेशे विशेषतः दक्षिणे अगस्त्यऋषिः श्रद्धया पूज्यते। तस्मिन् नाम्नि मन्दिराणि पर्वाणि च विद्यन्ते। तमिलसाहित्ये आयुर्वेदे च तस्य योगदानं स्मर्यते। धार्मिकक्रियासु तस्य आह्वानं क्रियते। सः तपस्याः ज्ञानस्य धर्मस्य च प्रतीकः मन्यते।"
+            }
+          },
+    ];
+
+    let availableQuestions = [...data];
+    let currentQuestions = [];
+
+    const questionButtonsDiv = document.getElementById("question-buttons");
+    const answerBox = document.getElementById("answer-box");
+    const languageSelect = document.getElementById("language-select");
+    let activeQuestion = null;
+
+    function renderSelectedAnswer() {
+      if (!activeQuestion) return;
+
+      const lang = languageSelect.value.toLowerCase();
+      const answer = activeQuestion.answers[lang] || "Answer not available.";
+      answerBox.innerHTML = `<strong>Q: ${activeQuestion.question}</strong><br><br>${answer}`;
+    }
+
+    // Update the currently displayed answer immediately when the language changes.
+    languageSelect.addEventListener("change", renderSelectedAnswer);
+
+    function getRandomQuestion() {
+      if (availableQuestions.length === 0) return null;
+      const index = Math.floor(Math.random() * availableQuestions.length);
+      return availableQuestions.splice(index, 1)[0];
+    }
+
+    function showInitialQuestions() {
+      for (let i = 0; i < 4 && availableQuestions.length > 0; i++) {
+        const q = getRandomQuestion();
+        if (q) currentQuestions.push(q);
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      questionButtonsDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const btn = document.createElement("button");
+        btn.className = "question-btn";
+        btn.textContent = q.question;
+        btn.onclick = () => {
+          activeQuestion = q;
+          renderSelectedAnswer();
+
+          const newQ = getRandomQuestion();
+          if (newQ) {
+            currentQuestions[index] = newQ;
+          }
+          renderQuestions();
+        };
+        questionButtonsDiv.appendChild(btn);
+      });
+    }
+
+    showInitialQuestions();
+  </script>
+</body>
+</html>
